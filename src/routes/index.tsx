@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Logo, Sparkle } from "@/components/volta/Logo";
 import { Mascot } from "@/components/volta/Mascot";
 import { Faq, PricingCards } from "@/components/volta/Pricing";
+import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/")({
@@ -17,6 +18,18 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: HOME_FAQ.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      }),
+    }],
   }),
   component: Landing,
 });
@@ -166,11 +179,7 @@ function Landing() {
 
       <section className="px-5 pb-24">
         <h2 className="mb-10 text-center text-3xl font-bold">Um pouco mais de clareza</h2>
-        <Faq items={[
-          ["Preciso ser uma pessoa produtiva para usar?", "De jeito nenhum. O Focli foi pensado para quem quer começar com menos cobrança, um pequeno passo de cada vez."],
-          ["O que acontece se eu perder um dia?", "Nada de punições. Seu mascote e suas conquistas continuam aqui, esperando seu recomeço."],
-          ["Meus dados ficam salvos?", "Com uma conta, seu progresso fica salvo com segurança e acompanha você em qualquer aparelho. No modo visitante, ele fica só neste navegador."],
-        ]} />
+        <Faq items={HOME_FAQ} />
       </section>
 
       <section className="mx-auto max-w-[1100px] px-5 pb-20">
