@@ -8,6 +8,7 @@ import { levelInfo, stageOf, STAGES } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/_volta/mascote")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Meu mascote — Focli" },

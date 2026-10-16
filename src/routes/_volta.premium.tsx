@@ -10,6 +10,7 @@ import { useVolta } from "@/lib/volta-store";
 import { Faq, PricingCards } from "@/components/volta/Pricing";
 
 export const Route = createFileRoute("/_volta/premium")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Focli Premium — Mais possibilidades, o mesmo ritmo" },

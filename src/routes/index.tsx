@@ -7,6 +7,7 @@ import { Faq, PricingCards } from "@/components/volta/Pricing";
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Focli — Menos enrolação. Mais pequenas vitórias." },

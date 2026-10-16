@@ -6,6 +6,7 @@ import { levelInfo, todayKey } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/_volta/progresso")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Meu progresso — Focli" },

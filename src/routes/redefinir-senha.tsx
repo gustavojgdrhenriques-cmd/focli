@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout } from "@/components/volta/AuthLayout";
 
 export const Route = createFileRoute("/redefinir-senha")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Nova senha — Focli" },

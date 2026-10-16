@@ -11,6 +11,7 @@ import { useVolta } from "@/lib/volta-store";
 const OPTIONS = [5, 15, 25, 45];
 
 export const Route = createFileRoute("/_volta/foco")({
+  staticData: { sitemap: false },
   validateSearch: (s: Record<string, unknown>): { min?: number } => {
     const n = Number(s["min"]);
     return OPTIONS.includes(n) ? { min: n } : {};

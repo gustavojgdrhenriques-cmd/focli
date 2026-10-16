@@ -5,6 +5,7 @@ import { Logo, Sparkle } from "@/components/volta/Logo";
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/_volta")({
+  staticData: { sitemap: false },
   component: AppShell,
 });
 

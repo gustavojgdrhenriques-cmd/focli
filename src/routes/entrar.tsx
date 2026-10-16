@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayout";
 
 export const Route = createFileRoute("/entrar")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Entrar — Focli" },
