@@ -20,7 +20,7 @@ export function AuthLayout({ children, stay = false }: { children: ReactNode; st
         <Logo />
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <p className="eyebrow">Um passo de cada vez</p>
-          <h1 className="mt-6 text-[3.1rem] font-extrabold leading-[1.1]">Todo recomeço<br />merece um<br /><span className="text-primary">companheiro.</span></h1>
+          <p className="mt-6 font-display text-[3.1rem] font-extrabold leading-[1.1]">Todo recomeço<br />merece um<br /><span className="text-primary">companheiro.</span></p>
           <Mascot className="mt-8 w-64 self-start" />
           <p className="text-sm text-muted-foreground">Menos cobrança. Mais pequenas vitórias.</p>
         </div>

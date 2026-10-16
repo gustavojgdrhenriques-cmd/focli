@@ -9,6 +9,7 @@ import { JOURNEYS, MISSIONS, levelInfo, stageOf, STAGES, todayKey } from "@/lib/
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/_volta/hoje")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Hoje — Focli" },

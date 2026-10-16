@@ -7,6 +7,7 @@ import { JOURNEYS } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/_volta/jornadas")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Jornadas — Focli" },
@@ -58,7 +59,7 @@ function Jornadas() {
                 <span className={`rounded-md px-2 py-1 text-[0.6rem] font-semibold ${j.premium ? "bg-gold text-gold-foreground" : "bg-mint text-mint-foreground"}`}>{j.premium ? "Premium" : "Jornada gratuita"}</span>
               </div>
               <p className="mt-5 text-[0.58rem] uppercase tracking-[0.15em] text-subtle">{j.days} dias · no seu ritmo</p>
-              <h3 className="mt-2 text-lg font-bold leading-snug">{j.title}</h3>
+              <h2 className="mt-2 text-lg font-bold leading-snug">{j.title}</h2>
               <p className="mt-2 flex-1 text-[0.75rem] leading-5 text-muted-foreground">{j.text}</p>
               <div className="mt-5 flex items-center gap-3"><Bar value={done} max={j.days} /><span className="shrink-0 text-[0.62rem] text-subtle">{done} de {j.days} passos</span></div>
               {j.premium ? (

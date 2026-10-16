@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout } from "@/components/volta/AuthLayout";
 
 export const Route = createFileRoute("/redefinir-senha")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Nova senha — Focli" },
@@ -33,7 +34,7 @@ function Reset() {
     <AuthLayout stay>
       <h1 className="text-[2rem] font-bold">Uma nova senha.</h1>
       <form onSubmit={submit} className="mt-8 space-y-5">
-        <input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nova senha" className="field" />
+        <input aria-label="Nova senha" required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nova senha" className="field" />
         <button className="btn-primary w-full py-3.5">Salvar senha</button>
       </form>
     </AuthLayout>

@@ -7,6 +7,7 @@ import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayou
 import { useVolta } from "@/lib/volta-store";
 
 export const Route = createFileRoute("/cadastro")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Criar conta — Focli" },
