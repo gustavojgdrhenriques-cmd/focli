@@ -11,3 +11,4 @@
 
 - App data flows through `src/lib/volta-store.tsx` (signed-in users → Lovable Cloud tables with per-user RLS; guest mode → localStorage); pages never call the database directly, so both modes stay in sync.
 - The Volti mascot is a hand-ported SVG component (`src/components/volta/Mascot.tsx`) with stage/color props; keep it as code, not raster images, to match the Figma Make prototype exactly.
+- Payments: Stripe via `src/lib/stripe.server.ts` gateway client; webhook at `src/routes/api/public/payments/webhook.ts` writes `subscriptions`; Premium status read through volta-store (why: keeps sandbox/live filtering in one place).
