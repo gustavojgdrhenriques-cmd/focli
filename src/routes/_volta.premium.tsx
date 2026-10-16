@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { CheckoutModal, PaymentTestModeBanner } from "@/components/volta/Checkout";
+import { createPortalSession } from "@/lib/payments.functions";
+import { getStripeEnvironment } from "@/lib/stripe";
+import { useVolta } from "@/lib/volta-store";
 import { Faq, PricingCards } from "@/components/volta/Pricing";
 
 export const Route = createFileRoute("/_volta/premium")({
@@ -18,8 +25,30 @@ export const Route = createFileRoute("/_volta/premium")({
 
 function Premium() {
   const [annual, setAnnual] = useState(true);
+  const [checkout, setCheckout] = useState<string | null>(null);
+  const { mode, isPremium, refreshPremium } = useVolta();
+  const navigate = useNavigate();
+  const portal = useServerFn(createPortalSession);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("checkout") === "ok") {
+      toast("Assinatura confirmada!", { description: "Bem-vindo ao Focli Premium." });
+      const t = setTimeout(() => void refreshPremium(), 2500);
+      return () => clearTimeout(t);
+    }
+  }, [refreshPremium]);
+  const subscribe = () => {
+    if (mode !== "user") { toast("Crie uma conta para assinar", { description: "O Premium fica ligado à sua conta." }); navigate({ to: "/cadastro" }); return; }
+    setCheckout(annual ? "premium_yearly" : "premium_monthly");
+  };
+  const manage = async () => {
+    const r = await portal({ data: { environment: getStripeEnvironment(), returnUrl: window.location.href } });
+    if ("error" in r) return void toast(r.error);
+    window.open(r.url, "_blank");
+  };
   return (
     <div className="text-center">
+      <div className="-mt-4 mb-6"><PaymentTestModeBanner /></div>
+      {checkout && <CheckoutModal priceId={checkout} onClose={() => setCheckout(null)} />}
       <p className="eyebrow">Focli Premium</p>
       <h1 className="mt-4 text-3xl font-bold leading-tight md:text-[2.3rem]">Mais possibilidades.<br />O mesmo ritmo: o seu.</h1>
       <p className="mt-4 text-sm text-muted-foreground">Um espaço extra para o seu foco florescer. Sem cobrança para ser perfeito.</p>
@@ -27,12 +56,12 @@ function Premium() {
         <button onClick={() => setAnnual(false)} className={`rounded-lg px-5 py-2 text-[0.75rem] ${!annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>Mensal</button>
         <button onClick={() => setAnnual(true)} className={`rounded-lg px-5 py-2 text-[0.75rem] ${annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>Anual <span className="ml-1 rounded bg-mint px-1.5 py-0.5 text-[0.6rem] text-mint-foreground">Economize 37%</span></button>
       </div>
-      <div className="text-left"><PricingCards annual={annual} inApp /></div>
-      <p className="mt-6 text-[0.7rem] text-subtle">Os pagamentos ainda não estão ativos. Nenhuma cobrança é feita.</p>
+      <div className="text-left"><PricingCards annual={annual} inApp onSubscribe={subscribe} isPremium={isPremium} /></div>
+      {isPremium ? <button onClick={manage} className="mt-6 text-[0.75rem] text-primary underline">Gerenciar assinatura</button> : <p className="mt-6 text-[0.7rem] text-subtle">Cancele quando quiser. Pagamento seguro.</p>}
       <h2 className="mb-8 mt-16 text-2xl font-bold">Um pouco mais de clareza</h2>
       <div className="text-left">
         <Faq items={[
-          ["Isso é uma assinatura real?", "Ainda não. Os planos estão em preparação e nenhum pagamento é feito por enquanto."],
+          ["Como funciona a assinatura?", "Você paga mensal ou anualmente e pode cancelar quando quiser em Gerenciar assinatura."],
           ["O que muda ao experimentar o Premium?", "Você terá acesso à biblioteca completa de jornadas, mais cores para o seu companheiro e estatísticas avançadas."],
           ["Posso continuar gratuitamente?", "Sempre. Missões, timer de foco, XP e seu companheiro continuam gratuitos."],
         ]} />
