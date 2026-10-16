@@ -25,8 +25,8 @@ function Header() {
   const { mode } = useVolta();
   const inside = mode === "user" || mode === "guest";
   return (
-    <header className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 md:px-10 md:py-7">
-      <Logo />
+    <header className="relative mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 md:px-10 md:py-7">
+      <span className="hidden sm:block"><Logo /></span><span className="sm:hidden"><Logo size="sm" /></span>
       <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
         <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
         <a href="#companheiro" className="hover:text-foreground">Seu companheiro</a>
@@ -41,7 +41,7 @@ function Header() {
             <Link to="/cadastro" className="btn-primary px-3 py-2.5 text-[0.7rem] md:px-5 md:py-3 md:text-sm">Começar gratuitamente <ArrowRight className="hidden h-4 w-4 md:block" /></Link>
           </>
         )}
-        <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        <button className="hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </div>
       {open && (
         <div className="absolute inset-x-4 top-20 z-20 card-soft flex flex-col gap-4 p-5 text-sm md:hidden">
@@ -60,12 +60,12 @@ function Landing() {
     <div className="min-h-screen overflow-x-hidden bg-background">
       <Header />
 
-      <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-2 md:px-14 md:pb-24 md:pt-16">
+      <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_1fr] md:px-14 md:pb-24 md:pt-16">
         <div className="text-center md:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-mint-foreground/20 bg-mint px-3.5 py-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-mint-foreground">
             <span className="h-1.5 w-1.5 rounded-full bg-mint-foreground" /> Um novo jeito de voltar para você
           </span>
-          <h1 className="mt-8 font-display text-[3.2rem] font-extrabold leading-[1.02] tracking-[-0.05em] md:text-[4.4rem]">
+          <h1 className="mt-8 font-display text-[2.9rem] font-extrabold leading-[1.04] tracking-[-0.05em] md:text-[3.6rem] lg:text-[4.1rem]">
             Menos enrolação.<br />Mais pequenas<br />
             <span className="relative inline-block text-primary">
               vitórias.
