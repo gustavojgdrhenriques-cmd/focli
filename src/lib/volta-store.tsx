@@ -86,7 +86,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const uid = session?.user.id;
   const [isPremium, setIsPremium] = useState(false);
   const refreshPremium = useCallback(async () => {
-    const token = import.meta.env.VITE_PAYMENTS_CLIENT_TOKEN as string | undefined;
+    const token = import.meta.env['VITE_PAYMENTS_CLIENT_TOKEN'] as string | undefined;
     if (!uid || !token) return setIsPremium(false);
     const env = token.startsWith("pk_live_") ? "live" : "sandbox";
     const { data } = await supabase.from("subscriptions").select("status,current_period_end")

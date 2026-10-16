@@ -6,7 +6,7 @@ import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 import { createCheckoutSession } from "@/lib/payments.functions";
 
 export function PaymentTestModeBanner() {
-  const token = import.meta.env.VITE_PAYMENTS_CLIENT_TOKEN as string | undefined;
+  const token = import.meta.env['VITE_PAYMENTS_CLIENT_TOKEN'] as string | undefined;
   if (!token) return <div className="w-full bg-destructive/10 px-4 py-2 text-center text-xs text-destructive">Os pagamentos reais ainda não foram ativados.</div>;
   if (token.startsWith("pk_test_")) return <div className="w-full bg-gold/20 px-4 py-2 text-center text-xs text-foreground">Pagamentos no preview estão em modo de teste. Use o cartão 4242 4242 4242 4242.</div>;
   return null;
