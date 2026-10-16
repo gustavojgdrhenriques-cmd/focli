@@ -8,9 +8,9 @@ import { useVolta } from "@/lib/volta-store";
 export const Route = createFileRoute("/_volta/progresso")({
   head: () => ({
     meta: [
-      { title: "Meu progresso — VOLTA" },
+      { title: "Meu progresso — Focli" },
       { name: "description", content: "Olha o quanto você já caminhou: minutos de foco, missões e conquistas." },
-      { property: "og:title", content: "Meu progresso — VOLTA" },
+      { property: "og:title", content: "Meu progresso — Focli" },
       { property: "og:description", content: "Não é sobre fazer mais. É sobre reconhecer cada avanço." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

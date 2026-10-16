@@ -9,9 +9,9 @@ import { useVolta } from "@/lib/volta-store";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VOLTA — Menos enrolação. Mais pequenas vitórias." },
+      { title: "Focli — Menos enrolação. Mais pequenas vitórias." },
       { name: "description", content: "Transforme tarefas adiadas em pequenas conquistas. Seu mascote Volti evolui junto com você." },
-      { property: "og:title", content: "VOLTA — Menos enrolação. Mais pequenas vitórias." },
+      { property: "og:title", content: "Focli — Menos enrolação. Mais pequenas vitórias." },
       { property: "og:description", content: "Missões pequenas, timer de foco e um companheiro que cresce com você." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -166,7 +166,7 @@ function Landing() {
       <section className="px-5 pb-24">
         <h2 className="mb-10 text-center text-3xl font-bold">Um pouco mais de clareza</h2>
         <Faq items={[
-          ["Preciso ser uma pessoa produtiva para usar?", "De jeito nenhum. O VOLTA foi pensado para quem quer começar com menos cobrança, um pequeno passo de cada vez."],
+          ["Preciso ser uma pessoa produtiva para usar?", "De jeito nenhum. O Focli foi pensado para quem quer começar com menos cobrança, um pequeno passo de cada vez."],
           ["O que acontece se eu perder um dia?", "Nada de punições. Seu mascote e suas conquistas continuam aqui, esperando seu recomeço."],
           ["Meus dados ficam salvos?", "Com uma conta, seu progresso fica salvo com segurança e acompanha você em qualquer aparelho. No modo visitante, ele fica só neste navegador."],
         ]} />
@@ -184,7 +184,7 @@ function Landing() {
       <footer className="border-t border-border py-8">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-3 px-5 text-xs text-subtle md:flex-row">
           <Logo size="sm" />
-          <p>Um espaço para voltar para você. © 2026 VOLTA</p>
+          <p>Um espaço para voltar para você. © 2026 Focli</p>
         </div>
       </footer>
     </div>

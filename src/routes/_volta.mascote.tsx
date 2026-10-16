@@ -10,9 +10,9 @@ import { useVolta } from "@/lib/volta-store";
 export const Route = createFileRoute("/_volta/mascote")({
   head: () => ({
     meta: [
-      { title: "Meu mascote — VOLTA" },
+      { title: "Meu mascote — Focli" },
       { name: "description", content: "Dê um nome e uma cor ao seu companheiro e acompanhe a evolução dele." },
-      { property: "og:title", content: "Meu mascote — VOLTA" },
+      { property: "og:title", content: "Meu mascote — Focli" },
       { property: "og:description", content: "Vocês crescem melhor juntos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -56,7 +56,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VOLTA — Menos enrolação. Mais pequenas vitórias." },
+      { title: "Focli — Menos enrolação. Mais pequenas vitórias." },
       { name: "description", content: "Transforme tarefas adiadas em pequenas conquistas com o Volti, seu companheiro de foco." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -9,9 +9,9 @@ import { useVolta } from "@/lib/volta-store";
 export const Route = createFileRoute("/_volta/jornadas")({
   head: () => ({
     meta: [
-      { title: "Jornadas — VOLTA" },
+      { title: "Jornadas — Focli" },
       { name: "description", content: "Pequenos passos guiados para uma relação mais leve com a sua rotina." },
-      { property: "og:title", content: "Jornadas — VOLTA" },
+      { property: "og:title", content: "Jornadas — Focli" },
       { property: "og:description", content: "Um caminho, não uma corrida." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

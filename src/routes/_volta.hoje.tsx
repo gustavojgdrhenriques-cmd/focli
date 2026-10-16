@@ -11,9 +11,9 @@ import { useVolta } from "@/lib/volta-store";
 export const Route = createFileRoute("/_volta/hoje")({
   head: () => ({
     meta: [
-      { title: "Hoje — VOLTA" },
+      { title: "Hoje — Focli" },
       { name: "description", content: "Suas missões de hoje, seu nível e o Volti te esperando." },
-      { property: "og:title", content: "Hoje — VOLTA" },
+      { property: "og:title", content: "Hoje — Focli" },
       { property: "og:description", content: "Não precisa fazer tudo. Só precisa começar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
