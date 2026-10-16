@@ -10,13 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VoltaRouteImport } from './routes/_volta'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
+import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoltaRoute = VoltaRouteImport.update({
+  id: '/_volta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CadastroRoute = CadastroRouteImport.update({
@@ -34,36 +41,63 @@ const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VoltaFocoRoute = VoltaFocoRouteImport.update({
+  id: '/foco',
+  path: '/foco',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaHojeRoute = VoltaHojeRouteImport.update({
+  id: '/hoje',
+  path: '/hoje',
+  getParentRoute: () => VoltaRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/foco': typeof VoltaFocoRoute
+  '/hoje': typeof VoltaHojeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/foco': typeof VoltaFocoRoute
+  '/hoje': typeof VoltaHojeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_volta': typeof VoltaRouteWithChildren
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/_volta/foco': typeof VoltaFocoRoute
+  '/_volta/hoje': typeof VoltaHojeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cadastro' | '/entrar' | '/redefinir-senha'
+  fullPaths:
+    '/' | '/cadastro' | '/entrar' | '/redefinir-senha' | '/foco' | '/hoje'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cadastro' | '/entrar' | '/redefinir-senha'
-  id: '__root__' | '/' | '/cadastro' | '/entrar' | '/redefinir-senha'
+  to: '/' | '/cadastro' | '/entrar' | '/redefinir-senha' | '/foco' | '/hoje'
+  id:
+    | '__root__'
+    | '/'
+    | '/_volta'
+    | '/cadastro'
+    | '/entrar'
+    | '/redefinir-senha'
+    | '/_volta/foco'
+    | '/_volta/hoje'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VoltaRoute: typeof VoltaRouteWithChildren
   CadastroRoute: typeof CadastroRoute
   EntrarRoute: typeof EntrarRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
@@ -76,6 +110,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_volta': {
+      id: '/_volta'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof VoltaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadastro': {
@@ -99,11 +140,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_volta/foco': {
+      id: '/_volta/foco'
+      path: '/foco'
+      fullPath: '/foco'
+      preLoaderRoute: typeof VoltaFocoRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/hoje': {
+      id: '/_volta/hoje'
+      path: '/hoje'
+      fullPath: '/hoje'
+      preLoaderRoute: typeof VoltaHojeRouteImport
+      parentRoute: typeof VoltaRoute
+    }
   }
 }
 
+interface VoltaRouteChildren {
+  VoltaFocoRoute: typeof VoltaFocoRoute
+  VoltaHojeRoute: typeof VoltaHojeRoute
+}
+
+const VoltaRouteChildren: VoltaRouteChildren = {
+  VoltaFocoRoute: VoltaFocoRoute,
+  VoltaHojeRoute: VoltaHojeRoute,
+}
+
+const VoltaRouteWithChildren = VoltaRoute._addFileChildren(VoltaRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VoltaRoute: VoltaRouteWithChildren,
   CadastroRoute: CadastroRoute,
   EntrarRoute: EntrarRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
