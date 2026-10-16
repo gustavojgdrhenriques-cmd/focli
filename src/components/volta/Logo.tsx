@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import logoFocli from "@/assets/logo-focli.png.asset.json";
 
 export function Logo({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
-  const box = size === "sm" ? "h-9 w-9" : "h-12 w-12";
+  const box = size === "sm" ? "h-10 w-10" : "h-14 w-14";
   return (
     <Link to="/" aria-label="Página inicial" className={`inline-flex items-center ${className}`}>
       <img
