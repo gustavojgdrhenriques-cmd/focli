@@ -1,0 +1,63 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayout";
+
+export const Route = createFileRoute("/entrar")({
+  head: () => ({
+    meta: [
+      { title: "Entrar — VOLTA" },
+      { name: "description", content: "Vamos voltar ao seu caminho? Entre para continuar suas pequenas vitórias." },
+      { property: "og:title", content: "Entrar — VOLTA" },
+      { property: "og:description", content: "Continue de onde parou com o Volti." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Entrar,
+});
+
+function Entrar() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    setBusy(false);
+    if (error) return toast.error(error.message.includes("confirmed") ? "Confirme seu e-mail antes de entrar." : "E-mail ou senha não conferem.");
+    navigate({ to: "/hoje" });
+  };
+
+  const forgot = async () => {
+    if (!email) return toast("Digite seu e-mail acima primeiro.");
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/redefinir-senha" });
+    if (error) return toast.error("Não deu para enviar agora.");
+    toast.success("Enviamos um link para criar uma nova senha.");
+  };
+
+  return (
+    <AuthLayout>
+      <h1 className="text-[2rem] font-bold leading-tight">Vamos voltar ao seu caminho?</h1>
+      <p className="mt-3 text-sm text-muted-foreground">Seu companheiro guardou tudo para você.</p>
+      <form onSubmit={submit} className="mt-8 space-y-5">
+        <label className="block text-xs font-medium text-muted-foreground">E-mail
+          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="field mt-2" />
+        </label>
+        <label className="block text-xs font-medium text-muted-foreground">Senha
+          <input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Sua senha" className="field mt-2" />
+        </label>
+        <button type="button" onClick={forgot} className="text-xs text-primary">Esqueci minha senha</button>
+        <button disabled={busy} className="btn-primary w-full py-3.5 text-[0.95rem]">{busy ? "Entrando..." : "Entrar"} <ArrowRight className="h-4 w-4" /></button>
+      </form>
+      <Divider label="ou continue com" />
+      <SocialButtons />
+      <p className="mt-8 text-center text-xs text-muted-foreground">Primeira vez por aqui? <Link to="/cadastro" className="font-semibold text-primary">Criar conta</Link></p>
+    </AuthLayout>
+  );
+}

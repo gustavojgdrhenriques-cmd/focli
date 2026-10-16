@@ -1,0 +1,41 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { AuthLayout } from "@/components/volta/AuthLayout";
+
+export const Route = createFileRoute("/redefinir-senha")({
+  head: () => ({
+    meta: [
+      { title: "Nova senha — VOLTA" },
+      { name: "description", content: "Crie uma nova senha para sua conta VOLTA." },
+      { property: "og:title", content: "Nova senha — VOLTA" },
+      { property: "og:description", content: "Crie uma nova senha para sua conta VOLTA." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
+  component: Reset,
+});
+
+function Reset() {
+  const navigate = useNavigate();
+  const [password, setPassword] = useState("");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) return toast.error("O link expirou. Peça um novo na tela de entrar.");
+    toast.success("Senha atualizada!");
+    navigate({ to: "/hoje" });
+  };
+  return (
+    <AuthLayout>
+      <h1 className="text-[2rem] font-bold">Uma nova senha.</h1>
+      <form onSubmit={submit} className="mt-8 space-y-5">
+        <input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nova senha" className="field" />
+        <button className="btn-primary w-full py-3.5">Salvar senha</button>
+      </form>
+    </AuthLayout>
+  );
+}
