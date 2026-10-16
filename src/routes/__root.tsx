@@ -61,6 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Transforme tarefas adiadas em pequenas conquistas com o Volti, seu companheiro de foco." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "google-adsense-account", content: "ca-pub-1264583565053867" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
