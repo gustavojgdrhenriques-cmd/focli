@@ -57,7 +57,7 @@ function Premium() {
         <button onClick={() => setAnnual(false)} className={`rounded-lg px-5 py-2 text-[0.75rem] ${!annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>Mensal</button>
         <button onClick={() => setAnnual(true)} className={`rounded-lg px-5 py-2 text-[0.75rem] ${annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>Anual <span className="ml-1 rounded bg-mint px-1.5 py-0.5 text-[0.6rem] text-mint-foreground">Economize 37%</span></button>
       </div>
-      <div className="text-left"><PricingCards annual={annual} inApp onSubscribe={subscribe} isPremium={isPremium} /></div>
+      <h2 className="sr-only">Planos</h2><div className="text-left"><PricingCards annual={annual} inApp onSubscribe={subscribe} isPremium={isPremium} /></div>
       {isPremium ? <button onClick={manage} className="mt-6 text-[0.75rem] text-primary underline">Gerenciar assinatura</button> : <p className="mt-6 text-[0.7rem] text-subtle">Cancele quando quiser. Pagamento seguro.</p>}
       <h2 className="mb-8 mt-16 text-2xl font-bold">Um pouco mais de clareza</h2>
       <div className="text-left">

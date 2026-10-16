@@ -82,7 +82,7 @@ function Progresso() {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <section className="card-soft p-6">
-          <h3 className="font-bold">Seu ritmo de foco</h3>
+          <h2 className="font-bold">Seu ritmo de foco</h2>
           <p className="text-[0.7rem] text-subtle">Minutos de foco nesta semana</p>
           <div className="mt-6 flex h-44 items-end justify-between gap-3">
             {data.perDay.map((m, i) => (
@@ -96,7 +96,7 @@ function Progresso() {
           {data.perDay.every((m) => !m) && <p className="mt-4 text-center text-[0.7rem] text-subtle">Sua próxima sessão vai dar vida a este gráfico.</p>}
         </section>
         <section className="card-soft p-6">
-          <h3 className="font-bold">Cada dia conta</h3>
+          <h2 className="font-bold">Cada dia conta</h2>
           <p className="text-[0.7rem] capitalize text-subtle">{monthLabel}</p>
           <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-[0.62rem]">
             {["S", "T", "Q", "Q", "S", "S", "D"].map((d, i) => <span key={i} className="py-1 text-subtle">{d}</span>)}

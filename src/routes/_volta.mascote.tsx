@@ -55,7 +55,7 @@ function MascotePage() {
           <h3 className="text-lg font-bold">Um jeitinho só de vocês</h3>
           <p className="mt-6 text-xs text-muted-foreground">Como seu companheiro se chama?</p>
           <div className="mt-2 flex gap-3">
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} className="field" />
+            <input aria-label="Nome do mascote" value={name} onChange={(e) => setName(e.target.value)} maxLength={24} className="field" />
             <button onClick={save} className="btn-primary px-5 text-[0.75rem]">Salvar</button>
           </div>
           <p className="mt-6 text-xs text-muted-foreground">Uma cor para combinar com vocês</p>

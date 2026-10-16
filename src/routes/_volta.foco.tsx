@@ -78,7 +78,7 @@ function Foco() {
       <PageHead eyebrow="Um momento só seu" title="Respire. Uma coisa de cada vez." sub="O mundo pode esperar alguns minutinhos." />
       <section className="card-soft mx-auto max-w-[740px] px-6 pb-10 pt-6 text-center">
         <Mascot stage={stageOf(xp)} color={state.profile.mascot_color} className="w-32 md:-mb-6 md:mr-auto" />
-        <input value={task} onChange={(e) => setTask(e.target.value)} maxLength={60} placeholder="Uma pequena tarefa importante"
+        <input aria-label="Tarefa para esta sessão de foco" value={task} onChange={(e) => setTask(e.target.value)} maxLength={60} placeholder="Uma pequena tarefa importante"
           className="mx-auto block w-full max-w-sm border-b border-dashed border-input bg-transparent pb-3 text-center font-display text-lg text-muted-foreground outline-none placeholder:text-muted-foreground focus:border-primary" />
         <div className="mx-auto mt-5 inline-flex rounded-xl border border-border bg-muted p-1">
           {OPTIONS.map((o) => (
@@ -119,7 +119,7 @@ function Foco() {
           <div className="card-soft w-full max-w-sm p-8 text-center">
             <Mascot stage={stageOf(xp)} color={state.profile.mascot_color} className="mx-auto w-40" />
             <p className="eyebrow mt-2">Uma pequena vitória</p>
-            <h3 className="mt-3 text-2xl font-bold">Você voltou para você!</h3>
+            <h2 className="mt-3 text-2xl font-bold">Você voltou para você!</h2>
             <p className="mt-2 text-sm text-muted-foreground">{minutes} minutos de presença. {state.profile.mascot_name} está orgulhoso.</p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gold px-3 py-1.5 text-sm font-bold text-gold-foreground"><Sparkle className="h-4 w-4" /> +{celebrate} XP</span>
             <div className="mt-7 grid gap-3">
