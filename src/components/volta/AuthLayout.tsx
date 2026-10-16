@@ -7,12 +7,12 @@ import { useVolta } from "@/lib/volta-store";
 import { Logo } from "./Logo";
 import { Mascot } from "./Mascot";
 
-export function AuthLayout({ children }: { children: ReactNode }) {
+export function AuthLayout({ children, stay = false }: { children: ReactNode; stay?: boolean }) {
   const { mode } = useVolta();
   const navigate = useNavigate();
   useEffect(() => {
-    if (mode === "user") navigate({ to: "/hoje" });
-  }, [mode, navigate]);
+    if (mode === "user" && !stay) navigate({ to: "/hoje" });
+  }, [mode, navigate, stay]);
 
   return (
     <div className="grid min-h-screen md:grid-cols-[47.5%_1fr]">

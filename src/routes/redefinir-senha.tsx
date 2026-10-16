@@ -30,7 +30,7 @@ function Reset() {
     navigate({ to: "/hoje" });
   };
   return (
-    <AuthLayout>
+    <AuthLayout stay>
       <h1 className="text-[2rem] font-bold">Uma nova senha.</h1>
       <form onSubmit={submit} className="mt-8 space-y-5">
         <input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nova senha" className="field" />
