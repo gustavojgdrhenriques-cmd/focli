@@ -16,6 +16,10 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
 import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
+import { Route as VoltaJornadasRouteImport } from './routes/_volta.jornadas'
+import { Route as VoltaMascoteRouteImport } from './routes/_volta.mascote'
+import { Route as VoltaPremiumRouteImport } from './routes/_volta.premium'
+import { Route as VoltaProgressoRouteImport } from './routes/_volta.progresso'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +55,26 @@ const VoltaHojeRoute = VoltaHojeRouteImport.update({
   path: '/hoje',
   getParentRoute: () => VoltaRoute,
 } as any)
+const VoltaJornadasRoute = VoltaJornadasRouteImport.update({
+  id: '/jornadas',
+  path: '/jornadas',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaMascoteRoute = VoltaMascoteRouteImport.update({
+  id: '/mascote',
+  path: '/mascote',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaPremiumRoute = VoltaPremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaProgressoRoute = VoltaProgressoRouteImport.update({
+  id: '/progresso',
+  path: '/progresso',
+  getParentRoute: () => VoltaRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +83,10 @@ export interface FileRoutesByFullPath {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
+  '/jornadas': typeof VoltaJornadasRoute
+  '/mascote': typeof VoltaMascoteRoute
+  '/premium': typeof VoltaPremiumRoute
+  '/progresso': typeof VoltaProgressoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -67,6 +95,10 @@ export interface FileRoutesByTo {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
+  '/jornadas': typeof VoltaJornadasRoute
+  '/mascote': typeof VoltaMascoteRoute
+  '/premium': typeof VoltaPremiumRoute
+  '/progresso': typeof VoltaProgressoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,13 +109,36 @@ export interface FileRoutesById {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/_volta/foco': typeof VoltaFocoRoute
   '/_volta/hoje': typeof VoltaHojeRoute
+  '/_volta/jornadas': typeof VoltaJornadasRoute
+  '/_volta/mascote': typeof VoltaMascoteRoute
+  '/_volta/premium': typeof VoltaPremiumRoute
+  '/_volta/progresso': typeof VoltaProgressoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/cadastro' | '/entrar' | '/redefinir-senha' | '/foco' | '/hoje'
+    | '/'
+    | '/cadastro'
+    | '/entrar'
+    | '/redefinir-senha'
+    | '/foco'
+    | '/hoje'
+    | '/jornadas'
+    | '/mascote'
+    | '/premium'
+    | '/progresso'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cadastro' | '/entrar' | '/redefinir-senha' | '/foco' | '/hoje'
+  to:
+    | '/'
+    | '/cadastro'
+    | '/entrar'
+    | '/redefinir-senha'
+    | '/foco'
+    | '/hoje'
+    | '/jornadas'
+    | '/mascote'
+    | '/premium'
+    | '/progresso'
   id:
     | '__root__'
     | '/'
@@ -93,6 +148,10 @@ export interface FileRouteTypes {
     | '/redefinir-senha'
     | '/_volta/foco'
     | '/_volta/hoje'
+    | '/_volta/jornadas'
+    | '/_volta/mascote'
+    | '/_volta/premium'
+    | '/_volta/progresso'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,17 +213,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoltaHojeRouteImport
       parentRoute: typeof VoltaRoute
     }
+    '/_volta/jornadas': {
+      id: '/_volta/jornadas'
+      path: '/jornadas'
+      fullPath: '/jornadas'
+      preLoaderRoute: typeof VoltaJornadasRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/mascote': {
+      id: '/_volta/mascote'
+      path: '/mascote'
+      fullPath: '/mascote'
+      preLoaderRoute: typeof VoltaMascoteRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/premium': {
+      id: '/_volta/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof VoltaPremiumRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/progresso': {
+      id: '/_volta/progresso'
+      path: '/progresso'
+      fullPath: '/progresso'
+      preLoaderRoute: typeof VoltaProgressoRouteImport
+      parentRoute: typeof VoltaRoute
+    }
   }
 }
 
 interface VoltaRouteChildren {
   VoltaFocoRoute: typeof VoltaFocoRoute
   VoltaHojeRoute: typeof VoltaHojeRoute
+  VoltaJornadasRoute: typeof VoltaJornadasRoute
+  VoltaMascoteRoute: typeof VoltaMascoteRoute
+  VoltaPremiumRoute: typeof VoltaPremiumRoute
+  VoltaProgressoRoute: typeof VoltaProgressoRoute
 }
 
 const VoltaRouteChildren: VoltaRouteChildren = {
   VoltaFocoRoute: VoltaFocoRoute,
   VoltaHojeRoute: VoltaHojeRoute,
+  VoltaJornadasRoute: VoltaJornadasRoute,
+  VoltaMascoteRoute: VoltaMascoteRoute,
+  VoltaPremiumRoute: VoltaPremiumRoute,
+  VoltaProgressoRoute: VoltaProgressoRoute,
 }
 
 const VoltaRouteWithChildren = VoltaRoute._addFileChildren(VoltaRouteChildren)
