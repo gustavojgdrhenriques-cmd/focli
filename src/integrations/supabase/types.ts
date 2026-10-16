@@ -14,7 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      focus_sessions: {
+        Row: {
+          created_at: string
+          id: string
+          minutes: number
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          minutes: number
+          user_id: string
+          xp?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          minutes?: number
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
+      journey_progress: {
+        Row: {
+          journey_key: string
+          steps_done: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          journey_key: string
+          steps_done?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          journey_key?: string
+          steps_done?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mission_completions: {
+        Row: {
+          created_at: string
+          day: string
+          id: string
+          mission_key: string
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          created_at?: string
+          day?: string
+          id?: string
+          mission_key: string
+          user_id: string
+          xp: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          id?: string
+          mission_key?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          mascot_color: string
+          mascot_name: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string
+          id: string
+          mascot_color?: string
+          mascot_name?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          mascot_color?: string
+          mascot_name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
