@@ -7,10 +7,10 @@ import { AuthLayout } from "@/components/volta/AuthLayout";
 export const Route = createFileRoute("/redefinir-senha")({
   head: () => ({
     meta: [
-      { title: "Nova senha — VOLTA" },
-      { name: "description", content: "Crie uma nova senha para sua conta VOLTA." },
-      { property: "og:title", content: "Nova senha — VOLTA" },
-      { property: "og:description", content: "Crie uma nova senha para sua conta VOLTA." },
+      { title: "Nova senha — Focli" },
+      { name: "description", content: "Crie uma nova senha para sua conta Focli." },
+      { property: "og:title", content: "Nova senha — Focli" },
+      { property: "og:description", content: "Crie uma nova senha para sua conta Focli." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

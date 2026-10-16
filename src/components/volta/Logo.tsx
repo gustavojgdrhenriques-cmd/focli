@@ -7,12 +7,11 @@ export function Logo({ className = "", size = "md" }: { className?: string; size
     <Link to="/" aria-label="Página inicial" className={`inline-flex items-center gap-1.5 ${className}`}>
       <span className={`${box} grid place-items-center rounded-[10px] bg-primary text-primary-foreground`}>
         <svg viewBox="0 0 32 32" fill="none" className="h-[70%] w-[70%]">
-          <path d="m8 10 8 15 8-15" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="m16 5 2 5" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          <path d="M11 26V8h11M11 17h8" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
       <span className={`font-display ${text} font-extrabold leading-none tracking-tight text-primary`}>
-        volta<span className="text-mint-foreground">.</span>
+        focli<span className="text-mint-foreground">.</span>
       </span>
     </Link>
   );

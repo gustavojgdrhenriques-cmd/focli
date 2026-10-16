@@ -8,9 +8,9 @@ import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayou
 export const Route = createFileRoute("/entrar")({
   head: () => ({
     meta: [
-      { title: "Entrar — VOLTA" },
+      { title: "Entrar — Focli" },
       { name: "description", content: "Vamos voltar ao seu caminho? Entre para continuar suas pequenas vitórias." },
-      { property: "og:title", content: "Entrar — VOLTA" },
+      { property: "og:title", content: "Entrar — Focli" },
       { property: "og:description", content: "Continue de onde parou com o Volti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

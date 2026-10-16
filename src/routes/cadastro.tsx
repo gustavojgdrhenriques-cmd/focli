@@ -9,9 +9,9 @@ import { useVolta } from "@/lib/volta-store";
 export const Route = createFileRoute("/cadastro")({
   head: () => ({
     meta: [
-      { title: "Criar conta — VOLTA" },
+      { title: "Criar conta — Focli" },
       { name: "description", content: "Seu primeiro passo começa aqui. Um cantinho para seu foco, sem julgamentos." },
-      { property: "og:title", content: "Criar conta — VOLTA" },
+      { property: "og:title", content: "Criar conta — Focli" },
       { property: "og:description", content: "Comece sua jornada com o Volti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

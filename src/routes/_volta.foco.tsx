@@ -17,9 +17,9 @@ export const Route = createFileRoute("/_volta/foco")({
   },
   head: () => ({
     meta: [
-      { title: "Hora do foco — VOLTA" },
+      { title: "Hora do foco — Focli" },
       { name: "description", content: "Respire. Uma coisa de cada vez. Escolha 5, 15, 25 ou 45 minutos de foco." },
-      { property: "og:title", content: "Hora do foco — VOLTA" },
+      { property: "og:title", content: "Hora do foco — Focli" },
       { property: "og:description", content: "Um momento só seu, no seu ritmo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

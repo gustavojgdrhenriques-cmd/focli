@@ -5,9 +5,9 @@ import { Faq, PricingCards } from "@/components/volta/Pricing";
 export const Route = createFileRoute("/_volta/premium")({
   head: () => ({
     meta: [
-      { title: "VOLTA Premium — Mais possibilidades, o mesmo ritmo" },
+      { title: "Focli Premium — Mais possibilidades, o mesmo ritmo" },
       { name: "description", content: "Jornadas completas, mais cores para o Volti e estatísticas avançadas. R$ 19,90/mês ou R$ 149,90/ano." },
-      { property: "og:title", content: "VOLTA Premium" },
+      { property: "og:title", content: "Focli Premium" },
       { property: "og:description", content: "Um espaço extra para o seu foco florescer." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -20,7 +20,7 @@ function Premium() {
   const [annual, setAnnual] = useState(true);
   return (
     <div className="text-center">
-      <p className="eyebrow">VOLTA Premium</p>
+      <p className="eyebrow">Focli Premium</p>
       <h1 className="mt-4 text-3xl font-bold leading-tight md:text-[2.3rem]">Mais possibilidades.<br />O mesmo ritmo: o seu.</h1>
       <p className="mt-4 text-sm text-muted-foreground">Um espaço extra para o seu foco florescer. Sem cobrança para ser perfeito.</p>
       <div className="mb-12 mt-8 inline-flex rounded-xl border border-border bg-muted p-1">
