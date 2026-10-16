@@ -35,6 +35,7 @@ function Premium() {
       const t = setTimeout(() => void refreshPremium(), 2500);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [refreshPremium]);
   const subscribe = () => {
     if (mode !== "user") { toast("Crie uma conta para assinar", { description: "O Premium fica ligado à sua conta." }); navigate({ to: "/cadastro" }); return; }
