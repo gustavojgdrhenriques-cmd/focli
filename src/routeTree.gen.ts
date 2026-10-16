@@ -14,6 +14,7 @@ import { Route as VoltaRouteImport } from './routes/_volta'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
 import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
 import { Route as VoltaJornadasRouteImport } from './routes/_volta.jornadas'
@@ -44,6 +45,11 @@ const EntrarRoute = EntrarRouteImport.update({
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   id: '/redefinir-senha',
   path: '/redefinir-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VoltaFocoRoute = VoltaFocoRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_volta/foco': typeof VoltaFocoRoute
   '/_volta/hoje': typeof VoltaHojeRoute
   '/_volta/jornadas': typeof VoltaJornadasRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/entrar'
     | '/redefinir-senha'
+    | '/sitemap.xml'
     | '/foco'
     | '/hoje'
     | '/jornadas'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/entrar'
     | '/redefinir-senha'
+    | '/sitemap.xml'
     | '/foco'
     | '/hoje'
     | '/jornadas'
@@ -158,6 +169,7 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/entrar'
     | '/redefinir-senha'
+    | '/sitemap.xml'
     | '/_volta/foco'
     | '/_volta/hoje'
     | '/_volta/jornadas'
@@ -173,6 +185,7 @@ export interface RootRouteChildren {
   CadastroRoute: typeof CadastroRoute
   EntrarRoute: typeof EntrarRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       path: '/redefinir-senha'
       fullPath: '/redefinir-senha'
       preLoaderRoute: typeof RedefinirSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_volta/foco': {
@@ -291,6 +311,7 @@ const rootRouteChildren: RootRouteChildren = {
   CadastroRoute: CadastroRoute,
   EntrarRoute: EntrarRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
