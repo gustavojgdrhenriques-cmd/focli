@@ -36,7 +36,7 @@ function MascotePage() {
 
   const save = async () => {
     const n = name.trim().slice(0, 24);
-    if (!n) return toast("Escolha um nome com carinho.");
+    if (!n) { toast("Escolha um nome com carinho."); return; }
     try { await updateProfile({ mascot_name: n }); toast.success(`Agora ele se chama ${n}!`); } catch { toast.error("Não deu para salvar."); }
   };
 
@@ -45,7 +45,7 @@ function MascotePage() {
       <PageHead eyebrow="Seu companheiro de pequenas vitórias" title="Vocês crescem melhor juntos." sub="Enquanto você cuida do seu foco, seu companheiro floresce." />
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="flex flex-col items-center rounded-3xl border border-primary/15 bg-primary-soft/70 p-8 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-input bg-card px-3 py-1.5 text-[0.68rem] text-primary"><Leaf className="h-3.5 w-3.5" /> {STAGES[stage - 1].name}</span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-input bg-card px-3 py-1.5 text-[0.68rem] text-primary"><Leaf className="h-3.5 w-3.5" /> {STAGES[stage - 1]!.name}</span>
           <Mascot stage={stage} color={color} className="mt-4 w-full max-w-[280px]" />
           <h2 className="mt-2 text-3xl font-bold">{state.profile.mascot_name}</h2>
           <span className="mt-3 rounded-md border border-primary/20 bg-primary-softer px-2 py-1 text-[0.58rem] font-bold uppercase tracking-wider text-primary">Nível {lv.level}</span>

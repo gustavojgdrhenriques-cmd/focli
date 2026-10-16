@@ -25,7 +25,7 @@ function Reset() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) return toast.error("O link expirou. Peça um novo na tela de entrar.");
+    if (error) { toast.error("O link expirou. Peça um novo na tela de entrar."); return; }
     toast.success("Senha atualizada!");
     navigate({ to: "/hoje" });
   };

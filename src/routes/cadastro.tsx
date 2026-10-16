@@ -38,7 +38,7 @@ function Cadastro() {
       options: { data: { display_name: name.trim() }, emailRedirectTo: window.location.origin + "/hoje" },
     });
     setBusy(false);
-    if (error) return toast.error(error.message.includes("registered") ? "Esse e-mail já tem conta. Que tal entrar?" : "Não deu certo. Confira os dados e tente de novo.");
+    if (error) { toast.error(error.message.includes("registered") ? "Esse e-mail já tem conta. Que tal entrar?" : "Não deu certo. Confira os dados e tente de novo."); return; }
     if (data.session) navigate({ to: "/hoje" });
     else setSent(true);
   };

@@ -30,14 +30,14 @@ function Entrar() {
     setBusy(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (error) return toast.error(error.message.includes("confirmed") ? "Confirme seu e-mail antes de entrar." : "E-mail ou senha não conferem.");
+    if (error) { toast.error(error.message.includes("confirmed") ? "Confirme seu e-mail antes de entrar." : "E-mail ou senha não conferem."); return; }
     navigate({ to: "/hoje" });
   };
 
   const forgot = async () => {
-    if (!email) return toast("Digite seu e-mail acima primeiro.");
+    if (!email) { toast("Digite seu e-mail acima primeiro."); return; }
     const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/redefinir-senha" });
-    if (error) return toast.error("Não deu para enviar agora.");
+    if (error) { toast.error("Não deu para enviar agora."); return; }
     toast.success("Enviamos um link para criar uma nova senha.");
   };
 

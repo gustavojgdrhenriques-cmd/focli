@@ -12,7 +12,7 @@ const OPTIONS = [5, 15, 25, 45];
 
 export const Route = createFileRoute("/_volta/foco")({
   validateSearch: (s: Record<string, unknown>): { min?: number } => {
-    const n = Number(s.min);
+    const n = Number(s["min"]);
     return OPTIONS.includes(n) ? { min: n } : {};
   },
   head: () => ({

@@ -74,7 +74,7 @@ function Hoje() {
           <div className="relative text-center">
             <span className="absolute left-1/2 top-0 z-[1] -translate-x-1/2 -rotate-3 rounded-lg bg-card px-3 py-1.5 text-[0.62rem] text-muted-foreground shadow-sm">Eu acredito em você!</span>
             <div className="mx-auto mt-6 aspect-square w-[200px] rounded-full bg-primary-softer/60 p-2"><Mascot stage={stage} color={state.profile.mascot_color} /></div>
-            <p className="mt-1 text-[0.7rem]"><b>{state.profile.mascot_name}</b> <span className="text-subtle">{STAGES[stage - 1].name}</span></p>
+            <p className="mt-1 text-[0.7rem]"><b>{state.profile.mascot_name}</b> <span className="text-subtle">{STAGES[stage - 1]!.name}</span></p>
           </div>
         </section>
 
