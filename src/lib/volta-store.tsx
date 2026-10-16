@@ -25,6 +25,8 @@ type Ctx = {
   session: Session | null;
   state: VoltaState;
   xp: number;
+  isPremium: boolean;
+  refreshPremium: () => Promise<void>;
   todayMissions: Set<string>;
   startGuest: (name?: string) => void;
   signOut: () => Promise<void>;
@@ -82,6 +84,17 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   }, [mode, state]);
 
   const uid = session?.user.id;
+  const [isPremium, setIsPremium] = useState(false);
+  const refreshPremium = useCallback(async () => {
+    const token = import.meta.env.VITE_PAYMENTS_CLIENT_TOKEN as string | undefined;
+    if (!uid || !token) return setIsPremium(false);
+    const env = token.startsWith("pk_live_") ? "live" : "sandbox";
+    const { data } = await supabase.from("subscriptions").select("status,current_period_end")
+      .eq("user_id", uid).eq("environment", env).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    const future = !data?.current_period_end || new Date(data.current_period_end) > new Date();
+    setIsPremium(!!data && ((["active", "trialing", "past_due"].includes(data.status) && future) || (data.status === "canceled" && !!data.current_period_end && future)));
+  }, [uid]);
+  useEffect(() => { void refreshPremium(); }, [refreshPremium]);
   const today = todayKey();
   const todayMissions = useMemo(
     () => new Set(state.missions.filter((m) => m.day === today).map((m) => m.mission_key)),
@@ -160,7 +173,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     setMode("none");
   }, []);
 
-  const value: Ctx = { mode, session, state, xp, todayMissions, startGuest, signOut, addSession, completeMission, updateProfile, advanceJourney };
+  const value: Ctx = { mode, session, state, xp, isPremium, refreshPremium, todayMissions, startGuest, signOut, addSession, completeMission, updateProfile, advanceJourney };
   return <VoltaContext.Provider value={value}>{children}</VoltaContext.Provider>;
 }
 

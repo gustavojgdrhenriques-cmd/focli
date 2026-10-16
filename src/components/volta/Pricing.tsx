@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { toast } from "sonner";
 import { Sparkle } from "./Logo";
 
 const free = ["Missões diárias", "Timer de foco", "XP e níveis", "Mascote básico com duas cores", "Histórico básico", "Jornadas iniciais"];
@@ -33,7 +32,7 @@ function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: str
   );
 }
 
-export function PricingCards({ annual = false, inApp = false }: { annual?: boolean; inApp?: boolean }) {
+export function PricingCards({ annual = false, inApp = false, onSubscribe, isPremium = false }: { annual?: boolean; inApp?: boolean; onSubscribe?: () => void; isPremium?: boolean }) {
   return (
     <div className="mx-auto grid max-w-[800px] gap-6 md:grid-cols-2">
       <Plan
@@ -44,7 +43,7 @@ export function PricingCards({ annual = false, inApp = false }: { annual?: boole
         highlight tag="Premium" title="Seu próximo capítulo" sub={inApp ? "Mais caminhos para crescer no seu ritmo." : "Mais possibilidades para o seu foco."}
         price={annual ? "R$ 149,90" : "R$ 19,90"} per={annual ? "/ ano" : "/ mês"} items={premium}
         cta={inApp ? (
-          <button onClick={() => toast("O Premium chega em breve", { description: "Nenhuma cobrança é feita por enquanto." })} className="btn-primary w-full py-3 text-sm">Experimentar o Premium <ArrowRight className="h-4 w-4" /></button>
+          <button onClick={onSubscribe} disabled={isPremium} className="btn-primary w-full py-3 text-sm disabled:opacity-60">{isPremium ? "Você já é Premium" : "Assinar o Premium"} <ArrowRight className="h-4 w-4" /></button>
         ) : (
           <Link to="/premium" className="btn-primary w-full py-3 text-sm">Conhecer o Premium <ArrowRight className="h-4 w-4" /></Link>
         )}
