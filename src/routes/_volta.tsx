@@ -1,0 +1,101 @@
+import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, BarChart3, Bell, Cat, Clock, Compass, Home, LogOut, User } from "lucide-react";
+import { useEffect } from "react";
+import { Logo, Sparkle } from "@/components/volta/Logo";
+import { useVolta } from "@/lib/volta-store";
+
+export const Route = createFileRoute("/_volta")({
+  component: AppShell,
+});
+
+const NAV = [
+  { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
+  { to: "/foco", label: "Hora do foco", short: "Foco", icon: Clock },
+  { to: "/progresso", label: "Meu progresso", short: "Progresso", icon: BarChart3 },
+  { to: "/mascote", label: "Meu mascote", short: "Mascote", icon: Cat },
+  { to: "/jornadas", label: "Jornadas", short: "Jornadas", icon: Compass },
+] as const;
+
+const TITLES: Record<string, string> = { "/hoje": "Hoje", "/foco": "Hora do foco", "/progresso": "Meu progresso", "/mascote": "Meu mascote", "/jornadas": "Jornadas", "/premium": "Premium" };
+
+function AppShell() {
+  const { mode, state, signOut } = useVolta();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const publicPage = pathname === "/premium";
+
+  useEffect(() => {
+    if (mode === "none" && !publicPage) navigate({ to: "/entrar" });
+  }, [mode, publicPage, navigate]);
+
+  if (mode === "loading" || (mode === "none" && !publicPage)) {
+    return <div className="grid min-h-screen place-items-center bg-background"><span className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" /></div>;
+  }
+
+  const name = state.profile.display_name || "Você";
+  const initial = name.charAt(0).toUpperCase();
+
+  return (
+    <div className="min-h-screen bg-background md:flex">
+      <aside className="sticky top-0 hidden h-screen w-[222px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar px-5 py-9 md:flex">
+        <div className="px-3"><Logo /></div>
+        <p className="mt-12 px-3 text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-subtle">Um passo de cada vez</p>
+        <nav className="mt-4 space-y-2">
+          {NAV.map(({ to, label, icon: Icon }) => (
+            <Link key={to} to={to} className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[0.82rem] text-sidebar-foreground hover:bg-primary-softer"
+              activeProps={{ className: "bg-sidebar-accent font-semibold !text-sidebar-accent-foreground" }}>
+              <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} /> {label}
+              {to === "/jornadas" && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-mint-foreground/50" />}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-auto rounded-2xl border border-border bg-primary-softer p-4">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-soft text-primary"><Sparkle className="h-4 w-4" /></span>
+          <p className="mt-4 text-[0.8rem] font-bold">Seu foco pode ir além</p>
+          <p className="mt-2 text-[0.7rem] leading-5 text-muted-foreground">Mais possibilidades para a sua melhor versão.</p>
+          <Link to="/premium" className="btn-outline mt-4 w-full justify-between px-3 py-2.5 text-[0.7rem] font-medium">Conhecer o Premium <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="mt-5 flex items-center gap-3 border-t border-border pt-5">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft font-display font-bold text-primary">{initial}</span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[0.78rem] font-semibold">{mode === "none" ? "Visitante" : name}</p>
+            <p className="text-[0.65rem] text-subtle">{mode === "guest" ? "Modo visitante" : "Plano gratuito"}</p>
+          </div>
+          {mode === "none" ? (
+            <Link to="/entrar" aria-label="Entrar"><User className="h-4 w-4 text-subtle" /></Link>
+          ) : (
+            <button aria-label="Sair" title="Sair" onClick={async () => { await signOut(); navigate({ to: "/" }); }}><LogOut className="h-4 w-4 text-subtle hover:text-primary" /></button>
+          )}
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1 pb-24 md:pb-0">
+        <header className="sticky top-0 z-10 flex h-[75px] items-center justify-between border-b border-border bg-card/90 px-5 backdrop-blur md:px-10">
+          <div className="md:hidden"><Logo size="sm" /></div>
+          <p className="hidden text-[0.7rem] text-subtle md:block">Seu cantinho de foco <span className="mx-3">/</span> <span className="text-foreground">{TITLES[pathname] ?? ""}</span></p>
+          <div className="flex items-center gap-4">
+            {mode === "guest" && (
+              <Link to="/cadastro" className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[0.65rem] text-muted-foreground hover:text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/50" /> Modo visitante · salvar progresso
+              </Link>
+            )}
+            <span className="hidden h-9 w-px bg-border md:block" />
+            <Bell className="hidden h-[18px] w-[18px] text-muted-foreground md:block" strokeWidth={1.6} />
+            <Link to="/mascote" className="grid h-8 w-8 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary">{initial}</Link>
+          </div>
+        </header>
+        <main className="mx-auto max-w-[1060px] px-5 py-8 md:px-10 md:py-10">
+          <Outlet />
+        </main>
+      </div>
+
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+        {NAV.map(({ to, short, icon: Icon }) => (
+          <Link key={to} to={to} className="flex flex-col items-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground" activeProps={{ className: "!text-primary font-semibold" }}>
+            <Icon className="h-5 w-5" strokeWidth={1.6} /> {short}
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}
