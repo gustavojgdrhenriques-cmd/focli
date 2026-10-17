@@ -9,6 +9,7 @@
 - [x] Audit real Premium implementation and confirm cancellation access until paid period end.
 - [x] Implement authenticated Premium permission checks, owner RLS, persistent documents and palette guards, preserving prices.
 - [x] Add journeys, weekly planning, real-record statistics and three Premium palette previews; prevent ad requests on every current route.
+- [ ] Continue Premium validation with two test-only identities in isolated PostgreSQL and mocked authenticated component tests; distinguish simulations from real provider checks.
 - [ ] Verify authenticated Premium/free persistence and isolation end-to-end (blocked: no auth accounts; restricted test connection cannot assume authorized roles).
 - [ ] Validate real checkout and webhook reconciliation without charging a real customer (requires authenticated test account and payment test environment).
 - [ ] Advertise the four additional Premium benefits only after authenticated verification (blocked by account/test access).
