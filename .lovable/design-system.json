@@ -2,7 +2,7 @@
   "meta": {
     "name": "Volta Focus Hub",
     "package": "@ws-wwmu3bkkv2jqud1rqfw9/36d21d62-0f01-488b-8718-30488ad519c9",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system_tailwind",
@@ -13,8 +13,10 @@
     "source_manifest": {
       "#enrichment": "1b428365ec11303835ec0d8264b77dc2a5c08c472e3e98166b0c5360ab4446cd",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/meta.yaml": "954a981e8847ec1692669dbb04ae9ae9",
       ".lovable/plan/volta-recriação-fiel-do-protótipo-2026-10-16.md": "3486c5ca5dd6af8fcee64013e29e2ead",
       ".lovable/project.json": "8a614b0de0ec719c6a3c839b39ebb7b9",
+      ".lovable/sources.yaml": "ee6247f6fe77fe1387244cd3c757e6a3",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
       "AGENTS.md": "951afe37751de8959fc808f46e5b826e",
@@ -88,6 +90,7 @@
       "src/components/volta/Pricing.tsx": "f6ed4e20d3f39d714787acf82aa4c909",
       "src/components/volta/ui.tsx": "72a0c1ec2d8abf6bf0e450aa219446af",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
+      "src/index.ts": "7b94b817b778f819d12880a1777579e2",
       "src/integrations/lovable/index.ts": "e9cf6e6968dd0392b2222ee0745ecece",
       "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
       "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
