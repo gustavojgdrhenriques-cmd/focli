@@ -5,7 +5,7 @@ ROOT="$(pwd)"
 WORK="$(mktemp -d /tmp/focli-premium-tests.XXXXXX)"
 if [ "$(id -u)" = 0 ]; then
   chown lovable:lovable "$WORK"
-  RUN=(runuser -u lovable --)
+  RUN=(setpriv --reuid=1000 --regid=1000 --clear-groups)
 else
   RUN=()
 fi
