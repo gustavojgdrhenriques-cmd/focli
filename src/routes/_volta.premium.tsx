@@ -66,8 +66,8 @@ function Premium() {
       <h2 className="mb-8 mt-16 text-2xl font-bold">Um pouco mais de clareza</h2>
       <div className="text-left">
         <Faq items={[
-          ["Como funciona a assinatura?", "Você paga mensal ou anualmente e pode cancelar quando quiser em Gerenciar assinatura."],
-          ["O que muda ao experimentar o Premium?", "Você terá acesso à biblioteca completa de jornadas, mais cores para o seu companheiro e estatísticas avançadas."],
+          ["Como funciona a assinatura?", "Você paga mensal ou anualmente e pode cancelar quando quiser em Gerenciar assinatura. O acesso continua até o fim do período já pago."],
+          ["O que muda ao experimentar o Premium?", "A assinatura oferece uma experiência sem anúncios. Os recursos adicionais estão em validação antes de serem incluídos nesta oferta."],
           ["Posso continuar gratuitamente?", "Sempre. Missões, timer de foco, XP e seu companheiro continuam gratuitos."],
         ]} />
       </div>

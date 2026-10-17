@@ -4,7 +4,8 @@ import { type ReactNode } from "react";
 import { Sparkle } from "./Logo";
 
 const free = ["Missões diárias", "Timer de foco", "XP e níveis", "Mascote básico com duas cores", "Histórico básico", "Jornadas iniciais"];
-const premium = ["Tudo do plano gratuito", "Biblioteca completa de jornadas", "Mais opções de personalização", "Estatísticas avançadas", "Jornadas personalizadas", "Mais ferramentas para planejar o foco"];
+// Advertise additional tools only after authenticated end-to-end verification.
+const premium = ["Tudo do plano gratuito", "Sem anúncios na Focli"];
 
 function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: string; title: string; sub: string; price: string; per?: string; items: string[]; cta: ReactNode; highlight?: boolean }) {
   return (
