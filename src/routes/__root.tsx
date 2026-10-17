@@ -105,7 +105,7 @@ function RootComponent() {
     document.head.appendChild(script);
   }, []);
   useEffect(() => {
-    const id = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY as string | undefined;
+    const id = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY"] as string | undefined;
     if (!id || document.querySelector("script[data-focli-gtag]")) return;
     const s = document.createElement("script");
     s.async = true;
