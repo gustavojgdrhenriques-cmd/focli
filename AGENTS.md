@@ -13,3 +13,4 @@
 - The Volti mascot is a hand-ported SVG component (`src/components/volta/Mascot.tsx`) with stage/color props; keep it as code, not raster images, to match the Figma Make prototype exactly.
 - Payments: Stripe via `src/lib/stripe.server.ts` gateway client; webhook at `src/routes/api/public/payments/webhook.ts` writes `subscriptions`; Premium status read through volta-store (why: keeps sandbox/live filtering in one place).
 - Authentication email uses the managed SDK webhook and six scaffolded templates; shared email-safe styles keep branding consistent without an app-owned queue.
+- Global request middleware and CSRF filters use the provided request context rather than server-only imports in `src/start.ts`, so the shared entry remains safe for the client bundle.
