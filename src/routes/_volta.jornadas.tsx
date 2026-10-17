@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Bar, PageHead } from "@/components/volta/ui";
 import { JOURNEYS } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_volta/jornadas")({
   staticData: { sitemap: false },
@@ -16,7 +17,9 @@ export const Route = createFileRoute("/_volta/jornadas")({
       { property: "og:description", content: "Um caminho, não uma corrida." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/jornadas").meta,
     ],
+    links: pageSeo("/jornadas").links,
   }),
   component: Jornadas,
 });

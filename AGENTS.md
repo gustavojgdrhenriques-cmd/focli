@@ -14,3 +14,7 @@
 - Payments: Stripe via `src/lib/stripe.server.ts` gateway client; webhook at `src/routes/api/public/payments/webhook.ts` writes `subscriptions`; Premium status read through volta-store (why: keeps sandbox/live filtering in one place).
 - Authentication email uses the managed SDK webhook and six scaffolded templates; shared email-safe styles keep branding consistent without an app-owned queue.
 - Global request middleware and CSRF filters use the provided request context rather than server-only imports in `src/start.ts`, so the shared entry remains safe for the client bundle.
+- Each content leaf uses the shared SEO policy for self-referencing canonical URLs and indexability; sitemap opt-ins must match that policy to keep authentication and user screens out of search.
+- Public Premium content renders during initial auth loading; private screens retain their existing gate so SSR never exposes per-user content.
+- FAQ answers remain in server-rendered native disclosures and share their source with FAQ JSON-LD so crawlers and users receive the same answers.
+- DOM-mutating AdSense loads once after hydration in the document head to prevent third-party insertions from invalidating the initial React tree.

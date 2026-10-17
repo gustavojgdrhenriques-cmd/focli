@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout } from "@/components/volta/AuthLayout";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/redefinir-senha")({
   staticData: { sitemap: false },
@@ -14,8 +15,9 @@ export const Route = createFileRoute("/redefinir-senha")({
       { property: "og:description", content: "Crie uma nova senha para sua conta Focli." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
+      ...pageSeo("/redefinir-senha").meta,
     ],
+    links: pageSeo("/redefinir-senha").links,
   }),
   component: Reset,
 });

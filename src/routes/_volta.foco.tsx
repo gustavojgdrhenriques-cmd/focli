@@ -7,6 +7,7 @@ import { Mascot } from "@/components/volta/Mascot";
 import { PageHead } from "@/components/volta/ui";
 import { SESSION_XP, stageOf } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo } from "@/lib/seo";
 
 const OPTIONS = [5, 15, 25, 45];
 
@@ -24,7 +25,9 @@ export const Route = createFileRoute("/_volta/foco")({
       { property: "og:description", content: "Um momento só seu, no seu ritmo." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/foco").meta,
     ],
+    links: pageSeo("/foco").links,
   }),
   component: Foco,
 });

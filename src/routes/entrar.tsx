@@ -4,9 +4,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayout";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/entrar")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Entrar — Focli" },
@@ -15,7 +16,9 @@ export const Route = createFileRoute("/entrar")({
       { property: "og:description", content: "Continue de onde parou com o Volti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/entrar").meta,
     ],
+    links: pageSeo("/entrar").links,
   }),
   component: Entrar,
 });

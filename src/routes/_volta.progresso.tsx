@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { PageHead } from "@/components/volta/ui";
 import { levelInfo, todayKey } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_volta/progresso")({
   staticData: { sitemap: false },
@@ -15,7 +16,9 @@ export const Route = createFileRoute("/_volta/progresso")({
       { property: "og:description", content: "Não é sobre fazer mais. É sobre reconhecer cada avanço." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/progresso").meta,
     ],
+    links: pageSeo("/progresso").links,
   }),
   component: Progresso,
 });

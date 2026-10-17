@@ -7,6 +7,7 @@ import { Mascot } from "@/components/volta/Mascot";
 import { Bar, PageHead, XpBadge, toneClass } from "@/components/volta/ui";
 import { JOURNEYS, MISSIONS, levelInfo, stageOf, STAGES, todayKey } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_volta/hoje")({
   staticData: { sitemap: false },
@@ -18,7 +19,9 @@ export const Route = createFileRoute("/_volta/hoje")({
       { property: "og:description", content: "Não precisa fazer tudo. Só precisa começar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/hoje").meta,
     ],
+    links: pageSeo("/hoje").links,
   }),
   component: Hoje,
 });

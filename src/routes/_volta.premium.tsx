@@ -8,18 +8,21 @@ import { createPortalSession } from "@/lib/payments.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { useVolta } from "@/lib/volta-store";
 import { Faq, PricingCards } from "@/components/volta/Pricing";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_volta/premium")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Focli Premium — Mais possibilidades, o mesmo ritmo" },
-      { name: "description", content: "Jornadas completas, mais cores para o Volti e estatísticas avançadas. R$ 19,90/mês ou R$ 149,90/ano." },
-      { property: "og:title", content: "Focli Premium" },
-      { property: "og:description", content: "Um espaço extra para o seu foco florescer." },
+      { title: "Focli Premium — Planos mensal e anual" },
+      { name: "description", content: "Compare o plano gratuito e o Focli Premium: R$ 19,90/mês ou R$ 149,90/ano. Confira as condições de pagamento e cancelamento da assinatura." },
+      { property: "og:title", content: "Focli Premium — Planos mensal e anual" },
+      { property: "og:description", content: "Conheça os planos do Focli, os preços da assinatura e as condições de pagamento e cancelamento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/premium").meta,
     ],
+    links: pageSeo("/premium").links,
   }),
   component: Premium,
 });

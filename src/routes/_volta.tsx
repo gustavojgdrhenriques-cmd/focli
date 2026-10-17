@@ -23,13 +23,13 @@ function AppShell() {
   const { mode, state, signOut } = useVolta();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const publicPage = pathname === "/premium";
+  const privatePage = NAV.some(({ to }) => to === pathname);
 
   useEffect(() => {
-    if (mode === "none" && !publicPage) navigate({ to: "/entrar" });
-  }, [mode, publicPage, navigate]);
+    if (mode === "none" && privatePage) navigate({ to: "/entrar" });
+  }, [mode, privatePage, navigate]);
 
-  if (mode === "loading" || (mode === "none" && !publicPage)) {
+  if (privatePage && (mode === "loading" || mode === "none")) {
     return <div className="grid min-h-screen place-items-center bg-background"><span className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" /></div>;
   }
 
