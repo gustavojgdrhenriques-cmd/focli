@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import postgres from 'postgres';
+import { aggregateFocus } from '@/lib/premium-policy';
 const socket = process.env['FOCLI_ISOLATED_PG_SOCKET'];
 const A = '11111111-1111-4111-8111-111111111111';
 const B = '22222222-2222-4222-8222-222222222222';
@@ -59,6 +60,27 @@ describe.skipIf(!socket)('isolated PostgreSQL: real migrations, simulated truste
   await expect(asUser(A,async sql=>{await sql`update public.profiles set mascot_color='rosa' where id=${A}`;})).rejects.toMatchObject({code:'42501'});
   for (const color of ['dourado','rosa','oceano']) { await asUser(B,async sql=>{await sql`update public.profiles set mascot_color=${color} where id=${B}`;}); await asUser(B,async sql=>{expect((await sql`select mascot_color from public.profiles where id=${B}`)[0]?.['mascot_color']).toBe(color);}); }
   await asUser(A,async sql=>{await sql`update public.profiles set mascot_color='menta' where id=${A}`;await sql`insert into public.focus_sessions(user_id,minutes) values (${A},5)`;expect((await sql`select minutes from public.focus_sessions where user_id=${A}`)[0]?.['minutes']).toBe(5);});
+ });
+ it('owner isolation still holds when A also has a trusted temporary Premium fixture', async () => {
+  await db`insert into public.subscriptions(user_id,stripe_subscription_id,stripe_customer_id,product_id,price_id,status,current_period_end,environment) values (${A},'isolated_A_temporarily_premium','isolated_A','isolated_product','premium_monthly','active',now()+interval '1 day','sandbox')`;
+  try {
+   await asUser(A, async sql => { expect((await sql`select public.has_premium_access() as active`)[0]?.['active']).toBe(true); expect(await sql`select id from public.custom_journeys where id=${J}`).toHaveLength(0); expect(await sql`update public.custom_journeys set title='attack',revision=3 where id=${J} returning id`).toHaveLength(0); expect(await sql`delete from public.custom_journeys where id=${J} returning id`).toHaveLength(0); expect(await sql`select id from public.weekly_plans where id=${P}`).toHaveLength(0); });
+  } finally { await db`delete from public.subscriptions where stripe_subscription_id='isolated_A_temporarily_premium'`; }
+ });
+ it('statistics aggregate actual isolated B records without including A sessions', async () => {
+  await asUser(B, async sql => {
+   const sessions = await sql<{minutes:number;created_at:Date}[]>`select minutes,created_at from public.focus_sessions where user_id=${B}`;
+   const day = new Date().toISOString().slice(0,10);
+   const stats = aggregateFocus(sessions.map(s=>({...s,created_at:s.created_at.toISOString()})), [], [], day, 1, 'UTC');
+   expect(stats.minutes).toBe(25); expect(stats.sessions).toBe(1);
+  });
+ });
+ it('direct data calls reject malformed nested content and out-of-week tasks', async () => {
+  for (const invalidSteps of [[{id:J,title:'Step',done:'yes'}],[steps[0],steps[0]]]) {
+   await expect(asUser(B,async sql=>{await sql`insert into public.custom_journeys(user_id,title,steps) values (${B},'Invalid',${sql.json(invalidSteps)})`;})).rejects.toMatchObject({code:'P0001'});
+  }
+  await expect(asUser(B,async sql=>{await sql`insert into public.custom_journeys(user_id,title,status,steps) values (${B},'Invalid completed','completed',${sql.json(steps)})`;})).rejects.toMatchObject({code:'P0001'});
+  await expect(asUser(B,async sql=>{await sql`update public.weekly_plans set tasks=${sql.json([{id:J,title:'Outside week',day:'2026-10-20',done:false,priority_id:null,minutes:5,steps:[]}])},revision=2 where id=${P}`;})).rejects.toMatchObject({code:'P0001'});
  });
  it('payment lifecycle and environment segregation fail closed',async()=>{
   for (const [status,end,price,environment,expected] of [

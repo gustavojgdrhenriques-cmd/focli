@@ -41,7 +41,7 @@ describe('authenticated component simulations (not hosted auth)', () => {
   mount(<CustomJourneys />);
   fireEvent.click(screen.getByRole('button', { name: /Nova jornada/ }));
   fireEvent.change(screen.getByLabelText('Título'), { target: { value: 'Estudar álgebra' } });
-  for (const title of ['Ler', 'Praticar']) { fireEvent.click(screen.getByRole('button', { name: /Adicionar etapa/ })); fireEvent.change(screen.getByLabelText(`Etapa ${records.journeys.length ? 0 : title === 'Ler' ? 1 : 2}`), { target: { value: title } }); }
+  for (const [index, title] of ['Ler', 'Praticar'].entries()) { fireEvent.click(screen.getByRole('button', { name: /Adicionar etapa/ })); fireEvent.change(screen.getByLabelText(`Etapa ${index + 1}`), { target: { value: title } }); }
   fireEvent.click(screen.getAllByRole('button', { name: 'Mover etapa para cima' })[1] as HTMLElement);
   fireEvent.click(screen.getByRole('button', { name: 'Salvar jornada' }));
   await waitFor(() => expect(records.journeys).toHaveLength(1));
