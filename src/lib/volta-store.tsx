@@ -66,12 +66,14 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const documentRequest = useRef(0);
 
   const loadUser = useCallback(async (uid: string) => {
+    const epoch = identityEpoch.current;
     const [p, s, m, j] = await Promise.all([
       supabase.from("profiles").select("display_name,mascot_name,mascot_color").eq("id", uid).maybeSingle(),
       supabase.from("focus_sessions").select("minutes,xp,created_at").order("created_at"),
       supabase.from("mission_completions").select("mission_key,day,xp"),
       supabase.from("journey_progress").select("journey_key,steps_done"),
     ]);
+    if (epoch !== identityEpoch.current) return;
     setState({
       profile: (p.data as Profile) ?? emptyState("Você").profile,
       sessions: s.data ?? [],
@@ -85,6 +87,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     const apply = (s: Session | null) => {
       identityEpoch.current += 1;
       setIsPremium(false); setCustomJourneys([]); setWeeklyPlans([]);
+      setState(emptyState());
       setSession(s);
       if (s) {
         localStorage.removeItem(GUEST_FLAG);
@@ -112,6 +115,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const refreshPremium = useCallback(async () => {
     const epoch = identityEpoch.current;
     const request = ++statusRequest.current;
+    documentRequest.current += 1;
     setIsPremium(false);
     setCustomJourneys([]); setWeeklyPlans([]); setPremiumError(null);
     if (!uid) return;
