@@ -1,0 +1,602 @@
+{
+  "meta": {
+    "name": "Volta Focus Hub",
+    "package": "@ws-wwmu3bkkv2jqud1rqfw9/36d21d62-0f01-488b-8718-30488ad519c9",
+    "version": "1.0.0",
+    "framework": "react",
+    "css_framework": "tailwind",
+    "starter_template": "custom_design_system_tailwind",
+    "theme_files": [
+      "src/styles.css"
+    ],
+    "source_type": "local",
+    "source_manifest": {
+      "#enrichment": "1b428365ec11303835ec0d8264b77dc2a5c08c472e3e98166b0c5360ab4446cd",
+      ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
+      ".lovable/plan/volta-recriação-fiel-do-protótipo-2026-10-16.md": "3486c5ca5dd6af8fcee64013e29e2ead",
+      ".lovable/project.json": "8a614b0de0ec719c6a3c839b39ebb7b9",
+      ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
+      ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
+      "AGENTS.md": "951afe37751de8959fc808f46e5b826e",
+      "README.md": "15ccc2c959c0bff2136261ce044c418f",
+      "bunfig.toml": "89115995d9de72fdfc894e16b1e75297",
+      "components.json": "30d3d035361ce807021f5c54620962e9",
+      "drizzle.config.ts": "c2b6029fa56b49433380b7263b06e3f7",
+      "drizzle/migrations/0000_migration.sql": "7bc0638cf3f6dcfa36085253081f650b",
+      "drizzle/migrations/0001_create_subscriptions.sql": "b905b0a9f7ac0458b47b394201dffdd5",
+      "drizzle/migrations/meta/0000_snapshot.json": "e6872b442f89bea343d52fe219ad23f8",
+      "drizzle/migrations/meta/0001_snapshot.json": "301f9fb0be5146b8a34e95f521ce95dd",
+      "drizzle/migrations/meta/_journal.json": "23d63a1b514b0d5ab5032b7314178ccc",
+      "drizzle/schema.ts": "a60267d05d7dd11572f02686241f37c6",
+      "eslint.config.js": "345bdd57e188e0e4525edcd00e5003f5",
+      "package.json": "b13c76c0b4543de894e5e763da098f8b",
+      "public/ads.txt": "180772b07180833ffbdff2c3aa3d1f9f",
+      "public/favicon.png": "ae00d87f44b8e5d25287e5a92da92803",
+      "public/robots.txt": "5aee4da1db28f868a68c82bf1b983cdd",
+      "roadmap.md": "3dcd78c09f86c0f3df063d0b33e31070",
+      "src/assets/logo-focli.png.asset.json": "239ef9508bfef500d3f57248b415b6c8",
+      "src/components/ui/accordion.tsx": "55f9dda62b4e3913c9b23e5015a86aef",
+      "src/components/ui/alert-dialog.tsx": "96350e949e9b7b674545430a410ab89c",
+      "src/components/ui/alert.tsx": "f993d7e96b1e25ce50e68ed97e11d2a8",
+      "src/components/ui/aspect-ratio.tsx": "c5c364545e1b25a94e9e752cd67ad048",
+      "src/components/ui/avatar.tsx": "72989cd32f72c4122802540ef32525a5",
+      "src/components/ui/badge.tsx": "81cade001fc4260f9943e18dcd79449b",
+      "src/components/ui/breadcrumb.tsx": "bb9ac254f12662b20d5d50b84308bf3a",
+      "src/components/ui/button.tsx": "7d07d520f486b12bd47373d694ecd2ee",
+      "src/components/ui/calendar.tsx": "d849cc610e2683271f3f1c47d093cf30",
+      "src/components/ui/card.tsx": "d6c48ea36221b9cdc3576d305d12d5d5",
+      "src/components/ui/carousel.tsx": "e324c68ae00cd5aed49317638abd429a",
+      "src/components/ui/chart.tsx": "6a3baf94f2e89f1f97d4d7a28f3622d2",
+      "src/components/ui/checkbox.tsx": "f78aac270ca482c8c2cb907ef6260462",
+      "src/components/ui/collapsible.tsx": "767631bbc344945c236f185f4078d71d",
+      "src/components/ui/command.tsx": "014782599cc838b021ec68b07ad4ea02",
+      "src/components/ui/context-menu.tsx": "3ba8244ea23df34a1dba92f3a1230dad",
+      "src/components/ui/dialog.tsx": "ef4fe8e7de8675730afe3d633b260e09",
+      "src/components/ui/drawer.tsx": "8be333e8fd8e42576b1b5f72f07f4337",
+      "src/components/ui/dropdown-menu.tsx": "28d6e98d3c7811fc0514bfa69416f087",
+      "src/components/ui/form.tsx": "1b0aa6302b9017ea2a1307c22a1d2983",
+      "src/components/ui/hover-card.tsx": "1442794c5ca2a78d69e4e613b315ed3d",
+      "src/components/ui/input-otp.tsx": "65625f2f1c4d731a760aeed7b54459d1",
+      "src/components/ui/input.tsx": "1d4cc52a4cd8afb3e18e45bda942bb8a",
+      "src/components/ui/label.tsx": "7e35df4ca8edd0835efd97ca7937ef92",
+      "src/components/ui/menubar.tsx": "3c4121a1e78d3f424a7295381a8997d3",
+      "src/components/ui/navigation-menu.tsx": "e85351147a02b29577ff83d188b63c24",
+      "src/components/ui/pagination.tsx": "fac6cdbb4bbf78b273d85cd36d6cbb49",
+      "src/components/ui/popover.tsx": "f18aa1da2144f25ee60795c539c51bcd",
+      "src/components/ui/progress.tsx": "55c462e5c9dd678dcf2c0c510b014ac4",
+      "src/components/ui/radio-group.tsx": "0e1ace237a5da3197e3eb1e6683faba9",
+      "src/components/ui/resizable.tsx": "d9fcb9203c749fcab4e125a99bb12a86",
+      "src/components/ui/scroll-area.tsx": "87b65d3eb26f2b02ff35a7acea585ba5",
+      "src/components/ui/select.tsx": "31ea1bbd6671833b010b2e852c8a55d0",
+      "src/components/ui/separator.tsx": "433d163c4ffa00b59398a0c293198b5e",
+      "src/components/ui/sheet.tsx": "0221fbf97b69611b47fcbc10bb27669a",
+      "src/components/ui/sidebar.tsx": "83c1623eb50ebc370d7b1b84a542e369",
+      "src/components/ui/skeleton.tsx": "41b182e6e2fc3805960d41e767d4a972",
+      "src/components/ui/slider.tsx": "4752f1bfa26426988d325599e01c335b",
+      "src/components/ui/sonner.tsx": "97f59f60be3413196d095fcbf7383216",
+      "src/components/ui/switch.tsx": "82f5d8b0c59bb7ff305caa9f502e79ff",
+      "src/components/ui/table.tsx": "7cc889989d53894b659903c73aded96e",
+      "src/components/ui/tabs.tsx": "56e725558c2ce72c18243bf51717f385",
+      "src/components/ui/textarea.tsx": "c7aad96fb9545210d53135a96c76ed6b",
+      "src/components/ui/toggle-group.tsx": "ac26383acf721d116ca8e3ab5c5355d5",
+      "src/components/ui/toggle.tsx": "ee8c5adac74e7242b85b544db1a8fbad",
+      "src/components/ui/tooltip.tsx": "67d71db5a1ab935695d1def497f5b8a6",
+      "src/components/volta/AuthLayout.tsx": "0fb5a9f68e9c45200a251a2d3c13a715",
+      "src/components/volta/Checkout.tsx": "bc3ec7d094c8f4daffb4a814139ebb71",
+      "src/components/volta/Logo.tsx": "1dd9f75128436ea77467a4017bb826ea",
+      "src/components/volta/Mascot.tsx": "5909f8809bdd07b284ab505b1b348246",
+      "src/components/volta/Pricing.tsx": "f6ed4e20d3f39d714787acf82aa4c909",
+      "src/components/volta/ui.tsx": "72a0c1ec2d8abf6bf0e450aa219446af",
+      "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
+      "src/integrations/lovable/index.ts": "e9cf6e6968dd0392b2222ee0745ecece",
+      "src/integrations/supabase/auth-attacher.ts": "dad043cda134d909e52de0346c16625e",
+      "src/integrations/supabase/auth-middleware.ts": "eabaf8c8ba32205717921ce5f255185e",
+      "src/integrations/supabase/client.server.ts": "23f838ab7633e0a97e695f3c500d91aa",
+      "src/integrations/supabase/client.ts": "2e72a87ed578e0084537f2646f2d7e6a",
+      "src/integrations/supabase/cron-auth.ts": "6c04781ff98ada5977945fae55d39385",
+      "src/integrations/supabase/previewAuthStorage.ts": "bb74f08a89d367e3a4a18880dad1050f",
+      "src/integrations/supabase/types.ts": "8a1867860c99ba511beb50be039cfb30",
+      "src/lib/email-templates/email-change.tsx": "aa8fdb11677d1211e7c71cd84bba70c6",
+      "src/lib/email-templates/invite.tsx": "85e2d61aec57e918616ddfafc3fb8acd",
+      "src/lib/email-templates/magic-link.tsx": "8b435f0cac25aae2da8d0e1c51e6394c",
+      "src/lib/email-templates/reauthentication.tsx": "4121fc280102abb3a13be93b61f602dc",
+      "src/lib/email-templates/recovery.tsx": "1b4321142a95b14bd2bc636aff298f7a",
+      "src/lib/email-templates/signup.tsx": "f2948f38f6a420cd016e11f40588485c",
+      "src/lib/email-templates/styles.ts": "f447aa8a0cab584caf73fef5c24af91a",
+      "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
+      "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
+      "src/lib/faq.ts": "541a6d5febb14de8f2caca8729238622",
+      "src/lib/lovable-error-reporting.ts": "920280997099588d609de792663bcbf0",
+      "src/lib/payments.functions.ts": "ad0921452b78da392fb1b416d2269dcc",
+      "src/lib/seo.ts": "b713480c27f55611d69f9c97380d5282",
+      "src/lib/sitemap.ts": "00dffb3dc759989a930dbbe5f5602131",
+      "src/lib/stripe.server.ts": "e07f0939bc95e03a365976963b2c7e9f",
+      "src/lib/stripe.ts": "ebae465f94fb7fe2bcfb61a24c6158ff",
+      "src/lib/utils.ts": "d9837f38cc05303254571985e3164050",
+      "src/lib/volta-data.ts": "87bd82dd69cfcd71b6622b6645165c29",
+      "src/lib/volta-store.tsx": "4934cf7148b55a6b6221c218fe7f5499",
+      "src/routeTree.gen.ts": "3d58bf67d12ffa00f509cb4e8b79a1d7",
+      "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
+      "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
+      "src/routes/__root.tsx": "a715d819d605d5c4a43bf78d9ec38c42",
+      "src/routes/_volta.foco.tsx": "5f941cca7e768fd30748be4e1d378a19",
+      "src/routes/_volta.hoje.tsx": "5f9c75f6f896b3c8baef28dc8e00fb66",
+      "src/routes/_volta.jornadas.tsx": "7655504ec66af5c44f10098e59febeb2",
+      "src/routes/_volta.mascote.tsx": "2843cb72608e60d2af7aec863c6303c7",
+      "src/routes/_volta.premium.tsx": "3bc7c543bb60563d04b6c640b840306e",
+      "src/routes/_volta.progresso.tsx": "341df97a3d9adc0f0cafc8a0d305a69a",
+      "src/routes/_volta.tsx": "8c89ea1b75a61ef4526fa00d2f6bd5aa",
+      "src/routes/api/public/payments/webhook.ts": "4c01cd5efba5f61f155f69a033fb4edb",
+      "src/routes/cadastro.tsx": "b4217fb5d3fc62349a8e955cab86f1b1",
+      "src/routes/entrar.tsx": "801d7d4a4d6cba9de3674b2cedaee4d2",
+      "src/routes/index.tsx": "85034f43ff548de1cffe99be4a9d1423",
+      "src/routes/lovable/email/auth/preview.ts": "d98916652891e37a0b853ae68a1195ca",
+      "src/routes/lovable/email/auth/webhook.ts": "823feaf718faf277f25fc607e5346dde",
+      "src/routes/redefinir-senha.tsx": "f123eed7eba191f2422ff1786137c1ac",
+      "src/routes/sitemap[.]xml.ts": "f9798ab7ca3a36b2638024a0371596b3",
+      "src/server.ts": "c7bbc49bb70e318af618d92775ee0f27",
+      "src/start.ts": "51167265fabaee42881a3dbcb347600f",
+      "src/styles.css": "53316d65d72bf54f3127b3d7fe902243",
+      "src/test/app-routing.test.tsx": "dda0393c89450a1e5b7874b424dca80d",
+      "src/test/seo-policy.test.ts": "4bfcbf81e5e31ce103ca1e1931887189",
+      "src/test/setup.ts": "ef5807c07db57482ab718e40246688a2",
+      "supabase/config.toml": "fd027abc863019c919852cfa0d2c6e39",
+      "tsconfig.json": "3d34aff71739a382bec105bad1c6948f",
+      "vite.config.ts": "60bebb9abf72a8720390fa7c8782230e",
+      "vitest.config.ts": "cdf9aff9538e6bc3eb92842264b030a9"
+    },
+    "pipeline_version": 8
+  },
+  "tokens": {
+    "color": [
+      {
+        "name": "--background",
+        "raw": "oklch(0.982 0.005 300)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--foreground",
+        "raw": "oklch(0.27 0.03 290)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--card-foreground",
+        "raw": "oklch(0.27 0.03 290)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--popover-foreground",
+        "raw": "oklch(0.27 0.03 290)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary",
+        "raw": "oklch(0.58 0.17 287)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-soft",
+        "raw": "oklch(0.945 0.028 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--primary-softer",
+        "raw": "oklch(0.975 0.012 300)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary",
+        "raw": "oklch(0.96 0.015 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--secondary-foreground",
+        "raw": "oklch(0.45 0.12 287)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted",
+        "raw": "oklch(0.965 0.008 300)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--muted-foreground",
+        "raw": "oklch(0.58 0.03 290)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--subtle",
+        "raw": "oklch(0.7 0.025 290)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent",
+        "raw": "oklch(0.945 0.028 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--accent-foreground",
+        "raw": "oklch(0.5 0.15 287)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--mint",
+        "raw": "oklch(0.95 0.03 160)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--mint-foreground",
+        "raw": "oklch(0.58 0.09 160)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold",
+        "raw": "oklch(0.97 0.04 90)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--gold-foreground",
+        "raw": "oklch(0.6 0.1 75)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--peach",
+        "raw": "oklch(0.955 0.03 65)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--peach-foreground",
+        "raw": "oklch(0.65 0.1 55)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive",
+        "raw": "oklch(0.6 0.2 25)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--destructive-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--border",
+        "raw": "oklch(0.93 0.012 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--input",
+        "raw": "oklch(0.92 0.015 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--ring",
+        "raw": "oklch(0.58 0.17 287)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-foreground",
+        "raw": "oklch(0.45 0.03 290)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-primary",
+        "raw": "oklch(0.58 0.17 287)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-primary-foreground",
+        "raw": "oklch(1 0 0)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-accent",
+        "raw": "oklch(0.945 0.028 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-accent-foreground",
+        "raw": "oklch(0.5 0.15 287)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-border",
+        "raw": "oklch(0.93 0.012 298)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--sidebar-ring",
+        "raw": "oklch(0.58 0.17 287)",
+        "source": "src/styles.css"
+      }
+    ],
+    "typography": [
+      {
+        "name": "--font-display",
+        "raw": "\"Manrope\", ui-sans-serif, sans-serif",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--font-sans",
+        "raw": "\"DM Sans\", ui-sans-serif, sans-serif",
+        "source": "src/styles.css"
+      }
+    ],
+    "radius": [
+      {
+        "name": "--radius-sm",
+        "raw": "calc(var(--radius) - 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-md",
+        "raw": "calc(var(--radius) - 2px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-xl",
+        "raw": "calc(var(--radius) + 4px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-2xl",
+        "raw": "calc(var(--radius) + 8px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius-3xl",
+        "raw": "calc(var(--radius) + 14px)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--radius",
+        "raw": "0.75rem",
+        "source": "src/styles.css"
+      }
+    ],
+    "shadow": [
+      {
+        "name": "--shadow-primary",
+        "raw": "0 10px 24px -10px color-mix(in oklab, var(--primary) 60%, transparent)",
+        "source": "src/styles.css"
+      },
+      {
+        "name": "--shadow-card",
+        "raw": "0 18px 40px -24px color-mix(in oklab, var(--primary) 35%, transparent)",
+        "source": "src/styles.css"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "AuthLayout",
+      "file": "src/components/volta/AuthLayout",
+      "import_path": ""
+    },
+    {
+      "name": "SocialButtons",
+      "file": "src/components/volta/AuthLayout",
+      "import_path": ""
+    },
+    {
+      "name": "Divider",
+      "file": "src/components/volta/AuthLayout",
+      "import_path": ""
+    },
+    {
+      "name": "PaymentTestModeBanner",
+      "file": "src/components/volta/Checkout",
+      "import_path": ""
+    },
+    {
+      "name": "CheckoutModal",
+      "file": "src/components/volta/Checkout",
+      "import_path": ""
+    },
+    {
+      "name": "Logo",
+      "file": "src/components/volta/Logo",
+      "import_path": ""
+    },
+    {
+      "name": "Sparkle",
+      "file": "src/components/volta/Logo",
+      "import_path": ""
+    },
+    {
+      "name": "Mascot",
+      "file": "src/components/volta/Mascot",
+      "import_path": ""
+    },
+    {
+      "name": "PricingCards",
+      "file": "src/components/volta/Pricing",
+      "import_path": ""
+    },
+    {
+      "name": "Faq",
+      "file": "src/components/volta/Pricing",
+      "import_path": ""
+    },
+    {
+      "name": "PageHead",
+      "file": "src/components/volta/ui",
+      "import_path": ""
+    },
+    {
+      "name": "XpBadge",
+      "file": "src/components/volta/ui",
+      "import_path": ""
+    },
+    {
+      "name": "Bar",
+      "file": "src/components/volta/ui",
+      "import_path": ""
+    },
+    {
+      "name": "Constants",
+      "file": "src/integrations/supabase/types",
+      "import_path": ""
+    },
+    {
+      "name": "EmailChangeEmail",
+      "file": "src/lib/email-templates/email-change",
+      "import_path": "",
+      "props": [
+        {
+          "name": "siteName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "oldEmail",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "newEmail",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "confirmationUrl",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "InviteEmail",
+      "file": "src/lib/email-templates/invite",
+      "import_path": "",
+      "props": [
+        {
+          "name": "siteName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "siteUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "confirmationUrl",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "MagicLinkEmail",
+      "file": "src/lib/email-templates/magic-link",
+      "import_path": "",
+      "props": [
+        {
+          "name": "siteName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "confirmationUrl",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ReauthenticationEmail",
+      "file": "src/lib/email-templates/reauthentication",
+      "import_path": "",
+      "props": [
+        {
+          "name": "token",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "RecoveryEmail",
+      "file": "src/lib/email-templates/recovery",
+      "import_path": "",
+      "props": [
+        {
+          "name": "siteName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "confirmationUrl",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SignupEmail",
+      "file": "src/lib/email-templates/signup",
+      "import_path": "",
+      "props": [
+        {
+          "name": "siteName",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "siteUrl",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "recipient",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "confirmationUrl",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "VoltaProvider",
+      "file": "src/lib/volta-store",
+      "import_path": ""
+    }
+  ],
+  "assets": [
+    {
+      "file": "src/assets/logo-focli.png.asset.json",
+      "kind": "logo",
+      "format": "png",
+      "pointer": true
+    }
+  ]
+}
