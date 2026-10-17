@@ -36,6 +36,7 @@ export const savePremiumDocument = createServerFn({ method: 'POST' }).middleware
       if (data.document.status === 'completed' && !complete) return { error: 'Conclua todas as etapas primeiro.' };
     } else {
       const keys = new Set(data.document.priorities.map(p => p.id));
+      if (keys.size !== data.document.priorities.length || data.document.tasks.some(task => new Set(task.steps.map(s => s.id)).size !== task.steps.length)) return { error: 'Prioridades ou etapas repetidas.' };
       const end = new Date(`${data.document.week_start}T12:00:00Z`); end.setUTCDate(end.getUTCDate() + 7);
       if (new Date(`${data.document.week_start}T12:00:00Z`).getUTCDay() !== 1 || data.document.tasks.some(t => t.day < data.document.week_start || t.day >= end.toISOString().slice(0, 10) || (t.priority_id && !keys.has(t.priority_id))) || new Set(data.document.tasks.map(t => t.id)).size !== data.document.tasks.length) return { error: 'Confira os dias e as prioridades das tarefas.' };
     }

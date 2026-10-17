@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { MISSIONS, SESSION_XP, todayKey, type MissionKey } from "./volta-data";
@@ -61,6 +61,9 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const [customJourneys, setCustomJourneys] = useState<CustomJourney[]>([]);
   const [weeklyPlans, setWeeklyPlans] = useState<WeeklyPlan[]>([]);
   const [premiumError, setPremiumError] = useState<string | null>(null);
+  const identityEpoch = useRef(0);
+  const statusRequest = useRef(0);
+  const documentRequest = useRef(0);
 
   const loadUser = useCallback(async (uid: string) => {
     const [p, s, m, j] = await Promise.all([
@@ -80,6 +83,8 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const apply = (s: Session | null) => {
+      identityEpoch.current += 1;
+      setIsPremium(false); setCustomJourneys([]); setWeeklyPlans([]);
       setSession(s);
       if (s) {
         localStorage.removeItem(GUEST_FLAG);
@@ -105,16 +110,21 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const uid = session?.user.id;
   const [isPremium, setIsPremium] = useState(false);
   const refreshPremium = useCallback(async () => {
+    const epoch = identityEpoch.current;
+    const request = ++statusRequest.current;
     setIsPremium(false);
     setCustomJourneys([]); setWeeklyPlans([]); setPremiumError(null);
     if (!uid) return;
-    try { const result = await readStatus(); setIsPremium(result.active); if ('error' in result) setPremiumError(result.error ?? null); }
-    catch { setPremiumError('Não foi possível verificar sua assinatura.'); }
+    try { const result = await readStatus(); if (epoch !== identityEpoch.current || request !== statusRequest.current) return; setIsPremium(result.active); if ('error' in result) setPremiumError(result.error ?? null); }
+    catch { if (epoch === identityEpoch.current && request === statusRequest.current) setPremiumError('Não foi possível verificar sua assinatura.'); }
   }, [uid, readStatus]);
   useEffect(() => { void refreshPremium(); }, [refreshPremium]);
   const refreshDocuments = useCallback(async () => {
+    const epoch = identityEpoch.current;
+    const request = ++documentRequest.current;
     if (!uid || !isPremium) { setCustomJourneys([]); setWeeklyPlans([]); return; }
     const result = await readDocuments();
+    if (epoch !== identityEpoch.current || request !== documentRequest.current) return;
     if ('error' in result) { setCustomJourneys([]); setWeeklyPlans([]); setPremiumError(result.error ?? null); throw new Error(result.error); }
     setCustomJourneys(result.journeys); setWeeklyPlans(result.plans); setPremiumError(null);
   }, [uid, isPremium, readDocuments]);
