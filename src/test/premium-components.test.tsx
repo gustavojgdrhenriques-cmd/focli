@@ -65,7 +65,7 @@ describe('authenticated component simulations (not hosted auth)', () => {
   cleanup(); mount(<CustomJourneys />);
   expect(screen.getAllByRole('checkbox').every(c => (c as HTMLInputElement).checked)).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: 'Excluir Álgebra revisada' }));
-  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Excluir', exact: true }));
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: /^Excluir$/ }));
   await waitFor(() => expect(records.journeys).toHaveLength(0));
  });
  it('B saves and reloads weekly tasks, priorities, steps and completion', async () => {
@@ -91,7 +91,7 @@ describe('authenticated component simulations (not hosted auth)', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Salvar planejamento' }));
   await waitFor(() => expect(records.plans[0]?.tasks[0]?.title).toBe('Editar tarefa'));
   fireEvent.click(screen.getByRole('button', { name: 'Remover tarefa' }));
-  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Remover', exact: true }));
+  fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: /^Remover$/ }));
   fireEvent.click(screen.getByRole('button', { name: 'Salvar planejamento' }));
   await waitFor(() => expect(records.plans[0]?.tasks).toHaveLength(0));
  });

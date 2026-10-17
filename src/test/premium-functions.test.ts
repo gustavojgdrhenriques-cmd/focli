@@ -51,7 +51,7 @@ describe('actual server handlers with mocked authenticated context/database tran
  });
  it('private statistics always scope every source to the authenticated owner and ignore foreign owner input', async () => {
   const result = await invoke(advancedStatistics, { start: '2026-10-17', days: 1, timeZone: 'America/Fortaleza', userId: 'attacker' });
-  expect(result.statistics).toMatchObject({ minutes: 25, sessions: 1, missions: 1 });
+  expect(result['statistics']).toMatchObject({ minutes: 25, sessions: 1, missions: 1 });
   for (const table of ['focus_sessions', 'mission_completions', 'weekly_plans']) expect(calls).toContainEqual({ table, operation: 'eq', column: 'user_id', value: userId });
  });
  it('incomplete journey cannot be saved as completed', async () => {
