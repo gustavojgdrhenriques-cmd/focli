@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -103,6 +104,29 @@ function RootComponent() {
     script.dataset['focliAdsense'] = "true";
     document.head.appendChild(script);
   }, []);
+  useEffect(() => {
+    const id = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY as string | undefined;
+    if (!id || document.querySelector("script[data-focli-gtag]")) return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    s.dataset["focliGtag"] = "true";
+    document.head.appendChild(s);
+    const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params -- gtag.js needs the Arguments object
+      w.dataLayer.push(arguments);
+    };
+    w.gtag("set", "developer_id.dZjgwMW", true);
+    w.gtag("js", new Date());
+    w.gtag("config", id);
+  }, []);
+  const location = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+    w.gtag?.("event", "page_view", { page_path: location });
+  }, [location]);
   return (
     <QueryClientProvider client={queryClient}>
       <VoltaProvider>
