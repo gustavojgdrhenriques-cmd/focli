@@ -5,8 +5,13 @@
 - [x] Research Brazilian keywords, competitors, and a nonduplicative content strategy; record unavailable metrics.
 - [x] Present the diagnosis and implement verified, low-risk SEO corrections.
 - [x] Verify affected pages and deliver the evidence, remaining blockers, and 90-day plan.
-- [ ] Publish SEO changes and verify the live pages (requires publication approval).
+- [x] Verify the earlier SEO corrections on the published pages.
 - [ ] Resolve unsupported Premium benefit claims (requires product owner decision).
 - [ ] Configure GA4/consent and institutional pages (requires authorization and real business/legal information).
 - [ ] Submit the updated sitemap and configure Bing monitoring (requires live update and external authorization/access).
 - [ ] Complete keyword metrics when Semrush comparison becomes available (external tool timeout).
+- [x] Execute the approved growth plan: improve existing homepage study-timer copy without new pages or changing private routes.
+- [x] Review Premium delivery and prepare a decision brief without changing billing or entitlements.
+- [x] Prepare five personal test invitations and feedback questions without sending messages.
+- [ ] Publish the newly approved study-timer copy (requires publication approval).
+- [ ] Send test invitations and collect feedback before choosing a guide or ads (requires owner contacts and user replies).
