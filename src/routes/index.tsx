@@ -12,10 +12,10 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Focli — App de foco com timer e pequenas tarefas" },
-      { name: "description", content: "Comece uma tarefa com sessões de 5, 15, 25 ou 45 minutos. Acompanhe missões, XP e seu mascote Volti. Experimente o Focli gratuitamente, sem cartão." },
-      { property: "og:title", content: "Focli — App de foco com timer e pequenas tarefas" },
-      { property: "og:description", content: "Timer de foco, missões e progresso para começar uma tarefa por vez. Experimente gratuitamente com o Volti." },
+      { title: "Focli — Timer de estudo gratuito e pequenas tarefas" },
+      { name: "description", content: "Timer de estudo gratuito com sessões de 5, 15, 25 ou 45 minutos. Comece uma tarefa, acompanhe seu progresso e experimente sem cadastro na demonstração." },
+      { property: "og:title", content: "Focli — Timer de estudo gratuito e pequenas tarefas" },
+      { property: "og:description", content: "Escolha uma tarefa de estudo e uma sessão de 5, 15, 25 ou 45 minutos. Experimente o timer gratuitamente na demonstração, com o Volti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       ...pageSeo("/").meta,
@@ -101,12 +101,12 @@ function Landing() {
             </span>
             <Sparkle className="ml-4 inline h-9 w-9 text-primary/70" />
           </h1>
-          <p className="mt-8 text-[0.95rem] leading-7 text-muted-foreground">Um app de foco para começar tarefas de estudo, trabalho ou do dia a dia. Escolha um tempo, conclua pequenas missões e acompanhe seu progresso com o Volti.</p>
+          <p className="mt-8 text-[0.95rem] leading-7 text-muted-foreground">Um timer de estudo gratuito para começar uma tarefa por vez. Escolha uma sessão de 5, 15, 25 ou 45 minutos e acompanhe seu progresso com o Volti. Também vale para o trabalho e as tarefas do dia a dia.</p>
           <div className="mt-8 flex flex-col items-center gap-5 md:items-start">
             <Link to="/cadastro" className="btn-primary px-6 py-4 text-base">Encontre seu primeiro passo <ArrowRight className="h-5 w-5" /></Link>
             <Link to="/hoje" onClick={() => startGuest()} className="group inline-flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary">
               <span className="grid h-6 w-6 place-items-center rounded-full border border-input"><Play className="h-3 w-3" /></span>
-              Explorar a demonstração <ArrowRight className="h-4 w-4" />
+              Experimentar sem cadastro <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.68rem] text-subtle md:justify-start">
@@ -141,12 +141,12 @@ function Landing() {
 
       <section id="como-funciona" className="mx-auto max-w-[1100px] scroll-mt-10 px-5 py-20 text-center md:py-28">
         <p className="eyebrow">Um começo mais leve</p>
-        <h2 className="mt-5 text-3xl font-bold md:text-[2.4rem] md:leading-tight">Grandes mudanças.<br />Passos bem pequenininhos.</h2>
-        <p className="mt-4 text-sm text-muted-foreground">Não é sobre virar outra pessoa. É sobre cuidar da que você já é.</p>
+        <h2 className="mt-5 text-3xl font-bold md:text-[2.4rem] md:leading-tight">Timer de estudo.<br />Um pequeno passo por vez.</h2>
+        <p className="mt-4 text-sm text-muted-foreground">Comece com uma tarefa concreta: ler duas páginas, resolver uma questão ou revisar suas anotações.</p>
         <div className="mt-12 grid gap-6 text-left md:grid-cols-3">
           {[
-            { n: "01", t: "Escolha um pequeno passo", d: "Troque aquela tarefa gigante por uma missão que cabe no agora.", i: <Leaf className="h-5 w-5" />, c: "bg-mint text-mint-foreground" },
-            { n: "02", t: "Dê um tempo para o seu foco", d: "Cinco, quinze ou vinte e cinco minutos. Você escolhe o seu ritmo.", i: <Clock className="h-5 w-5" />, c: "bg-primary-soft text-primary" },
+            { n: "01", t: "Escolha um pequeno passo", d: "Em vez de estudar toda a matéria, escolha uma questão e escreva sua tarefa no timer.", i: <Leaf className="h-5 w-5" />, c: "bg-mint text-mint-foreground" },
+            { n: "02", t: "Dê um tempo para o seu foco", d: "Escolha 5, 15, 25 ou 45 minutos. Inicie a sessão e pause quando precisar.", i: <Clock className="h-5 w-5" />, c: "bg-primary-soft text-primary" },
             { n: "03", t: "Celebre. E cresça junto.", d: "Ganhe XP, desbloqueie conquistas e veja seu companheiro evoluir.", i: <Sparkle className="h-5 w-5" />, c: "bg-peach text-peach-foreground" },
           ].map((s) => (
             <div key={s.n} className="card-soft p-7">
