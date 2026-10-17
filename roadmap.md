@@ -1,3 +1,7 @@
 - [x] Prepare and verify branded authentication email templates.
 - [x] Correct the shared middleware import causing the build failure and verify the app.
 - [ ] Activate sending after domain DNS verification and publication (requires domain owner action).
+- [ ] Audit public SEO, crawlability, mobile usability, and real product content before changes.
+- [ ] Research Brazilian keywords, competitors, and a nonduplicative content strategy.
+- [ ] Present the diagnosis and implement verified, low-risk SEO corrections.
+- [ ] Verify affected pages and deliver the evidence, remaining blockers, and 90-day plan.
