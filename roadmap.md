@@ -1,7 +1,12 @@
 - [x] Prepare and verify branded authentication email templates.
 - [x] Correct the shared middleware import causing the build failure and verify the app.
 - [ ] Activate sending after domain DNS verification and publication (requires domain owner action).
-- [ ] Audit public SEO, crawlability, mobile usability, and real product content before changes.
-- [ ] Research Brazilian keywords, competitors, and a nonduplicative content strategy.
-- [ ] Present the diagnosis and implement verified, low-risk SEO corrections.
-- [ ] Verify affected pages and deliver the evidence, remaining blockers, and 90-day plan.
+- [x] Audit public SEO, crawlability, mobile usability, and real product content before changes.
+- [x] Research Brazilian keywords, competitors, and a nonduplicative content strategy; record unavailable metrics.
+- [x] Present the diagnosis and implement verified, low-risk SEO corrections.
+- [x] Verify affected pages and deliver the evidence, remaining blockers, and 90-day plan.
+- [ ] Publish SEO changes and verify the live pages (requires publication approval).
+- [ ] Resolve unsupported Premium benefit claims (requires product owner decision).
+- [ ] Configure GA4/consent and institutional pages (requires authorization and real business/legal information).
+- [ ] Submit the updated sitemap and configure Bing monitoring (requires live update and external authorization/access).
+- [ ] Complete keyword metrics when Semrush comparison becomes available (external tool timeout).
