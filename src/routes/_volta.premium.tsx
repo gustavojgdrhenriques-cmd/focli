@@ -35,7 +35,7 @@ function Premium() {
   const portal = useServerFn(createPortalSession);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("checkout") === "ok") {
-      toast("Assinatura confirmada!", { description: "Bem-vindo ao Focli Premium." });
+      toast("Verificando sua assinatura", { description: "O acesso depende da confirmação do pagamento." });
       const t = setTimeout(() => void refreshPremium(), 2500);
       return () => clearTimeout(t);
     }

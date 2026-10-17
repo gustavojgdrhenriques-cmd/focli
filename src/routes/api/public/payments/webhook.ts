@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { type StripeEnv, verifyWebhook, createStripeClient } from "@/lib/stripe.server";
 
 async function db() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -25,28 +25,19 @@ function fields(subscription: any) {
 
 async function handle(req: Request, env: StripeEnv) {
   const event = await verifyWebhook(req, env);
-  const sub = event.data.object;
+  if (!['customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted'].includes(event.type)) return;
+  // Retrieve the current Stripe state so retries and out-of-order events cannot
+  // overwrite a newer subscription status with an older payload.
+  const sub = await createStripeClient(env).subscriptions.retrieve(event.data.object.id);
   const supabase = await db();
-  switch (event.type) {
-    case "customer.subscription.created": {
-      const userId = sub.metadata?.userId;
-      if (!userId) return;
-      await supabase.from("subscriptions").upsert(
-        { ...fields(sub), user_id: userId, stripe_subscription_id: sub.id, stripe_customer_id: sub.customer, environment: env },
-        { onConflict: "stripe_subscription_id" },
-      );
-      break;
-    }
-    case "customer.subscription.updated":
-      await supabase.from("subscriptions").update(fields(sub)).eq("stripe_subscription_id", sub.id).eq("environment", env);
-      break;
-    case "customer.subscription.deleted":
-      await supabase.from("subscriptions").update({ status: "canceled", updated_at: new Date().toISOString() })
-        .eq("stripe_subscription_id", sub.id).eq("environment", env);
-      break;
-    default:
-      console.log("Unhandled event:", event.type);
-  }
+  const userId = sub.metadata?.['userId'];
+  if (!userId || !/^[0-9a-f-]{36}$/i.test(userId)) throw new Error('Missing subscription owner');
+  const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
+  const existing = await supabase.from('subscriptions').select('user_id,environment').eq('stripe_subscription_id', sub.id).maybeSingle();
+  if (existing.error) throw existing.error;
+  if (existing.data && (existing.data.user_id !== userId || existing.data.environment !== env)) throw new Error('Subscription ownership conflict');
+  const { error } = await supabase.from('subscriptions').upsert({ ...fields(sub), user_id: userId, stripe_subscription_id: sub.id, stripe_customer_id: customerId, environment: env }, { onConflict: 'stripe_subscription_id' });
+  if (error) throw error;
 }
 
 export const Route = createFileRoute("/api/public/payments/webhook")({
@@ -55,7 +46,7 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
     handlers: {
       POST: async ({ request }) => {
         const rawEnv = new URL(request.url).searchParams.get("env");
-        if (rawEnv !== "sandbox" && rawEnv !== "live") return Response.json({ received: true, ignored: "invalid env" });
+        if (rawEnv !== "sandbox" && rawEnv !== "live") return new Response('Invalid environment', { status: 400 });
         try {
           await handle(request, rawEnv);
           return Response.json({ received: true });

@@ -3,6 +3,9 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { MISSIONS, SESSION_XP, todayKey, type MissionKey } from "./volta-data";
 import type { MascotColor } from "@/components/volta/Mascot";
+import { useServerFn } from '@tanstack/react-start';
+import { premiumStatus, listPremiumDocuments, savePremiumDocument, deletePremiumJourney, advancedStatistics } from './premium.functions';
+import { type CustomJourney, type WeeklyPlan, type aggregateFocus } from './premium-policy';
 
 export type FocusSession = { minutes: number; xp: number; created_at: string };
 export type MissionDone = { mission_key: string; day: string; xp: number };
@@ -26,6 +29,14 @@ type Ctx = {
   state: VoltaState;
   xp: number;
   isPremium: boolean;
+  premiumError: string | null;
+  customJourneys: CustomJourney[];
+  weeklyPlans: WeeklyPlan[];
+  refreshDocuments: () => Promise<void>;
+  saveJourney: (document: CustomJourney, isNew: boolean) => Promise<void>;
+  deleteJourney: (document: CustomJourney) => Promise<void>;
+  savePlan: (document: WeeklyPlan, isNew: boolean) => Promise<void>;
+  getStatistics: (start: string, days: number, timeZone: string) => Promise<ReturnType<typeof aggregateFocus>>;
   refreshPremium: () => Promise<void>;
   todayMissions: Set<string>;
   startGuest: (name?: string) => void;
@@ -42,6 +53,14 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>("loading");
   const [session, setSession] = useState<Session | null>(null);
   const [state, setState] = useState<VoltaState>(emptyState());
+  const readStatus = useServerFn(premiumStatus);
+  const readDocuments = useServerFn(listPremiumDocuments);
+  const saveDocument = useServerFn(savePremiumDocument);
+  const removeJourney = useServerFn(deletePremiumJourney);
+  const readStatistics = useServerFn(advancedStatistics);
+  const [customJourneys, setCustomJourneys] = useState<CustomJourney[]>([]);
+  const [weeklyPlans, setWeeklyPlans] = useState<WeeklyPlan[]>([]);
+  const [premiumError, setPremiumError] = useState<string | null>(null);
 
   const loadUser = useCallback(async (uid: string) => {
     const [p, s, m, j] = await Promise.all([
@@ -86,15 +105,32 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const uid = session?.user.id;
   const [isPremium, setIsPremium] = useState(false);
   const refreshPremium = useCallback(async () => {
-    const token = import.meta.env['VITE_PAYMENTS_CLIENT_TOKEN'] as string | undefined;
-    if (!uid || !token) return setIsPremium(false);
-    const env = token.startsWith("pk_live_") ? "live" : "sandbox";
-    const { data } = await supabase.from("subscriptions").select("status,current_period_end")
-      .eq("user_id", uid).eq("environment", env).order("created_at", { ascending: false }).limit(1).maybeSingle();
-    const future = !data?.current_period_end || new Date(data.current_period_end) > new Date();
-    setIsPremium(!!data && ((["active", "trialing", "past_due"].includes(data.status) && future) || (data.status === "canceled" && !!data.current_period_end && future)));
-  }, [uid]);
+    setIsPremium(false);
+    setCustomJourneys([]); setWeeklyPlans([]); setPremiumError(null);
+    if (!uid) return;
+    try { const result = await readStatus(); setIsPremium(result.active); if ('error' in result) setPremiumError(result.error ?? null); }
+    catch { setPremiumError('Não foi possível verificar sua assinatura.'); }
+  }, [uid, readStatus]);
   useEffect(() => { void refreshPremium(); }, [refreshPremium]);
+  const refreshDocuments = useCallback(async () => {
+    if (!uid || !isPremium) { setCustomJourneys([]); setWeeklyPlans([]); return; }
+    const result = await readDocuments();
+    if ('error' in result) { setCustomJourneys([]); setWeeklyPlans([]); setPremiumError(result.error ?? null); throw new Error(result.error); }
+    setCustomJourneys(result.journeys); setWeeklyPlans(result.plans); setPremiumError(null);
+  }, [uid, isPremium, readDocuments]);
+  useEffect(() => { void refreshDocuments().catch(() => {}); }, [refreshDocuments]);
+  useEffect(() => {
+    if (!uid) return;
+    const channel = supabase.channel(`subscription-${uid}`).on('postgres_changes', { event: '*', schema: 'public', table: 'subscriptions', filter: `user_id=eq.${uid}` }, () => { void refreshPremium(); }).subscribe();
+    const refresh = () => { void refreshPremium(); };
+    window.addEventListener('focus', refresh);
+    const interval = window.setInterval(refresh, 60000);
+    return () => { void supabase.removeChannel(channel); window.removeEventListener('focus', refresh); window.clearInterval(interval); };
+  }, [uid, refreshPremium]);
+  const saveJourney = async (document: CustomJourney, isNew: boolean) => { const result = await saveDocument({ data: { kind: 'journey', document, isNew } }); if ('error' in result) throw new Error(result.error); await refreshDocuments(); };
+  const deleteJourney = async (document: CustomJourney) => { const result = await removeJourney({ data: { id: document.id, revision: document.revision } }); if ('error' in result) throw new Error(result.error); await refreshDocuments(); };
+  const savePlan = async (document: WeeklyPlan, isNew: boolean) => { const result = await saveDocument({ data: { kind: 'plan', document, isNew } }); if ('error' in result) throw new Error(result.error); await refreshDocuments(); };
+  const getStatistics = async (start: string, days: number, timeZone: string) => { const result = await readStatistics({ data: { start, days, timeZone } }); if ('error' in result) throw new Error(result.error); return result.statistics; };
   const today = todayKey();
   const todayMissions = useMemo(
     () => new Set(state.missions.filter((m) => m.day === today).map((m) => m.mission_key)),
@@ -108,11 +144,13 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const completeMission = useCallback(
     async (key: MissionKey) => {
       if (todayMissions.has(key)) return false;
-      const mission = MISSIONS.find((m) => m.key === key)!;
+      const mission = MISSIONS.find((m) => m.key === key);
+      if (!mission) return false;
       const row = { mission_key: key, day: today, xp: mission.xp };
       if (uid) {
         const { error } = await supabase.from("mission_completions").insert({ ...row, user_id: uid });
-        if (error && error.code !== "23505") throw error;
+        if (error?.code === "23505") return false;
+        if (error) throw error;
       }
       setState((s) => ({ ...s, missions: [...s.missions, row] }));
       return true;
@@ -134,13 +172,14 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
 
   const updateProfile = useCallback(
     async (p: Partial<Profile>) => {
+      if (p.mascot_color && !['lavanda', 'menta'].includes(p.mascot_color) && (!uid || !isPremium)) throw new Error('Uma assinatura Premium ativa é necessária.');
       if (uid) {
         const { error } = await supabase.from("profiles").update(p).eq("id", uid);
         if (error) throw error;
       }
       setState((s) => ({ ...s, profile: { ...s.profile, ...p } }));
     },
-    [uid],
+    [uid, isPremium],
   );
 
   const advanceJourney = useCallback(
@@ -173,7 +212,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     setMode("none");
   }, []);
 
-  const value: Ctx = { mode, session, state, xp, isPremium, refreshPremium, todayMissions, startGuest, signOut, addSession, completeMission, updateProfile, advanceJourney };
+  const value: Ctx = { mode, session, state, xp, isPremium, premiumError, customJourneys, weeklyPlans, refreshDocuments, saveJourney, deleteJourney, savePlan, getStatistics, refreshPremium, todayMissions, startGuest, signOut, addSession, completeMission, updateProfile, advanceJourney };
   return <VoltaContext.Provider value={value}>{children}</VoltaContext.Provider>;
 }
 
