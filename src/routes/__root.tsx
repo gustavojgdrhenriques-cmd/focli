@@ -100,7 +100,7 @@ function RootComponent() {
     script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867";
     script.async = true;
     script.crossOrigin = "anonymous";
-    script.dataset.focliAdsense = "true";
+    script.dataset['focliAdsense'] = "true";
     document.head.appendChild(script);
   }, []);
   return (
