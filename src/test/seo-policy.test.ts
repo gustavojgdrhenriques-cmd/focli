@@ -1,0 +1,19 @@
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import { describe, expect, it } from "vitest";
+import { routeTree } from "@/routeTree.gen";
+import { isIndexablePath } from "@/lib/seo";
+import { sitemapStaticPaths } from "@/lib/sitemap";
+
+describe("Public search visibility", () => {
+  it("includes only public product pages in the sitemap, never user data or authentication", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/premium"]);
+  });
+
+  for (const path of ["/hoje", "/foco", "/progresso", "/mascote", "/jornadas", "/cadastro", "/entrar", "/redefinir-senha"]) {
+    it(`keeps ${path} out of public search`, () => {
+      expect(isIndexablePath(path)).toBe(false);
+    });
+  }
+});

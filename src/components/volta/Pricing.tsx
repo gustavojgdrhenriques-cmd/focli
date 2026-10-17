@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Plus } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { Sparkle } from "./Logo";
 
 const free = ["Missões diárias", "Timer de foco", "XP e níveis", "Mascote básico com duas cores", "Histórico básico", "Jornadas iniciais"];
@@ -53,17 +53,16 @@ export function PricingCards({ annual = false, inApp = false, onSubscribe, isPre
 }
 
 export function Faq({ items }: { items: [string, string][] }) {
-  const [open, setOpen] = useState<number | null>(null);
   return (
     <div className="mx-auto max-w-[720px] space-y-3">
-      {items.map(([q, a], i) => (
-        <div key={q} className="card-soft">
-          <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display font-semibold">
+      {items.map(([q, a]) => (
+        <details key={q} className="card-soft group">
+          <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left font-display font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
             {q}
-            <Plus className={`h-4 w-4 shrink-0 text-primary transition-transform ${open === i ? "rotate-45" : ""}`} />
-          </button>
-          {open === i && <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">{a}</p>}
-        </div>
+            <Plus aria-hidden="true" className="h-4 w-4 shrink-0 text-primary transition-transform group-open:rotate-45" />
+          </summary>
+          <p className="px-6 pb-5 text-sm leading-relaxed text-muted-foreground">{a}</p>
+        </details>
       ))}
     </div>
   );

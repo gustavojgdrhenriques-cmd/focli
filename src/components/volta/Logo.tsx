@@ -8,6 +8,8 @@ export function Logo({ className = "", size = "md" }: { className?: string; size
       <img
         src={logoFocli.url}
         alt="Focli"
+        width={1254}
+        height={1254}
         className={`${box} h-auto object-contain select-none ${size === "sm" ? "w-9" : "w-12"}`}
         draggable={false}
       />

@@ -6,6 +6,7 @@ import { Mascot, type MascotColor } from "@/components/volta/Mascot";
 import { Bar, PageHead } from "@/components/volta/ui";
 import { levelInfo, stageOf, STAGES } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/_volta/mascote")({
   staticData: { sitemap: false },
@@ -17,7 +18,9 @@ export const Route = createFileRoute("/_volta/mascote")({
       { property: "og:description", content: "Vocês crescem melhor juntos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/mascote").meta,
     ],
+    links: pageSeo("/mascote").links,
   }),
   component: MascotePage,
 });

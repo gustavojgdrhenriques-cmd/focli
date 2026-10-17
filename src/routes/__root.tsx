@@ -57,8 +57,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Focli — Menos enrolação. Mais pequenas vitórias." },
-      { name: "description", content: "Transforme tarefas adiadas em pequenas conquistas com o Volti, seu companheiro de foco." },
+      { property: "og:site_name", content: "Focli" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "google-adsense-account", content: "ca-pub-1264583565053867" },
@@ -69,13 +68,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" },
-    ],
-    scripts: [
-      {
-        src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867",
-        async: true,
-        crossOrigin: "anonymous",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -100,6 +92,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    // AdSense can insert nodes into the body. Load only after React's first commit
+    // so those nodes cannot invalidate the server-rendered hydration tree.
+    if (document.querySelector('script[data-focli-adsense]')) return;
+    const script = document.createElement("script");
+    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.dataset.focliAdsense = "true";
+    document.head.appendChild(script);
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <VoltaProvider>

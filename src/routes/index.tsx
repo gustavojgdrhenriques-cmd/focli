@@ -6,18 +6,21 @@ import { Mascot } from "@/components/volta/Mascot";
 import { Faq, PricingCards } from "@/components/volta/Pricing";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Focli — Menos enrolação. Mais pequenas vitórias." },
-      { name: "description", content: "Transforme tarefas adiadas em pequenas conquistas. Seu mascote Volti evolui junto com você." },
-      { property: "og:title", content: "Focli — Menos enrolação. Mais pequenas vitórias." },
-      { property: "og:description", content: "Missões pequenas, timer de foco e um companheiro que cresce com você." },
+      { title: "Focli — App de foco com timer e pequenas tarefas" },
+      { name: "description", content: "Comece uma tarefa com sessões de 5, 15, 25 ou 45 minutos. Acompanhe missões, XP e seu mascote Volti. Experimente o Focli gratuitamente, sem cartão." },
+      { property: "og:title", content: "Focli — App de foco com timer e pequenas tarefas" },
+      { property: "og:description", content: "Timer de foco, missões e progresso para começar uma tarefa por vez. Experimente gratuitamente com o Volti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...pageSeo("/").meta,
     ],
+    links: pageSeo("/").links,
     scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
@@ -28,6 +31,16 @@ export const Route = createFileRoute("/")({
           name: q,
           acceptedAnswer: { "@type": "Answer", text: a },
         })),
+      }),
+    }, {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "@id": `${SITE_ORIGIN}/#organization`, name: "Focli", url: `${SITE_ORIGIN}/` },
+          { "@type": "WebSite", "@id": `${SITE_ORIGIN}/#website`, name: "Focli", url: `${SITE_ORIGIN}/`, inLanguage: "pt-BR", publisher: { "@id": `${SITE_ORIGIN}/#organization` } },
+          { "@type": "SoftwareApplication", name: "Focli", url: `${SITE_ORIGIN}/`, applicationCategory: "ProductivityApplication", operatingSystem: "Web", description: "Aplicativo de foco com timer, missões diárias, XP, histórico de sessões e mascote Volti." },
+        ],
       }),
     }],
   }),
@@ -73,6 +86,7 @@ function Landing() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <Header />
+      <main>
 
       <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_1fr] md:px-14 md:pb-24 md:pt-16">
         <div className="text-center md:text-left">
@@ -80,14 +94,14 @@ function Landing() {
             <span className="h-1.5 w-1.5 rounded-full bg-mint-foreground" /> Um novo jeito de voltar para você
           </span>
           <h1 className="mt-8 font-display text-[2.9rem] font-extrabold leading-[1.04] tracking-[-0.05em] md:text-[3.6rem] lg:text-[4.1rem]">
-            Menos enrolação.<br />Mais pequenas<br />
+            Focli: foco em<br />pequenas<br />
             <span className="relative inline-block text-primary">
               vitórias.
               <svg className="absolute -bottom-3 left-0 w-full" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M2 6 C60 1 140 1 198 4" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" fill="none" /></svg>
             </span>
             <Sparkle className="ml-4 inline h-9 w-9 text-primary/70" />
           </h1>
-          <p className="mt-8 text-[0.95rem] leading-7 text-muted-foreground">Transforme tarefas adiadas em pequenas conquistas.<br />Seu mascote evolui junto com você.</p>
+          <p className="mt-8 text-[0.95rem] leading-7 text-muted-foreground">Um app de foco para começar tarefas de estudo, trabalho ou do dia a dia. Escolha um tempo, conclua pequenas missões e acompanhe seu progresso com o Volti.</p>
           <div className="mt-8 flex flex-col items-center gap-5 md:items-start">
             <Link to="/cadastro" className="btn-primary px-6 py-4 text-base">Encontre seu primeiro passo <ArrowRight className="h-5 w-5" /></Link>
             <Link to="/hoje" onClick={() => startGuest()} className="group inline-flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary">
@@ -174,7 +188,7 @@ function Landing() {
         <h2 className="mt-5 text-3xl font-bold md:text-[2.4rem]">O primeiro passo é gratuito.</h2>
         <p className="mb-12 mt-4 text-sm text-muted-foreground">Escolha o que combina com o seu momento.</p>
         <div className="text-left"><PricingCards /></div>
-        <p className="mt-6 text-[0.7rem] text-subtle">Preços demonstrativos · Anual por R$ 149,90 · Nenhuma cobrança real</p>
+        <p className="mt-6 text-[0.7rem] text-subtle">Premium: R$ 19,90/mês ou R$ 149,90/ano. Confira as condições de assinatura e pagamento na página Premium.</p>
       </section>
 
       <section className="px-5 pb-24">
@@ -191,6 +205,7 @@ function Landing() {
         </div>
       </section>
 
+      </main>
       <footer className="border-t border-border py-8">
         <div className="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-3 px-5 text-xs text-subtle md:flex-row">
           <Logo size="sm" />

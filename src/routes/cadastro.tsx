@@ -5,9 +5,10 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayout";
 import { useVolta } from "@/lib/volta-store";
+import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cadastro")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Criar conta — Focli" },
@@ -16,7 +17,9 @@ export const Route = createFileRoute("/cadastro")({
       { property: "og:description", content: "Comece sua jornada com o Volti." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      ...pageSeo("/cadastro").meta,
     ],
+    links: pageSeo("/cadastro").links,
   }),
   component: Cadastro,
 });
@@ -75,7 +78,7 @@ function Cadastro() {
           <p className="mt-6 text-center text-xs text-muted-foreground">Já conhece o seu caminho? <Link to="/entrar" className="font-semibold text-primary">Entrar</Link></p>
           <div className="mt-8 flex gap-3 rounded-2xl border border-border bg-muted p-4 text-[0.7rem] leading-5 text-muted-foreground">
             <Info className="h-4 w-4 shrink-0 text-subtle" />
-            No modo visitante, seu progresso fica apenas neste navegador. Crie uma conta para guardar tudo com segurança.
+            No modo visitante, seu progresso fica apenas neste navegador e não é transferido automaticamente para uma conta. Com uma conta, os novos avanços ficam salvos para acessar em outros aparelhos.
           </div>
         </>
       )}
