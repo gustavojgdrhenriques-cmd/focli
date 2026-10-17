@@ -1,3 +1,3 @@
 - [x] Prepare and verify branded authentication email templates.
-- [ ] Correct the shared middleware import causing the build failure and verify the app.
+- [x] Correct the shared middleware import causing the build failure and verify the app.
 - [ ] Activate sending after domain DNS verification and publication (requires domain owner action).
