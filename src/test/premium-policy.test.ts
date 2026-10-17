@@ -23,4 +23,5 @@ describe('AdSense policy', () => {
   it('Premium never requests ads', () => { expect(canRequestAds('/', 'premium', true)).toBe(false); });
   it('private, software and auth routes never request ads', () => { for (const path of ['/hoje', '/foco', '/jornadas', '/progresso', '/mascote', '/entrar', '/cadastro', '/redefinir-senha', '/premium', '/']) expect(canRequestAds(path, 'free', true)).toBe(false); });
   it('unknown subscription or absent consent fails closed', () => { expect(canRequestAds('/', 'unknown', true)).toBe(false); expect(canRequestAds('/', 'free', false)).toBe(false); });
+  it('plan transitions never request ads on non-eligible pages', () => { for (const plan of ['free', 'premium', 'unknown', 'free'] as const) for (const path of ['/', '/premium', '/foco', '/jornadas', '/progresso', '/mascote']) expect(canRequestAds(path, plan, true)).toBe(false); });
 });

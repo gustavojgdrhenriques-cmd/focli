@@ -22,6 +22,13 @@
       "when": 1792241526194,
       "tag": "0002_premium_features_and_authorization",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792242396040,
+      "tag": "0003_validate_premium_nested_documents",
+      "breakpoints": true
     }
   ]
 }

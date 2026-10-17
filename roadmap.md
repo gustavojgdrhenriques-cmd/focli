@@ -9,8 +9,10 @@
 - [x] Audit real Premium implementation and confirm cancellation access until paid period end.
 - [x] Implement authenticated Premium permission checks, owner RLS, persistent documents and palette guards, preserving prices.
 - [x] Add journeys, weekly planning, real-record statistics and three Premium palette previews; prevent ad requests on every current route.
-- [ ] Verify authenticated Premium/free persistence and isolation end-to-end (blocked: no auth accounts; restricted test connection cannot assume authorized roles).
+- [x] Validate two test-only identities in ephemeral PostgreSQL with real migrations/RLS, component/server/store simulations, persistence, lifecycle, malformed direct writes and cross-owner access.
+- [ ] Verify hosted authenticated Premium/free flow end-to-end (requires an isolated app/backend with temporary authorized auth accounts; local DB identities are not hosted auth sessions).
 - [ ] Validate real checkout and webhook reconciliation without charging a real customer (requires authenticated test account and payment test environment).
+- [x] Confirm read-only Stripe sandbox connectivity without creating customers, subscriptions or charges; document remaining checkout procedure.
 - [ ] Advertise the four additional Premium benefits only after authenticated verification (blocked by account/test access).
 - [x] Run available policy/regression tests, verify guest/mobile flow and deliver an evidence-based report without publication.
 - [ ] Configure GA4/consent and institutional pages (requires authorization and real business/legal information).
