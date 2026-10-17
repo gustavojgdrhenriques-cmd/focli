@@ -20,3 +20,4 @@
 - AdSense requests require reviewed editorial route eligibility, verified non-Premium status and valid consent; no current route is opted in, so only publisher verification remains.
 - Premium documents and advanced metrics use authenticated server functions through volta-store plus owner-and-entitlement RLS; database-selected payment environment prevents browser environment spoofing.
 - Custom journeys and weekly plans are versioned owner documents; compare-and-swap revisions prevent stale saves, and completion toggles never mint XP.
+- Premium database tests run only against an ephemeral local PostgreSQL database named `focli_premium_test`, bootstrapped from committed migrations; never use hosted connection secrets or seed test identities in shared environments.
