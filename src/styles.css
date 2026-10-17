@@ -53,6 +53,15 @@
 }
 
 :root {
+  --volti-gold-a: #FFF1C5;
+  --volti-gold-b: #EDCE82;
+  --volti-gold-c: #C9A65E;
+  --volti-rose-a: #FFE3EF;
+  --volti-rose-b: #EBAEC9;
+  --volti-rose-c: #CE85AC;
+  --volti-ocean-a: #D7F0F8;
+  --volti-ocean-b: #A2CDDF;
+  --volti-ocean-c: #78ADC7;
   --radius: 0.75rem;
   --background: oklch(0.982 0.005 300);
   --foreground: oklch(0.27 0.03 290);

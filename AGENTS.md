@@ -17,4 +17,6 @@
 - Each content leaf uses the shared SEO policy for self-referencing canonical URLs and indexability; sitemap opt-ins must match that policy to keep authentication and user screens out of search.
 - Public Premium content renders during initial auth loading; private screens retain their existing gate so SSR never exposes per-user content.
 - FAQ answers remain in server-rendered native disclosures and share their source with FAQ JSON-LD so crawlers and users receive the same answers.
-- DOM-mutating AdSense loads once after hydration in the document head to prevent third-party insertions from invalidating the initial React tree.
+- AdSense requests require reviewed editorial route eligibility, verified non-Premium status and valid consent; no current route is opted in, so only publisher verification remains.
+- Premium documents and advanced metrics use authenticated server functions through volta-store plus owner-and-entitlement RLS; database-selected payment environment prevents browser environment spoofing.
+- Custom journeys and weekly plans are versioned owner documents; compare-and-swap revisions prevent stale saves, and completion toggles never mint XP.

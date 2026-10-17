@@ -6,6 +6,7 @@ import { Bar, PageHead } from "@/components/volta/ui";
 import { JOURNEYS } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 import { pageSeo } from "@/lib/seo";
+import { CustomJourneys } from '@/components/volta/CustomJourneys';
 
 export const Route = createFileRoute("/_volta/jornadas")({
   staticData: { sitemap: false },
@@ -31,7 +32,7 @@ function Jornadas() {
   const [filter, setFilter] = useState<Filter>("todas");
   const [open, setOpen] = useState<string | null>(null);
 
-  const list = JOURNEYS.filter((j) =>
+  const list = JOURNEYS.filter(j => !j.premium).filter((j) =>
     filter === "gratuitas" ? !j.premium : filter === "andamento" ? (state.journeys[j.key] ?? 0) > 0 : true,
   );
 
@@ -89,6 +90,7 @@ function Jornadas() {
           );
         })}
       </div>
+      <CustomJourneys />
     </>
   );
 }

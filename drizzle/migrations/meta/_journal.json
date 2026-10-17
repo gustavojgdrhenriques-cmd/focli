@@ -15,6 +15,13 @@
       "when": 1792154775933,
       "tag": "0001_create_subscriptions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792241526194,
+      "tag": "0002_premium_features_and_authorization",
+      "breakpoints": true
     }
   ]
 }

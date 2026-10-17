@@ -15,10 +15,7 @@ async function resolveOrCreateCustomer(
   if (options.email) {
     const existing = await stripe.customers.list({ email: options.email, limit: 1 });
     const customer = existing.data[0];
-    if (customer) {
-      if (options.userId && customer.metadata?.['userId'] !== options.userId) {
-        await stripe.customers.update(customer.id, { metadata: { ...customer.metadata, userId: options.userId } });
-      }
+    if (customer && customer.metadata?.['userId'] === options.userId) {
       return customer.id;
     }
   }
@@ -39,6 +36,9 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<{ clientSecret: string } | { error: string }> => {
     try {
       const { data: { user } } = await context.supabase.auth.getUser();
+      const access = await context.supabase.rpc('has_premium_access');
+      if (access.error) return { error: 'Não foi possível verificar sua assinatura.' };
+      if (access.data) return { error: 'Você já possui uma assinatura Premium. Use Gerenciar assinatura.' };
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
       const price = prices.data[0];
@@ -63,7 +63,10 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
 
 export const createPortalSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { returnUrl?: string; environment: StripeEnv }) => data)
+  .inputValidator((data: { returnUrl?: string; environment: StripeEnv }) => {
+    if (data.environment !== 'sandbox' && data.environment !== 'live') throw new Error('Invalid env');
+    return data;
+  })
   .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     const { data: sub } = await context.supabase
       .from("subscriptions")

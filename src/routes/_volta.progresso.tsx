@@ -5,6 +5,7 @@ import { PageHead } from "@/components/volta/ui";
 import { levelInfo, todayKey } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 import { pageSeo } from "@/lib/seo";
+import { AdvancedStatistics } from '@/components/volta/AdvancedStatistics';
 
 export const Route = createFileRoute("/_volta/progresso")({
   staticData: { sitemap: false },
@@ -139,6 +140,7 @@ function Progresso() {
         </div>
         <Link to="/foco" search={{ min: 5 }} className="btn-primary px-5 py-3 text-sm">Fazer uma sessão</Link>
       </section>
+      <AdvancedStatistics />
     </>
   );
 }

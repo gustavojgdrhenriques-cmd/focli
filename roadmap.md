@@ -6,11 +6,13 @@
 - [x] Present the diagnosis and implement verified, low-risk SEO corrections.
 - [x] Verify affected pages and deliver the evidence, remaining blockers, and 90-day plan.
 - [x] Verify the earlier SEO corrections on the published pages.
-- [ ] Implement the approved real Premium brief: audit and confirm subscription lifecycle rules.
-- [ ] Enforce centralized Premium permissions and account isolation without changing prices or checkout.
-- [ ] Deliver persistent custom journeys, advanced real statistics, mascot palettes, and weekly planning.
-- [ ] Restrict AdSense requests to eligible public editorial content with verified plan and consent.
-- [ ] Verify Premium/free permissions, persistence, isolation, statistics, mobile usability and regressions; deliver report before publication.
+- [x] Audit real Premium implementation and confirm cancellation access until paid period end.
+- [x] Implement authenticated Premium permission checks, owner RLS, persistent documents and palette guards, preserving prices.
+- [x] Add journeys, weekly planning, real-record statistics and three Premium palette previews; prevent ad requests on every current route.
+- [ ] Verify authenticated Premium/free persistence and isolation end-to-end (blocked: no auth accounts; restricted test connection cannot assume authorized roles).
+- [ ] Validate real checkout and webhook reconciliation without charging a real customer (requires authenticated test account and payment test environment).
+- [ ] Advertise the four additional Premium benefits only after authenticated verification (blocked by account/test access).
+- [x] Run available policy/regression tests, verify guest/mobile flow and deliver an evidence-based report without publication.
 - [ ] Configure GA4/consent and institutional pages (requires authorization and real business/legal information).
 - [ ] Submit the updated sitemap and configure Bing monitoring (requires live update and external authorization/access).
 - [ ] Complete keyword metrics when Semrush comparison becomes available (external tool timeout).

@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      custom_journeys: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          revision: number
+          status: string
+          steps: Json
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          revision?: number
+          status?: string
+          steps?: Json
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          revision?: number
+          status?: string
+          steps?: Json
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       focus_sessions: {
         Row: {
           created_at: string
@@ -83,6 +119,21 @@ export type Database = {
           mission_key?: string
           user_id?: string
           xp?: number
+        }
+        Relationships: []
+      }
+      premium_access_config: {
+        Row: {
+          environment: string
+          id: boolean
+        }
+        Insert: {
+          environment?: string
+          id?: boolean
+        }
+        Update: {
+          environment?: string
+          id?: boolean
         }
         Relationships: []
       }
@@ -158,12 +209,46 @@ export type Database = {
         }
         Relationships: []
       }
+      weekly_plans: {
+        Row: {
+          created_at: string
+          id: string
+          priorities: Json
+          revision: number
+          tasks: Json
+          updated_at: string
+          user_id: string
+          week_start: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          priorities?: Json
+          revision?: number
+          tasks?: Json
+          updated_at?: string
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          priorities?: Json
+          revision?: number
+          tasks?: Json
+          updated_at?: string
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_premium_access: { Args: never; Returns: boolean }
+      premium_environment: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never

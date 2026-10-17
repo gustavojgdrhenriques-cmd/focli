@@ -20,7 +20,7 @@ const NAV = [
 const TITLES: Record<string, string> = { "/hoje": "Hoje", "/foco": "Hora do foco", "/progresso": "Meu progresso", "/mascote": "Meu mascote", "/jornadas": "Jornadas", "/premium": "Premium" };
 
 function AppShell() {
-  const { mode, state, signOut } = useVolta();
+  const { mode, state, signOut, isPremium } = useVolta();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const privatePage = NAV.some(({ to }) => to === pathname);
@@ -60,7 +60,7 @@ function AppShell() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft font-display font-bold text-primary">{initial}</span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[0.78rem] font-semibold">{mode === "none" ? "Visitante" : name}</p>
-            <p className="text-[0.65rem] text-subtle">{mode === "guest" ? "Modo visitante" : "Plano gratuito"}</p>
+            <p className="text-[0.65rem] text-subtle">{mode === "guest" ? "Modo visitante" : isPremium ? 'Premium' : "Plano gratuito"}</p>
           </div>
           {mode === "none" ? (
             <Link to="/entrar" aria-label="Entrar"><User className="h-4 w-4 text-subtle" /></Link>

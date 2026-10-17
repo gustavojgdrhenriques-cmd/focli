@@ -1,10 +1,13 @@
 import { useId } from "react";
 
-export type MascotColor = "lavanda" | "menta";
+export type MascotColor = "lavanda" | "menta" | "dourado" | "rosa" | "oceano";
 
 const palettes: Record<MascotColor, { a: string; b: string; c: string; feet: string; ear: string; belly: string }> = {
   lavanda: { a: "#E4D8FF", b: "#C2ADF0", c: "#A58BDD", feet: "#AC94DA", ear: "#EADFFF", belly: "#ECE2FF" },
   menta: { a: "#DDF5E7", b: "#AEDFC3", c: "#86C4A2", feet: "#8FC2A6", ear: "#E3F6EA", belly: "#E8F8EE" },
+  dourado: { a: 'var(--volti-gold-a)', b: 'var(--volti-gold-b)', c: 'var(--volti-gold-c)', feet: 'var(--volti-gold-c)', ear: 'var(--volti-gold-a)', belly: 'var(--volti-gold-a)' },
+  rosa: { a: 'var(--volti-rose-a)', b: 'var(--volti-rose-b)', c: 'var(--volti-rose-c)', feet: 'var(--volti-rose-c)', ear: 'var(--volti-rose-a)', belly: 'var(--volti-rose-a)' },
+  oceano: { a: 'var(--volti-ocean-a)', b: 'var(--volti-ocean-b)', c: 'var(--volti-ocean-c)', feet: 'var(--volti-ocean-c)', ear: 'var(--volti-ocean-a)', belly: 'var(--volti-ocean-a)' },
 };
 
 /** Volti, recriado a partir do SVG do protótipo. stage 1 = Broto, 2 = Companheiro, 3 = Guardião do Foco. */
@@ -20,7 +23,7 @@ export function Mascot({
   float?: boolean;
 }) {
   const id = useId().replace(/:/g, "");
-  const p = palettes[color];
+  const p = palettes[color] ?? palettes.lavanda;
   const body = `url(#${id}b)`;
   return (
     <svg viewBox="0 0 340 310" role="img" aria-label={`Volti, estágio ${stage}`} className={className}>

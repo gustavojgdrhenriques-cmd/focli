@@ -93,17 +93,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useEffect(() => {
-    // AdSense can insert nodes into the body. Load only after React's first commit
-    // so those nodes cannot invalidate the server-rendered hydration tree.
-    if (document.querySelector('script[data-focli-adsense]')) return;
-    const script = document.createElement("script");
-    script.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867";
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.dataset['focliAdsense'] = "true";
-    document.head.appendChild(script);
-  }, []);
+  // No current route is eligible editorial ad inventory; keep publisher verification,
+  // but do not request AdSense until an eligible route and valid consent exist.
   useEffect(() => {
     const id = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY"] as string | undefined;
     if (!id || document.querySelector("script[data-focli-gtag]")) return;
