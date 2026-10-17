@@ -1,0 +1,2 @@
+- [x] Prepare and verify branded authentication email templates.
+- [ ] Activate sending after domain DNS verification and publication (requires domain owner action).
