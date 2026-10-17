@@ -76,7 +76,8 @@ describe.skipIf(!socket)('isolated PostgreSQL: real migrations, simulated truste
   });
  });
  it('direct data calls reject malformed nested content and out-of-week tasks', async () => {
-  for (const invalidSteps of [[{id:J,title:'Step',done:'yes'}],[steps[0],steps[0]]]) {
+  const duplicated = {id:J,title:'Step',done:false};
+  for (const invalidSteps of [[{id:J,title:'Step',done:'yes'}],[duplicated,duplicated]]) {
    await expect(asUser(B,async sql=>{await sql`insert into public.custom_journeys(user_id,title,steps) values (${B},'Invalid',${sql.json(invalidSteps)})`;})).rejects.toMatchObject({code:'P0001'});
   }
   await expect(asUser(B,async sql=>{await sql`insert into public.custom_journeys(user_id,title,status,steps) values (${B},'Invalid completed','completed',${sql.json(steps)})`;})).rejects.toMatchObject({code:'P0001'});
