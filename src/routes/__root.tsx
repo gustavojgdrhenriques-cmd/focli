@@ -120,7 +120,7 @@ function RootComponent() {
     };
     w.gtag("set", "developer_id.dZjgwMW", true);
     w.gtag("js", new Date());
-    w.gtag("config", id);
+    w.gtag("config", id, { send_page_view: false });
   }, []);
   const location = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
