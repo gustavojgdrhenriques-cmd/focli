@@ -29,6 +29,13 @@
       "when": 1792242396040,
       "tag": "0003_validate_premium_nested_documents",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792349721554,
+      "tag": "0004_checkout_reservations",
+      "breakpoints": true
     }
   ]
 }

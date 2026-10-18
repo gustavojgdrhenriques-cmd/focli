@@ -4,7 +4,6 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -22,9 +21,13 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Esse caminho não existe. Mas sempre dá para voltar.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Esse caminho não existe. Mas sempre dá para voltar.
+        </p>
         <div className="mt-6">
-          <Link to="/" className="btn-primary px-5 py-2.5 text-sm">Voltar ao início</Link>
+          <Link to="/" className="btn-primary px-5 py-2.5 text-sm">
+            Voltar ao início
+          </Link>
         </div>
       </div>
     </div>
@@ -41,11 +44,25 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">Esta página não carregou</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Algo deu errado do nosso lado. Tente de novo.</p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          Esta página não carregou
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Algo deu errado do nosso lado. Tente de novo.
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className="btn-primary px-5 py-2.5 text-sm">Tentar de novo</button>
-          <a href="/" className="btn-outline px-5 py-2.5 text-sm">Início</a>
+          <button
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
+            className="btn-primary px-5 py-2.5 text-sm"
+          >
+            Tentar de novo
+          </button>
+          <a href="/" className="btn-outline px-5 py-2.5 text-sm">
+            Início
+          </a>
         </div>
       </div>
     </div>
@@ -68,7 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -81,6 +101,20 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-RPT3E36L0N"
+          data-focli-gtag="true"
+        />
+        <script
+          data-focli-gtag-config="true"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-RPT3E36L0N');`,
+          }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -93,31 +127,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  // No current route is eligible editorial ad inventory; keep publisher verification,
-  // but do not request AdSense until an eligible route and valid consent exist.
-  useEffect(() => {
-    const id = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_ANALYTICS_API_KEY"] as string | undefined;
-    if (!id || document.querySelector("script[data-focli-gtag]")) return;
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-    s.dataset["focliGtag"] = "true";
-    document.head.appendChild(s);
-    const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
-    w.dataLayer = w.dataLayer || [];
-    w.gtag = function gtag() {
-      // eslint-disable-next-line prefer-rest-params -- gtag.js needs the Arguments object
-      w.dataLayer.push(arguments);
-    };
-    w.gtag("set", "developer_id.dZjgwMW", true);
-    w.gtag("js", new Date());
-    w.gtag("config", id, { send_page_view: false });
-  }, []);
-  const location = useRouterState({ select: (s) => s.location.pathname });
-  useEffect(() => {
-    const w = window as unknown as { gtag?: (...a: unknown[]) => void };
-    w.gtag?.("event", "page_view", { page_path: location });
-  }, [location]);
   return (
     <QueryClientProvider client={queryClient}>
       <VoltaProvider>
