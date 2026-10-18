@@ -103,7 +103,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-RPT3E36L0N"
+          src="https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0"
           data-focli-gtag="true"
         />
         <script
@@ -112,7 +112,7 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-RPT3E36L0N');`,
+gtag('config', 'G-NSWHCDRVK0');`,
           }}
         />
         <HeadContent />

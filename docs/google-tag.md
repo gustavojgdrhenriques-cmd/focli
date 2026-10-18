@@ -1,4 +1,4 @@
-# Google Analytics — tag G-RPT3E36L0N
+# Google Analytics — tag G-NSWHCDRVK0
 
 A tag fornecida pelo proprietário está no `RootShell`, em
 `src/routes/__root.tsx`, logo após a abertura de `<head>` no código. Todas as
@@ -7,7 +7,7 @@ e a página de erro 404. O React pode antecipar metadados e estilos no HTML
 renderizado; ambos os scripts da tag permanecem dentro de `<head>`.
 
 Há uma única carga assíncrona de `gtag.js` e uma única inicialização com
-`gtag('config', 'G-RPT3E36L0N')` por documento. A integração anterior, que
+`gtag('config', 'G-NSWHCDRVK0')` por documento. A integração anterior, que
 injetava outro script por variável de ambiente e enviava `page_view`
 manualmente, foi removida. A fila `dataLayer` existente é preservada.
 
