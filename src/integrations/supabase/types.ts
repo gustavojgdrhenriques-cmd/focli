@@ -1,386 +1,383 @@
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18";
-  };
+    PostgrestVersion: "14.18"
+  }
   public: {
     Tables: {
       custom_journeys: {
         Row: {
-          created_at: string;
-          description: string;
-          id: string;
-          revision: number;
-          status: string;
-          steps: Json;
-          title: string;
-          updated_at: string;
-          user_id: string;
-        };
+          created_at: string
+          description: string
+          id: string
+          revision: number
+          status: string
+          steps: Json
+          title: string
+          updated_at: string
+          user_id: string
+        }
         Insert: {
-          created_at?: string;
-          description?: string;
-          id?: string;
-          revision?: number;
-          status?: string;
-          steps?: Json;
-          title?: string;
-          updated_at?: string;
-          user_id: string;
-        };
+          created_at?: string
+          description?: string
+          id?: string
+          revision?: number
+          status?: string
+          steps?: Json
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
         Update: {
-          created_at?: string;
-          description?: string;
-          id?: string;
-          revision?: number;
-          status?: string;
-          steps?: Json;
-          title?: string;
-          updated_at?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          description?: string
+          id?: string
+          revision?: number
+          status?: string
+          steps?: Json
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       focus_sessions: {
         Row: {
-          created_at: string;
-          id: string;
-          minutes: number;
-          user_id: string;
-          xp: number;
-        };
+          created_at: string
+          id: string
+          minutes: number
+          user_id: string
+          xp: number
+        }
         Insert: {
-          created_at?: string;
-          id?: string;
-          minutes: number;
-          user_id: string;
-          xp?: number;
-        };
+          created_at?: string
+          id?: string
+          minutes: number
+          user_id: string
+          xp?: number
+        }
         Update: {
-          created_at?: string;
-          id?: string;
-          minutes?: number;
-          user_id?: string;
-          xp?: number;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          id?: string
+          minutes?: number
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
       journey_progress: {
         Row: {
-          journey_key: string;
-          steps_done: number;
-          updated_at: string;
-          user_id: string;
-        };
+          journey_key: string
+          steps_done: number
+          updated_at: string
+          user_id: string
+        }
         Insert: {
-          journey_key: string;
-          steps_done?: number;
-          updated_at?: string;
-          user_id: string;
-        };
+          journey_key: string
+          steps_done?: number
+          updated_at?: string
+          user_id: string
+        }
         Update: {
-          journey_key?: string;
-          steps_done?: number;
-          updated_at?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          journey_key?: string
+          steps_done?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       mission_completions: {
         Row: {
-          created_at: string;
-          day: string;
-          id: string;
-          mission_key: string;
-          user_id: string;
-          xp: number;
-        };
+          created_at: string
+          day: string
+          id: string
+          mission_key: string
+          user_id: string
+          xp: number
+        }
         Insert: {
-          created_at?: string;
-          day?: string;
-          id?: string;
-          mission_key: string;
-          user_id: string;
-          xp: number;
-        };
+          created_at?: string
+          day?: string
+          id?: string
+          mission_key: string
+          user_id: string
+          xp: number
+        }
         Update: {
-          created_at?: string;
-          day?: string;
-          id?: string;
-          mission_key?: string;
-          user_id?: string;
-          xp?: number;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          day?: string
+          id?: string
+          mission_key?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
       premium_access_config: {
         Row: {
-          environment: string;
-          id: boolean;
-        };
+          environment: string
+          id: boolean
+        }
         Insert: {
-          environment?: string;
-          id?: boolean;
-        };
+          environment?: string
+          id?: boolean
+        }
         Update: {
-          environment?: string;
-          id?: boolean;
-        };
-        Relationships: [];
-      };
+          environment?: string
+          id?: boolean
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
-          created_at: string;
-          display_name: string;
-          id: string;
-          mascot_color: string;
-          mascot_name: string;
-        };
+          created_at: string
+          display_name: string
+          id: string
+          mascot_color: string
+          mascot_name: string
+        }
         Insert: {
-          created_at?: string;
-          display_name?: string;
-          id: string;
-          mascot_color?: string;
-          mascot_name?: string;
-        };
+          created_at?: string
+          display_name?: string
+          id: string
+          mascot_color?: string
+          mascot_name?: string
+        }
         Update: {
-          created_at?: string;
-          display_name?: string;
-          id?: string;
-          mascot_color?: string;
-          mascot_name?: string;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          display_name?: string
+          id?: string
+          mascot_color?: string
+          mascot_name?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
-          cancel_at_period_end: boolean | null;
-          created_at: string | null;
-          current_period_end: string | null;
-          current_period_start: string | null;
-          environment: string;
-          id: string;
-          price_id: string;
-          product_id: string;
-          status: string;
-          stripe_customer_id: string;
-          stripe_subscription_id: string;
-          updated_at: string | null;
-          user_id: string;
-        };
+          cancel_at_period_end: boolean | null
+          created_at: string | null
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          id: string
+          price_id: string
+          product_id: string
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at: string | null
+          user_id: string
+        }
         Insert: {
-          cancel_at_period_end?: boolean | null;
-          created_at?: string | null;
-          current_period_end?: string | null;
-          current_period_start?: string | null;
-          environment?: string;
-          id?: string;
-          price_id: string;
-          product_id: string;
-          status?: string;
-          stripe_customer_id: string;
-          stripe_subscription_id: string;
-          updated_at?: string | null;
-          user_id: string;
-        };
+          cancel_at_period_end?: boolean | null
+          created_at?: string | null
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id: string
+          product_id: string
+          status?: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at?: string | null
+          user_id: string
+        }
         Update: {
-          cancel_at_period_end?: boolean | null;
-          created_at?: string | null;
-          current_period_end?: string | null;
-          current_period_start?: string | null;
-          environment?: string;
-          id?: string;
-          price_id?: string;
-          product_id?: string;
-          status?: string;
-          stripe_customer_id?: string;
-          stripe_subscription_id?: string;
-          updated_at?: string | null;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          cancel_at_period_end?: boolean | null
+          created_at?: string | null
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id?: string
+          product_id?: string
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       weekly_plans: {
         Row: {
-          created_at: string;
-          id: string;
-          priorities: Json;
-          revision: number;
-          tasks: Json;
-          updated_at: string;
-          user_id: string;
-          week_start: string;
-        };
+          created_at: string
+          id: string
+          priorities: Json
+          revision: number
+          tasks: Json
+          updated_at: string
+          user_id: string
+          week_start: string
+        }
         Insert: {
-          created_at?: string;
-          id?: string;
-          priorities?: Json;
-          revision?: number;
-          tasks?: Json;
-          updated_at?: string;
-          user_id: string;
-          week_start: string;
-        };
+          created_at?: string
+          id?: string
+          priorities?: Json
+          revision?: number
+          tasks?: Json
+          updated_at?: string
+          user_id: string
+          week_start: string
+        }
         Update: {
-          created_at?: string;
-          id?: string;
-          priorities?: Json;
-          revision?: number;
-          tasks?: Json;
-          updated_at?: string;
-          user_id?: string;
-          week_start?: string;
-        };
-        Relationships: [];
-      };
-    };
+          created_at?: string
+          id?: string
+          priorities?: Json
+          revision?: number
+          tasks?: Json
+          updated_at?: string
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
+    }
     Views: {
-      [_ in never]: never;
-    };
+      [_ in never]: never
+    }
     Functions: {
-      manage_checkout_attempt: {
-        Args: {
-          p_user_id: string;
-          p_action: string;
-          p_price_id?: string | null;
-          p_return_url?: string | null;
-          p_email?: string | null;
-          p_attempt_id?: string | null;
-          p_lease_token?: string | null;
-          p_customer_id?: string | null;
-          p_stripe_price_id?: string | null;
-          p_session_id?: string | null;
-        };
-        Returns: Json;
-      };
-      has_premium_access: { Args: never; Returns: boolean };
-      premium_environment: { Args: never; Returns: string };
-    };
+      has_premium_access: { Args: never; Returns: boolean }
+      premium_environment: { Args: never; Returns: string }
+    }
     Enums: {
-      [_ in never]: never;
-    };
+      [_ in never]: never
+    }
     CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-};
+      [_ in never]: never
+    }
+  }
+}
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R;
+      Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R;
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
       }
       ? R
       : never
-    : never;
+    : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I;
+      Insert: infer I
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I;
+        Insert: infer I
       }
       ? I
       : never
-    : never;
+    : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U;
+      Update: infer U
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U;
+        Update: infer U
       }
       ? U
       : never
-    : never;
+    : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
   EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never;
+    : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never;
+    : never
 
 export const Constants = {
   public: {
     Enums: {},
   },
-} as const;
+} as const
