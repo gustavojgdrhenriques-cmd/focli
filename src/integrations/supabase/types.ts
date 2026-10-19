@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      checkout_attempts: {
+        Row: {
+          attempt_id: string
+          customer_email: string | null
+          environment: string
+          lease_token: string | null
+          lease_until: string | null
+          price_id: string
+          return_url: string
+          started_at: string
+          stripe_customer_id: string | null
+          stripe_price_id: string | null
+          stripe_session_id: string | null
+          user_id: string
+        }
+        Insert: {
+          attempt_id?: string
+          customer_email?: string | null
+          environment: string
+          lease_token?: string | null
+          lease_until?: string | null
+          price_id: string
+          return_url: string
+          started_at?: string
+          stripe_customer_id?: string | null
+          stripe_price_id?: string | null
+          stripe_session_id?: string | null
+          user_id: string
+        }
+        Update: {
+          attempt_id?: string
+          customer_email?: string | null
+          environment?: string
+          lease_token?: string | null
+          lease_until?: string | null
+          price_id?: string
+          return_url?: string
+          started_at?: string
+          stripe_customer_id?: string | null
+          stripe_price_id?: string | null
+          stripe_session_id?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       custom_journeys: {
         Row: {
           created_at: string
@@ -248,6 +293,21 @@ export type Database = {
     }
     Functions: {
       has_premium_access: { Args: never; Returns: boolean }
+      manage_checkout_attempt: {
+        Args: {
+          p_action: string
+          p_attempt_id?: string
+          p_customer_id?: string
+          p_email?: string
+          p_lease_token?: string
+          p_price_id?: string
+          p_return_url?: string
+          p_session_id?: string
+          p_stripe_price_id?: string
+          p_user_id: string
+        }
+        Returns: Json
+      }
       premium_environment: { Args: never; Returns: string }
     }
     Enums: {
