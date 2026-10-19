@@ -42,7 +42,7 @@ export const checkoutReservations: CheckoutReservations = {
       p_user_id: input.userId,
       p_price_id: input.priceId,
       p_return_url: input.returnUrl,
-      p_email: input.email,
+      ...(input.email == null ? {} : { p_email: input.email }),
     });
     if (result.error) throw new Error("Checkout reservation unavailable");
     if (
@@ -58,9 +58,9 @@ export const checkoutReservations: CheckoutReservations = {
     const result = await supabaseAdmin.rpc("manage_checkout_attempt", {
       ...identifiers(attempt),
       p_action: "save",
-      p_customer_id: fields.customerId ?? null,
-      p_stripe_price_id: fields.priceId ?? null,
-      p_session_id: fields.sessionId ?? null,
+      ...(fields.customerId == null ? {} : { p_customer_id: fields.customerId }),
+      ...(fields.priceId == null ? {} : { p_stripe_price_id: fields.priceId }),
+      ...(fields.sessionId == null ? {} : { p_session_id: fields.sessionId }),
     });
     if (result.error) throw new Error("Checkout reservation changed");
     return attemptSchema.parse(result.data);
