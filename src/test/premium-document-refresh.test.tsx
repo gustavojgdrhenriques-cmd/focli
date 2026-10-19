@@ -77,7 +77,8 @@ function Observe() {
 async function signIn(id: string) {
   await act(async () => {
     mock.auth?.("SIGNED_IN", { user: { id } });
-    await new Promise((resolve) => setTimeout(resolve, 10));
+    if (vi.isFakeTimers()) await vi.advanceTimersByTimeAsync(10);
+    else await new Promise((resolve) => setTimeout(resolve, 10));
   });
 }
 async function mount() {
@@ -103,13 +104,114 @@ afterEach(() => {
 });
 
 describe("Premium documents across entitlement revalidation", () => {
+  it("recovers automatically from a status transport that never settles and ignores its late reply", async () => {
+    await mount();
+    vi.useFakeTimers();
+    await signIn("A");
+    expect(mock.docs).toHaveBeenCalledTimes(1);
+    const hung = deferred<{ active: boolean }>();
+    mock.status.mockReturnValueOnce(hung.promise);
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+      await vi.advanceTimersByTimeAsync(1);
+    });
+    const signal = mock.status.mock.lastCall?.[0].signal as AbortSignal;
+    await act(async () => {
+      mock.realtime?.();
+      await vi.advanceTimersByTimeAsync(6 * 60000);
+    });
+    expect(signal.aborted).toBe(true);
+    expect(mock.status.mock.calls.length).toBeGreaterThanOrEqual(3);
+    expect(observed.isPremium).toBe(true);
+    await act(async () => hung.resolve({ active: false }));
+    expect(observed.isPremium).toBe(true);
+    expect(observed.customJourneys).toEqual(documents("confirmed").journeys);
+  });
+
+  it("bounds a hanging document read, retries on automatic revalidation and ignores its late reply", async () => {
+    await mount();
+    vi.useFakeTimers();
+    await signIn("A");
+    expect(mock.docs).toHaveBeenCalledTimes(1);
+    const hung = deferred<Documents>();
+    mock.docs.mockReturnValueOnce(hung.promise).mockResolvedValue(documents("recovered"));
+    let reading!: Promise<unknown>;
+    act(() => {
+      reading = observed.refreshDocuments().catch((error: unknown) => error);
+    });
+    const signal = mock.docs.mock.lastCall?.[0].signal as AbortSignal;
+    await act(async () => {
+      window.dispatchEvent(new Event("focus"));
+      mock.realtime?.();
+      await vi.advanceTimersByTimeAsync(6 * 60000);
+    });
+    expect(await reading).toBeInstanceOf(Error);
+    expect(signal.aborted).toBe(true);
+    expect(observed.customJourneys).toEqual(documents("recovered").journeys);
+    await act(async () => hung.resolve(documents("late-obsolete")));
+    expect(observed.weeklyPlans).toEqual(documents("recovered").plans);
+  });
+
+  it("aborts pending read transports immediately on identity switch without affecting B", async () => {
+    await mount();
+    await signIn("A");
+    await waitFor(() => expect(mock.docs).toHaveBeenCalledTimes(1));
+    const oldDocs = deferred<Documents>();
+    const oldStatus = deferred<{ active: boolean }>();
+    mock.docs.mockReturnValueOnce(oldDocs.promise).mockResolvedValue(documents("B"));
+    mock.status.mockReturnValueOnce(oldStatus.promise);
+    let reading!: Promise<void>;
+    let refreshing!: Promise<void>;
+    act(() => {
+      reading = observed.refreshDocuments();
+      refreshing = observed.refreshPremium();
+    });
+    const docSignal = mock.docs.mock.lastCall?.[0].signal as AbortSignal;
+    const statusSignal = mock.status.mock.lastCall?.[0].signal as AbortSignal;
+    act(() => mock.auth?.("SIGNED_IN", { user: { id: "B" } }));
+    expect(docSignal.aborted).toBe(true);
+    expect(statusSignal.aborted).toBe(true);
+    await waitFor(() => expect(observed.customJourneys).toEqual(documents("B").journeys));
+    await act(async () => {
+      await Promise.all([reading, refreshing]);
+      oldDocs.resolve(documents("private-A"));
+      oldStatus.resolve({ active: false });
+    });
+    expect(observed.session?.user.id).toBe("B");
+    expect(observed.isPremium).toBe(true);
+    expect(observed.weeklyPlans).toEqual(documents("B").plans);
+    expect(observed.premiumError).toBeNull();
+  });
+
+  it("aborts pending reads and removes their deadline timers on unmount", async () => {
+    await mount();
+    await signIn("A");
+    await waitFor(() => expect(mock.docs).toHaveBeenCalledTimes(1));
+    mock.docs.mockReturnValueOnce(new Promise<Documents>(() => {}));
+    mock.status.mockReturnValueOnce(new Promise<{ active: boolean }>(() => {}));
+    vi.useFakeTimers();
+    let reading!: Promise<void>;
+    let refreshing!: Promise<void>;
+    act(() => {
+      reading = observed.refreshDocuments();
+      refreshing = observed.refreshPremium();
+    });
+    const docSignal = mock.docs.mock.lastCall?.[0].signal as AbortSignal;
+    const statusSignal = mock.status.mock.lastCall?.[0].signal as AbortSignal;
+    cleanup();
+    await Promise.all([reading, refreshing]);
+    expect(docSignal.aborted).toBe(true);
+    expect(statusSignal.aborted).toBe(true);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it("finishes a slow read across repeated focus, realtime and interval events", async () => {
     const slow = deferred<Documents>();
     mock.docs.mockReturnValue(new Promise<Documents>(() => {})).mockReturnValueOnce(slow.promise);
     await mount();
-    await signIn("A");
-    await waitFor(() => expect(mock.docs).toHaveBeenCalledTimes(1));
     vi.useFakeTimers();
+    await signIn("A");
+    expect(mock.docs).toHaveBeenCalledTimes(1);
     for (let round = 0; round < 3; round += 1) {
       await act(async () => {
         window.dispatchEvent(new Event("focus"));

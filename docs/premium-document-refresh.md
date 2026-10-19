@@ -50,6 +50,10 @@ A implementação final preserva o contrato público do store:
   da requisição mais recente. A coalescência é dos eventos automáticos. Com eventos
   espaçados e nenhuma leitura pendente, uma confirmação ativa ainda pode atualizar
   documentos; não foi introduzido cache permanente.
+- Leituras de status/documentos têm prazo local de cinco minutos e recebem um
+  AbortSignal. O wrapper rejeita por conta própria mesmo se o transporte ignorar
+  cancelamento; resposta tardia não volta a aplicar estado. Identidade/unmount
+  cancelam leituras e limpam timers. Saves/deletes não recebem esse timeout.
 
 Autorização continua no servidor/RLS; a guarda local não concede Premium. Falhas
 de documentos preservam listas confirmadas e permitem retry. Revogação confirmada
@@ -157,10 +161,8 @@ Não autoriza merge/deploy.
 
 ## Limitações e bloqueios
 
-- Sem timeout próprio se uma RPC nunca se resolver. O transporte precisa liquidar
-  ou rejeitar; uma chamada explícita mais recente substitui a espera antiga, mas
-  status automático permanentemente pendente mantém o follow-up aguardando.
-  Os testes cobrem atrasos controlados, não indisponibilidade infinita.
+- O cancelamento enviado ao transporte não prova interrupção de trabalho no servidor.
+  O prazo local de cinco minutos depende do event loop do navegador e não é um SLA.
 - Sem RLS/banco real, Supabase hospedado, gateway/Stripe ou produção. Mocks não
   comprovam essas integrações. Lint global continua vermelho fora do diff.
 - Uma execução intermediária não iniciou porque a revisão automática de aprovação
@@ -168,3 +170,41 @@ Não autoriza merge/deploy.
   permissões da sessão, a execução local foi retomada.
 - PAY-R1 tem somente plano externo separado. Nenhuma alteração em checkout, SQL
   ou testes de checkout; os demais achados permanecem fora deste PR.
+
+## Revisão final e desbloqueio de integração — nova rodada
+
+Referências remotas reconferidas: main `13fe52ac`, PR #6 aberto em rascunho no
+HEAD inicial desta rodada `e5065c9`. O diff completo foi revisado novamente por
+engenharia e por qualidade independente. Os **43/43 testes anteriores e o build
+foram executados novamente** e passaram antes das novas alterações.
+
+A revisão independente reproduziu dois P2 de disponibilidade: RPC de status
+permanentemente pendente bloqueava futuros eventos automáticos, e RPC de documentos
+travada era reutilizada indefinidamente. Os dois cenários falharam em `e5065c9`
+e recuperaram na main anterior, comprovando regressão de disponibilidade, sem
+evidência de vazamento entre identidades. Isso foi corrigido neste PR com o prazo
+e o cancelamento descritos acima, preservando o caso de leitura lenta de três minutos.
+
+Quatro casos foram acrescentados: recuperação automática de status travado com
+resposta tardia; recuperação de documentos travados com resposta tardia;
+cancelamento imediato na troca de conta; limpeza no unmount.
+O relógio falso do caso de três intervalos agora é instalado antes do login, para
+capturar também o intervalo real do provider; com relógio falso, as asserções após
+act são diretas, sem depender do timer interno de waitFor.
+
+- Suíte direcionada atual: **47/47 aprovados**, incluindo **25 casos E1**.
+- TypeScript da branch e build da versão final: aprovados.
+- Os quatro TS2322 da main foram reproduzidos em uma branch separada sem E1.
+  A correção isolada omite argumentos opcionais ausentes para usar DEFAULT NULL,
+  respeitando exactOptionalPropertyTypes, sem tocar SQL ou tipos gerados.
+- Snapshot temporário da main com as duas correções: **125 aprovados, 15 pulados**;
+  TypeScript e build aprovados. Nenhum merge/rebase ou alteração da main.
+- PostgreSQL continua bloqueado por ambiente: sem binários initdb/pg_ctl disponíveis,
+  Docker instalado com daemon indisponível. Nenhuma migração executada.
+
+O bloqueio TypeScript histórico acima é resolvido **na combinação com o PR separado
+de tipos**, não neste diff E1. Até a correção de tipos entrar na main por revisão
+humana, não se deve declarar TypeScript verde para o PR #6 isolado na main atual.
+Nenhuma implementação de PAY-R1 foi iniciada.
+Correção de tipos: [PR #7](https://github.com/gustavojgdrhenriques-cmd/volta-focus-hub/pull/7),
+branch `codex/focli-checkout-rpc-types`, separada do E1.

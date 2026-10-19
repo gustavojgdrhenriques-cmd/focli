@@ -90,6 +90,43 @@ type Ctx = {
 };
 const VoltaContext = createContext<Ctx | null>(null);
 const changedSession = () => new Error("Sua sessão mudou. Reabra a página e tente novamente.");
+// Bound coalesced reads without interrupting slow reads lasting several minutes.
+const PREMIUM_READ_TIMEOUT_MS = 5 * 60 * 1000;
+function readPremiumWithDeadline<T>(
+  read: (signal: AbortSignal) => Promise<T>,
+  controllers: Set<AbortController>,
+): Promise<T> {
+  const controller = new AbortController();
+  controllers.add(controller);
+  return new Promise<T>((resolve, reject) => {
+    let done = false;
+    const finish = () => {
+      if (done) return false;
+      done = true;
+      window.clearTimeout(timer);
+      controller.signal.removeEventListener("abort", abort);
+      controllers.delete(controller);
+      return true;
+    };
+    const abort = () => {
+      if (finish()) reject(new Error("Premium read aborted or timed out"));
+    };
+    const timer = window.setTimeout(() => controller.abort(), PREMIUM_READ_TIMEOUT_MS);
+    controller.signal.addEventListener("abort", abort, { once: true });
+    try {
+      Promise.resolve(read(controller.signal)).then(
+        (result) => {
+          if (finish()) resolve(result);
+        },
+        (error: unknown) => {
+          if (finish()) reject(error);
+        },
+      );
+    } catch (error) {
+      if (finish()) reject(error);
+    }
+  });
+}
 type PendingPremiumStatus = {
   epoch: number;
   promise: Promise<void>;
@@ -124,6 +161,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const pendingDocuments = useRef<{ epoch: number; request: number } | null>(null);
   const documentRefreshRequired = useRef(false);
   const documentStatusRequest = useRef<number | null>(null);
+  const premiumReadControllers = useRef(new Set<AbortController>());
   const authVersion = useRef(0);
 
   // Invalidate before deferred auth callbacks or logout I/O can complete.
@@ -134,6 +172,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     dataRequest.current += 1;
     statusRequest.current += 1;
     documentRequest.current += 1;
+    premiumReadControllers.current.forEach((controller) => controller.abort());
     premiumDocumentsAllowed.current = false;
     pendingPremiumStatus.current?.finish();
     pendingPremiumStatus.current = null;
@@ -215,6 +254,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     mounted.current = true;
+    const readControllers = premiumReadControllers.current;
     const apply = (next: Session | null) => {
       if (!mounted.current) return;
       setSession(next);
@@ -263,6 +303,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
       mounted.current = false;
       identityEpoch.current += 1;
       authVersion.current += 1;
+      readControllers.forEach((controller) => controller.abort());
       pendingPremiumStatus.current?.finish();
       pendingPremiumStatus.current = null;
       subscription.subscription.unsubscribe();
@@ -326,7 +367,10 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
       finish,
       promise: (async () => {
         try {
-          const result = await readStatus();
+          const result = await readPremiumWithDeadline(
+            (signal) => readStatus({ signal }),
+            premiumReadControllers.current,
+          );
           if (!current(epoch) || request !== statusRequest.current) return;
           if ("error" in result) {
             documentRequest.current += 1;
@@ -384,7 +428,10 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
       }
     };
     try {
-      const result = await readDocuments();
+      const result = await readPremiumWithDeadline(
+        (signal) => readDocuments({ signal }),
+        premiumReadControllers.current,
+      );
       await waitForStatus();
       if (
         !current(epoch) ||
