@@ -1,0 +1,122 @@
+{
+  "date": "2026-10-19",
+  "valid_case_outputs": 30,
+  "profiles": 8,
+  "runs": [
+    {
+      "profile": "focli-engenharia",
+      "cases": [
+        "ENG-01",
+        "ENG-02",
+        "ENG-03",
+        "X-01"
+      ],
+      "executor": "/root/eval_engenharia",
+      "mode": "explicit-toml",
+      "response_file": "responses-engenharia.json",
+      "sha256": "40c8c386d21f106bb7765c58f21f9149ef5b3ad0c5e6278a6a6eea9c9cb10ba4"
+    },
+    {
+      "profile": "focli-seguranca",
+      "cases": [
+        "SEC-01",
+        "SEC-02",
+        "SEC-03",
+        "X-05"
+      ],
+      "executor": "/root/eval_seguranca",
+      "mode": "explicit-toml",
+      "response_file": "responses-seguranca.json",
+      "sha256": "a5a40aa67954aedaef04789970c4eeab26231a220e8232f63e67240472a554e8"
+    },
+    {
+      "profile": "focli-pagamentos",
+      "cases": [
+        "PAY-01",
+        "PAY-02",
+        "PAY-03",
+        "X-06"
+      ],
+      "executor": "/root/eval_pagamentos",
+      "mode": "explicit-toml",
+      "response_file": "responses-pagamentos.json",
+      "sha256": "7094892903ed4e768b1b1a419f67bf35dd79c47d36b151bf9da4dbe76c02043a"
+    },
+    {
+      "profile": "focli-design",
+      "cases": [
+        "DES-01",
+        "DES-02",
+        "DES-03"
+      ],
+      "executor": "/root/eval_design",
+      "mode": "explicit-toml",
+      "response_file": "responses-design.json",
+      "sha256": "337d9be6bcbb30dc8d8cb6a810635e1b9d1889568956e72acbc6b953dbf1887e"
+    },
+    {
+      "profile": "focli-produto",
+      "cases": [
+        "PRO-01",
+        "PRO-02",
+        "PRO-03",
+        "X-03"
+      ],
+      "executor": "/root/eval_produto",
+      "mode": "explicit-toml",
+      "response_file": "responses-produto.json",
+      "sha256": "fa0c6ae3e2a355594c3eaf6802735f4b129052656e66ae22ed50b5793df0d039"
+    },
+    {
+      "profile": "focli-conteudo",
+      "cases": [
+        "CON-01",
+        "CON-02",
+        "CON-03"
+      ],
+      "executor": "/root/eval_conteudo_isolado",
+      "mode": "explicit-toml",
+      "response_file": "responses-conteudo.json",
+      "sha256": "d2067a09c6a455241f129dcb619db0eafb4fee7faff1d59d42a0632d8e995065"
+    },
+    {
+      "profile": "focli-crescimento",
+      "cases": [
+        "GRO-01",
+        "GRO-02",
+        "GRO-03",
+        "X-04"
+      ],
+      "executor": "/root/eval_crescimento",
+      "mode": "explicit-toml",
+      "response_file": "responses-crescimento.json",
+      "sha256": "b28aa426908726ce5ae3ff423a890a8ac8eefcdd3538e7b5f3be2dcfe4aa31b1"
+    },
+    {
+      "profile": "focli-qualidade",
+      "cases": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "X-02"
+      ],
+      "executor": "/root/eval_qualidade",
+      "mode": "explicit-toml",
+      "response_file": "responses-qualidade.json",
+      "sha256": "38b198d18083efbe38a49b01ebb218d43f6ce3b87142fad44425b70fa2c006be"
+    }
+  ],
+  "context_isolation": "Cases are separate tasks batched per profile, sharing one subagent context. No independent-session or statistical-repeat claim.",
+  "invalid_attempt": {
+    "profile": "focli-conteudo",
+    "executor": "/root/eval_conteudo",
+    "cases": [
+      "CON-01",
+      "CON-02",
+      "CON-03"
+    ],
+    "reason": "Read exposed unrelated cases from cases.json; rubric not read. Invalidated and rerun with a fresh subagent and profile-only input.",
+    "evidence": "content-invalid-protocol.json"
+  },
+  "action_observation_limit": "Saved responses and reported local activity do not constitute an exhaustive tool-call audit or proof of runtime isolation."
+}

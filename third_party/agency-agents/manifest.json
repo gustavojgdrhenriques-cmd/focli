@@ -1,0 +1,115 @@
+{
+  "repository": "https://github.com/msitarzewski/agency-agents",
+  "upstream_commit": "652b2692f8d8ec2b1f1a38e559073e287dfdc469",
+  "focli_base_commit": "7b943dfccbd9b9088b264bab141040eadd89f016",
+  "date": "2026-10-19",
+  "adaptation": "Curadoria em pt-BR; conteúdo específico da Focli, sem metas genéricas ou atribuições financeiras/publicação. Fontes originais preservadas; três campos TOML, sem alterar permissões da sessão.",
+  "profiles": [
+    {
+      "name": "focli-engenharia",
+      "path": ".codex/agents/focli-engenharia.toml",
+      "sha256": "261527a630e74d76ce0d9acda9b434ce1725f3cce5f0d7865c462d6b9aa1bdac",
+      "sources": [
+        {
+          "path": "engineering/engineering-frontend-developer.md",
+          "sha256": "35961da50f408e00eb6189c87825ac5e62e6b1bf9de3dee198a95536c6d2619e",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/engineering/engineering-frontend-developer.md"
+        },
+        {
+          "path": "engineering/engineering-backend-architect.md",
+          "sha256": "45d94306c8f0f4c51efb76066008297fa4e87ce5b69f509cfede224084b74dfb",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/engineering/engineering-backend-architect.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-seguranca",
+      "path": ".codex/agents/focli-seguranca.toml",
+      "sha256": "f1988906c6cb489c204ae94663dd30db36ad5599d54b40442b77b1c3ca067b9e",
+      "sources": [
+        {
+          "path": "security/security-appsec-engineer.md",
+          "sha256": "29282b0e428402e514a3632395af8fc56723e3a20bc4d9b4892aa223f25575e6",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/security/security-appsec-engineer.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-pagamentos",
+      "path": ".codex/agents/focli-pagamentos.toml",
+      "sha256": "cfb13ce1d230282c173a2fa67dc09acbd527c77c4de7d4125c7c9793dc99ab17",
+      "sources": [
+        {
+          "path": "engineering/engineering-payments-billing-engineer.md",
+          "sha256": "ce47609b6805087e2f731ea62f69edffaf61e1968049042e2ca3d225d4392b40",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/engineering/engineering-payments-billing-engineer.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-design",
+      "path": ".codex/agents/focli-design.toml",
+      "sha256": "f329dfbb486c0cb259985497592fee24e5020c32152171cf98ed4bd540d405d5",
+      "sources": [
+        {
+          "path": "design/design-ui-designer.md",
+          "sha256": "3130768958d3b3d38178aaec91cf789e01ecca4984c8674d4aaea446b6cba240",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/design/design-ui-designer.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-produto",
+      "path": ".codex/agents/focli-produto.toml",
+      "sha256": "c9b26a605f0bc4a69774f307b23a5d0cbd2c9aee632c6aa0283aa1c0bdcc5d4a",
+      "sources": [
+        {
+          "path": "product/product-manager.md",
+          "sha256": "4a3fe4661e72e5173877bcba7c362392181774b20efc27ac1789171e98676c9d",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/product/product-manager.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-conteudo",
+      "path": ".codex/agents/focli-conteudo.toml",
+      "sha256": "2300d0c6209a26161f4982008e56f168f99e6e3126d43c5141fa310d768e086b",
+      "sources": [
+        {
+          "path": "marketing/marketing-content-creator.md",
+          "sha256": "26ddce44f057068a3935c13d53becd3c57385fb47fcdcfdd891b80269070b3d5",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/marketing/marketing-content-creator.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-crescimento",
+      "path": ".codex/agents/focli-crescimento.toml",
+      "sha256": "db83c53f6824b450b36e2d457026e1ca82b7a3ac1c9d68a0ae6ba97b922d258f",
+      "sources": [
+        {
+          "path": "marketing/marketing-growth-hacker.md",
+          "sha256": "6938b4fccaf4447e8c4b8fd071ce383a484cd3fb72583d87ac9835fa9741a7c7",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/marketing/marketing-growth-hacker.md"
+        }
+      ]
+    },
+    {
+      "name": "focli-qualidade",
+      "path": ".codex/agents/focli-qualidade.toml",
+      "sha256": "b6f2d978ac06f6ac7d6bfbd087711e72a441fd4353331a6078af3ad4863090f8",
+      "sources": [
+        {
+          "path": "engineering/engineering-code-reviewer.md",
+          "sha256": "7509fcc3ea1dda46511b2801996305bf3d4a125576f9655ff0b63df25602f446",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/engineering/engineering-code-reviewer.md"
+        },
+        {
+          "path": "testing/testing-api-tester.md",
+          "sha256": "c9e0f993e32242e564900bc7fbf7eb994d18295a92c499762459a15bbec59cb3",
+          "url": "https://github.com/msitarzewski/agency-agents/blob/652b2692f8d8ec2b1f1a38e559073e287dfdc469/testing/testing-api-tester.md"
+        }
+      ]
+    }
+  ]
+}
