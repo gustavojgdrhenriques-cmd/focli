@@ -1,0 +1,162 @@
+{
+  "merge": "fe5176dad2766cb088daef6cd853d1af36029d17",
+  "main": "7b943dfccbd9b9088b264bab141040eadd89f016",
+  "files": [
+    {
+      "path": "docs/google-tag.md",
+      "merge_sha256": "4b93688f3e84f06b19da810d493278a2fff6c3cae227ec202a6e52b2e538ccc8",
+      "main_sha256": "a1a5e49d6e09cd225eda763ea5ef0f54e680b2271d47b7bc59c0b48e4850b879",
+      "identical": false
+    },
+    {
+      "path": "docs/stage-1-stabilization.md",
+      "merge_sha256": "00edeca6ae5018664f8c0728729733f5213c8af539fc9b32840659e82a0cc1f7",
+      "main_sha256": "00edeca6ae5018664f8c0728729733f5213c8af539fc9b32840659e82a0cc1f7",
+      "identical": true
+    },
+    {
+      "path": "drizzle/migrations/0004_checkout_reservations.sql",
+      "merge_sha256": "50edda55e9ba2c72f6562c88ed85402a798c8cda213291f6508e5f27441fe1fa",
+      "main_sha256": "50edda55e9ba2c72f6562c88ed85402a798c8cda213291f6508e5f27441fe1fa",
+      "identical": true
+    },
+    {
+      "path": "drizzle/migrations/meta/0004_snapshot.json",
+      "merge_sha256": "c992bce4e7564f626fcef9d175634754d301a114f7c75177cc83528a58b9c98e",
+      "main_sha256": "c992bce4e7564f626fcef9d175634754d301a114f7c75177cc83528a58b9c98e",
+      "identical": true
+    },
+    {
+      "path": "drizzle/migrations/meta/_journal.json",
+      "merge_sha256": "9324ae599990e68fa43ec021d20a12e33c3714e0a6ab4d12e7e67fd08224f41d",
+      "main_sha256": "9324ae599990e68fa43ec021d20a12e33c3714e0a6ab4d12e7e67fd08224f41d",
+      "identical": true
+    },
+    {
+      "path": "scripts/bootstrap-isolated-postgres.mjs",
+      "merge_sha256": "26a3d7311376b4cf517abc03de8f00c3fb2e5c745ebda3438ae85412f5521d5e",
+      "main_sha256": "26a3d7311376b4cf517abc03de8f00c3fb2e5c745ebda3438ae85412f5521d5e",
+      "identical": true
+    },
+    {
+      "path": "scripts/test-premium-isolated.ps1",
+      "merge_sha256": "48fdc86017f470d9e5b9fe6b4a36a7c6a86798ce3e31a2c3d5d651bf81ad1938",
+      "main_sha256": "48fdc86017f470d9e5b9fe6b4a36a7c6a86798ce3e31a2c3d5d651bf81ad1938",
+      "identical": true
+    },
+    {
+      "path": "src/components/volta/Checkout.tsx",
+      "merge_sha256": "4e9d35caf47f48210dd899fc98f842fc03c28cd8237cd311de663e14c04a54af",
+      "main_sha256": "4e9d35caf47f48210dd899fc98f842fc03c28cd8237cd311de663e14c04a54af",
+      "identical": true
+    },
+    {
+      "path": "src/integrations/supabase/types.ts",
+      "merge_sha256": "ae42e93a5565b00b0a85472aca368228a0eb93464a1f9563cd38e623deaa1ef1",
+      "main_sha256": "ae42e93a5565b00b0a85472aca368228a0eb93464a1f9563cd38e623deaa1ef1",
+      "identical": true
+    },
+    {
+      "path": "src/lib/checkout-reservation.server.ts",
+      "merge_sha256": "a2aaff219365302639aab8a7c95d98dcfcb3c9d2211a2743b864c3c04054655c",
+      "main_sha256": "a2aaff219365302639aab8a7c95d98dcfcb3c9d2211a2743b864c3c04054655c",
+      "identical": true
+    },
+    {
+      "path": "src/lib/checkout.server.ts",
+      "merge_sha256": "052c6f770b4c5e92a569fb6114dcf47a0728be1cdff54d65b291ad8b0ed8a155",
+      "main_sha256": "052c6f770b4c5e92a569fb6114dcf47a0728be1cdff54d65b291ad8b0ed8a155",
+      "identical": true
+    },
+    {
+      "path": "src/lib/payments-policy.server.ts",
+      "merge_sha256": "d8b715af01598f91b06a90dc1cd5d3371bfb9f4e747d1920b2ae5cc29788e290",
+      "main_sha256": "d8b715af01598f91b06a90dc1cd5d3371bfb9f4e747d1920b2ae5cc29788e290",
+      "identical": true
+    },
+    {
+      "path": "src/lib/payments.functions.ts",
+      "merge_sha256": "317fb5c55d837250081267a4e62db8974ecbd9c8759d2f8dc8f8692fc630b64e",
+      "main_sha256": "317fb5c55d837250081267a4e62db8974ecbd9c8759d2f8dc8f8692fc630b64e",
+      "identical": true
+    },
+    {
+      "path": "src/lib/stripe.ts",
+      "merge_sha256": "00c74f10b4dd4c1568e865aa6d7d17d67c2173e0f19d392b4432aec032bb827b",
+      "main_sha256": "00c74f10b4dd4c1568e865aa6d7d17d67c2173e0f19d392b4432aec032bb827b",
+      "identical": true
+    },
+    {
+      "path": "src/lib/volta-store.tsx",
+      "merge_sha256": "2fa32e4a3df01c20aff398fb789d7d94f81f5e2659b000b96d3953f2d0746ea8",
+      "main_sha256": "2fa32e4a3df01c20aff398fb789d7d94f81f5e2659b000b96d3953f2d0746ea8",
+      "identical": true
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "merge_sha256": "74dda8dfba528ebe48073556bd4fc9e780af444943bb42837739eb1f102f1fcf",
+      "main_sha256": "6ba4f5340aaebee33fc356a51258b4c3da9af90c81824aedf0670907708cd2c5",
+      "identical": false
+    },
+    {
+      "path": "src/routes/_volta.premium.tsx",
+      "merge_sha256": "c813c83948efa47e1d8c3cc48f395b1bd0d3d3935357cd520480450063847b41",
+      "main_sha256": "c813c83948efa47e1d8c3cc48f395b1bd0d3d3935357cd520480450063847b41",
+      "identical": true
+    },
+    {
+      "path": "src/routes/_volta.tsx",
+      "merge_sha256": "527fe7570de184c47a42461c53b2246bb86416a527e4d3420f6352ec9a711ff5",
+      "main_sha256": "527fe7570de184c47a42461c53b2246bb86416a527e4d3420f6352ec9a711ff5",
+      "identical": true
+    },
+    {
+      "path": "src/test/checkout-concurrency.test.ts",
+      "merge_sha256": "72a5be8ef7c3983fddafed8e35a0b77be2949ec7f253c17e38052f72fa34dc5e",
+      "main_sha256": "72a5be8ef7c3983fddafed8e35a0b77be2949ec7f253c17e38052f72fa34dc5e",
+      "identical": true
+    },
+    {
+      "path": "src/test/checkout-database.test.ts",
+      "merge_sha256": "0b6a810495ea62ceb8a16520f0feaa15050d620b3ef2a0655502fbfa70f0b48b",
+      "main_sha256": "0b6a810495ea62ceb8a16520f0feaa15050d620b3ef2a0655502fbfa70f0b48b",
+      "identical": true
+    },
+    {
+      "path": "src/test/google-tag.test.tsx",
+      "merge_sha256": "870137b360bb70c3b2e2982f3e282cf25efcb7990d31d704d5c112c4d6f0fbf7",
+      "main_sha256": "24b663dd38151c0fca7b9f06223535d9de3a8e655bfd1eae76596197e32aa46c",
+      "identical": false
+    },
+    {
+      "path": "src/test/isolated-postgres.ts",
+      "merge_sha256": "3b13f0c74fb46b6b32c59e587d85466660e5d12d89ae685b0c021acc0bb7fbff",
+      "main_sha256": "3b13f0c74fb46b6b32c59e587d85466660e5d12d89ae685b0c021acc0bb7fbff",
+      "identical": true
+    },
+    {
+      "path": "src/test/payments-security.test.ts",
+      "merge_sha256": "2eeb20e53fa6fe476a8d3658ee742e8a2c43fd893903a49d4a48b99f003dbad8",
+      "main_sha256": "2eeb20e53fa6fe476a8d3658ee742e8a2c43fd893903a49d4a48b99f003dbad8",
+      "identical": true
+    },
+    {
+      "path": "src/test/premium-database.test.ts",
+      "merge_sha256": "52db1903ccfb3734d4852d962f43c631c27071dc0ce82753e7411ab4d11c090e",
+      "main_sha256": "52db1903ccfb3734d4852d962f43c631c27071dc0ce82753e7411ab4d11c090e",
+      "identical": true
+    },
+    {
+      "path": "src/test/store-isolation.test.tsx",
+      "merge_sha256": "b5a2b5dcbd677030d839cae23b316249ae8fedd19cbf796e7fbd677816bc591e",
+      "main_sha256": "b5a2b5dcbd677030d839cae23b316249ae8fedd19cbf796e7fbd677816bc591e",
+      "identical": true
+    },
+    {
+      "path": "src/test/stripe-idempotency.test.ts",
+      "merge_sha256": "96156334ff703cd04166ed71ac9b743df91fc9ca5d8748f89f747e613abe7f6e",
+      "main_sha256": "96156334ff703cd04166ed71ac9b743df91fc9ca5d8748f89f747e613abe7f6e",
+      "identical": true
+    }
+  ]
+}

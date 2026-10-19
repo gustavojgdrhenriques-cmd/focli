@@ -1,0 +1,43 @@
+# Equipe Focli no Codex
+
+Oito perfis por projeto em `.codex/agents`; sem instalação global, novas
+dependências ou alteração de modelos. Fontes/licença em `third_party/agency-agents`.
+
+| Perfil | Quando usar | Entrega |
+|---|---|---|
+| focli-engenharia | React, TanStack, store, timer/XP | Causa, solução pequena e regressões |
+| focli-seguranca | Auth, RLS, autorização e fronteiras | Ameaça/achado reproduzível e mitigação |
+| focli-pagamentos | Checkout, reserva, gateway/webhooks | Estados, falhas e testes com mocks |
+| focli-design | Fluxos e identidade acessível | Estados, microcopy e especificações |
+| focli-produto | Descoberta/priorização | Brief com hipótese, aceite e métrica |
+| focli-conteudo | Comunicação em pt-BR | Peças educativas em rascunho |
+| focli-crescimento | Distribuição orgânica e ativação | Experimento e leitura com limites |
+| focli-qualidade | Revisão independente | Achados, lacunas e parecer para humano |
+
+Comece pelo [contexto](contexto-focli.md) e pelo [contrato](contrato-de-tarefa.md).
+Workflows: [PR #1](workflows/pr-1.md), [produto](workflows/produto.md) e
+[orgânico](workflows/organico.md). Evidências reais ficam em `results/` e casos
+comportamentais em `evals/`. Consulte o relatório de validação antes de assumir
+que o cliente conseguiu descobrir ou invocar um agente nativo.
+
+## Uso
+
+Peça: “Use focli-seguranca para revisar este diff no SHA informado; não altere
+código e declare testes não executados”. Se o cliente não descobrir perfis,
+peça que a sessão leia explicitamente o TOML e aplique suas instruções; registre
+esse modo como aplicação de perfil, sem afirmar descoberta nativa.
+
+O esquema documentado usa name, description e developer_instructions:
+https://learn.chatgpt.com/docs/agent-configuration/subagents . Os perfis herdam
+permissões da sessão; texto não cria sandbox ou bloqueio de conectores.
+Use snapshot por lista permitida, sem .env/chaves/dados reais e ferramentas
+mínimas. Configure leitura/rede/conectores na sessão. Uma sandbox read-only
+limita escrita, mas não impede todo acesso sensível ou efeito externo.
+
+Não há regra de delegação automática. Primeiro comprovar descoberta, identidade
+e retorno de tarefa sintética; depois, se autorizado, testar delegação com
+evidência de atividade. O coordenador consolida e o responsável humano decide.
+
+Atualizações: fixar commit de origem, revisar diff/fontes, atualizar manifesto,
+executar avaliações e abrir nova branch/PR em rascunho. Não sobrescrever perfis
+curados com instalador upstream nem copiar catálogo inteiro.
