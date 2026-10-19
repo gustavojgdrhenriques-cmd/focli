@@ -97,6 +97,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<VoltaState>(emptyState());
   const [dataError, setDataError] = useState<string | null>(null);
   const [isPremium, setIsPremium] = useState(false);
+  const [premiumDocumentRevision, setPremiumDocumentRevision] = useState(0);
   const [customJourneys, setCustomJourneys] = useState<CustomJourney[]>([]);
   const [weeklyPlans, setWeeklyPlans] = useState<WeeklyPlan[]>([]);
   const [premiumError, setPremiumError] = useState<string | null>(null);
@@ -112,6 +113,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const mutationVersion = useRef(0);
   const statusRequest = useRef(0);
   const documentRequest = useRef(0);
+  const premiumDocumentsAllowed = useRef(false);
   const authVersion = useRef(0);
 
   // Invalidate before deferred auth callbacks or logout I/O can complete.
@@ -122,6 +124,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     dataRequest.current += 1;
     statusRequest.current += 1;
     documentRequest.current += 1;
+    premiumDocumentsAllowed.current = false;
     mutationVersion.current += 1;
     setState(emptyState(key.startsWith("user:") ? "Você" : "Visitante"));
     setDataError(null);
@@ -294,6 +297,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     if (!current(epoch) || identity.current !== `user:${uid}`) return;
     const request = ++statusRequest.current;
     documentRequest.current += 1;
+    premiumDocumentsAllowed.current = false;
     try {
       const result = await readStatus();
       if (!current(epoch) || request !== statusRequest.current) return;
@@ -302,9 +306,13 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
         setPremiumError(result.error ?? "Não foi possível verificar sua assinatura.");
         return;
       }
+      premiumDocumentsAllowed.current = result.active;
       setIsPremium(result.active);
       setPremiumError(null);
-      if (!result.active) {
+      if (result.active) {
+        // A true -> true refresh also invalidated any pending document read.
+        setPremiumDocumentRevision((revision) => revision + 1);
+      } else {
         setCustomJourneys([]);
         setWeeklyPlans([]);
       }
@@ -319,17 +327,33 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     void refreshPremium();
   }, [refreshPremium]);
   const refreshDocuments = useCallback(async () => {
-    if (!uid || !isPremium || !current(epoch) || identity.current !== `user:${uid}`) return;
+    if (
+      !uid ||
+      !isPremium ||
+      !premiumDocumentsAllowed.current ||
+      !current(epoch) ||
+      identity.current !== `user:${uid}`
+    )
+      return;
     const request = ++documentRequest.current;
     try {
       const result = await readDocuments();
-      if (!current(epoch) || request !== documentRequest.current) return;
+      if (
+        !current(epoch) ||
+        request !== documentRequest.current ||
+        !premiumDocumentsAllowed.current
+      )
+        return;
       if ("error" in result) throw new Error(result.error);
       setCustomJourneys(result.journeys);
       setWeeklyPlans(result.plans);
       setPremiumError(null);
     } catch {
-      if (current(epoch) && request === documentRequest.current) {
+      if (
+        current(epoch) &&
+        request === documentRequest.current &&
+        premiumDocumentsAllowed.current
+      ) {
         setPremiumError("Não foi possível recuperar seus dados Premium. Tente novamente.");
         throw new Error("Não foi possível recuperar seus dados Premium.");
       }
@@ -337,7 +361,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   }, [uid, epoch, isPremium, current, readDocuments]);
   useEffect(() => {
     void refreshDocuments().catch(() => {});
-  }, [refreshDocuments]);
+  }, [refreshDocuments, premiumDocumentRevision]);
   useEffect(() => {
     if (!uid) return;
     const channel = supabase
