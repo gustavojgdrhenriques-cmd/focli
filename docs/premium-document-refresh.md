@@ -12,6 +12,7 @@ Na reconferência final, o PR #5 já estava mesclado externamente em
 idênticos ao HEAD original do PR #5; o problema adicional continua nessa main.
 A correção foi mantida na mesma branch, para PR complementar em rascunho.
 Esta sessão não realizou merge, rebase ou alteração da main.
+Complemento publicado: [PR #6](https://github.com/gustavojgdrhenriques-cmd/volta-focus-hub/pull/6).
 
 Código, testes, documentação e atualização do PR em rascunho foram autorizados
 somente para E1. Sem merge, deploy, migrações, operações financeiras ou configuração
@@ -98,7 +99,8 @@ três seletores `FOCLI_ISOLATED_PG_*` no processo filho; não iniciou banco nem 
 migrações. O lint global **não passou**: 10.771 erros e oito avisos no checkout
 Windows; 10.767 são Prettier/formatação, incluindo CRLF. Os quatro outros erros
 estão fora do diff: `previewAuthStorage.ts` (`prefer-const`), `stripe.server.ts`,
-`api/public/payments/webhook.ts` e `api/public/auth/preview.ts` (`no-explicit-any`).
+`routes/api/public/payments/webhook.ts` e `routes/lovable/email/auth/preview.ts`
+(`no-explicit-any`).
 Esses arquivos permanecem iguais à base. O lint do diff está limpo de erros.
 
 O build foi executado com ambiente filho restrito às variáveis de sistema
