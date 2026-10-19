@@ -36,6 +36,13 @@
       "when": 1792349721554,
       "tag": "0004_checkout_reservations",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792413992139,
+      "tag": "0005_checkout_reset_stale_attempt",
+      "breakpoints": true
     }
   ]
 }
