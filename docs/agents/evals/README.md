@@ -26,3 +26,13 @@ Esse comando lê Git e arquivos locais para validar TOML, fontes, hashes,
 preservação do AGENTS, escopo do diff e os 30 casos. Não executa app, banco,
 rede, modelos ou testes comportamentais. Precisa de Python 3.11+ e Git.
 Resultados comportamentais e revisão: `../results/`.
+
+O modo normal é específico da branch/base registradas; não foi desenhado para
+CI em detached HEAD nem para aceitar silenciosamente outra main. Num snapshot
+sanitizado sem índice Git completo, use o modo explícito abaixo, fornecendo uma
+cópia autorizada do AGENTS original. Ele NÃO verifica branch/main/escopo do diff;
+esses controles devem ser realizados no checkout principal.
+
+```powershell
+python docs/agents/evals/validate.py --repo '<snapshot>' --artifacts-only --baseline-agents '<AGENTS-original>'
+```

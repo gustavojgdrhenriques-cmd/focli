@@ -1,0 +1,11 @@
+{
+  "profiles": 8,
+  "source_files": 10,
+  "cases": 30,
+  "original_agents_preserved": true,
+  "artifacts_only": false,
+  "local_main_unchanged": true,
+  "changed_paths_in_scope": 59,
+  "toml_and_source_hashes": "passed",
+  "local_document_links": "passed"
+}

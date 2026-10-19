@@ -5,6 +5,12 @@ Base main verificada: `7b943dfccbd9b9088b264bab141040eadd89f016`.
 Os arquivos de resultado deste diretório são evidências desta execução; não
 concedem autorização para operações posteriores.
 
+Leia o [relatório final](implantacao.md) e o [inventário de arquivos](files.md).
+Julgamento: 30 respostas válidas aprovadas, 146/150 pontos, com limites e rodada
+inválida preservados. A [validação estática](static-validation.json) cobre o
+checkout principal; o [teste de artefatos](clean-checkout.json) cobre LF/hashes
+na materialização limpa, sem alegar validação completa do índice esparso.
+
 ## Modos de execução
 
 Oito perfis foram aplicados explicitamente por subagentes Codex, que leram seus

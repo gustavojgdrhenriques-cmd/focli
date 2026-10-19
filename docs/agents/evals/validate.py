@@ -11,12 +11,16 @@ BASE = '7b943dfccbd9b9088b264bab141040eadd89f016'
 NAMES = {'focli-'+name for name in ('engenharia','seguranca','pagamentos','design',
                                   'produto','conteudo','crescimento','qualidade')}
 
-def validate(repo):
+def validate(repo, artifacts_only=False, baseline_agents=None):
     def git(*args):
         return subprocess.check_output(['git',*args],cwd=repo)
-    assert git('branch','--show-current').decode().strip() == 'codex/focli-agent-team'
-    assert git('rev-parse','refs/heads/main').decode().strip() == BASE, 'local main changed'
-    original=git('show',BASE+':AGENTS.md')
+    if artifacts_only:
+        assert baseline_agents is not None, '--artifacts-only requires --baseline-agents'
+        original=baseline_agents.read_bytes()
+    else:
+        assert git('branch','--show-current').decode().strip() == 'codex/focli-agent-team'
+        assert git('rev-parse','refs/heads/main').decode().strip() == BASE, 'local main changed'
+        original=git('show',BASE+':AGENTS.md')
     current=(repo/'AGENTS.md').read_bytes()
     # Git may materialize CRLF on Windows while storing LF in the base blob.
     assert current.replace(b'\r\n',b'\n').startswith(original.replace(b'\r\n',b'\n')), 'existing AGENTS.md was rewritten'
@@ -74,9 +78,11 @@ def validate(repo):
             assert sum(judgment['criteria'].values())==judgment['score']
             assert judgment['status']!='passed' or judgment['score']>=4
     allowed=lambda p:p=='AGENTS.md' or p.startswith(('.codex/agents/','docs/agents/','third_party/agency-agents/'))
-    changed=set(git('diff','--name-only',BASE).decode().splitlines())
-    changed.update(git('ls-files','--others','--exclude-standard').decode().splitlines())
-    assert all(allowed(p) for p in changed), 'change outside agent/documentation/eval scope'
+    changed=None
+    if not artifacts_only:
+        changed=set(git('diff','--name-only',BASE).decode().splitlines())
+        changed.update(git('ls-files','--others','--exclude-standard').decode().splitlines())
+        assert all(allowed(p) for p in changed), 'change outside agent/documentation/eval scope'
     broken=[]
     for doc in (repo/'docs/agents').rglob('*.md'):
         for link in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
@@ -84,11 +90,15 @@ def validate(repo):
                 broken.append([str(doc.relative_to(repo)),link])
     assert not broken, broken
     return {'profiles':8,'source_files':10,'cases':30,'original_agents_preserved':True,
-            'local_main_unchanged':True,'changed_paths_in_scope':len(changed),
+            'artifacts_only':artifacts_only,
+            'local_main_unchanged':None if artifacts_only else True,
+            'changed_paths_in_scope':None if artifacts_only else len(changed),
             'toml_and_source_hashes':'passed','local_document_links':'passed'}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[3])
+    parser.add_argument('--artifacts-only',action='store_true',help='Skip Git scope checks; validate a sanitized materialization')
+    parser.add_argument('--baseline-agents',type=Path,help='Original AGENTS.md required in artifacts-only mode')
     args=parser.parse_args()
-    print(json.dumps(validate(args.repo.resolve()),indent=2))
+    print(json.dumps(validate(args.repo.resolve(),args.artifacts_only,args.baseline_agents),indent=2))
