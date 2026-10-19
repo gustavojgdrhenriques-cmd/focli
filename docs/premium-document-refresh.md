@@ -19,7 +19,7 @@ de produção. AGENTS, Lovable, perfis, licenças, dependências e lockfile pres
 
 ## Causa e comportamento final
 
-Na main, revalidar Premium invalidava uma leitura pendente sem reiniciá-la em
+Na base original `ae065549`, revalidar Premium invalidava uma leitura pendente sem reiniciá-la em
 true→true. A primeira versão do PR resolveu isso com `premiumDocumentRevision`,
 mas cada confirmação ativa iniciava outra leitura. Uma consulta mais lenta que
 o intervalo de 60 segundos podia ser invalidada repetidamente; rajadas também
@@ -83,8 +83,15 @@ exigem a conclusão da leitura preservada, em vez de exigir uma consulta substit
 Compatibilidade com a main final `13fe52ac`: snapshot temporário de 134 arquivos
 permitidos de src/config, sem arquivos de ambiente, com overlay somente dos dois
 arquivos E1 de código/teste. A suíte completa passou novamente (**113 aprovados,
-15 pulados**) e TypeScript passou. A main atual não foi modificada nem mesclada
-na branch; suas alterações de checkout/SQL/tipos não entram no diff E1.
+15 pulados**). TypeScript nesse snapshot **falhou** com quatro TS2322 em
+`checkout-reservation.server.ts`, linhas 45, 61, 62 e 63: os tipos RPC gerados na
+main atual aceitam string/undefined e o contrato existente envia string/null.
+A execução na main sem overlay E1 reproduziu exatamente os mesmos quatro erros.
+A main atual não foi modificada nem mesclada na branch; alterações de checkout,
+SQL e tipos não entram no diff E1. O TypeScript aprovado da tabela refere-se à
+branch E1 baseada no contrato anterior; não significa integração verde com a
+main final. Os erros de tipos da main bloqueiam a validação integral de integração
+e exigem tratamento separado autorizado.
 
 Os 15 casos pulados exigem PostgreSQL isolado. A execução desativou somente os
 três seletores `FOCLI_ISOLATED_PG_*` no processo filho; não iniciou banco nem executou
@@ -142,8 +149,9 @@ independentemente 43/43 testes, TypeScript e lint do diff e não encontrou defei
 bloqueante reproduzível no E1. Há suporte real a subagente; isso não implica
 descoberta nativa dos TOML pelo CLI.
 
-Parecer independente do código: **apto para revisão final humana**, com evidências
-e limites registrados. Não autoriza merge/deploy.
+Parecer independente do código E1: **apto para revisão final humana**, com evidências
+e limites registrados. Integração com a main atual tem o bloqueio de tipos acima.
+Não autoriza merge/deploy.
 
 ## Limitações e bloqueios
 
