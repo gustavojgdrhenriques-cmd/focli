@@ -1,0 +1,303 @@
+{
+  "base": "34af0228571ed9dfbfaccce7c3b05f6b31ab2dd2",
+  "initialHead": "474e5f4bfcbedcf14e2e2d20dd2b0abcfe386256",
+  "branch": "codex/focli-pay-r1",
+  "sourceSHA256": {
+    "drizzle/migrations/0006_checkout_provider_intent.sql": "aef3ecde854ea541a4e13272084cb416ee19612371c7342e0166f1c4e26358e1",
+    "drizzle/migrations/meta/_journal.json": "7f9f1d947d63b6c947f50ba547e3688d0debf214514d106727c9c5d96322bd59",
+    "src/integrations/supabase/types.ts": "a510d01fa6ed55e2026e3380b0cf5cf341c27bcf7901316b04e2f4a81c2b02fe",
+    "src/lib/checkout-errors.server.ts": "5b5776daac7e0250b8ceb44381a76d396532d6e3784d7e7fe0f9c103da7002a7",
+    "src/lib/checkout-reservation.server.ts": "161e23a1d60fda6d791d446a01084b6f535e72a181dd90e821b400eb54efdc09",
+    "src/lib/checkout.server.ts": "c34bb49875a217af29926a56e2b11622dae1b735125a48fc42d316e5e1f33b73",
+    "src/test/checkout-concurrency.test.ts": "02e3225c04d554c883a7719d04ad1866aa3ee9affeb1594688a51730309a7e68",
+    "src/test/checkout-reservation-rpc.test.ts": "68781435fbe2887a83abb24e2fd7eaa548333f11426589278be9c8a959a14017",
+    "src/test/helpers/pay-r1-harness.ts": "6a85aa28dc677e659090a624aa3582b2fe0f42283af73f103895dcbc204cdadd",
+    "src/test/pay-r1-concurrency.test.ts": "52444ec269a701ca9ab1feeffc8d2f2e47f739b98608e23fdb461dd5ac825ba9",
+    "src/test/pay-r1-database.test.ts": "212924ad6fc0d95175c7f23636252e22e92c1079acff929becf92b7bda7930fc",
+    "src/test/pay-r1-migration.test.ts": "4ed1e1c923a4b9d7b7388c822bba1be85f2ada6f6ba679c515c90c9a306244ce"
+  },
+  "initialFilesReviewed": [
+    "docs/pay-r1-qualidade.md",
+    "docs/pay-r1.md",
+    "docs/results/pay-r1-validation.json",
+    "drizzle/migrations/0006_checkout_provider_intent.sql",
+    "src/integrations/supabase/types.ts",
+    "src/lib/checkout-errors.server.ts",
+    "src/lib/checkout-reservation.server.ts",
+    "src/lib/checkout.server.ts",
+    "src/test/checkout-concurrency.test.ts",
+    "src/test/checkout-reservation-rpc.test.ts",
+    "src/test/helpers/pay-r1-harness.ts",
+    "src/test/pay-r1-concurrency.test.ts",
+    "src/test/pay-r1-database.test.ts"
+  ],
+  "unchangedProductionFromInitialHead": [
+    "src/lib/checkout.server.ts",
+    "src/lib/checkout-reservation.server.ts",
+    "src/lib/checkout-errors.server.ts",
+    "src/integrations/supabase/types.ts",
+    "drizzle/migrations/0006_checkout_provider_intent.sql"
+  ],
+  "results": {
+    "directed": {
+      "passed": 64,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postgresql": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full": {
+      "passed": 181,
+      "failed": 0,
+      "skipped": 0
+    },
+    "newProductTests": 9,
+    "typescript": "passed",
+    "build": "passed",
+    "lintAuthored": "passed; nine TS files; zero errors/warnings",
+    "lintGenerated": {
+      "base": "34af0228571ed9dfbfaccce7c3b05f6b31ab2dd2",
+      "results": {
+        "base": {
+          "exit": 1,
+          "errors": 295,
+          "byRule": {
+            "prettier/prettier": 295
+          }
+        },
+        "current": {
+          "exit": 1,
+          "errors": 295,
+          "byRule": {
+            "prettier/prettier": 295
+          }
+        },
+        "semantic": {
+          "exit": 0,
+          "errors": 0,
+          "byRule": {}
+        }
+      },
+      "noNewErrors": true,
+      "note": "Full formatter remains failing equally on the existing generated file; semantic lint uses explicit CLI override only. Repository lint configuration unchanged."
+    },
+    "qualityDirected": 64,
+    "qualitySQL": 29,
+    "independentAdversarial": {
+      "assertionsPassed": 9,
+      "productTests": false,
+      "Q8": "unsafe mixed rollout reproduced",
+      "Q9": "incorrect privileged legacy customer mapping reproduced; not user-write exploit"
+    }
+  },
+  "matrix": [
+    {
+      "id": "C1",
+      "passed": true,
+      "tests": [
+        "C1: independent instances cannot create concurrently, even after the ordinary lease expires"
+      ]
+    },
+    {
+      "id": "C2",
+      "passed": true,
+      "tests": [
+        "C2: a stale listing never expires B's successor"
+      ]
+    },
+    {
+      "id": "C3",
+      "passed": true,
+      "tests": [
+        "C3: takeover is blocked between durable begin and the expiry effect"
+      ]
+    },
+    {
+      "id": "C4",
+      "passed": true,
+      "tests": [
+        "C4: lost expiry response is reconciled before publishing a successor"
+      ]
+    },
+    {
+      "id": "C5",
+      "passed": true,
+      "tests": [
+        "C5: ambiguous create replays the same key and persisted parameters across takeover",
+        "C5 customer: a lost create response replays the original email and key"
+      ]
+    },
+    {
+      "id": "C6",
+      "passed": true,
+      "tests": [
+        "C6: a committed provider result survives save failure and a new worker"
+      ]
+    },
+    {
+      "id": "C7",
+      "passed": true,
+      "tests": [
+        "C7: obsolete save, rotate, release, begin, completion and uncertain cannot alter B"
+      ]
+    },
+    {
+      "id": "C8",
+      "passed": true,
+      "tests": [
+        "C8: only the current generation chooses the successor plan"
+      ]
+    },
+    {
+      "id": "C9",
+      "passed": true,
+      "tests": [
+        "C9: users and logical environments proceed without global locks or mixed IDs"
+      ]
+    },
+    {
+      "id": "C10",
+      "passed": true,
+      "tests": [
+        "C10: complete, pending, paginated and unknown sessions fail closed without extra POSTs",
+        "C10 ownership: mismatched user, attempt, customer, return, mode and environment never mutate"
+      ]
+    },
+    {
+      "id": "C11",
+      "passed": true,
+      "tests": [
+        "C11: three workers preserve the successor for both recorded resume orders"
+      ]
+    },
+    {
+      "id": "C12",
+      "passed": true,
+      "tests": [
+        "C12: a crashed or unrecordable inflight operation remains explicitly blocked beyond TTL"
+      ]
+    }
+  ],
+  "newTests": [
+    {
+      "title": "R1: lost begin reply before POST stays pinned for seven days without an effect",
+      "status": "passed"
+    },
+    {
+      "title": "R2: lost customer reply plus failed uncertainty pins the committed effect for seven days",
+      "status": "passed"
+    },
+    {
+      "title": "R3: eight competing recoveries cannot overtake replay, including requests for another plan",
+      "status": "passed"
+    },
+    {
+      "title": "R4: seven-day uncertain customer cannot replay even after synthetic key pruning",
+      "status": "passed"
+    },
+    {
+      "title": "R4: seven-day uncertain checkout cannot replay even after synthetic key pruning",
+      "status": "passed"
+    },
+    {
+      "title": "RSQL1: seven-day inflight cannot be released or reset by elapsed time or concurrent claims",
+      "status": "passed"
+    },
+    {
+      "title": "RSQL2: concurrent reconcilers share only one SQL-fenced idempotent replay",
+      "status": "passed"
+    },
+    {
+      "title": "RSQL3: sessionless legacy data without proof remains blocked in the application after seven days",
+      "status": "passed"
+    },
+    {
+      "title": "PAY-R1 migration is discovered by Drizzle in the same ordered set as the isolated bootstrap",
+      "status": "passed"
+    }
+  ],
+  "knownRed": {
+    "test": "Drizzle journal discovery before fix",
+    "failed": 1,
+    "originalHead": "474e5f4bfcbedcf14e2e2d20dd2b0abcfe386256"
+  },
+  "logSHA256": {
+    "directed__audit.log": "82d272dee18adb23d479f7f9aa2bf26271857b516378e3b98cedcd5b4891cdbf",
+    "directed__audit.json": "4f1e628088d81b3ff92f39086a01098664a266345c8495e492a38412ac13ce6f",
+    "typescript__audit.command.json": "f4fc722736bc5adbaab6a224a4603054b994212e9c03f449621ca96662e4e430",
+    "lint__audit.command.json": "ab78eedbe0ba045f5a3853ba7d4e037c11b88b2315999f892eccd531f290ad7b",
+    "build__audit.log": "8f4c2bec8313428cadd4ab9292ae05e1021537846126b0e377a15047a7031c6e",
+    "full-audit/tests.log": "baad34667233524af35e9077b847c25014ad973d9772a38bc68b9f355bd156ac",
+    "full-audit/tests.json": "b06c82af5d67cec58d61da2d7f4e61f69782d57ded55b51f334e231ab9a239bd",
+    "postgresql-audit/tests.log": "e9a03ace14d7b972b2b701f132f34cb8f961bdbac076cb10e5b26d968291a043",
+    "postgresql-audit/tests.json": "ee52a875c433726ae0a21b918aa3f214bf586e0cb0319a5b0d4f717755650ae7",
+    "postgresql-qualidade-audit/tests.log": "c454dbd6223316e004eecd73827d7f4fe5d1a47db772bedbe7653dd30caea25c",
+    "directed__qualidade-audit.log": "f4a4398243606a693da66439286064da247ccc5170b999eca84bef108219adb2",
+    "qualidade-adversarial-v3.log": "d50f372a23eaa0f08f609d1a61b0b1b0316ac555dbc169faf617234e5c54e96c",
+    "qualidade-adversarial-v3.json": "3993bd7d798bc9761c0812838b320bc92aaabf07c99c725d1bb8e5c3b617f257",
+    "migration__before-journal-fix.log": "c37e6cd02d2858d71191426df89eede98a19f375236c6eb99cad326bae814bdc",
+    "generated-types-lint-comparison.json": "19358a9fcd4815862968bd0ae682196aa8c73efe99e8e2de45409cfe699516c5",
+    "limpeza-final.json": "305ecd95f0f345638e02380e225934dce749d6f39196de0cee3087d8d3fc428b"
+  },
+  "clusters": [
+    {
+      "name": "full-audit",
+      "cleanup": true,
+      "port": 54445,
+      "totals": {
+        "numTotalTests": 181,
+        "numPassedTests": 181,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "name": "postgresql-audit",
+      "cleanup": true,
+      "port": 64269,
+      "totals": {
+        "numTotalTests": 29,
+        "numPassedTests": 29,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "name": "postgresql-qualidade-audit",
+      "cleanup": true,
+      "port": 63663,
+      "totals": {
+        "numTotalTests": 29,
+        "numPassedTests": 29,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    }
+  ],
+  "operationalGates": [
+    "server-side checkout pause",
+    "all legacy workers terminated",
+    "legacy owner/environment inventory reconciled",
+    "backup/restore and hosted migration executor homologated under separate authorization",
+    "durable administrative exclusion if reconciliation is required"
+  ],
+  "conclusion": {
+    "integrationDecision": "APROVAVEL for human review; not merge authorization",
+    "activation": "BLOCKED pending demonstrated operational gates"
+  },
+  "scope": {
+    "productionAccess": false,
+    "realGatewayCalls": false,
+    "hostedMigration": false,
+    "merge": false,
+    "deploy": false,
+    "automaticReleaseAdded": false,
+    "commercialRulesChanged": false
+  }
+}

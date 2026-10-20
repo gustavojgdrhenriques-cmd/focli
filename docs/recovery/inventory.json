@@ -1,0 +1,401 @@
+{
+  "A": "34af0228571ed9dfbfaccce7c3b05f6b31ab2dd2",
+  "B": "ed253fc87a80f5f3fe1e26849c9864de97a4610d",
+  "C": "cf7bf18392f5f0328f30833aedb6e9c5552a8482",
+  "D": "2ab502bfa3e013be719d9e266fc72486d4bf98e5",
+  "legacyBase": "13fe52ac5a2c586f20a4e821d8c329e607dc556d",
+  "legitimateChange": "4optionalRPC arguments; no new commercial rules identified",
+  "files": [
+    {
+      "file": "docs/checkout-rpc-types.md",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar histórico identificado como do PR7; manter omissão de argumentos e default NULL.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "526aa79b6b958ab26c41022712fa36dc32070e9358d8d372b3c27a1379b34c1e"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "526aa79b6b958ab26c41022712fa36dc32070e9358d8d372b3c27a1379b34c1e"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "526aa79b6b958ab26c41022712fa36dc32070e9358d8d372b3c27a1379b34c1e"
+        }
+      }
+    },
+    {
+      "file": "docs/pay-r1-qualidade.md",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar parecer histórico com escopo/SHA, sem apresentá-lo como nova aprovação.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "4ce34c7feeec0022dea89cecdf5a9e84dfa70d3fa45d63b3d82d1e4dd16a4095"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "4ce34c7feeec0022dea89cecdf5a9e84dfa70d3fa45d63b3d82d1e4dd16a4095"
+        }
+      }
+    },
+    {
+      "file": "docs/pay-r1.md",
+      "classification": "Testes/documentação",
+      "decision": "Adaptar índice ao relatório de recuperação; manter contratos e limites operacionais.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "31de32ff6729c2e038f6c922281c34327f0b35a0335e84386da34ecd0629721b"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "84799ff484ff3cb9503f01d009423af8543fe08377f42bc6d4683168b8e5d1da"
+        }
+      }
+    },
+    {
+      "file": "docs/premium-document-refresh.md",
+      "classification": "Regressão E1/documentação",
+      "decision": "Recuperar justificativa de coalescing/deadline/AbortSignal e evidências históricas.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "03d5f4fce83056852543cc44cb58b1abdf1f921fdd8bc2862a9a36881e8e0c72"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "03d5f4fce83056852543cc44cb58b1abdf1f921fdd8bc2862a9a36881e8e0c72"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "57f8c576fdaa9aca8ce8a26556ff61f3264a7f38c04af46cb9932a7420f48fa3"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "03d5f4fce83056852543cc44cb58b1abdf1f921fdd8bc2862a9a36881e8e0c72"
+        }
+      }
+    },
+    {
+      "file": "docs/results/pay-r1-validation.json",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar evidência histórica; novos resultados serão separados.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "d4ab18bc02e89af80cd3cf83f0cf0ce11b93cd3b866df3956bb2334a7d25f82b"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "d4ab18bc02e89af80cd3cf83f0cf0ce11b93cd3b866df3956bb2334a7d25f82b"
+        }
+      }
+    },
+    {
+      "file": "drizzle/migrations/0006_checkout_provider_intent.sql",
+      "classification": "Remoção de proteção financeira",
+      "decision": "Recuperar pin durável e fencing auditados, sem renumerar ou alterar SQL; testar upgrade0–5 local.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "aef3ecde854ea541a4e13272084cb416ee19612371c7342e0166f1c4e26358e1"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "aef3ecde854ea541a4e13272084cb416ee19612371c7342e0166f1c4e26358e1"
+        }
+      }
+    },
+    {
+      "file": "src/integrations/supabase/types.ts",
+      "classification": "Alteração incompatível",
+      "decision": "Repor nove campos das três colunas, sem formatar o arquivo gerado inteiro.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "ea45966f34e40291166860f40549e2c3bd1191418826371bcf7987bcf119eae8"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "a510d01fa6ed55e2026e3380b0cf5cf341c27bcf7901316b04e2f4a81c2b02fe"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "ea45966f34e40291166860f40549e2c3bd1191418826371bcf7987bcf119eae8"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "a510d01fa6ed55e2026e3380b0cf5cf341c27bcf7901316b04e2f4a81c2b02fe"
+        }
+      }
+    },
+    {
+      "file": "src/lib/checkout-errors.server.ts",
+      "classification": "Remoção de proteção financeira",
+      "decision": "Recuperar erro compartilhado necessário ao wrapper sem dependência circular.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "5b5776daac7e0250b8ceb44381a76d396532d6e3784d7e7fe0f9c103da7002a7"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "5b5776daac7e0250b8ceb44381a76d396532d6e3784d7e7fe0f9c103da7002a7"
+        }
+      }
+    },
+    {
+      "file": "src/lib/checkout-reservation.server.ts",
+      "classification": "Proteção financeira + alteração legítima",
+      "decision": "Adaptar: repor begin/uncertain/finish e contrato; preservar omissão de4opcionais do Lovable e strings vazias com teste de JSON real.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "563603c71a2a569aada0d098e4e0d6fd710ce307114929384268853789885050"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "161e23a1d60fda6d791d446a01084b6f535e72a181dd90e821b400eb54efdc09"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "8f3864c7c62b3065bfff6930baea5b6947fc221501353dbba3963672642c3949"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "161e23a1d60fda6d791d446a01084b6f535e72a181dd90e821b400eb54efdc09"
+        }
+      }
+    },
+    {
+      "file": "src/lib/checkout.server.ts",
+      "classification": "Remoção de proteção financeira",
+      "decision": "Repor intenção antes dos POSTs, reconciliação/alvo, ownership e fencing; preços/regras preservados.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "e5984f6d2cf568703b19eb7856b2f95f6c01b6f90c904c51871a2fd3ac21b06d"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "c34bb49875a217af29926a56e2b11622dae1b735125a48fc42d316e5e1f33b73"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "e5984f6d2cf568703b19eb7856b2f95f6c01b6f90c904c51871a2fd3ac21b06d"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "c34bb49875a217af29926a56e2b11622dae1b735125a48fc42d316e5e1f33b73"
+        }
+      }
+    },
+    {
+      "file": "src/lib/volta-store.tsx",
+      "classification": "Regressão E1 Premium",
+      "decision": "Reaplicar hunks de coalescing, prazo5min, cancelamento, identidade, revogação e invalidação após escrita; não mudar outras funções do store.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "99781af7a7bd10086bcc607ae0422da2f4b671e8719a223e2a85c43bda659ce9"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "99781af7a7bd10086bcc607ae0422da2f4b671e8719a223e2a85c43bda659ce9"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "7a0238444c65e9ca4c03a18804c223d05285f2e3732b85853fa00b98a749ed45"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "99781af7a7bd10086bcc607ae0422da2f4b671e8719a223e2a85c43bda659ce9"
+        }
+      }
+    },
+    {
+      "file": "src/test/checkout-concurrency.test.ts",
+      "classification": "Testes/documentação",
+      "decision": "Repor interface de intenção no harness mantendo asserções históricas.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "af1ef544034dc78ebc8ef070a5293f700b91bbd8096586cb1c0a125ddbb6a529"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "02e3225c04d554c883a7719d04ad1866aa3ee9affeb1594688a51730309a7e68"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "af1ef544034dc78ebc8ef070a5293f700b91bbd8096586cb1c0a125ddbb6a529"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "02e3225c04d554c883a7719d04ad1866aa3ee9affeb1594688a51730309a7e68"
+        }
+      }
+    },
+    {
+      "file": "src/test/checkout-reservation-rpc.test.ts",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar wire contracts e acrescentar equivalência semântica com4opcionais do Lovable.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "2a14c518e2ca95e0b11c7347e9eef13ecc118c18b24439a9076e5f3975b047a0"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "68781435fbe2887a83abb24e2fd7eaa548333f11426589278be9c8a959a14017"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "68781435fbe2887a83abb24e2fd7eaa548333f11426589278be9c8a959a14017"
+        }
+      }
+    },
+    {
+      "file": "src/test/helpers/pay-r1-harness.ts",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar barreiras/relógio/transporte sintético determinístico.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "6a85aa28dc677e659090a624aa3582b2fe0f42283af73f103895dcbc204cdadd"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "6a85aa28dc677e659090a624aa3582b2fe0f42283af73f103895dcbc204cdadd"
+        }
+      }
+    },
+    {
+      "file": "src/test/pay-r1-concurrency.test.ts",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar C1–C12 e R1–R4 doPR9; executar contra nova árvore.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "ea6f08a9cbedea94f25664dfc3f2b12d0d9761b0a09832a7da642ac951061be7"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "52444ec269a701ca9ab1feeffc8d2f2e47f739b98608e23fdb461dd5ac825ba9"
+        }
+      }
+    },
+    {
+      "file": "src/test/pay-r1-database.test.ts",
+      "classification": "Testes/documentação",
+      "decision": "Recuperar SQL real, RLS/grants e RSQL1–3 doPR9.",
+      "snapshots": {
+        "A": {
+          "exists": false,
+          "sha256": null
+        },
+        "B": {
+          "exists": true,
+          "sha256": "70cb913c040a192572742320b60d465b4617e018d22ea1c33d83c5722f0371d0"
+        },
+        "C": {
+          "exists": false,
+          "sha256": null
+        },
+        "D": {
+          "exists": true,
+          "sha256": "212924ad6fc0d95175c7f23636252e22e92c1079acff929becf92b7bda7930fc"
+        }
+      }
+    },
+    {
+      "file": "src/test/premium-document-refresh.test.tsx",
+      "classification": "Regressão E1/testes",
+      "decision": "Recuperar testes removidos de starvation, timeout, identidade e saves/deletes; demonstrar falha atual antes do reparo.",
+      "snapshots": {
+        "A": {
+          "exists": true,
+          "sha256": "5907e5a5837c49dd73daa184585d0b9a9ef74e31759a9f0d758583d4990bc65e"
+        },
+        "B": {
+          "exists": true,
+          "sha256": "5907e5a5837c49dd73daa184585d0b9a9ef74e31759a9f0d758583d4990bc65e"
+        },
+        "C": {
+          "exists": true,
+          "sha256": "b0be1c8a40e59704fd9f5e12f0bea67483fd0bef9968060ab3ca627dbf9284d4"
+        },
+        "D": {
+          "exists": true,
+          "sha256": "5907e5a5837c49dd73daa184585d0b9a9ef74e31759a9f0d758583d4990bc65e"
+        }
+      }
+    }
+  ]
+}
