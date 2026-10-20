@@ -1,5 +1,27 @@
 # PAY-R1 — auditoria final para decisão de integração
 
+## Estado final observado — integração BLOQUEADA
+
+Após o merge externo, a main avançou novamente para
+cf7bf18392f5f0328f30833aedb6e9c5552a8482. O diff contra ed253fc remove ou
+reverte conteúdo de17 arquivos de PAY-R1 e E1, incluindo SQL0006, as interfaces
+de intenção e os testes/harness. Os commits externos698be7a/cf7bf18 registram
+autoria gpt-engineer-app[bot] e metadado X-Lovable-Edit-ID; isso não comprova
+estado de produção ou deploy, que não foram consultados.
+
+O PR complementar #9 foi aberto em rascunho. Uma simulação Git, sem alterar
+branch/working tree ou integrar código, identificou conflitos modify/delete em
+docs/pay-r1.md, src/test/pay-r1-concurrency.test.ts e
+src/test/pay-r1-database.test.ts. Nenhum conflito foi resolvido automaticamente.
+
+**A recomendação atual de integração é BLOQUEADO.** Os pareceres APROVÁVEL e os
+totais181/64/29 abaixo aplicam-se somente à árvore auditada, não a essa nova main
+nem a uma combinação não validada. A correção do catálogo permanece na branch.
+É necessário estabilizar a base e decidir explicitamente como tratar a remoção
+de PAY-R1/E1 antes de preparar nova integração. Não restaurar E1 ou finanças por
+efeito colateral de aceitar conflitos. A ativação continua bloqueada também pelos
+portões operacionais.
+
 ## Mudança externa de estado durante a auditoria
 
 Às 11:22:54 UTC de20/10/2026, o GitHub registrou o merge do PR #8 com o head
