@@ -274,3 +274,103 @@ describe("PAY-R1: deterministic provider interleavings", () => {
     }
   });
 });
+
+describe("PAY-R1 final audit: interrupted operations and recovery", () => {
+  it("R1: lost begin reply before POST stays pinned for seven days without an effect", async () => {
+    const h = payHarness();
+    h.fail("begin:after");
+    await expect(h.run("A")).rejects.toThrow("begin:after");
+    const before = structuredClone(h.row());
+    expect(before).toMatchObject({ provider_operation: "checkout", provider_state: "inflight" });
+    h.advance(7 * 24 * 3600_000);
+    for (let retry = 0; retry < 3; retry += 1)
+      await expect(h.run("successor")).rejects.toThrow("reconciliation");
+    expect(h.row()).toEqual(before);
+    expect(h.sessions.size).toBe(0);
+    expect(
+      h.events.filter((e) => ["create", "expire", "customer.create"].includes(e.call)),
+    ).toHaveLength(0);
+  });
+  it("R2: lost customer reply plus failed uncertainty pins the committed effect for seven days", async () => {
+    const h = payHarness();
+    h.row().stripe_customer_id = null;
+    h.configs.emptyCustomerSearch = true;
+    h.configs.failUncertain = true;
+    h.fail("customer:after");
+    await expect(h.run("A")).rejects.toThrow("customer:after");
+    expect(h.customerKeys.size).toBe(1);
+    expect(h.row()).toMatchObject({
+      provider_operation: "customer",
+      provider_state: "inflight",
+      stripe_customer_id: null,
+    });
+    h.advance(7 * 24 * 3600_000);
+    await expect(h.run("B")).rejects.toThrow("reconciliation");
+    expect(h.events.filter((e) => e.call === "customer.create")).toHaveLength(1);
+    expect(h.events.filter((e) => e.call === "create")).toHaveLength(0);
+  });
+  it("R3: eight competing recoveries cannot overtake replay, including requests for another plan", async () => {
+    const h = payHarness();
+    h.configs.hideSessions = true;
+    h.fail("create:after");
+    await expect(h.run("A")).rejects.toThrow("create:after");
+    const originalAttempt = h.row().attempt_id;
+    const originalKeys = structuredClone([...h.keys.entries()]);
+    const gate = h.block("create:before");
+    const recovering = outcome(h.run("B", { ...h.input(), email: "changed@example.invalid" }));
+    await gate.entered;
+    h.advance(LEASE + 1);
+    let competitors;
+    try {
+      competitors = await Promise.all(
+        Array.from({ length: 8 }, (_, i) =>
+          outcome(h.run(`C${i}`, h.input(USER, "premium_yearly"))),
+        ),
+      );
+    } finally {
+      gate.resume();
+    }
+    expect((await recovering).error).toBeNull();
+    expect(competitors.every((result) => result.error !== null)).toBe(true);
+    expect(h.row()).toMatchObject({
+      attempt_id: originalAttempt,
+      price_id: "premium_monthly",
+      provider_operation: null,
+    });
+    expect([...h.keys.entries()]).toEqual(originalKeys);
+    expect(h.sessions.size).toBe(1);
+    expect(h.events.filter((e) => e.call === "create")).toHaveLength(2);
+    expect(
+      h.events.filter((e) => e.worker.startsWith("C") && ["create", "expire"].includes(e.call)),
+    ).toHaveLength(0);
+  });
+  it.each(["customer", "checkout"] as const)(
+    "R4: seven-day uncertain %s cannot replay even after synthetic key pruning",
+    async (kind) => {
+      const h = payHarness();
+      h.configs.hideSessions = true;
+      if (kind === "customer") {
+        h.row().stripe_customer_id = null;
+        h.configs.emptyCustomerSearch = true;
+      }
+      h.fail(kind === "customer" ? "customer:after" : "create:after");
+      await expect(h.run("A")).rejects.toThrow();
+      const attempt = h.row().attempt_id;
+      const mutationCount = h.events.filter((e) =>
+        ["create", "expire", "customer.create"].includes(e.call),
+      ).length;
+      h.advance(7 * 24 * 3600_000);
+      h.keys.clear();
+      h.customerKeys.clear();
+      await expect(h.run("B")).rejects.toThrow("verificado");
+      expect(h.row()).toMatchObject({
+        attempt_id: attempt,
+        provider_operation: kind,
+        provider_state: "uncertain",
+      });
+      expect(
+        h.events.filter((e) => ["create", "expire", "customer.create"].includes(e.call)),
+      ).toHaveLength(mutationCount);
+    },
+  );
+});

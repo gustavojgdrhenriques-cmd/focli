@@ -377,6 +377,97 @@ describe.skipIf(!isolatedPgEnabled)(
       expect((await current())["stripe_session_id"]).toBe(saved["stripe_session_id"]);
       expect(h.events.filter((e) => e.call === "create")).toHaveLength(1);
     });
+
+    it("RSQL1: seven-day inflight cannot be released or reset by elapsed time or concurrent claims", async () => {
+      const a = await ready();
+      const pending = await checkoutReservations.begin(a, "checkout");
+      await db`update public.checkout_attempts set started_at=now()-interval '7 days', lease_until=now()-interval '7 days' where user_id=${input.userId}`;
+      const before = await current();
+      expect(
+        await Promise.all(
+          Array.from({ length: 4 }, () =>
+            rpc({
+              p_action: "claim",
+              p_user_id: input.userId,
+              p_price_id: input.priceId,
+              p_return_url: input.returnUrl,
+            }),
+          ),
+        ),
+      ).toEqual(Array(4).fill({ busy: true, reconciliation_required: true }));
+      await expect(checkoutReservations.release(pending)).rejects.toThrow();
+      await expect(
+        rpc({
+          ...identity(pending, "reset_stale"),
+          p_price_id: input.priceId,
+          p_return_url: input.returnUrl,
+        }),
+      ).rejects.toThrow();
+      expect(await current()).toEqual(before);
+    });
+
+    it("RSQL2: concurrent reconcilers share only one SQL-fenced idempotent replay", async () => {
+      const h = payHarness();
+      h.configs.hideSessions = true;
+      h.fail("create:after");
+      const run = (worker: string, i = input) =>
+        prepareCheckout(i, "sandbox", checkoutReservations, h.transport(worker, "sandbox"));
+      await expect(run("A")).rejects.toThrow("create:after");
+      const before = await current();
+      const gate = h.block("create:before");
+      const recovering = outcome(run("B", { ...input, email: "changed@example.invalid" }));
+      await gate.entered;
+      await expireLease();
+      let others;
+      try {
+        others = await Promise.all(
+          Array.from({ length: 4 }, (_, i) =>
+            outcome(run(`C${i}`, { ...input, priceId: "premium_yearly" })),
+          ),
+        );
+      } finally {
+        gate.resume();
+      }
+      expect((await recovering).error).toBeNull();
+      expect(others.every((result) => result.error?.message.includes("reconciliação"))).toBe(true);
+      expect(await current()).toMatchObject({
+        attempt_id: before["attempt_id"],
+        customer_email: input.email,
+        price_id: "premium_monthly",
+        provider_state: null,
+      });
+      expect(h.keys.size).toBe(1);
+      expect(h.sessions.size).toBe(1);
+      expect(h.events.filter((e) => e.call === "create")).toHaveLength(2);
+      expect(
+        h.events.filter((e) => e.worker.startsWith("C") && ["create", "expire"].includes(e.call)),
+      ).toHaveLength(0);
+    });
+
+    it("RSQL3: sessionless legacy data without proof remains blocked in the application after seven days", async () => {
+      const a = await ready();
+      await checkoutReservations.release(a);
+      await db`update public.checkout_attempts set started_at=now()-interval '7 days', customer_email=NULL, stripe_price_id=NULL where user_id=${input.userId}`;
+      const before = await current();
+      const h = payHarness();
+      await expect(
+        prepareCheckout(input, "sandbox", checkoutReservations, h.transport("legacy", "sandbox")),
+      ).rejects.toThrow("verificado");
+      const after = await current();
+      expect(after).toMatchObject({
+        attempt_id: before["attempt_id"],
+        stripe_customer_id: before["stripe_customer_id"],
+        stripe_session_id: null,
+        provider_operation: null,
+        started_at: before["started_at"],
+      });
+      expect(
+        h.events.filter((e) => ["create", "expire", "customer.create"].includes(e.call)),
+      ).toHaveLength(0);
+      // The privileged reset_stale RPC is intentionally not a reconciliation
+      // tool: its legacy idle-row behavior still requires operational controls.
+    });
+
     it("C5/C6 customer: real SQL preserves email, key and confirmed ID after a lost save reply", async () => {
       const h = payHarness();
       h.configs.emptyCustomerSearch = true;

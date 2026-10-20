@@ -98,7 +98,7 @@ Fontes dos testes:
   O harness antigo recebeu métodos da nova interface e fixtures completas;
   suas asserções anteriores foram preservadas.
 
-Validação final registrada em [results/pay-r1-validation.json](results/pay-r1-validation.json).
+Validação da implantação inicial registrada em [results/pay-r1-validation.json](results/pay-r1-validation.json).
 Parecer independente: [pay-r1-qualidade.md](pay-r1-qualidade.md), com reexecução
 própria dos 58 testes direcionados e dos 26 testes PostgreSQL.
 Suíte completa: **172 aprovados, zero falhos/pulados** (140 anteriores + 32 novos).
@@ -169,3 +169,19 @@ Referências primárias do provedor: [idempotência](https://docs.stripe.com/api
 (chaves podem ser removidas após pelo menos 24h; parâmetros de replay são conferidos)
 e [expiração de sessão](https://docs.stripe.com/api/checkout/sessions/expire).
 A janela 20h e as chaves por tentativa são políticas existentes preservadas pelo PR.
+
+## Auditoria final e preparação operacional
+
+Antes da decisão de integração, consultar a [matriz de riscos](pay-r1-risk-audit.md),
+o [relatório final](pay-r1-final-audit.md),
+o [runbook de reconciliação](pay-r1-reconciliation.md) e o
+[plano futuro de implantação/rollback](pay-r1-rollout.md). Esses procedimentos
+não foram executados em produção. A recuperação administrativa de inflight não
+é uma função implementada pelo PR; ambiguidades permanecem bloqueadas.
+
+A auditoria acrescentou testes de recuperação e uma correção no catálogo de
+migrações: o bootstrap por glob já aplicava0006, mas readMigrationFiles do Drizzle
+a omitia porque não estava no journal. O SQL e os contratos financeiros foram
+preservados. Resultados atuais ficam em
+[results/pay-r1-final-audit.json](results/pay-r1-final-audit.json); os resultados
+58/26/172 acima permanecem como histórico da implantação inicial.
