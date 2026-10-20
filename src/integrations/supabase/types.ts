@@ -22,9 +22,6 @@ export type Database = {
           lease_token: string | null
           lease_until: string | null
           price_id: string
-          provider_operation: string | null;
-          provider_state: string | null;
-          provider_target: string | null;
           return_url: string
           started_at: string
           stripe_customer_id: string | null
@@ -39,9 +36,6 @@ export type Database = {
           lease_token?: string | null
           lease_until?: string | null
           price_id: string
-          provider_operation?: string | null;
-          provider_state?: string | null;
-          provider_target?: string | null;
           return_url: string
           started_at?: string
           stripe_customer_id?: string | null
@@ -56,9 +50,6 @@ export type Database = {
           lease_token?: string | null
           lease_until?: string | null
           price_id?: string
-          provider_operation?: string | null;
-          provider_state?: string | null;
-          provider_target?: string | null;
           return_url?: string
           started_at?: string
           stripe_customer_id?: string | null
