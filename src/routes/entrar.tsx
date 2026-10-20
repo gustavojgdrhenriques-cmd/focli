@@ -50,11 +50,11 @@ function Entrar() {
       <h1 className="text-[2rem] font-bold leading-tight">Vamos voltar ao seu caminho?</h1>
       <p className="mt-3 text-sm text-muted-foreground">Seu companheiro guardou tudo para você.</p>
       <form onSubmit={submit} className="mt-8 space-y-5">
-        <label className="block text-xs font-medium text-muted-foreground">E-mail
-          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="field mt-2" />
+        <label htmlFor="login-email" className="block text-xs font-medium text-muted-foreground">E-mail
+          <input id="login-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="field mt-2" />
         </label>
-        <label className="block text-xs font-medium text-muted-foreground">Senha
-          <input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Sua senha" className="field mt-2" />
+        <label htmlFor="login-password" className="block text-xs font-medium text-muted-foreground">Senha
+          <input id="login-password" required type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Sua senha" className="field mt-2" />
         </label>
         <button type="button" onClick={forgot} className="text-xs text-primary">Esqueci minha senha</button>
         <button disabled={busy} className="btn-primary w-full py-3.5 text-[0.95rem]">{busy ? "Entrando..." : "Entrar"} <ArrowRight className="h-4 w-4" /></button>
