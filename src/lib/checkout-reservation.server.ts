@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { CheckoutUnavailable } from "./checkout-errors.server";
 
 export const attemptSchema = z.object({
   user_id: z.string().uuid(),
@@ -13,6 +14,9 @@ export const attemptSchema = z.object({
   stripe_price_id: z.string().nullable(),
   stripe_session_id: z.string().nullable(),
   started_at: z.string(),
+  provider_operation: z.enum(["customer", "checkout", "expire"]).nullable().optional(),
+  provider_state: z.enum(["inflight", "uncertain"]).nullable().optional(),
+  provider_target: z.string().nullable().optional(),
 });
 export type CheckoutAttempt = z.infer<typeof attemptSchema>;
 export type AttemptInput = {
@@ -29,6 +33,13 @@ export interface CheckoutReservations {
   ): Promise<CheckoutAttempt>;
   rotate(attempt: CheckoutAttempt, input: AttemptInput): Promise<CheckoutAttempt>;
   release(attempt: CheckoutAttempt): Promise<void>;
+  begin(
+    attempt: CheckoutAttempt,
+    kind: "customer" | "checkout" | "expire",
+    target?: string,
+  ): Promise<CheckoutAttempt>;
+  uncertain(attempt: CheckoutAttempt): Promise<void>;
+  finishExpiry(attempt: CheckoutAttempt): Promise<CheckoutAttempt>;
 }
 const identifiers = (a: CheckoutAttempt) => ({
   p_user_id: a.user_id,
@@ -50,8 +61,13 @@ export const checkoutReservations: CheckoutReservations = {
       typeof result.data === "object" &&
       !Array.isArray(result.data) &&
       result.data["busy"] === true
-    )
+    ) {
+      if (result.data["reconciliation_required"] === true)
+        throw new CheckoutUnavailable(
+          "Um checkout anterior precisa de reconciliação segura. Entre em contato com o suporte.",
+        );
       return null;
+    }
     return attemptSchema.parse(result.data);
   },
   async save(attempt, fields) {
@@ -81,5 +97,45 @@ export const checkoutReservations: CheckoutReservations = {
       p_action: "release",
     });
     if (result.error) throw new Error("Checkout reservation changed");
+  },
+  async begin(attempt, kind, target) {
+    const result = await supabaseAdmin.rpc("manage_checkout_attempt", {
+      ...identifiers(attempt),
+      p_action: `begin_${kind}`,
+      ...(target == null ? {} : { p_session_id: target }),
+    });
+    if (result.error)
+      throw new CheckoutUnavailable(
+        "Não foi possível confirmar a reserva do checkout. Tente novamente ou procure o suporte.",
+      );
+    const current = attemptSchema.parse(result.data);
+    // Fail closed during partial rollout: an old RPC must never authorize a POST.
+    if (
+      current.provider_operation !== kind ||
+      current.provider_state !== "inflight" ||
+      (current.provider_target ?? null) !== (target ?? null) ||
+      current.attempt_id !== attempt.attempt_id ||
+      current.lease_token !== attempt.lease_token ||
+      current.user_id !== attempt.user_id ||
+      current.environment !== attempt.environment
+    )
+      throw new Error("Checkout operation not confirmed");
+    return current;
+  },
+  async uncertain(attempt) {
+    const result = await supabaseAdmin.rpc("manage_checkout_attempt", {
+      ...identifiers(attempt),
+      p_action: "uncertain",
+    });
+    if (result.error) throw new Error("Checkout reconciliation required");
+  },
+  async finishExpiry(attempt) {
+    const result = await supabaseAdmin.rpc("manage_checkout_attempt", {
+      ...identifiers(attempt),
+      p_action: "finish_expire",
+      ...(attempt.provider_target == null ? {} : { p_session_id: attempt.provider_target }),
+    });
+    if (result.error) throw new Error("Checkout expiry confirmation unavailable");
+    return attemptSchema.parse(result.data);
   },
 };

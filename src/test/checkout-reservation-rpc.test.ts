@@ -28,15 +28,17 @@ const input = {
   email: null as string | null,
 };
 let bodies: Record<string, unknown>[];
+let response: unknown;
 beforeEach(() => {
   bodies = [];
+  response = attempt;
   // Real SDK serialization; every request is intercepted before any network I/O.
   const client = createClient<Database>("https://database.example.invalid", "synthetic-test-only", {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     global: {
       fetch: async (_url, init) => {
         bodies.push(JSON.parse(String(init?.body)));
-        return new Response(JSON.stringify(attempt), {
+        return new Response(JSON.stringify(response), {
           status: 200,
           headers: { "content-type": "application/json" },
         });
@@ -47,6 +49,49 @@ beforeEach(() => {
 });
 
 describe("checkout reservation RPC wire contract", () => {
+  it.each(["customer", "checkout", "expire"] as const)(
+    "confirms a fenced begin_%s intent on the wire",
+    async (kind) => {
+      const target = kind === "expire" ? attempt.stripe_session_id! : undefined;
+      response = {
+        ...attempt,
+        provider_operation: kind,
+        provider_state: "inflight",
+        provider_target: target ?? null,
+      };
+      expect((await checkoutReservations.begin(attempt, kind, target)).provider_operation).toBe(
+        kind,
+      );
+      expect(bodies).toEqual([
+        {
+          p_action: `begin_${kind}`,
+          p_user_id: attempt.user_id,
+          p_attempt_id: attempt.attempt_id,
+          p_lease_token: attempt.lease_token,
+          ...(target ? { p_session_id: target } : {}),
+        },
+      ]);
+    },
+  );
+  it("never accepts a legacy response without the durable intent confirmation", async () => {
+    await expect(checkoutReservations.begin(attempt, "checkout")).rejects.toThrow("not confirmed");
+  });
+  it("reports a pinned crashed operation as explicit reconciliation rather than ordinary busy", async () => {
+    response = { busy: true, reconciliation_required: true };
+    await expect(checkoutReservations.claim(input)).rejects.toThrow("reconciliação");
+  });
+  it("sends fenced uncertainty and the exact expiry target without changing optional RPC fields", async () => {
+    await checkoutReservations.uncertain(attempt);
+    await checkoutReservations.finishExpiry({ ...attempt, provider_target: "synthetic_session" });
+    expect(
+      bodies.map((body) => [body["p_action"], body["p_attempt_id"], body["p_lease_token"]]),
+    ).toEqual([
+      ["uncertain", attempt.attempt_id, attempt.lease_token],
+      ["finish_expire", attempt.attempt_id, attempt.lease_token],
+    ]);
+    expect(bodies[1]).toHaveProperty("p_session_id", "synthetic_session");
+    expect(bodies[0]).not.toHaveProperty("p_session_id");
+  });
   it("omits absent claim email so SQL DEFAULT NULL applies", async () => {
     expect(await checkoutReservations.claim(input)).toEqual(attempt);
     expect(bodies).toEqual([

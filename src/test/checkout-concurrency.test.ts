@@ -48,6 +48,11 @@ function harness() {
       if (fields.customerId) row.stripe_customer_id = fields.customerId;
       if (fields.priceId) row.stripe_price_id = fields.priceId;
       if (fields.sessionId) row.stripe_session_id = fields.sessionId;
+      if (row.provider_operation) {
+        row.provider_operation = null;
+        row.provider_state = null;
+        row.provider_target = null;
+      }
       return copy();
     }),
     rotate: vi.fn(async (a, next) => {
@@ -65,12 +70,42 @@ function harness() {
     }),
     release: vi.fn(async (a) => {
       verify(a);
+      if (row.provider_state === "inflight") throw new Error("reconciliation required");
       held = false;
+    }),
+    begin: vi.fn(async (a, kind, target) => {
+      verify(a);
+      if (
+        row.provider_operation &&
+        (row.provider_state !== "uncertain" ||
+          row.provider_operation !== kind ||
+          (row.provider_target ?? null) !== (target ?? null))
+      )
+        throw new Error("pending operation");
+      row.provider_operation = kind;
+      row.provider_state = "inflight";
+      row.provider_target = target ?? null;
+      return copy();
+    }),
+    uncertain: vi.fn(async (a) => {
+      verify(a);
+      if (row.provider_operation) row.provider_state = "uncertain";
+    }),
+    finishExpiry: vi.fn(async (a) => {
+      verify(a);
+      row.provider_operation = null;
+      row.provider_state = null;
+      row.provider_target = null;
+      return copy();
     }),
   };
   const sessions = new Map<string, Stripe.Checkout.Session>();
   const keys = new Map<string, Stripe.Checkout.Session>();
-  const customer = { id: "synthetic_customer" };
+  const customer = {
+    id: "synthetic_customer",
+    metadata: { userId: input.userId },
+    livemode: false,
+  };
   const stripe = {
     customers: { search: vi.fn(async () => ({ data: [] })), create: vi.fn(async () => customer) },
     subscriptions: {
@@ -143,7 +178,7 @@ describe("durable reservation orchestration with a simulated Stripe transport", 
     });
     h.stripe.customers.create.mockImplementation(async () => {
       await gate;
-      return { id: "synthetic_customer" };
+      return { id: "synthetic_customer", metadata: { userId: input.userId }, livemode: false };
     });
     const first = h.run();
     await vi.waitFor(() => expect(h.stripe.customers.create).toHaveBeenCalledTimes(1));
