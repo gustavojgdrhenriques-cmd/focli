@@ -1,5 +1,18 @@
 # PAY-R1 — auditoria final para decisão de integração
 
+## Mudança externa de estado durante a auditoria
+
+Às 11:22:54 UTC de20/10/2026, o GitHub registrou o merge do PR #8 com o head
+original474e5f4, produzindo main ed253fc87a80f5f3fe1e26849c9864de97a4610d.
+O coordenador não executou esse merge. A árvore desse merge é idêntica ao head
+original; a correção do journal, testes e documentos adicionais ficaram fora.
+
+O commit adicional a5046286d10fe63cbd01fb5263ab8c33161ffa2c foi publicado na
+branch da auditoria. Sua entrega passa a um PR complementar em rascunho, sem
+merge ou deploy pelo coordenador. Os resultados abaixo cobrem esse conteúdo;
+não significam que a main atual tenha o journal corrigido ou181 testes.
+As referências ao rascunho original descrevem o estado anterior à mudança.
+
 Referência inicial do PR #8: 474e5f4bfcbedcf14e2e2d20dd2b0abcfe386256.
 Main: 34af0228571ed9dfbfaccce7c3b05f6b31ab2dd2.
 A revisão aplica-se às fontes identificadas por hash em
