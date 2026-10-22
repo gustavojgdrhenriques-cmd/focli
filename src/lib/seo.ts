@@ -1,7 +1,7 @@
 export const SITE_ORIGIN = "https://focli.com.br";
 
 // Public acquisition content only; authentication and per-user screens are not search destinations.
-export const INDEXABLE_PATHS = ["/", "/premium"] as const;
+export const INDEXABLE_PATHS = ["/", "/premium", "/guia-timer-de-estudo"] as const;
 
 export function isIndexablePath(path: string): boolean {
   return INDEXABLE_PATHS.some((publicPath) => publicPath === path);

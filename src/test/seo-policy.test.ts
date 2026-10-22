@@ -2,13 +2,20 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
-import { isIndexablePath } from "@/lib/seo";
+import { isIndexablePath, pageSeo } from "@/lib/seo";
 import { sitemapStaticPaths } from "@/lib/sitemap";
 
 describe("Public search visibility", () => {
-  it("includes only public product pages in the sitemap, never user data or authentication", () => {
+  it("includes only public product pages and the study guide in the sitemap, never user data or authentication", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual(["/", "/premium"]);
+    expect(sitemapStaticPaths(router)).toEqual(["/", "/guia-timer-de-estudo", "/premium"]);
+  });
+
+  it("allows discovery of the public guide with a self-referencing canonical", () => {
+    expect(isIndexablePath("/guia-timer-de-estudo")).toBe(true);
+    expect(pageSeo("/guia-timer-de-estudo").links).toEqual([
+      { rel: "canonical", href: "https://focli.com.br/guia-timer-de-estudo" },
+    ]);
   });
 
   for (const path of ["/hoje", "/foco", "/progresso", "/mascote", "/jornadas", "/cadastro", "/entrar", "/redefinir-senha"]) {

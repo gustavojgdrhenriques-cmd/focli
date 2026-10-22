@@ -15,6 +15,7 @@
 - Authentication email uses the managed SDK webhook and six scaffolded templates; shared email-safe styles keep branding consistent without an app-owned queue.
 - Global request middleware and CSRF filters use the provided request context rather than server-only imports in `src/start.ts`, so the shared entry remains safe for the client bundle.
 - Each content leaf uses the shared SEO policy for self-referencing canonical URLs and indexability; sitemap opt-ins must match that policy to keep authentication and user screens out of search.
+- Educational guides are independent public content leaves, linked from the homepage and backed by verified product behavior; keep user records and authenticated tooling out of their rendered content.
 - Public Premium content renders during initial auth loading; private screens retain their existing gate so SSR never exposes per-user content.
 - FAQ answers remain in server-rendered native disclosures and share their source with FAQ JSON-LD so crawlers and users receive the same answers.
 - AdSense requests require reviewed editorial route eligibility, verified non-Premium status and valid consent; no current route is opted in, so only publisher verification remains.

@@ -7,6 +7,7 @@ import { Faq, PricingCards } from "@/components/volta/Pricing";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -159,6 +160,9 @@ function Landing() {
             </div>
           ))}
         </div>
+        <Button asChild variant="link" className="mt-8 h-auto whitespace-normal text-sm">
+          <Link to="/guia-timer-de-estudo">Como usar um timer de estudo em sessões curtas <ArrowRight /></Link>
+        </Button>
       </section>
 
       <section id="companheiro" className="mx-auto max-w-[1100px] scroll-mt-10 px-5">
