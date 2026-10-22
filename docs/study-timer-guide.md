@@ -34,4 +34,6 @@ Hipótese editorial: complementar a ferramenta existente com exemplos concretos 
 
 Página pública `/guia-timer-de-estudo`, link na homepage, canonical próprio, Article JSON-LD, decisão explícita de sitemap e manutenção das exclusões privadas. Nenhuma mudança em cobrança, dados, consentimento ou permissões; nenhum anúncio autorizado pela nova página.
 
-Testes e verificação do navegador serão registrados após execução. Não foi publicado. PR em rascunho depende de integração de repositório disponível; este ambiente não oferece ferramenta de PR e os comandos de escrita Git são gerenciados pela plataforma.
+Validação concluída: 11 testes passaram em `src/test/seo-policy.test.ts` e `src/test/app-routing.test.tsx`. Navegador confirmou homepage → guia → demonstração de 5 minutos → tarefa sintética → iniciar → pausar → concluir → Progresso com 5 minutos registrados. Canonical, tipo Article, ausência de noindex e texto no HTML inicial verificados. Capturas desktop (1280×1800) e celular (390×844) inspecionadas; sem transbordamento horizontal nem erros de execução na verificação final. Estado do preview: build OK.
+
+Não foi publicado; conteúdo e sitemap chegam ao domínio público na próxima publicação. PR em rascunho bloqueado por ausência de integração de repositório disponível; este ambiente não oferece ferramenta de PR e os comandos de escrita Git são gerenciados pela plataforma. Nenhum teste autenticado, pagamento ou resultado de ranking é alegado nesta tarefa.

@@ -22,6 +22,6 @@
 - [x] Review Premium delivery and prepare a decision brief without changing billing or entitlements.
 - [x] Prepare five personal test invitations and feedback questions without sending messages.
 - [ ] Publish the newly approved study-timer copy (requires publication approval).
-- [ ] Send test invitations and collect feedback before choosing a guide or ads (requires owner contacts and user replies).
-- [ ] Create the requested public study-timer guide, link it from the homepage, verify search policy and guest flow without publishing.
+- [ ] Send test invitations and collect feedback before choosing ads (requires owner contacts and user replies; guide separately requested).
+- [x] Create the requested public study-timer guide, link it from the homepage, verify search policy and guest flow without publishing.
 - [ ] Open a draft PR for the guide (requires an available repository PR integration).
