@@ -44,7 +44,7 @@ function StudyTimerGuide() {
   return (
     <div className="min-h-screen bg-background">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6">
-        <Link to="/" aria-label="Focli — início"><Logo size="sm" /></Link>
+        <Logo size="sm" />
         <Button asChild variant="ghost"><Link to="/"><ArrowLeft /> Início</Link></Button>
       </header>
       <main className="mx-auto max-w-3xl px-5 pb-16">
