@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as VoltaRouteImport } from './routes/_volta'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as GuiaTimerDeEstudoRouteImport } from './routes/guia-timer-de-estudo'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
@@ -42,6 +43,11 @@ const CadastroRoute = CadastroRouteImport.update({
 const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaTimerDeEstudoRoute = GuiaTimerDeEstudoRouteImport.update({
+  id: '/guia-timer-de-estudo',
+  path: '/guia-timer-de-estudo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
+  '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/foco': typeof VoltaFocoRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
+  '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/foco': typeof VoltaFocoRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/_volta': typeof VoltaRouteWithChildren
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
+  '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_volta/foco': typeof VoltaFocoRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cadastro'
     | '/entrar'
+    | '/guia-timer-de-estudo'
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/foco'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/'
     | '/cadastro'
     | '/entrar'
+    | '/guia-timer-de-estudo'
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/foco'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/_volta'
     | '/cadastro'
     | '/entrar'
+    | '/guia-timer-de-estudo'
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/_volta/foco'
@@ -208,6 +220,7 @@ export interface RootRouteChildren {
   VoltaRoute: typeof VoltaRouteWithChildren
   CadastroRoute: typeof CadastroRoute
   EntrarRoute: typeof EntrarRoute
+  GuiaTimerDeEstudoRoute: typeof GuiaTimerDeEstudoRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -243,6 +256,13 @@ declare module '@tanstack/react-router' {
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-timer-de-estudo': {
+      id: '/guia-timer-de-estudo'
+      path: '/guia-timer-de-estudo'
+      fullPath: '/guia-timer-de-estudo'
+      preLoaderRoute: typeof GuiaTimerDeEstudoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redefinir-senha': {
@@ -350,6 +370,7 @@ const rootRouteChildren: RootRouteChildren = {
   VoltaRoute: VoltaRouteWithChildren,
   CadastroRoute: CadastroRoute,
   EntrarRoute: EntrarRoute,
+  GuiaTimerDeEstudoRoute: GuiaTimerDeEstudoRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
