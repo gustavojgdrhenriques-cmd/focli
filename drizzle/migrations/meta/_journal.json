@@ -43,6 +43,13 @@
       "when": 1792413992139,
       "tag": "0005_checkout_reset_stale_attempt",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792790000000,
+      "tag": "0007_validated_focus",
+      "breakpoints": true
     }
   ]
 }
