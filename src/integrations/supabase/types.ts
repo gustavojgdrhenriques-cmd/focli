@@ -293,15 +293,6 @@ export type Database = {
     }
     Functions: {
       has_premium_access: { Args: never; Returns: boolean }
-      manage_validated_focus: {
-        Args: {
-          p_action: string
-          p_attempt_id?: string
-          p_duration_seconds?: number
-          p_revision?: number
-        }
-        Returns: Json
-      }
       manage_checkout_attempt: {
         Args: {
           p_action: string
