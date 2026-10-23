@@ -14,14 +14,17 @@ import { Route as VoltaRouteImport } from './routes/_volta'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as GuiaTimerDeEstudoRouteImport } from './routes/guia-timer-de-estudo'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
 import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
 import { Route as VoltaJornadasRouteImport } from './routes/_volta.jornadas'
 import { Route as VoltaMascoteRouteImport } from './routes/_volta.mascote'
 import { Route as VoltaPremiumRouteImport } from './routes/_volta.premium'
 import { Route as VoltaProgressoRouteImport } from './routes/_volta.progresso'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -50,6 +53,11 @@ const GuiaTimerDeEstudoRoute = GuiaTimerDeEstudoRouteImport.update({
   path: '/guia-timer-de-estudo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   id: '/redefinir-senha',
   path: '/redefinir-senha',
@@ -60,6 +68,12 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const VoltaFocoRoute = VoltaFocoRouteImport.update({
   id: '/foco',
   path: '/foco',
@@ -90,6 +104,11 @@ const VoltaProgressoRoute = VoltaProgressoRouteImport.update({
   path: '/progresso',
   getParentRoute: () => VoltaRoute,
 } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -112,14 +131,17 @@ export interface FileRoutesByFullPath {
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
+  '/mcp': typeof McpRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
   '/mascote': typeof VoltaMascoteRoute
   '/premium': typeof VoltaPremiumRoute
   '/progresso': typeof VoltaProgressoRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -129,14 +151,17 @@ export interface FileRoutesByTo {
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
+  '/mcp': typeof McpRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
   '/mascote': typeof VoltaMascoteRoute
   '/premium': typeof VoltaPremiumRoute
   '/progresso': typeof VoltaProgressoRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -148,14 +173,17 @@ export interface FileRoutesById {
   '/cadastro': typeof CadastroRoute
   '/entrar': typeof EntrarRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
+  '/mcp': typeof McpRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_volta/foco': typeof VoltaFocoRoute
   '/_volta/hoje': typeof VoltaHojeRoute
   '/_volta/jornadas': typeof VoltaJornadasRoute
   '/_volta/mascote': typeof VoltaMascoteRoute
   '/_volta/premium': typeof VoltaPremiumRoute
   '/_volta/progresso': typeof VoltaProgressoRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -167,14 +195,17 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/entrar'
     | '/guia-timer-de-estudo'
+    | '/mcp'
     | '/redefinir-senha'
     | '/sitemap.xml'
+    | '/.well-known/oauth-protected-resource'
     | '/foco'
     | '/hoje'
     | '/jornadas'
     | '/mascote'
     | '/premium'
     | '/progresso'
+    | '/.lovable/oauth/consent'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -184,14 +215,17 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/entrar'
     | '/guia-timer-de-estudo'
+    | '/mcp'
     | '/redefinir-senha'
     | '/sitemap.xml'
+    | '/.well-known/oauth-protected-resource'
     | '/foco'
     | '/hoje'
     | '/jornadas'
     | '/mascote'
     | '/premium'
     | '/progresso'
+    | '/.lovable/oauth/consent'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -202,14 +236,17 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/entrar'
     | '/guia-timer-de-estudo'
+    | '/mcp'
     | '/redefinir-senha'
     | '/sitemap.xml'
+    | '/.well-known/oauth-protected-resource'
     | '/_volta/foco'
     | '/_volta/hoje'
     | '/_volta/jornadas'
     | '/_volta/mascote'
     | '/_volta/premium'
     | '/_volta/progresso'
+    | '/.lovable/oauth/consent'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -221,8 +258,11 @@ export interface RootRouteChildren {
   CadastroRoute: typeof CadastroRoute
   EntrarRoute: typeof EntrarRoute
   GuiaTimerDeEstudoRoute: typeof GuiaTimerDeEstudoRoute
+  McpRoute: typeof McpRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -265,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiaTimerDeEstudoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/redefinir-senha': {
       id: '/redefinir-senha'
       path: '/redefinir-senha'
@@ -277,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_volta/foco': {
@@ -320,6 +374,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/progresso'
       preLoaderRoute: typeof VoltaProgressoRouteImport
       parentRoute: typeof VoltaRoute
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
@@ -371,8 +432,12 @@ const rootRouteChildren: RootRouteChildren = {
   CadastroRoute: CadastroRoute,
   EntrarRoute: EntrarRoute,
   GuiaTimerDeEstudoRoute: GuiaTimerDeEstudoRoute,
+  McpRoute: McpRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
