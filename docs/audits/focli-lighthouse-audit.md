@@ -29,7 +29,7 @@ O Lighthouse público também apontou resposta inicial de aproximadamente 930 ms
 
 ## Acessibilidade, SEO e segurança
 
-A homepage pintou com landmarks e título principal. A categoria acessibilidade foi 96/100 em desktop e mobile; o contraste é o defeito confirmado. O primeiro Tab exibiu foco visível no logo. Não existe skip link na homepage. Teste manual completo de teclado, axe-core e fluxos autenticados ainda não foi executado. Não se atribui conformidade WCAG integral a essa pontuação.
+A homepage pintou com landmarks e título principal. A categoria acessibilidade foi 96/100 em desktop e mobile; o contraste é o defeito confirmado. Na primeira fase, o primeiro Tab exibiu foco visível no logo e não existia skip link. A validação complementar e a correção desse ponto estão registradas abaixo. Não se atribui conformidade WCAG integral a essa pontuação.
 
 A medição deu SEO 100/100 na homepage pública em desktop e mobile. O código declara `pt-BR`, title, description, canonical, Open Graph e dados estruturados. As três rotas públicas do sitemap responderam `200`, assim como `/sitemap.xml` e `/robots.txt`; uma rota inexistente respondeu `404`. Sitemap e robots são cobertos por testes existentes. Rotas privadas não foram navegadas com conta real. A categoria Best Practices deu 100/100 no mesmo relatório, sem equivaler a uma auditoria de segurança completa. O HEAD público apresentou HSTS, `X-Content-Type-Options: nosniff` e `Referrer-Policy: strict-origin-when-cross-origin`; não apresentou CSP nem header explícito contra embedding. Qualquer proposta de CSP/clickjacking exige testar autenticação, analytics, fontes e pagamentos em ambiente autorizado. Nenhuma política, autenticação, header, cookie ou fluxo de pagamento foi alterado.
 
@@ -49,7 +49,7 @@ Medianas de três medições válidas por configuração, com variação observa
 | CLS | indisponível — NO_FCP | ~0,001 | ~0,024 (0,024–0,025) | pendente |
 | Speed Index | indisponível — NO_FCP | 2,825 s (2,265–3,022) | 7,437 s (5,332–18,764) | pendente |
 
-Não existe comparação antes/depois honesta contra produção enquanto a branch não for implantada. A redução do arquivo do logo é medida localmente, sem atribuir a ela um ganho de LCP não observado.
+Não existe comparação antes/depois honesta contra produção enquanto a branch não for implantada. A redução do arquivo do logo é medida localmente, sem atribuir a ela um ganho de LCP não observado. A coluna pendente foi mantida como histórico da primeira fase; a comparação local da fase 2 aparece abaixo e usa outro ambiente.
 
 Uma execução desktop adicional em cada outra rota pública teve FCP válido: `/premium`, 1,990 s, performance 72/100; `/guia-timer-de-estudo`, 1,366 s, performance 87/100. Ambas registraram acessibilidade 96/100, Best Practices 100/100, SEO 100/100 e nenhum `runtimeError`. Essas amostras únicas não têm mediana nem comprovam estabilidade temporal.
 
@@ -57,4 +57,44 @@ Uma execução desktop adicional em cada outra rota pública teve FCP válido: `
 
 TypeScript, build, testes de roteamento/SEO e lint do componente foram executados nesta branch. O lint inicial do componente detectou duas formatações preexistentes no SVG adjacente; foram normalizadas sem alterar o SVG. A suíte completa disponível registrou 99 aprovados e 15 testes PostgreSQL pulados, pois não havia banco temporário preparado nesta execução. Isso não valida os 15 casos SQL. O lint integral foi executado e reprovou com 1503 erros e 8 avisos; os arquivos autorais alterados ficaram fora dessas mensagens, e o componente Logo passou em lint isolado. Não houve alteração de configuração para suprimir resultados. A execução local do servidor de desenvolvimento sem serviços de teste não respondeu em dez segundos. O preview de produção devolveu 500 por dependência local de servidor ausente no conjunto reutilizado de pacotes, e não representa a implantação real. Portanto não existe comparação Lighthouse antes/depois da branch. Medições públicas usam somente páginas abertas e não acessam usuário, gateway ou banco hospedado.
 
-O rollback, se aprovado após eventual integração, consiste em reverter o commit deste PR por novo PR, restaurando referência do logo e tokens originais. O asset WebP pode ser removido no mesmo revert. Nenhuma migração ou dado foi alterado; não há efeito financeiro a reverter. Confirmar novamente o estado da `main` antes de integrar, pois o Lovable pode avançá-la.
+O rollback, se aprovado após eventual integração, consiste em reverter os commits deste PR por novo PR, restaurando referência do logo e tokens originais. O asset WebP pode ser removido no mesmo revert. Nenhuma migração ou dado foi alterado; não há efeito financeiro a reverter. Confirmar novamente o estado da `main` antes de integrar, pois o Lovable pode avançá-la.
+
+## Fase 2 — validação e acessibilidade (23/10/2026)
+
+Base remota verificada: `9fae80d43831d8a6d697dfd9aef13a9a1a805997`. O PR #11 estava em rascunho no head `232bdf83ca02c705405029ad1853c0232d3412f4`, sem commits novos da `main`, conflitos, comentários ou revisões. As quatro alterações da primeira fase continuavam intactas. Esta fase acrescentou somente contraste comprovado, navegação acessível e este relatório; não alterou pagamentos, dados, SQL, dependências ou configuração de produção.
+
+### Validação visual e de contraste
+
+O WebP preserva o alfa e o desenho do PNG original redimensionado. O retângulo visível vai de `(6,5)` a `(106,106)`, sem fundo opaco ou corte indevido; a diferença média de canais RGB do PNG reduzido por Lanczos é de aproximadamente 1,7/1,7/2,7 em 255. O componente mostra 36 ou 48 px; o arquivo de 112 px fornece 3,1× ou 2,3× de resolução, respectivamente. O `width` e `height` explícitos reservam espaço. O CLS local ficou entre 0 e 0,034 na `main` e entre 0 e 0,025 na branch; não há sinal de layout shift novo pelo logo. A comparação visual foi revisada independentemente.
+
+O axe-core encontrou, antes dos ajustes complementares, três números decorativos de passos da homepage com `text-border` e um banner Premium com texto vermelho de contraste insuficiente. O selo do plano destacado também tinha cerca de 3,5:1. Foram usados `text-subtle` para os números, fundo roxo sólido no selo e um vermelho mais escuro para `--destructive`. O revisor calculou aproximadamente 6,7:1 para os números e selo, 5,3:1 para o banner e 5,1:1 para texto branco no hover vermelho a 80%. A execução final do axe-core, no Chrome mobile local, registrou **zero violações WCAG 2 A/AA e 2.1 A/AA** em `/`, `/premium` e `/guia-timer-de-estudo`. Não há tema escuro declarado. Estados autenticados e disabled não foram auditados visualmente nesta fase; a pontuação não implica conformidade WCAG integral.
+
+O primeiro Tab agora alcança “Pular para o conteúdo principal”. Enter move o foco ao `<main id="conteudo-principal">` na homepage, Premium, guia e rota 404. O destino também existe em autenticação, shell privado, carregamento e erro. Em viewport de 320 px as quatro páginas testadas não tiveram overflow horizontal. Com `prefers-reduced-motion: reduce`, os mascotes testados ficaram com `animation-name: none`; o spinner da área privada deixa de girar e mantém texto de estado acessível. Ordem de foco adicional e anúncios reais de leitor de tela em área autenticada permanecem para validação manual em ambiente autorizado.
+
+### Comparação Lighthouse mobile isolada
+
+Dois worktrees da mesma base foram servidos por Vite dev em `127.0.0.1`, com variáveis Supabase sintéticas iguais e sem serviço financeiro. Cinco rodadas válidas de cada revisão foram alternadas no Chrome/Lighthouse 13.5.0, viewport mobile padrão. JSON e HTML estão em `outputs/lighthouse-phase2-final/` no workspace da auditoria. A quarta tentativa da `main` produziu `NO_FCP` e foi preservada como `main-4.report.*`; `main-4-retry.report.*` a substitui na estatística. Nenhuma rodada da branch teve `NO_FCP`. Cada coluna traz mediana e intervalo mínimo–máximo das cinco válidas.
+
+| Métrica | Main local | PR #11 local |
+|---|---:|---:|
+| Performance | 37 (26–43) | 29 (26–43) |
+| Accessibility | 96 (96–96) | 100 (100–100) |
+| Best Practices | 96 (96–96) | 100 (100–100) |
+| SEO | 100 (100–100) | 100 (100–100) |
+| FCP | 4,66 s (3,46–29,45) | 6,23 s (4,13–29,53) |
+| LCP | 5,90 s (5,14–55,88) | 8,82 s (4,89–55,91) |
+| TBT | 3,34 s (2,68–3,65) | 3,42 s (2,46–3,60) |
+| CLS | 0,008 (0–0,034) | 0 (0–0,025) |
+| Speed Index | 5,25 s (3,94–29,45) | 6,84 s (4,13–29,53) |
+
+O ambiente local em desenvolvimento tem módulos e transformação Vite, não reproduz Cloudflare/Lovable. Houve outliers de dezenas de segundos nas duas revisões; **não há evidência de melhora de performance mobile** e tampouco atribuição causal segura de regressão ao PR. O preview do build local voltou `500` na configuração testada; a causa exata não foi isolada, enquanto o build de produção em si passou. A próxima decisão de performance exige uma prévia SSR equivalente à hospedagem e medições de campo ou laboratório estável. Os relatórios públicos anteriores não são comparados numericamente com estes locais.
+
+Em todos os traces mobile públicos e nas dez rodadas locais válidas, o LCP foi o parágrafo principal da homepage (“Um timer de estudo gratuito…”), não o logo. No trace público, o TTFB variou de cerca de 1,15 a 5,60 s; atraso de renderização do elemento, de cerca de 1,56 a 5,39 s. A folha Google Fonts (`display=swap` já presente e `preconnect` já declarado) apareceu bloqueando cerca de 1,2 s em uma execução, e o CSS do aplicativo cerca de 0,26 s. A variabilidade e o preview indisponível impedem isolar com segurança o ganho de mudar carregamento de fontes ou hidratação; por isso este PR não introduz essa mudança potencialmente perceptível. O JavaScript não utilizado do relatório público também não foi atribuído com segurança a um chunk da homepage; as rotas privadas permanecem separadas no build.
+
+### Testes finais e lint
+
+TypeScript (`tsc --noEmit`) e `vite build` passaram. Em PostgreSQL 17.11 temporário, com bind somente em `127.0.0.1`, usuário e dados sintéticos, a suíte completa registrou **114/114 aprovados, zero falhas, zero pulados**, incluindo os 15 testes SQL. As migrações foram aplicadas apenas ao banco descartável; o processo parou e não houve tentativa de conexão externa. Logs e identidade do banco: `outputs/lighthouse-phase2-validation/postgresql-final-formatted-pr11/` no workspace. Os testes de rotas/SEO também integram essa suíte. Axe-core, teclado, largura de 320 px e reduced motion foram executados separadamente; evidências em `outputs/lighthouse-phase2-axe-pr.json` e `outputs/lighthouse-phase2-keyboard.json`. O build usa somente URLs/chaves sintéticas de teste.
+
+O lint integral continua falhando por dívida anterior: `main` 1505 erros/8 avisos em 59 arquivos; branch 1502 erros/8 avisos em 58 arquivos, **sem achados novos por arquivo/regra**. São 1502→1499 violações `prettier/prettier`, 3 `no-explicit-any` em ambas e 8 avisos `react-refresh/only-export-components` em ambas. `src/integrations/supabase/types.ts`, arquivo gerado, responde por 295 erros; `src/routes/index.tsx` por 147. A configuração atual aplica Prettier globalmente e não exclui o arquivo gerado. Recomenda-se plano separado: verificar geração e formato oficial, formatar gradualmente código autoral em PRs pequenos, depois avaliar exclusão precisa de arquivos gerados sem esconder problemas reais. Este PR não altera regras ESLint nem faz formatação ampla. Inventário reproduzível: `outputs/lighthouse-phase2-lint-{main,pr}.json` e `outputs/lighthouse-phase2-lint-inventory.json` no workspace.
+
+Revisão independente do perfil de qualidade verificou PNG/WebP, tokens, skip link, fallbacks, SSR e escopo; considerou o diff apto para revisão humana após os testes de navegador/build, que passaram. Permanecem a limitação da medição de performance, a prévia SSR local incompatível e a inspeção manual de fluxos autenticados. O PR deve continuar em rascunho; não houve merge nem deploy.
