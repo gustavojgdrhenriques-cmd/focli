@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "sdk_version": "3.3.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://wrehtswkrpusloevceks.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "volta-focus-hub",
+      "version": "0.1.0",
+      "title": "Volta Focus Hub"
+    },
+    "tools": [
+      {
+        "name": "get_progress",
+        "title": "Ver meu progresso",
+        "description": "Resume as sessões de foco do usuário no Focli nos últimos dias (minutos, sessões e XP).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "days": {
+              "default": 7,
+              "description": "Quantos dias para trás considerar (1 a 90).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_focus_sessions",
+        "title": "Listar sessões de foco",
+        "description": "Lista as sessões de foco mais recentes do usuário no Focli.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "limit": {
+              "default": 10,
+              "description": "Quantas sessões retornar (1 a 50).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
