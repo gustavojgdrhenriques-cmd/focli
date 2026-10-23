@@ -115,7 +115,7 @@ function Premium() {
             ],
             [
               "O que muda ao experimentar o Premium?",
-              "A assinatura oferece uma experiência sem anúncios. Os recursos adicionais estão em validação antes de serem incluídos nesta oferta.",
+              "Os recursos adicionais estão em validação antes de serem incluídos nesta oferta. Confira as condições atuais antes de assinar.",
             ],
             [
               "Posso continuar gratuitamente?",

@@ -29,7 +29,7 @@ describe("Google tag in the shared page shell", () => {
       const doc = renderShell(page);
       const loaders = doc.querySelectorAll('script[src*="googletagmanager.com/gtag/js"]');
       expect(loaders).toHaveLength(1);
-      expect(loaders[0]).toBe(doc.head.firstElementChild);
+      expect(loaders[0]?.parentElement).toBe(doc.head);
       expect(loaders[0]!.getAttribute("src")).toBe(
         "https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0",
       );
@@ -53,4 +53,22 @@ describe("Google tag in the shared page shell", () => {
     expect(commands[0]![0]).toBe("js");
     expect(commands[1]).toEqual(["config", "G-NSWHCDRVK0"]);
   });
+});
+
+describe("AdSense loader in the shared page shell", () => {
+  for (const page of ["Página pública", "Área Free", "Área Premium"]) {
+    it(`renders the supplied AdSense script once in head for ${page}`, () => {
+      const doc = renderShell(page);
+      const scripts = doc.querySelectorAll(
+        'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
+      );
+      expect(scripts).toHaveLength(1);
+      expect(scripts[0]?.parentElement).toBe(doc.head);
+      expect(scripts[0]?.getAttribute("src")).toBe(
+        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867",
+      );
+      expect(scripts[0]?.hasAttribute("async")).toBe(true);
+      expect(scripts[0]?.getAttribute("crossorigin")).toBe("anonymous");
+    });
+  }
 });

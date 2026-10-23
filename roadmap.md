@@ -17,9 +17,11 @@
 - [x] Run available policy/regression tests, verify guest/mobile flow and deliver an evidence-based report without publication.
 - [ ] Configure GA4/consent and institutional pages (requires authorization and real business/legal information).
 - [ ] Submit the updated sitemap and configure Bing monitoring (requires live update and external authorization/access).
-- [ ] Complete keyword metrics when Semrush comparison becomes available (external tool timeout).
+- [x] Complete Brazilian keyword metrics with Semrush; keep missing demand/difficulty explicitly unknown.
 - [x] Execute the approved growth plan: improve existing homepage study-timer copy without new pages or changing private routes.
 - [x] Review Premium delivery and prepare a decision brief without changing billing or entitlements.
 - [x] Prepare five personal test invitations and feedback questions without sending messages.
 - [ ] Publish the newly approved study-timer copy (requires publication approval).
-- [ ] Send test invitations and collect feedback before choosing a guide or ads (requires owner contacts and user replies).
+- [ ] Send test invitations and collect feedback before choosing ads (requires owner contacts and user replies; guide separately requested).
+- [x] Create the requested public study-timer guide, link it from the homepage, verify search policy and guest flow without publishing.
+- [ ] Open a draft PR for the guide (requires an available repository PR integration).

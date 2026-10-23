@@ -60,14 +60,14 @@ function Cadastro() {
           <h1 className="text-[2rem] font-bold leading-tight">Seu primeiro passo começa aqui.</h1>
           <p className="mt-3 text-sm text-muted-foreground">Um cantinho para seu foco, sem julgamentos.</p>
           <form onSubmit={submit} className="mt-8 space-y-5">
-            <label className="block text-xs font-medium text-muted-foreground">Como podemos chamar você?
-              <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Seu primeiro nome" className="field mt-2" />
+            <label htmlFor="signup-name" className="block text-xs font-medium text-muted-foreground">Como podemos chamar você?
+              <input id="signup-name" required value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Seu primeiro nome" className="field mt-2" />
             </label>
-            <label className="block text-xs font-medium text-muted-foreground">E-mail
-              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="field mt-2" />
+            <label htmlFor="signup-email" className="block text-xs font-medium text-muted-foreground">E-mail
+              <input id="signup-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="field mt-2" />
             </label>
-            <label className="block text-xs font-medium text-muted-foreground">Senha
-              <input required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Pelo menos 6 caracteres" className="field mt-2" />
+            <label htmlFor="signup-password" className="block text-xs font-medium text-muted-foreground">Senha
+              <input id="signup-password" required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Pelo menos 6 caracteres" className="field mt-2" />
             </label>
             <button disabled={busy} className="btn-primary w-full py-3.5 text-[0.95rem]">{busy ? "Criando..." : "Criar minha conta"} <ArrowRight className="h-4 w-4" /></button>
           </form>

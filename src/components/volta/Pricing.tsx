@@ -5,13 +5,13 @@ import { Sparkle } from "./Logo";
 
 const free = ["Missões diárias", "Timer de foco", "XP e níveis", "Mascote básico com duas cores", "Histórico básico", "Jornadas iniciais"];
 // Advertise additional tools only after authenticated end-to-end verification.
-const premium = ["Tudo do plano gratuito", "Sem anúncios na Focli"];
+const premium = ["Tudo do plano gratuito"];
 
 function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: string; title: string; sub: string; price: string; per?: string; items: string[]; cta: ReactNode; highlight?: boolean }) {
   return (
     <div className={`relative flex flex-col rounded-3xl border p-8 ${highlight ? "border-primary/60 bg-primary-softer shadow-[var(--shadow-card)]" : "border-border bg-card"}`}>
       {highlight && (
-        <span className="absolute -top-3 right-1/2 translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary/70 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-foreground md:right-[25%] md:translate-x-0">
+        <span className="absolute -top-3 right-1/2 translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-foreground md:right-[25%] md:translate-x-0">
           <Sparkle className="h-3 w-3" /> Mais espaço para florescer
         </span>
       )}

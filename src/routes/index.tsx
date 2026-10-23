@@ -7,6 +7,7 @@ import { Faq, PricingCards } from "@/components/volta/Pricing";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -86,7 +87,7 @@ function Landing() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <Header />
-      <main>
+      <main id="conteudo-principal" tabIndex={-1}>
 
       <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_1fr] md:px-14 md:pb-24 md:pt-16">
         <div className="text-center md:text-left">
@@ -152,13 +153,16 @@ function Landing() {
             <div key={s.n} className="card-soft p-7">
               <div className="flex items-start justify-between">
                 <span className={`grid h-12 w-12 place-items-center rounded-xl ${s.c}`}>{s.i}</span>
-                <span className="font-display text-3xl font-light text-border">{s.n}</span>
+                <span className="font-display text-3xl font-light text-subtle">{s.n}</span>
               </div>
               <h3 className="mt-6 font-bold">{s.t}</h3>
               <p className="mt-3 text-[0.82rem] leading-6 text-muted-foreground">{s.d}</p>
             </div>
           ))}
         </div>
+        <Button asChild variant="link" className="mt-8 h-auto whitespace-normal text-sm">
+          <Link to="/guia-timer-de-estudo">Como usar um timer de estudo em sessões curtas <ArrowRight /></Link>
+        </Button>
       </section>
 
       <section id="companheiro" className="mx-auto max-w-[1100px] scroll-mt-10 px-5">
