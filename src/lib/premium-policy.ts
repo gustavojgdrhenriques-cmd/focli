@@ -8,11 +8,6 @@ export function hasPremiumSubscription(rows: SubscriptionState[], now = new Date
 export function canUsePremiumFeature(active: boolean, feature: string) {
   return active && PREMIUM_FEATURES.some(key => key === feature);
 }
-// No current route is substantial editorial content. Opt in only after policy review and valid consent integration.
-export const AD_ELIGIBLE_PATHS: readonly string[] = [];
-export function canRequestAds(path: string, plan: 'unknown' | 'free' | 'premium', consent: boolean) {
-  return plan === 'free' && consent && AD_ELIGIBLE_PATHS.includes(path);
-}
 export type JourneyStep = { id: string; title: string; done: boolean };
 export type CustomJourney = { id: string; title: string; description: string; status: 'draft' | 'active' | 'paused' | 'completed'; steps: JourneyStep[]; revision: number };
 export type Priority = { id: string; title: string };
