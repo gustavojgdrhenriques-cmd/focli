@@ -47,7 +47,7 @@ function StudyTimerGuide() {
         <Logo size="sm" />
         <Button asChild variant="ghost"><Link to="/"><ArrowLeft /> Início</Link></Button>
       </header>
-      <main className="mx-auto max-w-3xl px-5 pb-16">
+      <main id="conteudo-principal" tabIndex={-1} className="mx-auto max-w-3xl px-5 pb-16">
         <article className="space-y-10 text-base leading-7 text-muted-foreground">
           <header className="border-b border-border pb-8 pt-4">
             <div className="flex items-center justify-between gap-4">

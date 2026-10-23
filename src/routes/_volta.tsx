@@ -39,8 +39,12 @@ function AppShell() {
   if (privatePage && (mode === "loading" || mode === "none")) {
     if (dataError)
       return (
-        <div role="alert" className="grid min-h-screen place-items-center bg-background p-6">
-          <div className="card-soft max-w-md p-6 text-center">
+        <main
+          id="conteudo-principal"
+          tabIndex={-1}
+          className="grid min-h-screen place-items-center bg-background p-6"
+        >
+          <div role="alert" className="card-soft max-w-md p-6 text-center">
             <p className="text-sm text-muted-foreground">{dataError}</p>
             <button
               className="btn-outline mt-4 px-4 py-2 text-sm"
@@ -51,12 +55,19 @@ function AppShell() {
               Tentar novamente
             </button>
           </div>
-        </div>
+        </main>
       );
     return (
-      <div className="grid min-h-screen place-items-center bg-background">
-        <span className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-      </div>
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="grid min-h-screen place-items-center bg-background"
+      >
+        <span className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent motion-reduce:animate-none" />
+        <span role="status" className="sr-only">
+          Carregando...
+        </span>
+      </main>
     );
   }
 
@@ -167,7 +178,11 @@ function AppShell() {
             </Link>
           </div>
         </header>
-        <main className="mx-auto max-w-[1060px] px-5 py-8 md:px-10 md:py-10">
+        <main
+          id="conteudo-principal"
+          tabIndex={-1}
+          className="mx-auto max-w-[1060px] px-5 py-8 md:px-10 md:py-10"
+        >
           {privatePage && dataError && (
             <div role="alert" className="card-soft mb-5 p-4 text-sm text-muted-foreground">
               {dataError}{" "}

@@ -69,24 +69,24 @@
   --card-foreground: oklch(0.27 0.03 290);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.27 0.03 290);
-  --primary: oklch(0.58 0.17 287);
+  --primary: oklch(0.49 0.17 287);
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(0.945 0.028 298);
   --primary-softer: oklch(0.975 0.012 300);
   --secondary: oklch(0.96 0.015 298);
   --secondary-foreground: oklch(0.45 0.12 287);
   --muted: oklch(0.965 0.008 300);
-  --muted-foreground: oklch(0.58 0.03 290);
-  --subtle: oklch(0.7 0.025 290);
+  --muted-foreground: oklch(0.47 0.03 290);
+  --subtle: oklch(0.47 0.025 290);
   --accent: oklch(0.945 0.028 298);
   --accent-foreground: oklch(0.5 0.15 287);
   --mint: oklch(0.95 0.03 160);
-  --mint-foreground: oklch(0.58 0.09 160);
+  --mint-foreground: oklch(0.43 0.09 160);
   --gold: oklch(0.97 0.04 90);
-  --gold-foreground: oklch(0.6 0.1 75);
+  --gold-foreground: oklch(0.43 0.1 75);
   --peach: oklch(0.955 0.03 65);
-  --peach-foreground: oklch(0.65 0.1 55);
-  --destructive: oklch(0.6 0.2 25);
+  --peach-foreground: oklch(0.43 0.1 55);
+  --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.93 0.012 298);
   --input: oklch(0.92 0.015 298);
@@ -181,4 +181,8 @@
 @keyframes float-slow {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-slow { animation: none; }
 }

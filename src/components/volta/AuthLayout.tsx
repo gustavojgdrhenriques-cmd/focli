@@ -26,7 +26,11 @@ export function AuthLayout({ children, stay = false }: { children: ReactNode; st
         </div>
         <p className="text-[0.7rem] text-subtle">Um espaço para voltar para você.</p>
       </aside>
-      <main className="flex flex-col bg-card px-6 py-8 md:px-10">
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="flex flex-col bg-card px-6 py-8 md:px-10"
+      >
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /> Voltar ao início</Link>
           <span className="md:hidden"><Logo size="sm" /></span>
