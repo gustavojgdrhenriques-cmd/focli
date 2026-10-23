@@ -49,6 +49,7 @@ function Foco() {
   const endsAt = useRef<number | null>(null);
   const accountRef = useRef<string | null>(null);
   const finishing = useRef(false);
+  const locallyStarted = useRef(false);
 
   useEffect(() => {
     accountRef.current = userId;
@@ -61,6 +62,7 @@ function Foco() {
     setTask("");
     setCelebrate(null);
     endsAt.current = null;
+    locallyStarted.current = false;
     if (!userId) { setBusy(false); return; }
     setBusy(true);
     let cancelled = false;
@@ -93,7 +95,7 @@ function Foco() {
     const t = setInterval(() => {
       const r = Math.max(0, Math.round(((endsAt.current ?? 0) - Date.now()) / 1000));
       setLeft(r);
-      if (r === 0) { setRunning(false); void finish(); }
+      if (r === 0) { setRunning(false); void finish(true); }
     }, 250);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,6 +108,7 @@ function Foco() {
   };
   const startLocal = (seconds = left) => {
     endsAt.current = Date.now() + seconds * 1000;
+    locallyStarted.current = true;
     setRunning(true);
   };
   const start = async () => {
@@ -169,6 +172,7 @@ function Foco() {
     setRunning(false);
     setLeft(minutes * 60);
     setLocalOnly(false);
+    locallyStarted.current = false;
   };
 
   const synchronize = async () => {
@@ -190,6 +194,7 @@ function Foco() {
         setLeft(remaining);
         setMinutes(next.selected_duration_seconds / 60);
         setRunning(next.status === "running");
+        locallyStarted.current = false;
         if (next.status === "running") endsAt.current = Date.now() + remaining * 1000;
         setLocalOnly(false);
         setCompetitiveNotice("Sessão sincronizada com o servidor.");
@@ -202,7 +207,7 @@ function Foco() {
     } finally { if (accountRef.current === userId) setBusy(false); }
   };
 
-  const finish = async () => {
+  const finish = async (automatic = false) => {
     if (finishing.current) return;
     finishing.current = true;
     setBusy(true);
@@ -220,12 +225,17 @@ function Foco() {
           setCompetitiveNotice("O tempo competitivo não foi confirmado. Sincronize para verificar o resultado.");
         }
       }
+      if (automatic && !locallyStarted.current) {
+        setRunning(false);
+        return;
+      }
       await addSession(minutes);
       if (userId && accountRef.current !== userId) return;
       let bonus = 0;
       if (await completeMission("comece")) bonus += 10;
       if (minutes >= 15 && (await completeMission("foco"))) bonus += 25;
       setCelebrate(SESSION_XP + bonus);
+      locallyStarted.current = false;
       setLeft(minutes * 60);
       setRunning(false);
     } catch {
@@ -279,7 +289,7 @@ function Foco() {
             <p className="text-[0.75rem] font-semibold">Terminou antes?</p>
             <p className="text-[0.65rem] text-subtle">Registre a sessão como concluída agora.</p>
           </div>
-          <button onClick={finish} disabled={busy} className="btn-outline px-4 py-2 text-[0.72rem] disabled:opacity-60">Concluir sessão</button>
+          <button onClick={() => void finish()} disabled={busy} className="btn-outline px-4 py-2 text-[0.72rem] disabled:opacity-60">Concluir sessão</button>
         </div>
       </section>
 

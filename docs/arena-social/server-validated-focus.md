@@ -12,6 +12,8 @@ A RPC executa cada transição em uma transação e usa bloqueio consultivo por 
 
 O contador visível é local para responder imediatamente, mas a pontuação competitiva vem somente do evento retornado pelo servidor. Em erro ou desconexão, o timer comum continua sem inventar XP competitivo. A interface oferece sincronização para recuperar a tentativa ou o resultado após uma resposta perdida. Uma sessão local iniciada sem confirmação do servidor não pode ser anexada retroativamente a uma tentativa incerta: a sincronização cancela essa tentativa antes de permitir um novo início competitivo. Visitantes permanecem inteiramente locais. A interface da Arena e a leitura agregada dos eventos ficam para fase posterior.
 
+Uma aba que apenas recuperou uma tentativa ativa pode concluir o evento competitivo, mas não registra automaticamente outra sessão de XP geral quando seu contador chega a zero. Isso evita que duas abas gerem duas sessões legadas pelo mesmo foco. A conclusão manual continua disponível; o ledger competitivo segue idempotente.
+
 ## Implantação e compatibilidade
 
 Aplicar `0007_validated_focus.sql` somente no processo de implantação autorizado, antes de expor o timer novo. Esta branch não aplica migração hospedada. A numeração 0007 evita colisão com a migração 0006 do PR de pagamentos ainda separado; ao integrar ambas as branches, reconciliar a ordem do journal de migrações sem alterar o conteúdo financeiro. A migração é aditiva. Não remove nem altera sessões, missões, assinaturas ou Premium. Para interromper o recurso, reverter a versão do aplicativo preserva o ledger criado; remoção de tabelas exigiria plano separado e autorização.
