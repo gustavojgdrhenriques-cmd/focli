@@ -1,0 +1,280 @@
+{
+  "base": "cf7bf18392f5f0328f30833aedb6e9c5552a8482",
+  "branch": "codex/focli-pay-r1-e1-recovery",
+  "sourceSHA256": {
+    "drizzle/migrations/0006_checkout_provider_intent.sql": "aef3ecde854ea541a4e13272084cb416ee19612371c7342e0166f1c4e26358e1",
+    "drizzle/migrations/meta/_journal.json": "7f9f1d947d63b6c947f50ba547e3688d0debf214514d106727c9c5d96322bd59",
+    "scripts/test-checkout-upgrade-isolated.mjs": "4a95d8bd765a35a28468d0c8127d6073f7affc3aba54c9976c3f6c2820dc818e",
+    "src/integrations/supabase/types.ts": "a510d01fa6ed55e2026e3380b0cf5cf341c27bcf7901316b04e2f4a81c2b02fe",
+    "src/lib/checkout-errors.server.ts": "5b5776daac7e0250b8ceb44381a76d396532d6e3784d7e7fe0f9c103da7002a7",
+    "src/lib/checkout-reservation.server.ts": "161e23a1d60fda6d791d446a01084b6f535e72a181dd90e821b400eb54efdc09",
+    "src/lib/checkout.server.ts": "c34bb49875a217af29926a56e2b11622dae1b735125a48fc42d316e5e1f33b73",
+    "src/lib/volta-store.tsx": "99781af7a7bd10086bcc607ae0422da2f4b671e8719a223e2a85c43bda659ce9",
+    "src/test/checkout-concurrency.test.ts": "02e3225c04d554c883a7719d04ad1866aa3ee9affeb1594688a51730309a7e68",
+    "src/test/checkout-reservation-rpc.test.ts": "97dc10fda4f06d348200468a73e8ea06c2f7f2d21b950da319928e05a6d5d30d",
+    "src/test/helpers/pay-r1-harness.ts": "6a85aa28dc677e659090a624aa3582b2fe0f42283af73f103895dcbc204cdadd",
+    "src/test/pay-r1-concurrency.test.ts": "52444ec269a701ca9ab1feeffc8d2f2e47f739b98608e23fdb461dd5ac825ba9",
+    "src/test/pay-r1-database.test.ts": "212924ad6fc0d95175c7f23636252e22e92c1079acff929becf92b7bda7930fc",
+    "src/test/pay-r1-migration.test.ts": "4ed1e1c923a4b9d7b7388c822bba1be85f2ada6f6ba679c515c90c9a306244ce",
+    "src/test/premium-document-refresh.test.tsx": "5907e5a5837c49dd73daa184585d0b9a9ef74e31759a9f0d758583d4990bc65e"
+  },
+  "immutablePathsVerified": [
+    "AGENTS.md",
+    "package.json",
+    "bun.lock",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "eslint.config.js",
+    ".prettierrc",
+    "src/lib/payments.functions.ts",
+    "src/lib/stripe.server.ts",
+    "src/lib/premium.functions.ts",
+    "scripts/bootstrap-isolated-postgres.mjs"
+  ],
+  "results": {
+    "directed": {
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0
+    },
+    "sqlDedicated": {
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full": {
+      "passed": 187,
+      "failed": 0,
+      "skipped": 0
+    },
+    "upgrade": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "syntheticRows": 3,
+      "cases": [
+        "Drizzle discovers the same ordered seven migrations as the SQL bootstrap",
+        "Upgrade preserves every original column in three synthetic legacy rows and initializes only intent fields",
+        "Upgrade retains RLS and privileged-only RPC execution",
+        "Upgraded RPC pins a legacy attempt after TTL and leaves other user/environment rows intact",
+        "Confirmed owner saves the ID and clears intent atomically after TTL without changing original email"
+      ],
+      "migrationSHA256": "aef3ecde854ea541a4e13272084cb416ee19612371c7342e0166f1c4e26358e1"
+    },
+    "typescript": "passed",
+    "build": "passed",
+    "lintAuthored": {
+      "files": 12,
+      "errors": 0,
+      "preexistingWarnings": 1
+    },
+    "lintGenerated": {
+      "base": "cf7bf18392f5f0328f30833aedb6e9c5552a8482",
+      "results": {
+        "base": {
+          "exit": 1,
+          "errors": 295,
+          "byRule": {
+            "prettier/prettier": 295
+          }
+        },
+        "current": {
+          "exit": 1,
+          "errors": 295,
+          "byRule": {
+            "prettier/prettier": 295
+          }
+        },
+        "semantic": {
+          "exit": 0,
+          "errors": 0,
+          "byRule": {}
+        }
+      },
+      "noNewErrors": true,
+      "note": "Full formatter remains failing equally on the existing generated file; semantic lint uses explicit CLI override only. Repository lint configuration unchanged."
+    },
+    "qualityDirected": 117,
+    "qualitySQL": 29
+  },
+  "matrix": [
+    {
+      "case": "C1",
+      "passed": true,
+      "tests": [
+        "C1: independent instances cannot create concurrently, even after the ordinary lease expires"
+      ]
+    },
+    {
+      "case": "C2",
+      "passed": true,
+      "tests": [
+        "C2: a stale listing never expires B's successor"
+      ]
+    },
+    {
+      "case": "C3",
+      "passed": true,
+      "tests": [
+        "C3: takeover is blocked between durable begin and the expiry effect"
+      ]
+    },
+    {
+      "case": "C4",
+      "passed": true,
+      "tests": [
+        "C4: lost expiry response is reconciled before publishing a successor"
+      ]
+    },
+    {
+      "case": "C5",
+      "passed": true,
+      "tests": [
+        "C5: ambiguous create replays the same key and persisted parameters across takeover",
+        "C5 customer: a lost create response replays the original email and key"
+      ]
+    },
+    {
+      "case": "C6",
+      "passed": true,
+      "tests": [
+        "C6: a committed provider result survives save failure and a new worker"
+      ]
+    },
+    {
+      "case": "C7",
+      "passed": true,
+      "tests": [
+        "C7: obsolete save, rotate, release, begin, completion and uncertain cannot alter B"
+      ]
+    },
+    {
+      "case": "C8",
+      "passed": true,
+      "tests": [
+        "C8: only the current generation chooses the successor plan"
+      ]
+    },
+    {
+      "case": "C9",
+      "passed": true,
+      "tests": [
+        "C9: users and logical environments proceed without global locks or mixed IDs"
+      ]
+    },
+    {
+      "case": "C10",
+      "passed": true,
+      "tests": [
+        "C10: complete, pending, paginated and unknown sessions fail closed without extra POSTs",
+        "C10 ownership: mismatched user, attempt, customer, return, mode and environment never mutate"
+      ]
+    },
+    {
+      "case": "C11",
+      "passed": true,
+      "tests": [
+        "C11: three workers preserve the successor for both recorded resume orders"
+      ]
+    },
+    {
+      "case": "C12",
+      "passed": true,
+      "tests": [
+        "C12: a crashed or unrecordable inflight operation remains explicitly blocked beyond TTL"
+      ]
+    }
+  ],
+  "testFiles": {
+    "app-routing.test.tsx": 1,
+    "checkout-concurrency.test.ts": 10,
+    "checkout-database.test.ts": 4,
+    "checkout-reservation-rpc.test.ts": 20,
+    "google-tag.test.tsx": 4,
+    "pay-r1-concurrency.test.ts": 20,
+    "pay-r1-database.test.ts": 14,
+    "pay-r1-migration.test.ts": 1,
+    "payments-security.test.ts": 18,
+    "premium-components.test.tsx": 5,
+    "premium-database.test.ts": 11,
+    "premium-document-refresh.test.tsx": 25,
+    "premium-functions.test.ts": 6,
+    "premium-policy.test.ts": 14,
+    "premium-store.test.tsx": 3,
+    "premium-webhook.test.ts": 2,
+    "seo-policy.test.ts": 9,
+    "store-isolation.test.tsx": 19,
+    "stripe-idempotency.test.ts": 1
+  },
+  "baselineDiagnostic": {
+    "failed": 3,
+    "deselectedByFilter": 42,
+    "status": "expected red regressions before production repair; not an approved mandatory suite"
+  },
+  "clusters": [
+    {
+      "run": "full-upgrade",
+      "cleanup": true,
+      "port": 61685,
+      "totals": {
+        "numTotalTests": 187,
+        "numPassedTests": 187,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "run": "postgresql-qualidade-recovery",
+      "cleanup": true,
+      "port": 53964,
+      "totals": {
+        "numTotalTests": 29,
+        "numPassedTests": 29,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "run": "postgresql-upgrade",
+      "cleanup": true,
+      "port": 49755,
+      "totals": {
+        "numTotalTests": 29,
+        "numPassedTests": 29,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    }
+  ],
+  "logSHA256": {
+    "baseline__main-regressions.log": "22d64873971e4d77bafb19583205706ffc643f6da5f7ca57c24f69a35937611c",
+    "directed__recovery.log": "b8775bfdfb9be8232e55010302fe2fd2d4dae7e4024281ff4b43ff9c60c6265a",
+    "directed__recovery.json": "9d13fd598bd222f32c5b0c4555d7048803cf776db8f95de0282f5c1690909abe",
+    "typescript__recovery.command.json": "974772b7f46069a9cd5c8ca59f0ab3ab501184116d2cc4a6c35c376df24eed48",
+    "lint__final.log": "aba7c151e7dc7f89ec36bfe712e8fd0559d2991872ea55ecc611184a3106e99f",
+    "build__recovery.log": "2bf7cdd461f43c698b03e5a54254a6318d81a02f79c28e58594a9274ef423e00",
+    "postgresql-upgrade/bootstrap.log": "9f40d38537b572eb505ee424a3c382875f2a7e7762668d1366f31b35bc94e66f",
+    "postgresql-upgrade/tests.log": "d03550def58c7c8e4662dfa0f4afdfc346551d6811630211d61e614d18de115e",
+    "full-upgrade/bootstrap.log": "9f40d38537b572eb505ee424a3c382875f2a7e7762668d1366f31b35bc94e66f",
+    "full-upgrade/tests.log": "80d9822aeb0404f13892f33a7a1111c44124b9041672016bf6bcc294738ce745",
+    "full-upgrade/tests.json": "892302cd338dd01b8e852b54e36a9b82e3e9207cb502289666b01884b2b214ad",
+    "postgresql-qualidade-recovery/tests.log": "d46994ea83cb3ab70b520ad7f4610a6854b0bf75c9e9df839198d12279155627",
+    "generated-types-lint-comparison.json": "d586a8389fa2b9a97a0c5ea4f68807649dea6d9245549d20b824b1d00b1014b9",
+    "store-lint-comparison.json": "e84cea45005cbe6001b482afee56a132d2b24e5ccba693296cf0ef2d846ae756"
+  },
+  "scope": {
+    "merge": false,
+    "deploy": false,
+    "productionAccess": false,
+    "gatewayCalls": false,
+    "hostedMigration": false,
+    "dependencyInstall": false,
+    "mainEdited": false,
+    "existingPRsChanged": false,
+    "githubSettingsChanged": false
+  },
+  "recommendation": "APROVAVEL PARA REVISAO HUMANA; activation remains gated"
+}

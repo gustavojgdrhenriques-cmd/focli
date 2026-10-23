@@ -90,6 +90,49 @@ type Ctx = {
 };
 const VoltaContext = createContext<Ctx | null>(null);
 const changedSession = () => new Error("Sua sessão mudou. Reabra a página e tente novamente.");
+// Bound coalesced reads without interrupting slow reads lasting several minutes.
+const PREMIUM_READ_TIMEOUT_MS = 5 * 60 * 1000;
+function readPremiumWithDeadline<T>(
+  read: (signal: AbortSignal) => Promise<T>,
+  controllers: Set<AbortController>,
+): Promise<T> {
+  const controller = new AbortController();
+  controllers.add(controller);
+  return new Promise<T>((resolve, reject) => {
+    let done = false;
+    const finish = () => {
+      if (done) return false;
+      done = true;
+      window.clearTimeout(timer);
+      controller.signal.removeEventListener("abort", abort);
+      controllers.delete(controller);
+      return true;
+    };
+    const abort = () => {
+      if (finish()) reject(new Error("Premium read aborted or timed out"));
+    };
+    const timer = window.setTimeout(() => controller.abort(), PREMIUM_READ_TIMEOUT_MS);
+    controller.signal.addEventListener("abort", abort, { once: true });
+    try {
+      Promise.resolve(read(controller.signal)).then(
+        (result) => {
+          if (finish()) resolve(result);
+        },
+        (error: unknown) => {
+          if (finish()) reject(error);
+        },
+      );
+    } catch (error) {
+      if (finish()) reject(error);
+    }
+  });
+}
+type PendingPremiumStatus = {
+  epoch: number;
+  promise: Promise<void>;
+  settled: Promise<void>;
+  finish: () => void;
+};
 
 export function VoltaProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>("loading");
@@ -114,6 +157,11 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const statusRequest = useRef(0);
   const documentRequest = useRef(0);
   const premiumDocumentsAllowed = useRef(false);
+  const pendingPremiumStatus = useRef<PendingPremiumStatus | null>(null);
+  const pendingDocuments = useRef<{ epoch: number; request: number } | null>(null);
+  const documentRefreshRequired = useRef(false);
+  const documentStatusRequest = useRef<number | null>(null);
+  const premiumReadControllers = useRef(new Set<AbortController>());
   const authVersion = useRef(0);
 
   // Invalidate before deferred auth callbacks or logout I/O can complete.
@@ -124,7 +172,13 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     dataRequest.current += 1;
     statusRequest.current += 1;
     documentRequest.current += 1;
+    premiumReadControllers.current.forEach((controller) => controller.abort());
     premiumDocumentsAllowed.current = false;
+    pendingPremiumStatus.current?.finish();
+    pendingPremiumStatus.current = null;
+    pendingDocuments.current = null;
+    documentRefreshRequired.current = false;
+    documentStatusRequest.current = null;
     mutationVersion.current += 1;
     setState(emptyState(key.startsWith("user:") ? "Você" : "Visitante"));
     setDataError(null);
@@ -200,6 +254,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     mounted.current = true;
+    const readControllers = premiumReadControllers.current;
     const apply = (next: Session | null) => {
       if (!mounted.current) return;
       setSession(next);
@@ -248,6 +303,9 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
       mounted.current = false;
       identityEpoch.current += 1;
       authVersion.current += 1;
+      readControllers.forEach((controller) => controller.abort());
+      pendingPremiumStatus.current?.finish();
+      pendingPremiumStatus.current = null;
       subscription.subscription.unsubscribe();
     };
   }, [loadUser, loadGuest, switchIdentity]);
@@ -296,95 +354,170 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const refreshPremium = useCallback(async () => {
     if (!current(epoch) || identity.current !== `user:${uid}`) return;
     const request = ++statusRequest.current;
-    documentRequest.current += 1;
     premiumDocumentsAllowed.current = false;
+    // Wake readers waiting on an older status; only the latest request matters.
+    pendingPremiumStatus.current?.finish();
+    let finish!: () => void;
+    const settled = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const pending = {
+      epoch,
+      settled,
+      finish,
+      promise: (async () => {
+        try {
+          const result = await readPremiumWithDeadline(
+            (signal) => readStatus({ signal }),
+            premiumReadControllers.current,
+          );
+          if (!current(epoch) || request !== statusRequest.current) return;
+          if ("error" in result) {
+            documentRequest.current += 1;
+            setIsPremium(false);
+            setPremiumError(result.error ?? "Não foi possível verificar sua assinatura.");
+            return;
+          }
+          premiumDocumentsAllowed.current = result.active;
+          setIsPremium(result.active);
+          setPremiumError(null);
+          if (result.active) {
+            // Wake the effect even for true -> true, reusing a valid pending read.
+            setPremiumDocumentRevision((revision) => revision + 1);
+          } else {
+            documentRequest.current += 1;
+            setCustomJourneys([]);
+            setWeeklyPlans([]);
+          }
+        } catch {
+          if (current(epoch) && request === statusRequest.current) {
+            documentRequest.current += 1;
+            setIsPremium(false);
+            setPremiumError("Não foi possível verificar sua assinatura.");
+          }
+        }
+      })(),
+    };
+    pendingPremiumStatus.current = pending;
     try {
-      const result = await readStatus();
-      if (!current(epoch) || request !== statusRequest.current) return;
-      if ("error" in result) {
-        setIsPremium(false);
-        setPremiumError(result.error ?? "Não foi possível verificar sua assinatura.");
-        return;
-      }
-      premiumDocumentsAllowed.current = result.active;
-      setIsPremium(result.active);
-      setPremiumError(null);
-      if (result.active) {
-        // A true -> true refresh also invalidated any pending document read.
-        setPremiumDocumentRevision((revision) => revision + 1);
-      } else {
-        setCustomJourneys([]);
-        setWeeklyPlans([]);
-      }
-    } catch {
-      if (current(epoch) && request === statusRequest.current) {
-        setIsPremium(false);
-        setPremiumError("Não foi possível verificar sua assinatura.");
-      }
+      await pending.promise;
+    } finally {
+      if (pendingPremiumStatus.current === pending) pendingPremiumStatus.current = null;
+      pending.finish();
     }
   }, [uid, epoch, current, readStatus]);
   useEffect(() => {
     void refreshPremium();
   }, [refreshPremium]);
   const refreshDocuments = useCallback(async () => {
-    if (
-      !uid ||
-      !isPremium ||
-      !premiumDocumentsAllowed.current ||
-      !current(epoch) ||
-      identity.current !== `user:${uid}`
-    )
+    if (!uid || !isPremium || !current(epoch) || identity.current !== `user:${uid}`) return;
+    if (!premiumDocumentsAllowed.current) {
+      // A write/retry during status validation must not reuse a pre-write snapshot.
+      if (pendingPremiumStatus.current?.epoch === epoch) documentRefreshRequired.current = true;
       return;
+    }
     const request = ++documentRequest.current;
+    const pending = { epoch, request };
+    pendingDocuments.current = pending;
+    documentRefreshRequired.current = false;
+    const waitForStatus = async () => {
+      while (current(epoch) && request === documentRequest.current) {
+        const status = pendingPremiumStatus.current;
+        if (!status || status.epoch !== epoch) break;
+        await status.settled;
+      }
+    };
     try {
-      const result = await readDocuments();
+      const result = await readPremiumWithDeadline(
+        (signal) => readDocuments({ signal }),
+        premiumReadControllers.current,
+      );
+      await waitForStatus();
       if (
         !current(epoch) ||
         request !== documentRequest.current ||
+        documentRefreshRequired.current ||
         !premiumDocumentsAllowed.current
       )
         return;
       if ("error" in result) throw new Error(result.error);
+      documentStatusRequest.current = statusRequest.current;
       setCustomJourneys(result.journeys);
       setWeeklyPlans(result.plans);
       setPremiumError(null);
     } catch {
+      await waitForStatus();
       if (
         current(epoch) &&
         request === documentRequest.current &&
+        !documentRefreshRequired.current &&
         premiumDocumentsAllowed.current
       ) {
+        documentStatusRequest.current = statusRequest.current;
         setPremiumError("Não foi possível recuperar seus dados Premium. Tente novamente.");
         throw new Error("Não foi possível recuperar seus dados Premium.");
       }
+    } finally {
+      if (pendingDocuments.current === pending) pendingDocuments.current = null;
     }
   }, [uid, epoch, isPremium, current, readDocuments]);
   useEffect(() => {
+    const pending = pendingDocuments.current;
+    if (
+      !documentRefreshRequired.current &&
+      ((pending?.epoch === epoch && pending.request === documentRequest.current) ||
+        documentStatusRequest.current === statusRequest.current)
+    )
+      return;
     void refreshDocuments().catch(() => {});
-  }, [refreshDocuments, premiumDocumentRevision]);
+  }, [refreshDocuments, premiumDocumentRevision, epoch]);
   useEffect(() => {
     if (!uid) return;
+    let stopped = false;
+    let queued = false;
+    let waiting = false;
+    let scheduled: number | undefined;
+    const refresh = () => {
+      if (stopped || !current(epoch)) return;
+      queued = true;
+      if (waiting || scheduled !== undefined) return;
+      scheduled = window.setTimeout(() => {
+        scheduled = undefined;
+        void run();
+      }, 0);
+    };
+    const run = async () => {
+      if (stopped || !current(epoch)) return;
+      waiting = true;
+      const pending = pendingPremiumStatus.current;
+      if (pending?.epoch === epoch) {
+        await pending.settled;
+      } else {
+        queued = false;
+        await refreshPremium();
+      }
+      waiting = false;
+      // Yield between confirmations so a completed document read can be applied.
+      if (queued && !stopped) refresh();
+    };
     const channel = supabase
       .channel(`subscription-${uid}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "subscriptions", filter: `user_id=eq.${uid}` },
-        () => {
-          void refreshPremium();
-        },
+        refresh,
       )
       .subscribe();
-    const refresh = () => {
-      void refreshPremium();
-    };
     window.addEventListener("focus", refresh);
     const interval = window.setInterval(refresh, 60000);
     return () => {
+      stopped = true;
+      if (scheduled !== undefined) window.clearTimeout(scheduled);
       void supabase.removeChannel(channel);
       window.removeEventListener("focus", refresh);
       window.clearInterval(interval);
     };
-  }, [uid, refreshPremium]);
+  }, [uid, epoch, current, refreshPremium]);
 
   const saveJourney = async (document: CustomJourney, isNew: boolean) => {
     assertIdentity();

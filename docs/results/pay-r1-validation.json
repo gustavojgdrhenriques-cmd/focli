@@ -1,0 +1,235 @@
+{
+  "base": "34af0228571ed9dfbfaccce7c3b05f6b31ab2dd2",
+  "branch": "codex/focli-pay-r1",
+  "sourceSHA256": {
+    "drizzle/migrations/0006_checkout_provider_intent.sql": "aef3ecde854ea541a4e13272084cb416ee19612371c7342e0166f1c4e26358e1",
+    "src/integrations/supabase/types.ts": "a510d01fa6ed55e2026e3380b0cf5cf341c27bcf7901316b04e2f4a81c2b02fe",
+    "src/lib/checkout-errors.server.ts": "5b5776daac7e0250b8ceb44381a76d396532d6e3784d7e7fe0f9c103da7002a7",
+    "src/lib/checkout-reservation.server.ts": "161e23a1d60fda6d791d446a01084b6f535e72a181dd90e821b400eb54efdc09",
+    "src/lib/checkout.server.ts": "c34bb49875a217af29926a56e2b11622dae1b735125a48fc42d316e5e1f33b73",
+    "src/test/checkout-concurrency.test.ts": "02e3225c04d554c883a7719d04ad1866aa3ee9affeb1594688a51730309a7e68",
+    "src/test/checkout-reservation-rpc.test.ts": "68781435fbe2887a83abb24e2fd7eaa548333f11426589278be9c8a959a14017",
+    "src/test/helpers/pay-r1-harness.ts": "6a85aa28dc677e659090a624aa3582b2fe0f42283af73f103895dcbc204cdadd",
+    "src/test/pay-r1-concurrency.test.ts": "ea6f08a9cbedea94f25664dfc3f2b12d0d9761b0a09832a7da642ac951061be7",
+    "src/test/pay-r1-database.test.ts": "70cb913c040a192572742320b60d465b4617e018d22ea1c33d83c5722f0371d0"
+  },
+  "results": {
+    "directed": {
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    "postgresql": {
+      "passed": 26,
+      "existing": 15,
+      "new": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full": {
+      "passed": 172,
+      "existing": 140,
+      "new": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    "typescript": "passed",
+    "build": "passed",
+    "lintAuthored": "passed, zero errors/warnings",
+    "lintGeneratedSemantic": "passed, formatter disabled only by explicit CLI option",
+    "generatedFormatter": {
+      "baseErrors": 295,
+      "currentErrors": 295,
+      "rule": "prettier/prettier",
+      "status": "preexisting failure, not approved"
+    },
+    "diffCheck": "passed"
+  },
+  "matrix": [
+    {
+      "id": "C1",
+      "result": "passed",
+      "tests": [
+        "C1: independent instances cannot create concurrently, even after the ordinary lease expires"
+      ]
+    },
+    {
+      "id": "C2",
+      "result": "passed",
+      "tests": ["C2: a stale listing never expires B's successor"]
+    },
+    {
+      "id": "C3",
+      "result": "passed",
+      "tests": ["C3: takeover is blocked between durable begin and the expiry effect"]
+    },
+    {
+      "id": "C4",
+      "result": "passed",
+      "tests": ["C4: lost expiry response is reconciled before publishing a successor"]
+    },
+    {
+      "id": "C5",
+      "result": "passed",
+      "tests": [
+        "C5: ambiguous create replays the same key and persisted parameters across takeover",
+        "C5 customer: a lost create response replays the original email and key"
+      ]
+    },
+    {
+      "id": "C6",
+      "result": "passed",
+      "tests": ["C6: a committed provider result survives save failure and a new worker"]
+    },
+    {
+      "id": "C7",
+      "result": "passed",
+      "tests": [
+        "C7: obsolete save, rotate, release, begin, completion and uncertain cannot alter B"
+      ]
+    },
+    {
+      "id": "C8",
+      "result": "passed",
+      "tests": ["C8: only the current generation chooses the successor plan"]
+    },
+    {
+      "id": "C9",
+      "result": "passed",
+      "tests": ["C9: users and logical environments proceed without global locks or mixed IDs"]
+    },
+    {
+      "id": "C10",
+      "result": "passed",
+      "tests": [
+        "C10: complete, pending, paginated and unknown sessions fail closed without extra POSTs",
+        "C10 ownership: mismatched user, attempt, customer, return, mode and environment never mutate"
+      ]
+    },
+    {
+      "id": "C11",
+      "result": "passed",
+      "tests": ["C11: three workers preserve the successor for both recorded resume orders"]
+    },
+    {
+      "id": "C12",
+      "result": "passed",
+      "tests": [
+        "C12: a crashed or unrecordable inflight operation remains explicitly blocked beyond TTL"
+      ]
+    }
+  ],
+  "logSHA256": {
+    "baseline.log": "5bf9e201864b750370c4c536a0ce2f28797ae312662cd10bdb53b3e92a216c3b",
+    "directed__final.log": "e04f8c5de6688b70700bc9ce0a7d4ba467009ac8df2832e181fc47ae82cee42e",
+    "directed__final.json": "ae45081f58de3dee1de4ddf92c689755291f669fb38247ff6a528fc31a899d7c",
+    "typescript__final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint__final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build__final.log": "9311dccfa23e2ee6748a1b14241a5a6d058ee5f3ae7444587847f3faa571baea",
+    "full-final/tests.log": "381d11ef7eb8a96def71593618e38b061a696e9f1b38f493cfb0c27b4197c9ba",
+    "full-final/tests.json": "cd704fb9a075cb5ef21265205ce3ade1f1a479dc8c94c21575a21ffe8d4b484e",
+    "postgresql-final/tests.log": "32c863aa08b066b3e1a33efcd1ac836d44a28a09b99efaa2457835bd0f0fee83",
+    "postgresql-final/tests.json": "ab6579444da823572a39f5dd7bad11731694697dde37ddf404c0bb94e26a254d",
+    "generated-types-lint-comparison.json": "19358a9fcd4815862968bd0ae682196aa8c73efe99e8e2de45409cfe699516c5"
+  },
+  "clusters": [
+    {
+      "run": "full-final",
+      "cleanup": true,
+      "port": 50526,
+      "totals": {
+        "numTotalTests": 172,
+        "numPassedTests": 172,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "run": "postgresql-final",
+      "cleanup": true,
+      "port": 51618,
+      "totals": {
+        "numTotalTests": 26,
+        "numPassedTests": 26,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "run": "postgresql-first",
+      "cleanup": true,
+      "port": 60927,
+      "totals": {
+        "numTotalTests": 24,
+        "numPassedTests": 23,
+        "numFailedTests": 1,
+        "numPendingTests": 0,
+        "success": false
+      }
+    },
+    {
+      "run": "postgresql-fixed-fixture",
+      "cleanup": true,
+      "port": 51695,
+      "totals": {
+        "numTotalTests": 24,
+        "numPassedTests": 23,
+        "numFailedTests": 1,
+        "numPendingTests": 0,
+        "success": false
+      }
+    },
+    {
+      "run": "postgresql-qualidade",
+      "cleanup": true,
+      "port": 50357,
+      "totals": {
+        "numTotalTests": 26,
+        "numPassedTests": 26,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "run": "postgresql-qualidade-final",
+      "cleanup": true,
+      "port": 49809,
+      "totals": {
+        "numTotalTests": 26,
+        "numPassedTests": 26,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    },
+    {
+      "run": "postgresql-review",
+      "cleanup": true,
+      "port": 52606,
+      "totals": {
+        "numTotalTests": 26,
+        "numPassedTests": 26,
+        "numFailedTests": 0,
+        "numPendingTests": 0,
+        "success": true
+      }
+    }
+  ],
+  "baselineRegression": {
+    "cases": ["C2", "C3"],
+    "failed": 2,
+    "sourceBase": "34af0228571ed9dfbfaccce7c3b05f6b31ab2dd2",
+    "status": "expected failures proving original defect"
+  },
+  "scope": {
+    "hostedMigration": false,
+    "gatewayCalls": false,
+    "productionCredentials": false,
+    "merge": false,
+    "deploy": false,
+    "dependenciesAdded": false
+  }
+}
