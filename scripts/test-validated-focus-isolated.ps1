@@ -1,7 +1,8 @@
 param(
   [Parameter(Mandatory = $true)][string]$PostgresBin,
   [int]$Port = 55441,
-  [switch]$FullSuite
+  [switch]$FullSuite,
+  [string]$PaymentMigrationRef
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,6 +26,11 @@ try {
   if ($LASTEXITCODE -ne 0) { throw 'Isolated migration bootstrap failed' }
   node scripts/test-validated-focus-upgrade.mjs
   if ($LASTEXITCODE -ne 0) { throw 'Legacy upgrade failed' }
+  if ($PaymentMigrationRef) {
+    $env:FOCLI_PAYMENT_MIGRATION_REF = $PaymentMigrationRef
+    node scripts/test-focus-payment-compatibility.mjs
+    if ($LASTEXITCODE -ne 0) { throw 'Payment migration compatibility failed' }
+  }
   node node_modules/vitest/vitest.mjs run src/test/validated-focus-database.test.ts
   if ($LASTEXITCODE -ne 0) { throw 'Validated focus database tests failed' }
   if ($FullSuite) {
@@ -35,6 +41,7 @@ try {
   if (Test-Path -LiteralPath $data) { & $pgCtl -D $data -m immediate -w stop 2>$null | Out-Null }
   Remove-Item Env:FOCLI_ISOLATED_PG_DIR -ErrorAction SilentlyContinue
   Remove-Item Env:FOCLI_ISOLATED_PG_PORT -ErrorAction SilentlyContinue
+  Remove-Item Env:FOCLI_PAYMENT_MIGRATION_REF -ErrorAction SilentlyContinue
   $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
   $resolved = [IO.Path]::GetFullPath($clusterRoot)
   if ([IO.Path]::GetDirectoryName($resolved).TrimEnd('\') -ne $tempRoot -or

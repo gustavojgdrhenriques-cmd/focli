@@ -103,13 +103,13 @@ begin
       if v_attempt.selected_duration_seconds <> p_duration_seconds then
         raise exception 'Another focus attempt is active' using errcode = '23505';
       end if;
-      return jsonb_build_object('attempt', to_jsonb(v_attempt), 'event', null);
+      return jsonb_build_object('attempt', to_jsonb(v_attempt), 'event', null, 'created', false);
     end if;
     insert into public.validated_focus_attempts
       (user_id, selected_duration_seconds, status, started_at, running_since, expires_at)
       values (v_uid, p_duration_seconds, 'running', v_now, v_now, v_now + interval '3 hours')
       returning * into v_attempt;
-    return jsonb_build_object('attempt', to_jsonb(v_attempt), 'event', null);
+    return jsonb_build_object('attempt', to_jsonb(v_attempt), 'event', null, 'created', true);
   end if;
 
   if p_action = 'get' then

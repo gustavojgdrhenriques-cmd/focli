@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { remainingFocusSeconds, type ValidatedFocusAttempt } from "@/lib/validated-focus";
+import {
+  countdownSecondsUntil,
+  remainingFocusSeconds,
+  type ValidatedFocusAttempt,
+} from "@/lib/validated-focus";
 
 const base: ValidatedFocusAttempt = {
   id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
@@ -33,5 +37,9 @@ describe("validated focus display timer", () => {
   });
   it("never displays a negative remaining time", () => {
     expect(remainingFocusSeconds(base, Date.parse("2026-01-01T00:10:00Z"))).toBe(0);
+  });
+  it("keeps one second visible until the real deadline", () => {
+    expect(countdownSecondsUntil(300000, 299500)).toBe(1);
+    expect(countdownSecondsUntil(300000, 300000)).toBe(0);
   });
 });

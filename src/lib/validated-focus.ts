@@ -27,11 +27,16 @@ const eventSchema = z.object({
 const responseSchema = z.object({
   attempt: attemptSchema.nullable(),
   event: eventSchema.nullable(),
+  created: z.boolean().optional(),
 });
 
 export type ValidatedFocusAttempt = z.infer<typeof attemptSchema>;
 export type ValidatedFocusResponse = z.infer<typeof responseSchema>;
 export type FocusAction = "start" | "get" | "pause" | "resume" | "complete" | "cancel";
+
+export function countdownSecondsUntil(endsAt: number, now = Date.now()) {
+  return Math.max(0, Math.ceil((endsAt - now) / 1000));
+}
 
 export function remainingFocusSeconds(attempt: ValidatedFocusAttempt, now = Date.now()) {
   const running =

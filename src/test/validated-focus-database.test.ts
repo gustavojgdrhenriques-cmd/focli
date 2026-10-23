@@ -23,6 +23,7 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
       return row?.["result"] as {
         attempt: Record<string, unknown> | null;
         event: Record<string, unknown> | null;
+        created?: boolean;
       };
     });
   const start = (user = alice, duration = 300) => asUser(user, "start", null, duration);
@@ -52,6 +53,8 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     const first = await start();
     const second = await start();
     expect(second.attempt?.["id"]).toBe(first.attempt?.["id"]);
+    expect(first.created).toBe(true);
+    expect(second.created).toBe(false);
     expect(first.attempt?.["status"]).toBe("running");
     expect(
       await db`select id from public.validated_focus_attempts where user_id = ${alice}`,
@@ -293,5 +296,63 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     const completed = await transition(alice, "complete", attempt);
     const recovered = await asUser(alice, "get", attempt["id"] as string);
     expect(recovered.event?.["id"]).toBe(completed.event?.["id"]);
+  });
+
+  it("enforces the actual 240-minute UTC cap", async () => {
+    const credits: number[] = [];
+    for (let i = 0; i < 6; i++) {
+      const attempt = (await start(alice, 2700)).attempt!;
+      await advanceRunning(attempt["id"] as string, 45);
+      const completed = await transition(alice, "complete", attempt);
+      credits.push(completed.event?.["competitive_xp"] as number);
+    }
+    expect(credits).toEqual([45, 45, 45, 45, 45, 15]);
+    expect(credits.reduce((sum, value) => sum + value, 0)).toBe(240);
+  });
+
+  it("applies RLS to direct reads under ordinary authenticated roles", async () => {
+    const own = (await start(alice)).attempt!;
+    const other = (await start(bob)).attempt!;
+    const visible = await db.begin(async (sql) => {
+      await sql`select set_config('request.jwt.claim.sub', ${alice}, true)`;
+      await sql`set local role authenticated`;
+      return sql`select id from public.validated_focus_attempts order by id`;
+    });
+    expect(visible.map((row) => row["id"])).toEqual([own["id"]]);
+    expect(visible.some((row) => row["id"] === other["id"])).toBe(false);
+  });
+
+  it("applies RLS to competitive event reads across two identities", async () => {
+    const own = (await start(alice)).attempt!;
+    const other = (await start(bob)).attempt!;
+    const ownEvent = (await transition(alice, "complete", own)).event!;
+    const otherEvent = (await transition(bob, "complete", other)).event!;
+    const visible = await db.begin(async (sql) => {
+      await sql`select set_config('request.jwt.claim.sub', ${alice}, true)`;
+      await sql`set local role authenticated`;
+      return sql`select id from public.focus_competitive_events order by id`;
+    });
+    expect(visible.map((row) => row["id"])).toEqual([ownEvent["id"]]);
+    expect(visible.some((row) => row["id"] === otherEvent["id"])).toBe(false);
+  });
+
+  it("keeps RPC and table privileges least-privilege for anon and authenticated", async () => {
+    const [row] = await db`select
+      has_function_privilege('anon', 'public.manage_validated_focus(text,uuid,integer,integer)', 'EXECUTE') as anon_rpc,
+      has_function_privilege('service_role', 'public.manage_validated_focus(text,uuid,integer,integer)', 'EXECUTE') as service_rpc,
+      has_function_privilege('authenticated', 'public.manage_validated_focus(text,uuid,integer,integer)', 'EXECUTE') as user_rpc,
+      has_table_privilege('anon', 'public.focus_competitive_events', 'SELECT') as anon_select,
+      has_table_privilege('authenticated', 'public.focus_competitive_events', 'INSERT') as user_insert,
+      has_table_privilege('authenticated', 'public.focus_competitive_events', 'UPDATE') as user_update,
+      has_table_privilege('authenticated', 'public.focus_competitive_events', 'DELETE') as user_delete`;
+    expect(row).toMatchObject({
+      anon_rpc: false,
+      service_rpc: false,
+      user_rpc: true,
+      anon_select: false,
+      user_insert: false,
+      user_update: false,
+      user_delete: false,
+    });
   });
 });

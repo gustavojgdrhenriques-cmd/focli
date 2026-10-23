@@ -7,7 +7,7 @@ import { Mascot } from "@/components/volta/Mascot";
 import { PageHead } from "@/components/volta/ui";
 import { SESSION_XP, stageOf } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
-import { manageValidatedFocus, remainingFocusSeconds, type ValidatedFocusAttempt } from "@/lib/validated-focus";
+import { countdownSecondsUntil, manageValidatedFocus, remainingFocusSeconds, type ValidatedFocusAttempt } from "@/lib/validated-focus";
 import { pageSeo } from "@/lib/seo";
 
 const OPTIONS = [5, 15, 25, 45];
@@ -63,7 +63,11 @@ function Foco() {
     setCelebrate(null);
     endsAt.current = null;
     locallyStarted.current = false;
-    if (!userId) { setBusy(false); return; }
+    if (!userId) {
+      setBusy(false);
+      if (mode === "guest") setCompetitiveNotice("Modo visitante: o timer funciona localmente, sem XP competitivo.");
+      return;
+    }
     setBusy(true);
     let cancelled = false;
     void manageValidatedFocus("get").then(({ attempt: saved, event }) => {
@@ -80,6 +84,8 @@ function Foco() {
         setCompetitiveNotice("Sessão de foco recuperada do servidor.");
       } else if (saved?.status === "completed" && event) {
         setCompetitiveNotice(`Última sessão confirmada: ${event.competitive_xp} XP competitivo.`);
+      } else if (saved?.status === "expired") {
+        setCompetitiveNotice("A sessão anterior expirou. Inicie uma nova sessão para obter XP competitivo.");
       }
     }).catch(() => {
       if (!cancelled && accountRef.current === userId)
@@ -88,14 +94,15 @@ function Foco() {
       if (!cancelled && accountRef.current === userId) setBusy(false);
     });
     return () => { cancelled = true; };
-  }, [userId, min]);
+  }, [userId, min, mode]);
 
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
-      const r = Math.max(0, Math.round(((endsAt.current ?? 0) - Date.now()) / 1000));
+      const now = Date.now();
+      const r = countdownSecondsUntil(endsAt.current ?? 0, now);
       setLeft(r);
-      if (r === 0) { setRunning(false); void finish(true); }
+      if (now >= (endsAt.current ?? 0)) { setRunning(false); void finish(true); }
     }, 250);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,9 +113,9 @@ function Foco() {
     setMinutes(m);
     setLeft(m * 60);
   };
-  const startLocal = (seconds = left) => {
+  const startLocal = (seconds = left, localOrigin = true) => {
     endsAt.current = Date.now() + seconds * 1000;
-    locallyStarted.current = true;
+    locallyStarted.current = localOrigin;
     setRunning(true);
   };
   const start = async () => {
@@ -121,12 +128,27 @@ function Foco() {
         : await manageValidatedFocus("start", { durationSeconds: minutes * 60 });
       if (accountRef.current !== userId) return;
       const next = response.attempt;
+      if (next?.status === "completed") {
+        setAttempt(next);
+        setRunning(false);
+        setCompetitiveNotice(response.event
+          ? `${response.event.competitive_xp} XP competitivo já confirmados em outra aba.`
+          : "Sessão já concluída no servidor.");
+        return;
+      }
+      if (next?.status === "expired" || next?.status === "cancelled") {
+        setAttempt(null);
+        setRunning(false);
+        setCompetitiveNotice("A sessão já terminou no servidor. Inicie uma nova sessão.");
+        return;
+      }
       if (!next || next.status !== "running") throw new Error("Focus not running");
       setAttempt(next);
       const remaining = remainingFocusSeconds(next);
       setLeft(remaining);
-      startLocal(remaining);
-      setCompetitiveNotice(null);
+      startLocal(remaining, attempt?.status === "paused" ? locallyStarted.current : response.created === true);
+      setCompetitiveNotice(attempt?.status === "paused" ? "Sessão retomada no servidor." :
+        response.created ? "Sessão iniciada no servidor." : "Sessão ativa recuperada do servidor.");
     } catch {
       if (accountRef.current !== userId) return;
       if (attempt?.status === "paused") {
@@ -143,13 +165,26 @@ function Foco() {
     if (!userId || localOnly || !attempt) { setRunning(false); return; }
     setBusy(true);
     try {
-      const { attempt: next } = await manageValidatedFocus("pause", { attemptId: attempt.id, revision: attempt.revision });
+      const { attempt: next, event } = await manageValidatedFocus("pause", { attemptId: attempt.id, revision: attempt.revision });
       if (accountRef.current !== userId) return;
+      if (next?.status === "completed") {
+        setAttempt(next);
+        setRunning(false);
+        setCompetitiveNotice(event ? `${event.competitive_xp} XP competitivo já confirmados em outra aba.` :
+          "Sessão já concluída no servidor.");
+        return;
+      }
+      if (next?.status === "expired") {
+        setAttempt(next);
+        setRunning(false);
+        setCompetitiveNotice("A sessão expirou. Inicie uma nova sessão para obter XP competitivo.");
+        return;
+      }
       if (!next || next.status !== "paused") throw new Error("Focus not paused");
       setAttempt(next);
       setLeft(remainingFocusSeconds(next));
       setRunning(false);
-      setCompetitiveNotice(null);
+      setCompetitiveNotice("Sessão pausada no servidor.");
     } catch {
       if (accountRef.current === userId)
         setCompetitiveNotice("Não foi possível confirmar a pausa. O tempo competitivo pode continuar em andamento; sincronize antes de prosseguir.");
@@ -162,7 +197,8 @@ function Foco() {
       try {
         const { attempt: next } = await manageValidatedFocus("cancel", { attemptId: attempt.id, revision: attempt.revision });
         if (accountRef.current !== userId) return;
-        if (!next || next.status !== "cancelled") throw new Error("Focus not cancelled");
+        if (!next || !["cancelled", "completed", "expired"].includes(next.status))
+          throw new Error("Focus not cancelled");
         setAttempt(null);
       } catch {
         if (accountRef.current === userId) setCompetitiveNotice("Não foi possível reiniciar a sessão no servidor. Sincronize e tente novamente.");
@@ -182,10 +218,20 @@ function Foco() {
       const { attempt: next, event } = await manageValidatedFocus("get", attempt ? { attemptId: attempt.id } : {});
       if (accountRef.current !== userId) return;
       if (localOnly && next && (next.status === "running" || next.status === "paused")) {
-        await manageValidatedFocus("cancel", { attemptId: next.id, revision: next.revision });
+        const cancellation = await manageValidatedFocus("cancel", { attemptId: next.id, revision: next.revision });
         if (accountRef.current !== userId) return;
+        if (!cancellation.attempt || !["cancelled", "expired", "completed"].includes(cancellation.attempt.status))
+          throw new Error("Focus cancellation unconfirmed");
         setAttempt(null);
-        setCompetitiveNotice("Sessão não confirmada descartada no servidor. O timer local continua sem XP competitivo.");
+        setCompetitiveNotice(cancellation.attempt.status === "completed" && cancellation.event
+          ? `${cancellation.event.competitive_xp} XP competitivo já confirmados pelo servidor; o timer atual segue local.`
+          : "Sessão não confirmada descartada no servidor. O timer local continua sem XP competitivo.");
+        return;
+      }
+      if (localOnly) {
+        setAttempt(null);
+        setCompetitiveNotice(event ? `${event.competitive_xp} XP competitivo confirmados pelo servidor; o timer atual segue local.` :
+          "Timer local em andamento, sem XP competitivo para esta sessão.");
         return;
       }
       if (next?.status === "running" || next?.status === "paused") {
@@ -200,7 +246,11 @@ function Foco() {
         setCompetitiveNotice("Sessão sincronizada com o servidor.");
       } else {
         setAttempt(null);
-        setCompetitiveNotice(event ? `${event.competitive_xp} XP competitivo confirmados.` : "Nenhuma sessão competitiva ativa.");
+        setRunning(false);
+        locallyStarted.current = false;
+        setCompetitiveNotice(event ? `${event.competitive_xp} XP competitivo confirmados.` :
+          next?.status === "expired" ? "A sessão expirou. Inicie uma nova sessão para obter XP competitivo." :
+          "Nenhuma sessão competitiva ativa.");
       }
     } catch {
       if (accountRef.current === userId) setCompetitiveNotice("Não foi possível sincronizar. Tente novamente.");
@@ -219,7 +269,9 @@ function Foco() {
           setAttempt(result.attempt);
           setCompetitiveNotice(result.event
             ? `${result.event.competitive_xp} XP competitivo confirmados para ${result.event.competitive_date} (UTC).`
-            : "Sessão sem minutos competitivos elegíveis.");
+            : result.attempt?.status === "expired"
+              ? "A sessão expirou sem XP competitivo. O progresso geral permanece disponível."
+              : "Sessão sem minutos competitivos elegíveis.");
         } catch {
           if (accountRef.current !== userId) return;
           setCompetitiveNotice("O tempo competitivo não foi confirmado. Sincronize para verificar o resultado.");
@@ -264,7 +316,7 @@ function Foco() {
         <div className="relative mx-auto mt-8 h-[256px] w-[256px]">
           <svg viewBox="0 0 256 256" className="absolute inset-0 -rotate-90">
             <circle cx="128" cy="128" r={R} fill="none" stroke="var(--color-primary-soft)" strokeWidth="6" />
-            <circle cx="128" cy="128" r={R} fill="none" stroke="var(--color-primary)" strokeWidth="6" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * pct} className="transition-[stroke-dashoffset] duration-300" />
+            <circle cx="128" cy="128" r={R} fill="none" stroke="var(--color-primary)" strokeWidth="6" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * pct} className="transition-[stroke-dashoffset] duration-300 motion-reduce:transition-none" />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <p className="font-display text-[3.6rem] font-medium tabular-nums tracking-tight">{mm}<span className="text-primary/40">:</span>{ss}</p>
@@ -275,7 +327,7 @@ function Foco() {
           {running ? (
             <button onClick={pause} disabled={busy} className="btn-primary px-7 py-3.5 text-sm disabled:opacity-60"><Pause className="h-4 w-4" /> Pausar</button>
           ) : (
-            <button onClick={start} disabled={busy} className="btn-primary px-10 py-3.5 text-sm disabled:opacity-60"><Play className="h-4 w-4" /> {left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
+            <button onClick={start} disabled={busy} className="btn-primary px-10 py-3.5 text-sm disabled:opacity-60"><Play className="h-4 w-4" /> {attempt?.status === "paused" || left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
           )}
           {left < minutes * 60 && <button onClick={reset} disabled={busy} aria-label="Recomeçar" className="btn-outline h-12 w-12 disabled:opacity-60"><RotateCcw className="h-4 w-4" /></button>}
         </div>
