@@ -15,7 +15,7 @@ vi.mock("@tanstack/react-router", () => ({
     ...options,
     useSearch: () => ({}),
   }),
-  Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
+  Link: ({ children }: { children: React.ReactNode }) => <a href="/hoje">{children}</a>,
 }));
 vi.mock("@/lib/volta-store", () => ({
   useVolta: () => ({
@@ -106,9 +106,29 @@ describe("validated focus timer integration with synthetic auth", () => {
     expect(screen.getByText(/Modo visitante/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
     fireEvent.click(screen.getByRole("button", { name: /Pausar/i }));
+    expect(screen.getByRole("button", { name: /Continuar/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Concluir sessão/i }));
     await waitFor(() => expect(mock.addSession).toHaveBeenCalledWith(15));
     expect(mock.manage).not.toHaveBeenCalled();
+  });
+
+  it("keeps keyboard focus in the completion dialog and restores it on Escape", async () => {
+    mock.mode = "guest";
+    render(<Foco />);
+    const complete = screen.getByRole("button", { name: /Concluir sessão/i });
+    complete.focus();
+    fireEvent.click(complete);
+    const dialog = await screen.findByRole("dialog", { name: /Você voltou para você/i });
+    const home = screen.getByRole("link", { name: /Voltar para Hoje/i });
+    const again = screen.getByRole("button", { name: /Fazer outra sessão/i });
+    await waitFor(() => expect(home).toHaveFocus());
+    again.focus();
+    fireEvent.keyDown(dialog, { key: "Tab" });
+    expect(home).toHaveFocus();
+    fireEvent.keyDown(dialog, { key: "Tab", shiftKey: true });
+    expect(again).toHaveFocus();
+    fireEvent.keyDown(dialog, { key: "Escape" });
+    await waitFor(() => expect(complete).toHaveFocus());
   });
 
   it("does not automatically duplicate legacy XP when a recovered attempt finishes", async () => {

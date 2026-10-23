@@ -47,9 +47,27 @@ function Foco() {
   const [competitiveNotice, setCompetitiveNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const endsAt = useRef<number | null>(null);
+  const celebrationDialog = useRef<HTMLDivElement>(null);
   const accountRef = useRef<string | null>(null);
   const finishing = useRef(false);
   const locallyStarted = useRef(false);
+
+  useEffect(() => {
+    if (celebrate === null) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    celebrationDialog.current?.querySelector<HTMLElement>("a[href], button")?.focus();
+    return () => previousFocus?.focus();
+  }, [celebrate]);
+
+  const handleCelebrationKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") { setCelebrate(null); return; }
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(celebrationDialog.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
+    if (focusable.length === 0) return;
+    const first = focusable[0]!, last = focusable[focusable.length - 1]!;
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
 
   useEffect(() => {
     accountRef.current = userId;
@@ -327,7 +345,7 @@ function Foco() {
           {running ? (
             <button onClick={pause} disabled={busy} className="btn-primary px-7 py-3.5 text-sm disabled:opacity-60"><Pause className="h-4 w-4" /> Pausar</button>
           ) : (
-            <button onClick={start} disabled={busy} className="btn-primary px-10 py-3.5 text-sm disabled:opacity-60"><Play className="h-4 w-4" /> {attempt?.status === "paused" || left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
+            <button onClick={start} disabled={busy} className="btn-primary px-10 py-3.5 text-sm disabled:opacity-60"><Play className="h-4 w-4" /> {attempt?.status === "paused" || locallyStarted.current || left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
           )}
           {left < minutes * 60 && <button onClick={reset} disabled={busy} aria-label="Recomeçar" className="btn-outline h-12 w-12 disabled:opacity-60"><RotateCcw className="h-4 w-4" /></button>}
         </div>
@@ -335,7 +353,7 @@ function Foco() {
           <p>{competitiveNotice}</p>
           {userId && <button onClick={synchronize} disabled={busy} className="mt-2 text-primary underline disabled:opacity-60">Sincronizar sessão</button>}
         </div>}
-        <p className="mt-5 text-[0.75rem] italic text-primary/70">“Você não precisa ir rápido. Só precisa ir.”</p>
+        <p className="mt-5 text-[0.75rem] italic text-primary">“Você não precisa ir rápido. Só precisa ir.”</p>
         <div className="mx-auto mt-8 flex max-w-md flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-input bg-primary-softer p-4 text-left">
           <div>
             <p className="text-[0.75rem] font-semibold">Terminou antes?</p>
@@ -347,10 +365,10 @@ function Foco() {
 
       {celebrate !== null && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-5 backdrop-blur-sm">
-          <div className="card-soft w-full max-w-sm p-8 text-center">
+          <div ref={celebrationDialog} role="dialog" aria-modal="true" aria-labelledby="focus-celebration-title" onKeyDown={handleCelebrationKeyDown} className="card-soft w-full max-w-sm p-8 text-center">
             <Mascot stage={stageOf(xp)} color={state.profile.mascot_color} className="mx-auto w-40" />
             <p className="eyebrow mt-2">Uma pequena vitória</p>
-            <h2 className="mt-3 text-2xl font-bold">Você voltou para você!</h2>
+            <h2 id="focus-celebration-title" className="mt-3 text-2xl font-bold">Você voltou para você!</h2>
             <p className="mt-2 text-sm text-muted-foreground">{minutes} minutos de presença. {state.profile.mascot_name} está orgulhoso.</p>
             <span className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gold px-3 py-1.5 text-sm font-bold text-gold-foreground"><Sparkle className="h-4 w-4" /> +{celebrate} XP</span>
             <div className="mt-7 grid gap-3">
