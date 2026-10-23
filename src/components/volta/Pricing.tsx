@@ -11,7 +11,7 @@ function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: str
   return (
     <div className={`relative flex flex-col rounded-3xl border p-8 ${highlight ? "border-primary/60 bg-primary-softer shadow-[var(--shadow-card)]" : "border-border bg-card"}`}>
       {highlight && (
-        <span className="absolute -top-3 right-1/2 translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary/70 px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-foreground md:right-[25%] md:translate-x-0">
+        <span className="absolute -top-3 right-1/2 translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-foreground md:right-[25%] md:translate-x-0">
           <Sparkle className="h-3 w-3" /> Mais espaço para florescer
         </span>
       )}

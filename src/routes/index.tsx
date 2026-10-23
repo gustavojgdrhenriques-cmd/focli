@@ -87,7 +87,7 @@ function Landing() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
       <Header />
-      <main>
+      <main id="conteudo-principal" tabIndex={-1}>
 
       <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_1fr] md:px-14 md:pb-24 md:pt-16">
         <div className="text-center md:text-left">
@@ -153,7 +153,7 @@ function Landing() {
             <div key={s.n} className="card-soft p-7">
               <div className="flex items-start justify-between">
                 <span className={`grid h-12 w-12 place-items-center rounded-xl ${s.c}`}>{s.i}</span>
-                <span className="font-display text-3xl font-light text-border">{s.n}</span>
+                <span className="font-display text-3xl font-light text-subtle">{s.n}</span>
               </div>
               <h3 className="mt-6 font-bold">{s.t}</h3>
               <p className="mt-3 text-[0.82rem] leading-6 text-muted-foreground">{s.d}</p>
