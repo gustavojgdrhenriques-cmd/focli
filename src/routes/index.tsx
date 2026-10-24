@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Clock, Heart, Leaf, Menu, Play, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Check, Clock, Heart, Leaf, Play } from "lucide-react";
 import { Logo, Sparkle } from "@/components/volta/Logo";
+import { LandingHeader } from "@/components/volta/LandingHeader";
 import { Mascot } from "@/components/volta/Mascot";
 import { Faq, PricingCards } from "@/components/volta/Pricing";
 import { HOME_FAQ } from "@/lib/faq";
@@ -48,45 +48,11 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  const { mode } = useVolta();
-  const inside = mode === "user" || mode === "guest";
-  return (
-    <header className="relative mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 md:px-10 md:py-7">
-      <span className="hidden sm:block"><Logo /></span><span className="sm:hidden"><Logo size="sm" /></span>
-      <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-        <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
-        <a href="#companheiro" className="hover:text-foreground">Seu companheiro</a>
-        <a href="#planos" className="hover:text-foreground">Planos</a>
-      </nav>
-      <div className="flex items-center gap-4 md:gap-6">
-        {inside ? (
-          <Link to="/hoje" className="btn-primary px-4 py-2.5 text-xs md:px-5 md:py-3 md:text-sm">Ir para Hoje <ArrowRight className="h-4 w-4" /></Link>
-        ) : (
-          <>
-            <Link to="/entrar" className="text-sm font-semibold text-primary">Entrar</Link>
-            <Link to="/cadastro" className="btn-primary px-3 py-2.5 text-[0.7rem] md:px-5 md:py-3 md:text-sm">Começar gratuitamente <ArrowRight className="hidden h-4 w-4 md:block" /></Link>
-          </>
-        )}
-        <button className="hidden" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
-      </div>
-      {open && (
-        <div className="absolute inset-x-4 top-20 z-20 card-soft flex flex-col gap-4 p-5 text-sm md:hidden">
-          <a href="#como-funciona" onClick={() => setOpen(false)}>Como funciona</a>
-          <a href="#companheiro" onClick={() => setOpen(false)}>Seu companheiro</a>
-          <a href="#planos" onClick={() => setOpen(false)}>Planos</a>
-        </div>
-      )}
-    </header>
-  );
-}
-
 function Landing() {
   const { startGuest } = useVolta();
   return (
     <div className="min-h-screen overflow-x-hidden bg-background">
-      <Header />
+      <LandingHeader />
       <main id="conteudo-principal" tabIndex={-1}>
 
       <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-6 md:grid-cols-[1.1fr_1fr] md:px-14 md:pb-24 md:pt-16">
@@ -118,10 +84,10 @@ function Landing() {
         <div className="relative mx-auto w-full max-w-[540px]">
           <div className="absolute inset-[8%] rounded-full bg-primary-soft/70 ring-[18px] ring-primary-softer" />
           <Mascot className="relative z-[1] mx-auto w-[78%]" />
-          <div className="absolute left-0 top-[2%] z-[2] -rotate-3 card-soft flex items-center gap-2 px-4 py-2.5 text-[0.7rem] text-muted-foreground shadow-[var(--shadow-card)]">
+          <div className="absolute left-0 top-[2%] z-[2] hidden -rotate-3 card-soft items-center gap-2 px-4 py-2.5 text-[0.7rem] text-muted-foreground shadow-[var(--shadow-card)] sm:flex">
             <Heart className="h-4 w-4 text-primary" /> Você não precisa fazer tudo hoje.
           </div>
-          <div className="absolute right-0 top-[20%] z-[2] rotate-6 card-soft px-4 py-2 text-[0.68rem] text-muted-foreground">Oi, eu sou o Volti!</div>
+          <div className="absolute right-0 top-[20%] z-[2] hidden rotate-6 card-soft px-4 py-2 text-[0.68rem] text-muted-foreground sm:block">Oi, eu sou o Volti!</div>
           <div className="relative z-[2] -mt-6 -rotate-2 card-soft flex items-center gap-4 p-5 shadow-[var(--shadow-card)]">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-mint text-mint-foreground"><Check className="h-5 w-5" /></span>
             <div className="flex-1">
