@@ -30,7 +30,11 @@ cleanup() {
 trap cleanup EXIT
 
 "$pg_bin/initdb" -D "$data" -U postgres -A trust --no-locale >"$cluster_root/initdb.log"
-"$pg_bin/pg_ctl" -D "$data" -l "$cluster_root/postgres.log" -o "-h 127.0.0.1 -p $port" -w start
+if ! "$pg_bin/pg_ctl" -D "$data" -l "$cluster_root/postgres.log" -o "-h 127.0.0.1 -p $port -k $cluster_root" -w start; then
+  # This fresh cluster has no user data; retain its startup diagnostics in CI.
+  tail -n 40 "$cluster_root/postgres.log" >&2
+  exit 1
+fi
 export FOCLI_ISOLATED_PG_DIR="$cluster_root"
 export FOCLI_ISOLATED_PG_PORT="$port"
 
