@@ -7,14 +7,19 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 import { fileURLToPath } from "node:url";
+import { withNativeWindowsRoot } from "./scripts/mcp-vite-windows-root";
 
 export default defineConfig({
   vite: {
-    plugins: [mcpPlugin()],
+    plugins: [withNativeWindowsRoot(mcpPlugin())],
     resolve: {
       alias: {
-        "entities/lib/decode.js": fileURLToPath(new URL("./node_modules/entities/lib/decode.js", import.meta.url)),
-        "entities/lib/encode.js": fileURLToPath(new URL("./node_modules/entities/lib/encode.js", import.meta.url)),
+        "entities/lib/decode.js": fileURLToPath(
+          new URL("./node_modules/entities/lib/decode.js", import.meta.url),
+        ),
+        "entities/lib/encode.js": fileURLToPath(
+          new URL("./node_modules/entities/lib/encode.js", import.meta.url),
+        ),
         entities: fileURLToPath(new URL("./node_modules/entities", import.meta.url)),
       },
     },
