@@ -1,0 +1,81 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import type { ComponentType, ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const harness = vi.hoisted(() => ({
+  mode: "guest" as "none" | "guest" | "user" | "loading",
+  pathname: "/hoje",
+  dataError: null as string | null,
+}));
+
+vi.mock("@tanstack/react-router", () => ({
+  createFileRoute: () => (options: Record<string, unknown>) => options,
+  Link: ({
+    children,
+    to,
+    className,
+    activeProps,
+    ...rest
+  }: {
+    children: ReactNode;
+    to: string;
+    className?: string;
+    activeProps?: Record<string, unknown>;
+  }) => (
+    <a href={to} className={className} {...activeProps} {...rest}>
+      {children}
+    </a>
+  ),
+  Outlet: () => <div>conteúdo</div>,
+  useLocation: () => ({ pathname: harness.pathname }),
+  useNavigate: () => vi.fn(),
+}));
+
+vi.mock("@/lib/volta-store", () => ({
+  useVolta: () => ({
+    mode: harness.mode,
+    state: { profile: { display_name: "Ana" } },
+    signOut: vi.fn(),
+    isPremium: false,
+    dataError: harness.dataError,
+    refreshData: vi.fn(),
+  }),
+}));
+
+vi.mock("@/components/volta/Logo", () => ({
+  Logo: () => <span>Focli</span>,
+  Sparkle: () => <span />,
+}));
+
+import { Route } from "@/routes/_volta";
+
+const AppShell = (Route as unknown as { component: ComponentType }).component;
+
+describe("AppShell", () => {
+  beforeEach(() => {
+    harness.mode = "guest";
+    harness.pathname = "/hoje";
+    harness.dataError = null;
+  });
+  afterEach(cleanup);
+
+  it("mostra carregamento visível enquanto a sessão privada ainda não está pronta", () => {
+    harness.mode = "loading";
+    render(<AppShell />);
+    expect(screen.getByRole("status")).toHaveTextContent("Carregando...");
+  });
+
+  it("marca a navegação atual e encurta o convite de visitante no mobile", () => {
+    render(<AppShell />);
+    expect(
+      screen.getAllByRole("navigation", { name: "Navegação principal" }).length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Hoje" })[0]).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByText("Salvar progresso")).toBeInTheDocument();
+    expect(screen.getByText("Modo visitante · salvar progresso")).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Meu mascote" }).length).toBeGreaterThan(0);
+  });
+});
