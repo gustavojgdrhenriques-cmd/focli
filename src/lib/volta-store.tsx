@@ -52,7 +52,7 @@ const guestSchema = z.object({
   missions: z.array(
     z.object({ mission_key: z.string(), day: z.string(), xp: z.number().finite() }),
   ),
-  journeys: z.record(z.number().finite()),
+  journeys: z.record(z.string(), z.number().finite()),
 });
 function readGuest() {
   const raw = localStorage.getItem(GUEST_STATE);

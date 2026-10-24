@@ -1,0 +1,201 @@
+{
+  "runId": "f595bd9636",
+  "accounts": [
+    {
+      "label": "a",
+      "email": "focli-arena-a-f595bd9636@example.test",
+      "signup": "browser local Auth"
+    },
+    {
+      "label": "b",
+      "email": "focli-arena-b-f595bd9636@example.test",
+      "signup": "browser local Auth"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": 1,
+      "result": "PASS",
+      "attemptId": "51c4c376-5373-4a16-93ba-a0784d12b9cf",
+      "competitiveXp": 1,
+      "generalXpDialog": true
+    },
+    {
+      "id": 2,
+      "result": "PASS",
+      "attemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "tab2AttemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "tab2CompletedWithoutSavingGeneralXp": true
+    },
+    {
+      "id": 3,
+      "result": "PASS",
+      "aAttemptId": "393ecb4b-367f-4cd4-851a-2ff944c7d275",
+      "bAttemptId": "a5e5213d-8ce4-4917-8095-b042d1650d2c",
+      "crossAccount": {
+        "readStatus": 200,
+        "readEmpty": true,
+        "transitionStatus": 403,
+        "transitionCode": "42501"
+      }
+    },
+    {
+      "id": 4,
+      "result": "PASS",
+      "competitiveXp": 0,
+      "attemptId": "a5e5213d-8ce4-4917-8095-b042d1650d2c"
+    },
+    {
+      "id": 5,
+      "result": "PASS",
+      "attemptId": "393ecb4b-367f-4cd4-851a-2ff944c7d275",
+      "syncedStatus": "running"
+    }
+  ],
+  "rpc": [
+    {
+      "label": "a",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "a",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "a",
+      "action": "start",
+      "status": 200,
+      "attemptId": "51c4c376-5373-4a16-93ba-a0784d12b9cf",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "a",
+      "action": "pause",
+      "status": 200,
+      "attemptId": "51c4c376-5373-4a16-93ba-a0784d12b9cf",
+      "statusValue": "paused"
+    },
+    {
+      "label": "a",
+      "action": "resume",
+      "status": 200,
+      "attemptId": "51c4c376-5373-4a16-93ba-a0784d12b9cf",
+      "statusValue": "running"
+    },
+    {
+      "label": "a",
+      "action": "complete",
+      "status": 200,
+      "attemptId": "51c4c376-5373-4a16-93ba-a0784d12b9cf",
+      "statusValue": "completed",
+      "eventXp": 1
+    },
+    {
+      "label": "a",
+      "action": "start",
+      "status": 200,
+      "attemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "a-tab2",
+      "action": "get",
+      "status": 200,
+      "attemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "statusValue": "running"
+    },
+    {
+      "label": "a-tab2",
+      "action": "get",
+      "status": 200,
+      "attemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "statusValue": "running"
+    },
+    {
+      "label": "a",
+      "action": "complete",
+      "status": 200,
+      "attemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "statusValue": "completed",
+      "eventXp": 0
+    },
+    {
+      "label": "a-tab2",
+      "action": "get",
+      "status": 200,
+      "attemptId": "7c03dd98-49af-4c1e-a8f1-dd219eed3e9f",
+      "statusValue": "completed",
+      "eventXp": 0
+    },
+    {
+      "label": "a",
+      "action": "start",
+      "status": 200,
+      "attemptId": "393ecb4b-367f-4cd4-851a-2ff944c7d275",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "b",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "b",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "b",
+      "action": "start",
+      "status": 200,
+      "attemptId": "a5e5213d-8ce4-4917-8095-b042d1650d2c",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "b",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "b",
+      "action": "pause",
+      "status": 403,
+      "errorCode": "42501"
+    },
+    {
+      "label": "b",
+      "action": "complete",
+      "status": 200,
+      "attemptId": "a5e5213d-8ce4-4917-8095-b042d1650d2c",
+      "statusValue": "completed",
+      "eventXp": 0
+    },
+    {
+      "label": "a",
+      "action": "get",
+      "status": 200,
+      "attemptId": "393ecb4b-367f-4cd4-851a-2ff944c7d275",
+      "statusValue": "running"
+    }
+  ],
+  "errors": [
+    {
+      "label": "a",
+      "type": "auth-http",
+      "status": 200,
+      "path": "/auth/v1/signup"
+    },
+    {
+      "label": "b",
+      "type": "auth-http",
+      "status": 200,
+      "path": "/auth/v1/signup"
+    }
+  ]
+}
