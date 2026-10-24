@@ -45,7 +45,7 @@ jobs:
         run: node node_modules/vitest/vitest.mjs run
       - name: Isolated PostgreSQL and full suite
         env:
-          TMPDIR: ${{ runner.temp }}
+          TMPDIR: /tmp
         run: bash scripts/test-validated-focus-isolated-ci.sh
       - name: ESLint for changed code (preexisting formatting debt audited separately)
         shell: bash

@@ -10,7 +10,7 @@ export TMPDIR=${TMPDIR:-/tmp}
 test -d "$TMPDIR" || { echo "Temporary directory unavailable" >&2; exit 1; }
 cluster_root=$(mktemp -d "$TMPDIR/focli-premium-tests.XXXXXXXXXX")
 data="$cluster_root/data"
-port=55441
+port=55439
 
 cleanup() {
   status=$?
@@ -37,8 +37,15 @@ if ! "$pg_bin/pg_ctl" -D "$data" -l "$cluster_root/postgres.log" -o "-h 127.0.0.
 fi
 export FOCLI_ISOLATED_PG_DIR="$cluster_root"
 export FOCLI_ISOLATED_PG_PORT="$port"
+export FOCLI_ISOLATED_PG_SOCKET="$cluster_root"
+
+# The repository's Linux test guard only enables database tests for a socket
+# rooted at /tmp/focli-premium-tests.* on port 55439.
+[[ $cluster_root == /tmp/focli-premium-tests.* ]] || { echo "Isolated test guard would skip PostgreSQL tests" >&2; exit 1; }
 
 node scripts/bootstrap-isolated-postgres.mjs
 node scripts/test-validated-focus-upgrade.mjs
-node node_modules/vitest/vitest.mjs run src/test/validated-focus-database.test.ts
-node node_modules/vitest/vitest.mjs run
+node node_modules/vitest/vitest.mjs run src/test/*-database.test.ts --reporter=json --outputFile="$cluster_root/database-results.json"
+node -e 'const r=require(process.argv[1]); if(r.numPassedTests!==46||r.numPendingTests!==0||r.numFailedTests!==0) throw Error(`PostgreSQL tests: ${r.numPassedTests} passed, ${r.numPendingTests} skipped, ${r.numFailedTests} failed (expected 46/0/0)`); console.log("PostgreSQL tests: 46 passed, 0 skipped");' "$cluster_root/database-results.json"
+node node_modules/vitest/vitest.mjs run --reporter=json --outputFile="$cluster_root/full-results.json"
+node -e 'const r=require(process.argv[1]); if(r.numPassedTests!==168||r.numPendingTests!==0||r.numFailedTests!==0) throw Error(`Full suite: ${r.numPassedTests} passed, ${r.numPendingTests} skipped, ${r.numFailedTests} failed (expected 168/0/0)`); console.log("Full suite: 168 passed, 0 skipped");' "$cluster_root/full-results.json"
