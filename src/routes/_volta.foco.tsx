@@ -248,21 +248,12 @@ function Foco() {
     try {
       const { attempt: next, event } = await manageValidatedFocus("get", attempt ? { attemptId: attempt.id } : {});
       if (accountRef.current !== userId) return;
-      if (localOnly && next && (next.status === "running" || next.status === "paused")) {
-        const cancellation = await manageValidatedFocus("cancel", { attemptId: next.id, revision: next.revision });
-        if (accountRef.current !== userId) return;
-        if (!cancellation.attempt || !["cancelled", "expired", "completed"].includes(cancellation.attempt.status))
-          throw new Error("Focus cancellation unconfirmed");
-        setAttempt(null);
-        setCompetitiveNotice(cancellation.attempt.status === "completed" && cancellation.event
-          ? `${cancellation.event.competitive_xp} XP competitivo já confirmados pelo servidor; o timer atual segue local.`
-          : "Sessão não confirmada descartada no servidor. O timer local continua sem XP competitivo.");
-        return;
-      }
       if (localOnly) {
         setAttempt(null);
-        setCompetitiveNotice(event ? `${event.competitive_xp} XP competitivo confirmados pelo servidor; o timer atual segue local.` :
-          "Timer local em andamento, sem XP competitivo para esta sessão.");
+        setCompetitiveNotice(next && (next.status === "running" || next.status === "paused")
+          ? "Há uma sessão competitiva ativa no servidor. Não é possível atribuí-la a esta aba; o timer local continua sem XP competitivo."
+          : event ? `${event.competitive_xp} XP competitivo confirmados pelo servidor; o timer atual segue local.`
+          : "Timer local em andamento, sem XP competitivo para esta sessão.");
         return;
       }
       if (next?.status === "running" || next?.status === "paused") {

@@ -198,14 +198,13 @@ describe("validated focus timer integration with synthetic auth", () => {
     expect(screen.queryByRole("button", { name: /Pausar/i })).not.toBeInTheDocument();
   });
 
-  it("does not claim competitive XP after a lost start response and cancels the uncertain attempt", async () => {
+  it("does not cancel another tab's attempt after a lost start response", async () => {
     mock.manage.mockImplementation(async (action: string) => {
       if (action === "get")
         return mock.manage.mock.calls.filter((call) => call[0] === "get").length === 1
           ? { attempt: null, event: null }
           : { attempt, event: null };
       if (action === "start") throw new Error("network interrupted");
-      if (action === "cancel") return { attempt: { ...attempt, status: "cancelled" }, event: null };
       throw new Error(`Unexpected ${action}`);
     });
     render(<Foco />);
@@ -216,9 +215,10 @@ describe("validated focus timer integration with synthetic auth", () => {
     await waitFor(() => expect(screen.getByText(/sem pontuação competitiva/)).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: /Sincronizar sessão/i }));
     await waitFor(() =>
-      expect(mock.manage).toHaveBeenCalledWith("cancel", { attemptId: attempt.id, revision: 0 }),
+      expect(screen.getByText(/sessão competitiva ativa no servidor/)).toBeInTheDocument(),
     );
-    expect(screen.getByText(/O timer local continua sem XP competitivo/)).toBeInTheDocument();
+    expect(mock.manage).not.toHaveBeenCalledWith("cancel", expect.anything());
+    expect(screen.getByRole("button", { name: /Pausar/i })).toBeInTheDocument();
   });
 
   it("accepts a completion from another tab while this tab tries to pause", async () => {
