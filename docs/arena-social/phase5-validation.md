@@ -23,3 +23,7 @@ O E2E autenticado usa somente `127.0.0.1` ou `localhost`, Supabase nativo local 
 ## Estado para revisão
 
 O PR #15 depende do PR #16 para TypeScript e build na `main` atual. Ambos permanecem em rascunho. O E2E autenticado e o ledger passaram na árvore temporária combinada; o hash exato da árvore será publicado na descrição do PR após finalizar o commit. O PR #15 deve permanecer em rascunho até o PR #16 ser integrado e a combinação ser revalidada na base efetiva, além da revisão manual do item axe inconclusivo. Nenhum merge, deploy ou alteração de produção foi executado nesta fase.
+
+## Revisão manual do item axe na fase 6
+
+O relatório detalhado do axe para o modal concluído em 390 px classificou `color-contrast` como **inconclusivo**, com três nós: o timer e sua legenda ficam atrás do backdrop translúcido, e a descrição do modal é parcialmente sobreposta na captura automatizada. A inspeção visual da captura mostrou o texto do modal legível e os elementos de fundo intencionalmente atenuados. Pelos tokens de cor CSS, o texto secundário do modal tem contraste calculado de aproximadamente **6,88:1** contra o cartão branco. Essa checagem manual resolve a dúvida sobre a cor declarada, mas não equivale a uma certificação WCAG de todos os estados e composições; uma revisão visual em dispositivo real continua recomendada. Nenhum ajuste visual foi introduzido só para silenciar o resultado inconclusivo.
