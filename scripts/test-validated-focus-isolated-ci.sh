@@ -45,7 +45,22 @@ export FOCLI_ISOLATED_PG_SOCKET="$cluster_root"
 
 node scripts/bootstrap-isolated-postgres.mjs
 node scripts/test-validated-focus-upgrade.mjs
-node node_modules/vitest/vitest.mjs run src/test/*-database.test.ts --reporter=json --outputFile="$cluster_root/database-results.json"
-node -e 'const r=require(process.argv[1]); if(r.numPassedTests!==46||r.numPendingTests!==0||r.numFailedTests!==0) throw Error(`PostgreSQL tests: ${r.numPassedTests} passed, ${r.numPendingTests} skipped, ${r.numFailedTests} failed (expected 46/0/0)`); console.log("PostgreSQL tests: 46 passed, 0 skipped");' "$cluster_root/database-results.json"
+# Run once so database suites cannot interfere with a second invocation on the
+# same cluster. Count those suites separately from this one full-suite report.
+set +e
 node node_modules/vitest/vitest.mjs run --reporter=json --outputFile="$cluster_root/full-results.json"
-node -e 'const r=require(process.argv[1]); if(r.numPassedTests!==168||r.numPendingTests!==0||r.numFailedTests!==0) throw Error(`Full suite: ${r.numPassedTests} passed, ${r.numPendingTests} skipped, ${r.numFailedTests} failed (expected 168/0/0)`); console.log("Full suite: 168 passed, 0 skipped");' "$cluster_root/full-results.json"
+vitest_status=$?
+set -e
+node -e '
+const r=require(process.argv[1]);
+const db=r.testResults.filter(t=>/-database\.test\.ts$/.test(t.name)).flatMap(t=>t.assertionResults);
+const dbPassed=db.filter(t=>t.status==="passed").length;
+console.log(`PostgreSQL tests: ${dbPassed} passed, ${db.length-dbPassed} not passed`);
+console.log(`Full suite: ${r.numPassedTests} passed, ${r.numPendingTests} skipped, ${r.numFailedTests} failed`);
+for(const suite of r.testResults.filter(t=>t.status==="failed"))
+  for(const t of suite.assertionResults.filter(t=>t.status==="failed"))
+    console.error(`Failed: ${suite.name}: ${t.fullName}: ${(t.failureMessages[0]??"").slice(0,500)}`);
+if(dbPassed!==46||db.length!==46||r.numPassedTests!==168||r.numPendingTests!==0||r.numFailedTests!==0)
+  process.exitCode=1;
+' "$cluster_root/full-results.json"
+test "$vitest_status" -eq 0
