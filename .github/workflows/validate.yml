@@ -1,0 +1,60 @@
+name: Validate Focli
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - codex/focli-phase6-integration-ci
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_synthetic
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_synthetic
+      VITE_SUPABASE_PROJECT_ID: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install exact locked dependencies without lifecycle scripts
+        run: bun install --frozen-lockfile --ignore-scripts --no-env-file
+      - name: Verify locked versions and unchanged manifests
+        run: |
+          node -e 'const fs=require("node:fs"); for(const [path,want] of [["node_modules/zod/package.json","4.6.7"],["node_modules/@lovable.dev/mcp-js/package.json","3.3.0"]]) { const got=JSON.parse(fs.readFileSync(path,"utf8")).version; if(got!==want) throw Error(`${path}: expected ${want}, got ${got}`); console.log(`${path}: ${got}`); }'
+          git diff --exit-code -- package.json bun.lock
+      - name: TypeScript
+        run: node node_modules/typescript/bin/tsc --noEmit
+      - name: Build
+        run: node node_modules/vite/bin/vite.js build
+      - name: Unit tests (database tests run separately below)
+        run: node node_modules/vitest/vitest.mjs run
+      - name: Isolated PostgreSQL and full suite
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: bash scripts/test-validated-focus-isolated-ci.sh
+      - name: ESLint for changed code (preexisting formatting debt audited separately)
+        shell: bash
+        run: |
+          mapfile -d '' -t files < <(git diff --name-only -z --diff-filter=AM origin/main...HEAD -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs')
+          if ((${#files[@]})); then
+            node node_modules/eslint/bin/eslint.js --rule 'prettier/prettier: off' "${files[@]}"
+          fi
+      - name: Formatting delta and whitespace
+        run: |
+          node scripts/check-format-delta.mjs origin/main
+          git diff --check origin/main...HEAD

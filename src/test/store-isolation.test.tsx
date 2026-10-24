@@ -335,6 +335,28 @@ describe("read failures preserve confirmed and local data", () => {
     expect(localStorage.getItem("volta-guest-state")).toBe(local);
     expect(observed.dataError).not.toBeNull();
   });
+  it("reloads a guest journey with its saved step count under Zod 4", async () => {
+    await mount();
+    act(() => observed.startGuest());
+    await act(async () => {
+      await observed.advanceJourney("primeiros-passos", 7);
+    });
+    await waitFor(() =>
+      expect(JSON.parse(localStorage.getItem("volta-guest-state")!).journeys).toEqual({
+        "primeiros-passos": 1,
+      }),
+    );
+
+    cleanup();
+    render(
+      <VoltaProvider>
+        <Observe />
+      </VoltaProvider>,
+    );
+    await waitFor(() => expect(observed.mode).toBe("guest"));
+    expect(observed.state.journeys).toEqual({ "primeiros-passos": 1 });
+    expect(observed.dataError).toBeNull();
+  });
   it("retains confirmed Premium documents on transient read failures", async () => {
     mock.status.mockResolvedValue({ active: true });
     mock.docs.mockResolvedValue({ journeys: [{ id: "private-A" }], plans: [] });
