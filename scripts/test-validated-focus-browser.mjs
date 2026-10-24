@@ -18,18 +18,19 @@ const browser = await chromium.launch({
   executablePath:
     process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
 });
-const report = { runId, accounts: [], scenarios: [], rpc: [], errors: [] };
+const report = { runId, accounts: [], scenarios: [], auth: [], rpc: [], warnings: [], errors: [] };
 const authHeaders = new Map();
 
 function observe(page, label) {
   page.on("response", (response) => {
-    if (response.url().includes("/auth/v1/"))
-      report.errors.push({
-        label,
-        type: "auth-http",
-        status: response.status(),
-        path: new URL(response.url()).pathname,
-      });
+    if (!response.url().includes("/auth/v1/")) return;
+    const entry = {
+      label,
+      type: "auth-http",
+      status: response.status(),
+      path: new URL(response.url()).pathname,
+    };
+    (response.ok() ? report.auth : report.errors).push(entry);
   });
   page.on("request", (request) => {
     if (request.url().includes("/rest/v1/rpc/manage_validated_focus"))
@@ -55,8 +56,30 @@ function observe(page, label) {
     }
   });
   page.on("pageerror", (e) => {
-    if (!/hydrat/i.test(e.message))
-      report.errors.push({ label, type: "pageerror", message: e.message.slice(0, 250) });
+    if (/hydrat/i.test(e.message)) report.warnings.push({ label, type: "hydration" });
+    else report.errors.push({ label, type: "pageerror", message: e.message.slice(0, 250) });
+  });
+  page.on("console", (message) => {
+    if (message.type() !== "error" && message.type() !== "warning") return;
+    const value = message.text();
+    if (/hydrat/i.test(value)) report.warnings.push({ label, type: "hydration-console" });
+    else if (/AdSense head tag/i.test(value)) report.warnings.push({ label, type: "adsense-head" });
+    else if (/WebSocket connection.*realtime/i.test(value))
+      report.warnings.push({ label, type: "local-realtime-excluded" });
+    else if (label === "b" && /Failed to load resource.*403/i.test(value))
+      report.warnings.push({ label, type: "expected-isolation-403" });
+    else if (label === "a" && /Failed to load resource.*ERR_FAILED/i.test(value))
+      report.warnings.push({ label, type: "injected-network-failure" });
+    else if (message.type() === "error")
+      report.errors.push({
+        label,
+        type: "console-error",
+        detail: value
+          .replace(/https?:\/\/\S+/g, "[local-url]")
+          .replace(/[A-Za-z0-9_-]{40,}/g, "[redacted]")
+          .slice(0, 160),
+      });
+    else report.warnings.push({ label, type: "console-warning" });
   });
 }
 async function account(label) {
@@ -67,18 +90,27 @@ async function account(label) {
   const page = await context.newPage();
   observe(page, label);
   const email = `focli-arena-${label}-${runId}@example.test`;
+  let signupRequested = false;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/auth/v1/signup") signupRequested = true;
+  });
   await page.goto(`${base}/cadastro`, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(3500); // wait for hydration before submitting the form
-  await page.getByLabel("Como podemos chamar você?").fill(`Teste ${label}`);
-  await page.getByLabel("E-mail").fill(email);
-  await page.getByLabel("Senha").fill(password);
-  await page.getByRole("button", { name: /Criar minha conta/i }).click();
+  await page.waitForTimeout(3500);
+  const submit = async () => {
+    await page.getByLabel("Como podemos chamar você?").fill(`Teste ${label}`);
+    await page.getByLabel("E-mail").fill(email);
+    await page.getByLabel("Senha").fill(password);
+    await page.getByRole("button", { name: /Criar minha conta/i }).click();
+  };
+  await submit();
   try {
-    await page.waitForURL(/\/hoje/, { timeout: 20000 });
+    await page.waitForURL(/\/hoje/, { timeout: 12000 });
   } catch (e) {
-    throw Error(
-      `Signup ${label} stalled at ${page.url()}: ${(await page.locator("body").innerText()).slice(0, 600)}`,
-    );
+    if (signupRequested) throw e;
+    report.warnings.push({ label, type: "signup-hydration-retry" });
+    await page.waitForTimeout(1500);
+    await submit();
+    await page.waitForURL(/\/hoje/, { timeout: 20000 });
   }
   report.accounts.push({ label, email, signup: "browser local Auth" });
   return { context, page, email };
@@ -224,14 +256,14 @@ try {
   console.log(
     JSON.stringify(
       {
-        accounts: report.accounts,
         scenarios: report.scenarios,
-        rpc: report.rpc,
+        auth: report.auth,
+        warnings: report.warnings,
         errors: report.errors,
       },
       null,
       2,
     ),
   );
-  if (report.errors.some((x) => x.type === "suite")) process.exitCode = 1;
+  if (report.errors.length > 0) process.exitCode = 1;
 }

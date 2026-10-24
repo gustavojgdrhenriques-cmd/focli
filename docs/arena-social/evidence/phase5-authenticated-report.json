@@ -1,0 +1,340 @@
+{
+  "runId": "09d70e7b9f",
+  "accounts": [
+    {
+      "label": "a",
+      "email": "focli-arena-a-09d70e7b9f@example.test",
+      "signup": "browser local Auth"
+    },
+    {
+      "label": "b",
+      "email": "focli-arena-b-09d70e7b9f@example.test",
+      "signup": "browser local Auth"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": 1,
+      "result": "PASS",
+      "attemptId": "7e6a404c-1e02-4e9a-abf5-e5a900120f76",
+      "competitiveXp": 1,
+      "generalXpDialog": true
+    },
+    {
+      "id": 2,
+      "result": "PASS",
+      "attemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "tab2AttemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "tab2CompletedWithoutSavingGeneralXp": true
+    },
+    {
+      "id": 3,
+      "result": "PASS",
+      "aAttemptId": "3485b098-6c7b-449a-8604-6aeec5480a71",
+      "bAttemptId": "0f7a78cb-d995-478e-87c1-09ee5cae7d5f",
+      "crossAccount": {
+        "readStatus": 200,
+        "readEmpty": true,
+        "transitionStatus": 403,
+        "transitionCode": "42501"
+      }
+    },
+    {
+      "id": 4,
+      "result": "PASS",
+      "competitiveXp": 0,
+      "attemptId": "0f7a78cb-d995-478e-87c1-09ee5cae7d5f"
+    },
+    {
+      "id": 5,
+      "result": "PASS",
+      "attemptId": "3485b098-6c7b-449a-8604-6aeec5480a71",
+      "syncedStatus": "running"
+    }
+  ],
+  "auth": [
+    {
+      "label": "a",
+      "type": "auth-http",
+      "status": 200,
+      "path": "/auth/v1/signup"
+    },
+    {
+      "label": "b",
+      "type": "auth-http",
+      "status": 200,
+      "path": "/auth/v1/signup"
+    }
+  ],
+  "rpc": [
+    {
+      "label": "a",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "a",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "a",
+      "action": "start",
+      "status": 200,
+      "attemptId": "7e6a404c-1e02-4e9a-abf5-e5a900120f76",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "a",
+      "action": "pause",
+      "status": 200,
+      "attemptId": "7e6a404c-1e02-4e9a-abf5-e5a900120f76",
+      "statusValue": "paused"
+    },
+    {
+      "label": "a",
+      "action": "resume",
+      "status": 200,
+      "attemptId": "7e6a404c-1e02-4e9a-abf5-e5a900120f76",
+      "statusValue": "running"
+    },
+    {
+      "label": "a",
+      "action": "complete",
+      "status": 200,
+      "attemptId": "7e6a404c-1e02-4e9a-abf5-e5a900120f76",
+      "statusValue": "completed",
+      "eventXp": 1
+    },
+    {
+      "label": "a",
+      "action": "start",
+      "status": 200,
+      "attemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "a-tab2",
+      "action": "get",
+      "status": 200,
+      "attemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "statusValue": "running"
+    },
+    {
+      "label": "a-tab2",
+      "action": "get",
+      "status": 200,
+      "attemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "statusValue": "running"
+    },
+    {
+      "label": "a",
+      "action": "complete",
+      "status": 200,
+      "attemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "statusValue": "completed",
+      "eventXp": 0
+    },
+    {
+      "label": "a-tab2",
+      "action": "get",
+      "status": 200,
+      "attemptId": "6d5f049a-551c-47a8-8572-052401034563",
+      "statusValue": "completed",
+      "eventXp": 0
+    },
+    {
+      "label": "a",
+      "action": "start",
+      "status": 200,
+      "attemptId": "3485b098-6c7b-449a-8604-6aeec5480a71",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "b",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "b",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "b",
+      "action": "start",
+      "status": 200,
+      "attemptId": "0f7a78cb-d995-478e-87c1-09ee5cae7d5f",
+      "statusValue": "running",
+      "created": true
+    },
+    {
+      "label": "b",
+      "action": "get",
+      "status": 200
+    },
+    {
+      "label": "b",
+      "action": "pause",
+      "status": 403,
+      "errorCode": "42501"
+    },
+    {
+      "label": "b",
+      "action": "complete",
+      "status": 200,
+      "attemptId": "0f7a78cb-d995-478e-87c1-09ee5cae7d5f",
+      "statusValue": "completed",
+      "eventXp": 0
+    },
+    {
+      "label": "a",
+      "action": "get",
+      "status": 200,
+      "attemptId": "3485b098-6c7b-449a-8604-6aeec5480a71",
+      "statusValue": "running"
+    }
+  ],
+  "warnings": [
+    {
+      "label": "a",
+      "type": "adsense-head"
+    },
+    {
+      "label": "a",
+      "type": "hydration-console"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "adsense-head"
+    },
+    {
+      "label": "a",
+      "type": "hydration-console"
+    },
+    {
+      "label": "a",
+      "type": "hydration"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a-tab2",
+      "type": "adsense-head"
+    },
+    {
+      "label": "a-tab2",
+      "type": "hydration-console"
+    },
+    {
+      "label": "a-tab2",
+      "type": "hydration"
+    },
+    {
+      "label": "a-tab2",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a-tab2",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "b",
+      "type": "adsense-head"
+    },
+    {
+      "label": "b",
+      "type": "hydration-console"
+    },
+    {
+      "label": "b",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "b",
+      "type": "adsense-head"
+    },
+    {
+      "label": "b",
+      "type": "hydration-console"
+    },
+    {
+      "label": "b",
+      "type": "hydration"
+    },
+    {
+      "label": "b",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "b",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "b",
+      "type": "expected-isolation-403"
+    },
+    {
+      "label": "a",
+      "type": "injected-network-failure"
+    },
+    {
+      "label": "b",
+      "type": "local-realtime-excluded"
+    },
+    {
+      "label": "a",
+      "type": "local-realtime-excluded"
+    }
+  ],
+  "errors": []
+}
