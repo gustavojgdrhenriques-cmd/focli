@@ -12,6 +12,18 @@ import { withNativeWindowsRoot } from "./scripts/mcp-vite-windows-root";
 export default defineConfig({
   vite: {
     plugins: [withNativeWindowsRoot(mcpPlugin())],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes("lucide-react")) {
+              return "lucide-icons";
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         "entities/lib/decode.js": fileURLToPath(
