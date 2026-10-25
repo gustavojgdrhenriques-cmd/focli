@@ -43,6 +43,7 @@ function Foco() {
   const [running, setRunning] = useState(false);
   const [celebrate, setCelebrate] = useState<number | null>(null);
   const [attempt, setAttempt] = useState<ValidatedFocusAttempt | null>(null);
+  const [uncertainAttempt, setUncertainAttempt] = useState<ValidatedFocusAttempt | null>(null);
   const [localOnly, setLocalOnly] = useState(false);
   const [competitiveNotice, setCompetitiveNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -85,6 +86,7 @@ function Foco() {
   useEffect(() => {
     accountRef.current = userId;
     setAttempt(null);
+    setUncertainAttempt(null);
     setLocalOnly(false);
     setCompetitiveNotice(null);
     setRunning(false);
@@ -130,10 +132,12 @@ function Foco() {
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
+      const end = endsAt.current;
+      if (end === null) return;
       const now = Date.now();
-      const r = countdownSecondsUntil(endsAt.current ?? 0, now);
+      const r = countdownSecondsUntil(end, now);
       setLeft(r);
-      if (now >= (endsAt.current ?? 0)) { setRunning(false); void finish(true); }
+      if (now >= end) { setRunning(false); void finish(true); }
     }, 250);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -223,6 +227,12 @@ function Foco() {
   };
   const reset = async () => {
     if (busy) return;
+    if (uncertainAttempt) {
+      setCompetitiveNotice(
+        "Há uma sessão competitiva ativa no servidor. Sincronize ou encerre-a explicitamente antes de recomeçar.",
+      );
+      return;
+    }
     if (userId && !localOnly && attempt && (attempt.status === "running" || attempt.status === "paused")) {
       setBusy(true);
       try {
@@ -248,21 +258,15 @@ function Foco() {
     try {
       const { attempt: next, event } = await manageValidatedFocus("get", attempt ? { attemptId: attempt.id } : {});
       if (accountRef.current !== userId) return;
-      if (localOnly && next && (next.status === "running" || next.status === "paused")) {
-        const cancellation = await manageValidatedFocus("cancel", { attemptId: next.id, revision: next.revision });
-        if (accountRef.current !== userId) return;
-        if (!cancellation.attempt || !["cancelled", "expired", "completed"].includes(cancellation.attempt.status))
-          throw new Error("Focus cancellation unconfirmed");
-        setAttempt(null);
-        setCompetitiveNotice(cancellation.attempt.status === "completed" && cancellation.event
-          ? `${cancellation.event.competitive_xp} XP competitivo já confirmados pelo servidor; o timer atual segue local.`
-          : "Sessão não confirmada descartada no servidor. O timer local continua sem XP competitivo.");
-        return;
-      }
       if (localOnly) {
         setAttempt(null);
-        setCompetitiveNotice(event ? `${event.competitive_xp} XP competitivo confirmados pelo servidor; o timer atual segue local.` :
-          "Timer local em andamento, sem XP competitivo para esta sessão.");
+        setUncertainAttempt(
+          next && (next.status === "running" || next.status === "paused") ? next : null,
+        );
+        setCompetitiveNotice(next && (next.status === "running" || next.status === "paused")
+          ? "Há uma sessão competitiva ativa no servidor. Não é possível atribuí-la a esta aba; o timer local continua sem XP competitivo."
+          : event ? `${event.competitive_xp} XP competitivo confirmados pelo servidor; o timer atual segue local.`
+          : "Timer local em andamento, sem XP competitivo para esta sessão.");
         return;
       }
       if (next?.status === "running" || next?.status === "paused") {
@@ -286,6 +290,39 @@ function Foco() {
     } catch {
       if (accountRef.current === userId) setCompetitiveNotice("Não foi possível sincronizar. Tente novamente.");
     } finally { if (accountRef.current === userId) setBusy(false); }
+  };
+
+  const discardUncertain = async () => {
+    if (!userId || busy || !uncertainAttempt) return;
+    setBusy(true);
+    try {
+      const { attempt: next } = await manageValidatedFocus("cancel", {
+        attemptId: uncertainAttempt.id,
+        revision: uncertainAttempt.revision,
+      });
+      if (accountRef.current !== userId) return;
+      if (!next || !["cancelled", "completed", "expired"].includes(next.status))
+        throw new Error("Focus cancellation unconfirmed");
+      setUncertainAttempt(null);
+      setAttempt(null);
+      setRunning(false);
+      setLeft(minutes * 60);
+      setLocalOnly(false);
+      endsAt.current = null;
+      locallyStarted.current = false;
+      setCompetitiveNotice(
+        next.status === "completed"
+          ? "A sessão competitiva já foi concluída no servidor. Você pode iniciar outra."
+          : "Sessão competitiva encerrada no servidor. Você pode iniciar outra.",
+      );
+    } catch {
+      if (accountRef.current === userId)
+        setCompetitiveNotice(
+          "Não foi possível encerrar a sessão competitiva. Sincronize para obter o estado atualizado.",
+        );
+    } finally {
+      if (accountRef.current === userId) setBusy(false);
+    }
   };
 
   const finish = async (automatic = false) => {
@@ -360,12 +397,46 @@ function Foco() {
           ) : (
             <button onClick={start} disabled={busy} className="btn-primary px-10 py-3.5 text-sm disabled:opacity-60"><Play className="h-4 w-4" /> {attempt?.status === "paused" || locallyStarted.current || left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
           )}
-          {left < minutes * 60 && <button onClick={reset} disabled={busy} aria-label="Recomeçar" className="btn-outline h-12 w-12 disabled:opacity-60"><RotateCcw className="h-4 w-4" /></button>}
+          {(left < minutes * 60 || localOnly) && (
+            <button
+              onClick={reset}
+              disabled={busy}
+              aria-label="Recomeçar"
+              className="btn-outline h-12 w-12 disabled:opacity-60"
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+          )}
         </div>
-        {competitiveNotice && <div role="status" className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">
-          <p>{competitiveNotice}</p>
-          {userId && <button onClick={synchronize} disabled={busy} className="mt-2 text-primary underline disabled:opacity-60">Sincronizar sessão</button>}
-        </div>}
+        {competitiveNotice && (
+          <div role="status" className="mx-auto mt-4 max-w-md text-sm text-muted-foreground">
+            <p>{competitiveNotice}</p>
+            {userId && (
+              <button
+                onClick={synchronize}
+                disabled={busy}
+                className="mt-2 text-primary underline disabled:opacity-60"
+              >
+                Sincronizar sessão
+              </button>
+            )}
+            {userId && uncertainAttempt && (
+              <div className="mt-3">
+                <p>
+                  Esta sessão pode estar em outra aba. Encerrá-la também interrompe o timer local
+                  desta aba.
+                </p>
+                <button
+                  onClick={discardUncertain}
+                  disabled={busy}
+                  className="mt-2 text-primary underline disabled:opacity-60"
+                >
+                  Encerrar sessão competitiva ativa e recomeçar
+                </button>
+              </div>
+            )}
+          </div>
+        )}
         <p className="mt-5 text-[0.75rem] italic text-primary">“Você não precisa ir rápido. Só precisa ir.”</p>
         <div className="mx-auto mt-8 flex max-w-md flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-input bg-primary-softer p-4 text-left">
           <div>
