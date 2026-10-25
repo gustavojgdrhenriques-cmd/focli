@@ -64,16 +64,16 @@ describe("AdSense loader in the shared page shell", () => {
     document.head.querySelectorAll(adSelector).forEach((script) => script.remove());
   });
 
-  for (const page of ["Página pública", "Área Free", "Área Premium"]) {
-    it(`does not expose the DOM-mutating loader before hydration for ${page}`, () => {
+  it("keeps the DOM-mutating loader out of SSR on public, Free and Premium pages", () => {
+    for (const page of ["Página pública", "Área Free", "Área Premium"]) {
       const doc = renderShell(page);
       expect(
         doc.querySelectorAll(
           'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
         ),
       ).toHaveLength(0);
-    });
-  }
+    }
+  });
 
   it("adds the supplied script once to head after mounting", () => {
     const { rerender } = render(<AdSenseLoader />);
