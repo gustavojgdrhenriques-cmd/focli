@@ -132,10 +132,12 @@ function Foco() {
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => {
+      const end = endsAt.current;
+      if (end === null) return;
       const now = Date.now();
-      const r = countdownSecondsUntil(endsAt.current ?? 0, now);
+      const r = countdownSecondsUntil(end, now);
       setLeft(r);
-      if (now >= (endsAt.current ?? 0)) { setRunning(false); void finish(true); }
+      if (now >= end) { setRunning(false); void finish(true); }
     }, 250);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps

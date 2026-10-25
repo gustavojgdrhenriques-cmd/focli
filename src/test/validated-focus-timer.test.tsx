@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -68,7 +68,10 @@ describe("validated focus timer integration with synthetic auth", () => {
     mock.addSession.mockReset().mockResolvedValue(undefined);
     mock.completeMission.mockReset().mockResolvedValue(false);
   });
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
 
   it("starts, pauses, resumes and completes through the RPC while keeping legacy XP separate", async () => {
     mock.manage.mockImplementation(async (action: string) => {
@@ -226,6 +229,12 @@ describe("validated focus timer integration with synthetic auth", () => {
   });
 
   it("allows an explicit cancellation of an uncertain active attempt before starting anew", async () => {
+    const ticks: Array<() => void> = [];
+    const setIntervalOriginal = globalThis.setInterval;
+    vi.spyOn(globalThis, "setInterval").mockImplementation((handler, timeout, ...args) => {
+      if (timeout === 250 && typeof handler === "function") ticks.push(handler as () => void);
+      return setIntervalOriginal(handler, timeout, ...args);
+    });
     mock.manage.mockImplementation(async (action: string) => {
       if (action === "get")
         return mock.manage.mock.calls.filter((call) => call[0] === "get").length === 1
@@ -264,6 +273,9 @@ describe("validated focus timer integration with synthetic auth", () => {
     await waitFor(() =>
       expect(screen.getByText(/Sessão competitiva encerrada no servidor/)).toBeInTheDocument(),
     );
+    expect(ticks.length).toBeGreaterThan(0);
+    act(() => ticks.at(-1)!());
+    expect(screen.getByRole("button", { name: /Iniciar foco/i })).toBeInTheDocument();
     expect(mock.addSession).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
     await waitFor(() => expect(mock.manage).toHaveBeenCalledTimes(5));
