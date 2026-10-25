@@ -63,10 +63,15 @@ function AppShell() {
         tabIndex={-1}
         className="grid min-h-screen place-items-center bg-background"
       >
-        <span className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent motion-reduce:animate-none" />
-        <span role="status" className="sr-only">
-          Carregando...
-        </span>
+        <div className="flex flex-col items-center gap-3">
+          <span
+            className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent motion-reduce:animate-none"
+            aria-hidden
+          />
+          <p role="status" className="text-sm text-muted-foreground">
+            Carregando...
+          </p>
+        </div>
       </main>
     );
   }
@@ -83,7 +88,7 @@ function AppShell() {
         <p className="mt-12 px-3 text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-subtle">
           Um passo de cada vez
         </p>
-        <nav className="mt-4 space-y-2">
+        <nav className="mt-4 space-y-2" aria-label="Navegação principal">
           {NAV.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
@@ -91,6 +96,7 @@ function AppShell() {
               className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[0.82rem] text-sidebar-foreground hover:bg-primary-softer"
               activeProps={{
                 className: "bg-sidebar-accent font-semibold !text-sidebar-accent-foreground",
+                "aria-current": "page",
               }}
             >
               <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} /> {label}
@@ -128,13 +134,19 @@ function AppShell() {
             </p>
           </div>
           {mode === "none" ? (
-            <Link to="/entrar" aria-label="Entrar">
+            <Link
+              to="/entrar"
+              aria-label="Entrar"
+              className="grid h-11 w-11 place-items-center rounded-lg hover:bg-primary-softer"
+            >
               <User className="h-4 w-4 text-subtle" />
             </Link>
           ) : (
             <button
+              type="button"
               aria-label="Sair"
               title="Sair"
+              className="grid h-11 w-11 place-items-center rounded-lg hover:bg-primary-softer"
               onClick={async () => {
                 await signOut();
                 navigate({ to: "/" });
@@ -159,10 +171,11 @@ function AppShell() {
             {mode === "guest" && (
               <Link
                 to="/cadastro"
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[0.65rem] text-muted-foreground hover:text-primary"
+                className="inline-flex max-w-[11.5rem] items-center gap-2 truncate rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[0.65rem] text-muted-foreground hover:text-primary sm:max-w-none"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-primary/50" /> Modo visitante · salvar
-                progresso
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/50" />
+                <span className="sm:hidden">Salvar progresso</span>
+                <span className="hidden sm:inline">Modo visitante · salvar progresso</span>
               </Link>
             )}
             <span className="hidden h-9 w-px bg-border md:block" />
@@ -172,7 +185,8 @@ function AppShell() {
             />
             <Link
               to="/mascote"
-              className="grid h-8 w-8 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary"
+              aria-label="Meu mascote"
+              className="grid h-11 w-11 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary"
             >
               {initial}
             </Link>
@@ -200,13 +214,16 @@ function AppShell() {
         </main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
+      <nav
+        aria-label="Navegação principal"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      >
         {NAV.map(({ to, short, icon: Icon }) => (
           <Link
             key={to}
             to={to}
-            className="flex flex-col items-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground"
-            activeProps={{ className: "!text-primary font-semibold" }}
+            className="flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground"
+            activeProps={{ className: "!text-primary font-semibold", "aria-current": "page" }}
           >
             <Icon className="h-5 w-5" strokeWidth={1.6} /> {short}
           </Link>
