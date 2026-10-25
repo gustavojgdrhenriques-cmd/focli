@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -68,7 +68,10 @@ describe("validated focus timer integration with synthetic auth", () => {
     mock.addSession.mockReset().mockResolvedValue(undefined);
     mock.completeMission.mockReset().mockResolvedValue(false);
   });
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
 
   it("starts, pauses, resumes and completes through the RPC while keeping legacy XP separate", async () => {
     mock.manage.mockImplementation(async (action: string) => {
@@ -198,14 +201,13 @@ describe("validated focus timer integration with synthetic auth", () => {
     expect(screen.queryByRole("button", { name: /Pausar/i })).not.toBeInTheDocument();
   });
 
-  it("does not claim competitive XP after a lost start response and cancels the uncertain attempt", async () => {
+  it("does not cancel another tab's attempt after a lost start response", async () => {
     mock.manage.mockImplementation(async (action: string) => {
       if (action === "get")
         return mock.manage.mock.calls.filter((call) => call[0] === "get").length === 1
           ? { attempt: null, event: null }
           : { attempt, event: null };
       if (action === "start") throw new Error("network interrupted");
-      if (action === "cancel") return { attempt: { ...attempt, status: "cancelled" }, event: null };
       throw new Error(`Unexpected ${action}`);
     });
     render(<Foco />);
@@ -216,9 +218,141 @@ describe("validated focus timer integration with synthetic auth", () => {
     await waitFor(() => expect(screen.getByText(/sem pontuação competitiva/)).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: /Sincronizar sessão/i }));
     await waitFor(() =>
-      expect(mock.manage).toHaveBeenCalledWith("cancel", { attemptId: attempt.id, revision: 0 }),
+      expect(screen.getByText(/sessão competitiva ativa no servidor/)).toBeInTheDocument(),
     );
-    expect(screen.getByText(/O timer local continua sem XP competitivo/)).toBeInTheDocument();
+    expect(mock.manage).not.toHaveBeenCalledWith("cancel", expect.anything());
+    expect(screen.getByRole("button", { name: /Pausar/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Recomeçar" }));
+    expect(mock.manage).not.toHaveBeenCalledWith("cancel", expect.anything());
+    expect(screen.getByText(/Sincronize ou encerre-a explicitamente/)).toBeInTheDocument();
+    expect(mock.addSession).not.toHaveBeenCalled();
+  });
+
+  it("allows an explicit cancellation of an uncertain active attempt before starting anew", async () => {
+    const ticks: Array<() => void> = [];
+    const setIntervalOriginal = globalThis.setInterval;
+    vi.spyOn(globalThis, "setInterval").mockImplementation((handler, timeout, ...args) => {
+      if (timeout === 250 && typeof handler === "function") ticks.push(handler as () => void);
+      return setIntervalOriginal(handler, timeout, ...args);
+    });
+    mock.manage.mockImplementation(async (action: string) => {
+      if (action === "get")
+        return mock.manage.mock.calls.filter((call) => call[0] === "get").length === 1
+          ? { attempt: null, event: null }
+          : { attempt, event: null };
+      if (action === "start")
+        return mock.manage.mock.calls.filter((call) => call[0] === "start").length === 1
+          ? Promise.reject(new Error("network interrupted"))
+          : {
+              attempt: { ...attempt, id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" },
+              event: null,
+              created: true,
+            };
+      if (action === "cancel") return { attempt: { ...attempt, status: "cancelled" }, event: null };
+      throw new Error(`Unexpected ${action}`);
+    });
+    render(<Foco />);
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Iniciar foco/i })).toBeEnabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    await waitFor(() => expect(screen.getByText(/sem pontuação competitiva/)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Sincronizar sessão/i }));
+    const discard = await screen.findByRole("button", {
+      name: /Encerrar sessão competitiva ativa e recomeçar/i,
+    });
+    expect(screen.getByText(/pode estar em outra aba/)).toBeInTheDocument();
+    expect(mock.manage).not.toHaveBeenCalledWith("cancel", expect.anything());
+    fireEvent.click(discard);
+    await waitFor(() =>
+      expect(mock.manage).toHaveBeenCalledWith("cancel", {
+        attemptId: attempt.id,
+        revision: attempt.revision,
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.getByText(/Sessão competitiva encerrada no servidor/)).toBeInTheDocument(),
+    );
+    expect(ticks.length).toBeGreaterThan(0);
+    act(() => ticks.at(-1)!());
+    expect(screen.getByRole("button", { name: /Iniciar foco/i })).toBeInTheDocument();
+    expect(mock.addSession).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    await waitFor(() => expect(mock.manage).toHaveBeenCalledTimes(5));
+    expect(mock.manage.mock.calls.at(-1)?.[0]).toBe("start");
+  });
+
+  it("keeps an uncertain attempt isolated when explicit cancellation loses a race", async () => {
+    mock.manage.mockImplementation(async (action: string) => {
+      if (action === "get")
+        return mock.manage.mock.calls.filter((call) => call[0] === "get").length === 1
+          ? { attempt: null, event: null }
+          : { attempt, event: null };
+      if (action === "start") throw new Error("network interrupted");
+      if (action === "cancel") throw new Error("Stale focus revision");
+      throw new Error(`Unexpected ${action}`);
+    });
+    render(<Foco />);
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Iniciar foco/i })).toBeEnabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    await waitFor(() => expect(screen.getByText(/sem pontuação competitiva/)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Sincronizar sessão/i }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Encerrar sessão competitiva ativa e recomeçar/i }),
+    );
+    await waitFor(() =>
+      expect(screen.getByText(/Sincronize para obter o estado atualizado/)).toBeInTheDocument(),
+    );
+    expect(
+      screen.getByRole("button", { name: /Encerrar sessão competitiva ativa e recomeçar/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Pausar/i })).toBeInTheDocument();
+    expect(mock.addSession).not.toHaveBeenCalled();
+  });
+
+  it("allows a new competitive start after the uncertain server attempt expires", async () => {
+    mock.manage.mockImplementation(async (action: string) => {
+      if (action === "get") {
+        const reads = mock.manage.mock.calls.filter((call) => call[0] === "get").length;
+        return reads === 1
+          ? { attempt: null, event: null }
+          : { attempt: { ...attempt, status: reads === 2 ? "running" : "expired" }, event: null };
+      }
+      if (action === "start")
+        return mock.manage.mock.calls.filter((call) => call[0] === "start").length === 1
+          ? Promise.reject(new Error("network interrupted"))
+          : {
+              attempt: { ...attempt, id: "cccccccc-cccc-4ccc-8ccc-cccccccccccc" },
+              event: null,
+              created: true,
+            };
+      throw new Error(`Unexpected ${action}`);
+    });
+    render(<Foco />);
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Iniciar foco/i })).toBeEnabled(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    await waitFor(() => expect(screen.getByText(/sem pontuação competitiva/)).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: /Sincronizar sessão/i }));
+    await screen.findByRole("button", { name: /Encerrar sessão competitiva ativa e recomeçar/i });
+    fireEvent.click(screen.getByRole("button", { name: /Sincronizar sessão/i }));
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", {
+          name: /Encerrar sessão competitiva ativa e recomeçar/i,
+        }),
+      ).not.toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Recomeçar" }));
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    await waitFor(() =>
+      expect(mock.manage.mock.calls.filter((call) => call[0] === "start")).toHaveLength(2),
+    );
+    expect(mock.manage.mock.calls.filter((call) => call[0] === "cancel")).toHaveLength(0);
+    expect(mock.addSession).not.toHaveBeenCalled();
   });
 
   it("accepts a completion from another tab while this tab tries to pause", async () => {
