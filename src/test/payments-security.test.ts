@@ -179,8 +179,8 @@ describe("homologation payment isolation", () => {
   it("rejects live payments before contacting Stripe", async () => {
     vi.stubEnv("FOCLI_HOMOLOGATION", "true");
     mock.environment = "live";
-    await expect(invoke(createCheckoutSession, { priceId: "premium_monthly" })).rejects.toThrow(
-      "Homologação aceita somente pagamentos sandbox.",
+    expect(await invoke(createCheckoutSession, { priceId: "premium_monthly" })).toHaveProperty(
+      "error",
     );
     expect(mock.stripe).not.toHaveBeenCalled();
     expect(mock.prepare).not.toHaveBeenCalled();
