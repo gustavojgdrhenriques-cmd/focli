@@ -64,4 +64,10 @@ describe("LandingHeader", () => {
     expect(screen.getByText("Começar")).toBeInTheDocument();
     expect(screen.getByText("Começar gratuitamente")).toBeInTheDocument();
   });
+
+  it("garante altura mínima de toque no CTA compacto", () => {
+    render(<LandingHeader />);
+    const cta = screen.getByRole("link", { name: /Começar/ });
+    expect(cta.className).toMatch(/min-h-11/);
+  });
 });

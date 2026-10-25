@@ -55,7 +55,7 @@ export function LandingHeader() {
             </Link>
             <Link
               to="/cadastro"
-              className="btn-primary px-3 py-2.5 text-[0.7rem] md:px-5 md:py-3 md:text-sm"
+              className="btn-primary inline-flex min-h-11 items-center justify-center px-3 text-[0.7rem] md:min-h-0 md:px-5 md:py-3 md:text-sm"
             >
               <span className="sm:hidden">Começar</span>
               <span className="hidden sm:inline">Começar gratuitamente</span>
