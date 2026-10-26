@@ -1,0 +1,627 @@
+-- Arena is opt-in. Only server-validated focus_competitive_events can score.
+-- This migration creates no active season and grants no client table writes.
+create table public.arena_members (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  handle text not null unique check (handle ~ '^[a-z0-9_]{3,20}$'),
+  discoverable boolean not null default false,
+  ranked_visible boolean not null default false,
+  allow_duels boolean not null default false,
+  league text not null default 'bronze' check (league in ('bronze','prata','ouro','diamante','mestre')),
+  joined_at timestamptz not null default clock_timestamp()
+);
+create index arena_members_search on public.arena_members(handle) where discoverable;
+
+create table public.arena_blocks (
+  blocker uuid not null references auth.users(id) on delete cascade,
+  blocked uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default clock_timestamp(),
+  primary key (blocker, blocked),
+  check (blocker <> blocked)
+);
+create table public.arena_friendships (
+  user_low uuid not null references auth.users(id) on delete cascade,
+  user_high uuid not null references auth.users(id) on delete cascade,
+  requested_by uuid not null references auth.users(id) on delete cascade,
+  status text not null check (status in ('pending','accepted')),
+  updated_at timestamptz not null default clock_timestamp(),
+  primary key (user_low, user_high),
+  check (user_low < user_high),
+  check (requested_by in (user_low, user_high))
+);
+create index arena_friendships_high on public.arena_friendships(user_high, status);
+create table public.arena_friend_request_log (
+  id bigint generated always as identity primary key,
+  sender uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default clock_timestamp()
+);
+create index arena_friend_request_log_sender on public.arena_friend_request_log(sender, created_at desc);
+
+create table public.arena_rules (
+  version integer primary key check (version > 0),
+  points_per_minute integer not null check (points_per_minute between 1 and 100),
+  promote_top_count integer not null check (promote_top_count between 0 and 1000),
+  relegate_bottom_count integer not null check (relegate_bottom_count between 0 and 1000),
+  minimum_promotion_points integer not null check (minimum_promotion_points >= 0),
+  description text not null check (length(description) between 1 and 1000),
+  created_at timestamptz not null default clock_timestamp()
+);
+create table public.arena_seasons (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (length(name) between 1 and 80),
+  starts_at timestamptz not null,
+  ends_at timestamptz not null,
+  rule_version integer not null references public.arena_rules(version),
+  status text not null default 'scheduled' check (status in ('scheduled','active','closed')),
+  closed_at timestamptz,
+  check (ends_at > starts_at)
+);
+alter table public.arena_seasons add constraint arena_seasons_no_overlap
+  exclude using gist (tstzrange(starts_at,ends_at,'[)') with &&);
+create unique index arena_one_active_season on public.arena_seasons(status) where status = 'active';
+create table public.arena_season_participants (
+  season_id uuid not null references public.arena_seasons(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  league text not null check (league in ('bronze','prata','ouro','diamante','mestre')),
+  enrolled_at timestamptz not null default clock_timestamp(),
+  primary key (season_id, user_id)
+);
+create index arena_season_participants_league on public.arena_season_participants(season_id, league);
+create table public.arena_season_results (
+  season_id uuid not null references public.arena_seasons(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  league_before text not null,
+  league_after text not null,
+  points bigint not null,
+  minutes bigint not null,
+  league_rank bigint not null,
+  movement text not null check (movement in ('promoted','retained','relegated')),
+  closed_at timestamptz not null,
+  primary key (season_id, user_id)
+);
+create index arena_season_results_rank on public.arena_season_results(season_id, league_before, league_rank);
+create index focus_competitive_created_user on public.focus_competitive_events(created_at,user_id);
+create table public.arena_season_close_audit (
+  season_id uuid primary key references public.arena_seasons(id) on delete cascade,
+  rule_version integer not null,
+  participants integer not null,
+  closed_at timestamptz not null,
+  result_digest text not null
+);
+
+create table public.arena_duels (
+  id uuid primary key default gen_random_uuid(),
+  inviter uuid not null references auth.users(id) on delete cascade,
+  opponent uuid not null references auth.users(id) on delete cascade,
+  goal_minutes integer not null check (goal_minutes between 5 and 240),
+  duration_hours integer not null check (duration_hours between 1 and 168),
+  status text not null default 'invited' check (status in ('invited','active','declined','expired','cancelled','completed')),
+  invited_at timestamptz not null default clock_timestamp(),
+  accepted_at timestamptz,
+  ends_at timestamptz,
+  finalized_at timestamptz,
+  inviter_minutes integer,
+  opponent_minutes integer,
+  winner uuid references auth.users(id),
+  check (inviter <> opponent),
+  check (winner is null or winner in (inviter, opponent))
+);
+create index arena_duels_inviter on public.arena_duels(inviter, invited_at desc);
+create index arena_duels_opponent on public.arena_duels(opponent, invited_at desc);
+
+create table public.arena_rewards (
+  code text primary key,
+  kind text not null check (kind in ('medal','title','cosmetic')),
+  label text not null,
+  description text not null,
+  unlock_rule text not null,
+  rule_version integer not null default 1
+);
+insert into public.arena_rewards(code,kind,label,description,unlock_rule) values
+  ('first_focus','medal','Primeiro foco validado','Primeira sessão competitiva com minutos elegíveis.','1 sessão competitiva validada'),
+  ('seven_days','medal','Sete dias de constância','Foco elegível em sete dias UTC consecutivos.','7 dias consecutivos com foco competitivo validado'),
+  ('duel_winner','title','Vencedor de duelo','Primeira vitória em um duelo concluído.','1 duelo concluído com vitória'),
+  ('league_promotion','cosmetic','Insígnia de promoção','Primeira promoção registrada no encerramento de uma temporada.','1 promoção oficial de liga');
+create table public.arena_reward_grants (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  reward_code text not null references public.arena_rewards(code),
+  source_id uuid not null,
+  granted_at timestamptz not null default clock_timestamp(),
+  primary key (user_id, reward_code)
+);
+
+create function public.arena_immutable_rule() returns trigger
+language plpgsql set search_path = pg_catalog, public as $$
+begin
+  raise exception 'Arena rule versions are immutable' using errcode='23514';
+end $$;
+create trigger arena_rule_no_change before update or delete on public.arena_rules
+  for each row execute function public.arena_immutable_rule();
+revoke all on function public.arena_immutable_rule() from public, anon, authenticated;
+
+-- All Arena tables are server-owned. RPC responses are the only public interface.
+do $$ declare t text; begin
+  foreach t in array array[
+    'arena_members','arena_blocks','arena_friendships','arena_friend_request_log',
+    'arena_rules','arena_seasons','arena_season_participants','arena_season_results',
+    'arena_season_close_audit','arena_duels','arena_rewards','arena_reward_grants'
+  ] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('revoke all on public.%I from public, anon, authenticated', t);
+    execute format('grant all on public.%I to service_role', t);
+  end loop;
+end $$;
+revoke all on sequence public.arena_friend_request_log_id_seq from public, anon, authenticated;
+grant all on sequence public.arena_friend_request_log_id_seq to service_role;
+
+create function public.arena_is_blocked(a uuid, b uuid) returns boolean
+language sql stable security definer set search_path = pg_catalog, public as $$
+  select exists(select 1 from public.arena_blocks where (blocker=a and blocked=b) or (blocker=b and blocked=a))
+$$;
+revoke all on function public.arena_is_blocked(uuid,uuid) from public, anon, authenticated;
+grant execute on function public.arena_is_blocked(uuid,uuid) to service_role;
+
+create function public.arena_member(p_handle text, p_discoverable boolean default false,
+  p_ranked_visible boolean default false, p_allow_duels boolean default false) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); m public.arena_members%rowtype; s public.arena_seasons%rowtype;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_handle !~ '^[a-z0-9_]{3,20}$' then raise exception 'Invalid handle' using errcode='22023'; end if;
+  select * into s from public.arena_seasons where status='active' and clock_timestamp() < ends_at
+    for share;
+  -- Serialize consent changes with duel creation/acceptance for this user.
+  perform pg_advisory_xact_lock(hashtextextended(u::text, 445));
+  insert into public.arena_members(user_id,handle,discoverable,ranked_visible,allow_duels)
+    values(u,p_handle,p_discoverable,p_ranked_visible,p_allow_duels)
+    on conflict(user_id) do update set handle=excluded.handle,
+      discoverable=excluded.discoverable,ranked_visible=excluded.ranked_visible,
+      allow_duels=excluded.allow_duels returning * into m;
+  if not m.allow_duels then
+    update public.arena_duels set status='cancelled',finalized_at=clock_timestamp()
+      where status in ('invited','active') and (inviter=u or opponent=u);
+  end if;
+  if s.id is not null then
+    insert into public.arena_season_participants(season_id,user_id,league)
+      values(s.id,u,m.league) on conflict do nothing;
+  end if;
+  return jsonb_build_object('handle',m.handle,'discoverable',m.discoverable,
+    'rankedVisible',m.ranked_visible,'allowDuels',m.allow_duels,'league',m.league);
+end $$;
+revoke all on function public.arena_member(text,boolean,boolean,boolean) from public, anon;
+grant execute on function public.arena_member(text,boolean,boolean,boolean) to authenticated;
+
+create function public.arena_social(p_action text, p_target uuid default null,
+  p_query text default null) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); lo uuid; hi uuid; f public.arena_friendships%rowtype;
+  target_member public.arena_members%rowtype; n integer;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_action='search' then
+    if p_query is null or p_query !~ '^[a-z0-9_]{3,20}$' then
+      raise exception 'Search requires a handle prefix of 3-20 characters' using errcode='22023';
+    end if;
+    return coalesce((select jsonb_agg(jsonb_build_object('userId',user_id,'handle',handle))
+      from (select user_id,handle from public.arena_members
+        where discoverable and user_id<>u and left(handle,length(p_query))=p_query
+          and not public.arena_is_blocked(u,user_id)
+        order by handle limit 10) q),'[]'::jsonb);
+  end if;
+  if p_action='list' then
+    return coalesce((select jsonb_agg(jsonb_build_object('userId',other_id,'handle',handle,
+      'status',status,'direction',case when requested_by=u then 'outgoing' else 'incoming' end))
+      from (select case when user_low=u then user_high else user_low end other_id,
+        status,requested_by from public.arena_friendships
+        where user_low=u or user_high=u) friends
+      join public.arena_members m on m.user_id=friends.other_id
+      where not public.arena_is_blocked(u,friends.other_id)),'[]'::jsonb);
+  end if;
+  if p_target is null or p_target=u then raise exception 'Invalid target' using errcode='22023'; end if;
+  lo := least(u,p_target); hi := greatest(u,p_target);
+  perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 31337));
+  -- Serialize friendship and block changes with duel creation and acceptance.
+  perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
+  if p_action='block' then
+    insert into public.arena_blocks(blocker,blocked) values(u,p_target) on conflict do nothing;
+    delete from public.arena_friendships where user_low=lo and user_high=hi;
+    update public.arena_duels set status='cancelled',finalized_at=clock_timestamp()
+      where status in ('invited','active') and
+        ((inviter=u and opponent=p_target) or (inviter=p_target and opponent=u));
+    return jsonb_build_object('status','blocked');
+  elsif p_action='unblock' then
+    delete from public.arena_blocks where blocker=u and blocked=p_target;
+    return jsonb_build_object('status','unblocked');
+  end if;
+  if public.arena_is_blocked(u,p_target) then raise exception 'Unavailable' using errcode='42501'; end if;
+  select * into f from public.arena_friendships where user_low=lo and user_high=hi for update;
+  if p_action='request' then
+    perform pg_advisory_xact_lock(hashtextextended(u::text, 31338));
+    select * into target_member from public.arena_members where user_id=p_target and discoverable;
+    if target_member.user_id is null then raise exception 'Unavailable' using errcode='42501'; end if;
+    if f.status is not null then return jsonb_build_object('status',f.status); end if;
+    select count(*) into n from public.arena_friend_request_log
+      where sender=u and created_at > clock_timestamp()-interval '24 hours';
+    if n>=10 then raise exception 'Request limit reached' using errcode='42901'; end if;
+    insert into public.arena_friendships(user_low,user_high,requested_by,status)
+      values(lo,hi,u,'pending');
+    insert into public.arena_friend_request_log(sender) values(u);
+    return jsonb_build_object('status','pending');
+  elsif p_action in ('accept','decline') then
+    if f.status is distinct from 'pending' or f.requested_by=u then
+      raise exception 'Request unavailable' using errcode='42501';
+    end if;
+    if p_action='accept' then
+      update public.arena_friendships set status='accepted',updated_at=clock_timestamp()
+        where user_low=lo and user_high=hi;
+      return jsonb_build_object('status','accepted');
+    end if;
+    delete from public.arena_friendships where user_low=lo and user_high=hi;
+    return jsonb_build_object('status','declined');
+  elsif p_action='remove' then
+    delete from public.arena_friendships where user_low=lo and user_high=hi;
+    update public.arena_duels set status='cancelled',finalized_at=clock_timestamp()
+      where status in ('invited','active') and
+        ((inviter=u and opponent=p_target) or (inviter=p_target and opponent=u));
+    return jsonb_build_object('status','removed');
+  end if;
+  raise exception 'Invalid social action' using errcode='22023';
+end $$;
+revoke all on function public.arena_social(text,uuid,text) from public, anon;
+grant execute on function public.arena_social(text,uuid,text) to authenticated;
+
+create function public.arena_rankings(p_scope text default 'global', p_week date default null,
+  p_league text default null, p_limit integer default 20, p_offset integer default 0)
+returns jsonb language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); monday date; season public.arena_seasons%rowtype; result jsonb;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_scope not in ('global','friends','league') or p_limit not between 1 and 50 or
+     p_offset not between 0 and 1000 then raise exception 'Invalid pagination or scope' using errcode='22023'; end if;
+  monday := coalesce(p_week, (date_trunc('week',clock_timestamp() at time zone 'UTC'))::date);
+  if extract(isodow from monday)<>1 or monday > (clock_timestamp() at time zone 'UTC')::date or
+    monday < (clock_timestamp() at time zone 'UTC')::date-371 then
+    raise exception 'Invalid week' using errcode='22023';
+  end if;
+  select * into season from public.arena_seasons where status in ('active','closed')
+    and starts_at < (monday+7)::timestamptz
+    and ends_at > monday::timestamptz order by starts_at desc limit 1;
+  if p_scope='league' and (season.id is null or p_league is null or
+     p_league not in ('bronze','prata','ouro','diamante','mestre')) then
+    raise exception 'League unavailable' using errcode='22023';
+  end if;
+  with scored as (
+        select m.user_id,m.handle,m.league,
+          coalesce(sum(e.eligible_minutes),0)::bigint as minutes,
+          coalesce(sum(e.eligible_minutes),0)::bigint as points
+        from public.arena_members m
+        left join public.focus_competitive_events e on e.user_id=m.user_id
+          and e.competitive_date>=monday and e.competitive_date<monday+7
+          and e.created_at>=m.joined_at
+        where m.ranked_visible and not public.arena_is_blocked(u,m.user_id)
+          and (p_scope<>'friends' or m.user_id=u or exists(
+            select 1 from public.arena_friendships f where f.status='accepted'
+              and f.user_low=least(u,m.user_id) and f.user_high=greatest(u,m.user_id)))
+          and (p_scope<>'league' or exists(select 1 from public.arena_season_participants sp
+            where sp.season_id=season.id and sp.user_id=m.user_id and sp.league=p_league))
+        group by m.user_id,m.handle,m.league
+      ), ranked as (
+        select *,row_number() over(order by points desc,minutes desc,user_id asc) as position
+        from scored
+      )
+  select jsonb_build_object('week',monday,'scope',p_scope,'limit',p_limit,'offset',p_offset,
+    'total',(select count(*) from ranked),
+    'myRank',(select position from ranked where user_id=u),
+    'rows',coalesce((select jsonb_agg(jsonb_build_object('userId',user_id,'handle',handle,
+      'league',league,'minutes',minutes,'points',points,'rank',position) order by position)
+      from (select * from ranked order by position limit p_limit offset p_offset) page),'[]'::jsonb))
+    into result;
+  return result;
+end $$;
+revoke all on function public.arena_rankings(text,date,text,integer,integer) from public, anon;
+grant execute on function public.arena_rankings(text,date,text,integer,integer) to authenticated;
+
+create function public.arena_season_leaderboard(p_season_id uuid, p_league text,
+  p_limit integer default 20, p_offset integer default 0) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid();
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_league not in ('bronze','prata','ouro','diamante','mestre') or
+     p_limit not between 1 and 50 or p_offset not between 0 and 1000 then
+    raise exception 'Invalid history request' using errcode='22023'; end if;
+  if not exists(select 1 from public.arena_seasons where id=p_season_id and status='closed') then
+    raise exception 'Season history unavailable' using errcode='22023'; end if;
+  return jsonb_build_object('seasonId',p_season_id,'league',p_league,'limit',p_limit,
+    'offset',p_offset,'rows',coalesce((select jsonb_agg(jsonb_build_object(
+      'userId',r.user_id,'handle',m.handle,'league',r.league_before,
+      'minutes',r.minutes,'points',r.points,'rank',r.league_rank,
+      'movement',r.movement) order by r.league_rank)
+      from (select result.* from public.arena_season_results result
+        join public.arena_members member on member.user_id=result.user_id
+        where result.season_id=p_season_id and result.league_before=p_league
+          and (member.ranked_visible or member.user_id=u)
+          and not public.arena_is_blocked(u,member.user_id)
+        order by result.league_rank limit p_limit offset p_offset) r
+      join public.arena_members m on m.user_id=r.user_id),
+      '[]'::jsonb));
+end $$;
+revoke all on function public.arena_season_leaderboard(uuid,text,integer,integer) from public, anon;
+grant execute on function public.arena_season_leaderboard(uuid,text,integer,integer) to authenticated;
+
+create function public.arena_duel(p_action text, p_duel_id uuid default null,
+  p_opponent uuid default null, p_goal_minutes integer default null,
+  p_duration_hours integer default null) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); d public.arena_duels%rowtype; m public.arena_members%rowtype;
+  lo uuid; hi uuid; a integer; b integer; now_at timestamptz := clock_timestamp();
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_action='list' then
+    update public.arena_duels set status='expired',finalized_at=now_at
+      where status='invited' and invited_at<now_at-interval '48 hours'
+        and (inviter=u or opponent=u);
+    return coalesce((select jsonb_agg(to_jsonb(x) order by x.invited_at desc)
+      from (select * from public.arena_duels where inviter=u or opponent=u
+        order by invited_at desc limit 50) x),'[]'::jsonb);
+  end if;
+  if p_action='create' then
+    if p_opponent is null or p_opponent=u or p_goal_minutes not between 5 and 240 or
+       p_duration_hours not between 1 and 168 or p_duel_id is not null then
+      raise exception 'Invalid duel' using errcode='22023'; end if;
+    lo := least(u,p_opponent); hi := greatest(u,p_opponent);
+    perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
+    perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
+    perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
+    if public.arena_is_blocked(u,p_opponent) then raise exception 'Unavailable' using errcode='42501'; end if;
+    select * into m from public.arena_members where user_id=p_opponent and allow_duels;
+    if m.user_id is null or not exists(select 1 from public.arena_members
+      where user_id=u and allow_duels) or not exists(select 1 from public.arena_friendships
+      where user_low=lo and user_high=hi and status='accepted') then
+      raise exception 'Unavailable' using errcode='42501'; end if;
+    if exists(select 1 from public.arena_duels where status='invited' and
+      inviter=u and opponent=p_opponent and invited_at > now_at-interval '24 hours') then
+      raise exception 'Existing invitation' using errcode='23505'; end if;
+    if (select count(*) from public.arena_duels where inviter=u and
+      invited_at>now_at-interval '24 hours')>=10 then
+      raise exception 'Invitation limit reached' using errcode='42901'; end if;
+    insert into public.arena_duels(inviter,opponent,goal_minutes,duration_hours)
+      values(u,p_opponent,p_goal_minutes,p_duration_hours) returning * into d;
+    return to_jsonb(d);
+  end if;
+  if p_duel_id is null then raise exception 'Duel ID required' using errcode='22023'; end if;
+  select * into d from public.arena_duels where id=p_duel_id and (inviter=u or opponent=u);
+  if d.id is null then raise exception 'Duel unavailable' using errcode='42501'; end if;
+  lo := least(d.inviter,d.opponent); hi := greatest(d.inviter,d.opponent);
+  perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
+  perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
+  perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
+  select * into d from public.arena_duels where id=p_duel_id for update;
+  if p_action in ('accept','decline') then
+    if d.opponent<>u then raise exception 'Duel unavailable' using errcode='42501'; end if;
+    if d.status<>'invited' or d.invited_at<now_at-interval '48 hours' then
+      raise exception 'Invitation expired' using errcode='22023'; end if;
+    if public.arena_is_blocked(d.inviter,d.opponent) then raise exception 'Unavailable' using errcode='42501'; end if;
+    if p_action='decline' then
+      update public.arena_duels set status='declined',finalized_at=now_at where id=d.id returning * into d;
+    else
+      -- Both users were locked in stable order before reading the duel row.
+      if public.arena_is_blocked(lo,hi) or not exists(select 1 from public.arena_friendships
+        where user_low=lo and user_high=hi and status='accepted') or
+        (select count(*) from public.arena_members
+          where user_id in (lo,hi) and allow_duels)<>2 then
+        raise exception 'Duel consent unavailable' using errcode='42501'; end if;
+      if exists(select 1 from public.arena_duels where status='active'
+        and (inviter in (lo,hi) or opponent in (lo,hi))) then
+        raise exception 'Active duel exists' using errcode='23505'; end if;
+      update public.arena_duels set status='active',accepted_at=now_at,
+        ends_at=now_at+make_interval(hours=>d.duration_hours) where id=d.id returning * into d;
+    end if;
+    return to_jsonb(d);
+  elsif p_action='cancel' then
+    if d.status<>'invited' or d.inviter<>u then raise exception 'Duel unavailable' using errcode='42501'; end if;
+    update public.arena_duels set status='cancelled',finalized_at=now_at where id=d.id returning * into d;
+    return to_jsonb(d);
+  elsif p_action='finish' then
+    if d.status='completed' then return to_jsonb(d); end if;
+    if d.status<>'active' or now_at<d.ends_at then
+      raise exception 'Duel still active' using errcode='22023'; end if;
+    select coalesce(sum(e.eligible_minutes),0)::integer into a
+      from public.focus_competitive_events e
+      join public.validated_focus_attempts f on f.id=e.attempt_id
+      where e.user_id=d.inviter and f.started_at>=d.accepted_at
+        and f.completed_at<=d.ends_at and f.completed_at is not null;
+    select coalesce(sum(e.eligible_minutes),0)::integer into b
+      from public.focus_competitive_events e
+      join public.validated_focus_attempts f on f.id=e.attempt_id
+      where e.user_id=d.opponent and f.started_at>=d.accepted_at
+        and f.completed_at<=d.ends_at and f.completed_at is not null;
+    a:=least(a,d.goal_minutes); b:=least(b,d.goal_minutes);
+    update public.arena_duels set status='completed',finalized_at=now_at,
+      inviter_minutes=a,opponent_minutes=b,
+      winner=case when a>b then d.inviter when b>a then d.opponent else null end
+      where id=d.id returning * into d;
+    return to_jsonb(d);
+  end if;
+  raise exception 'Invalid duel action' using errcode='22023';
+end $$;
+revoke all on function public.arena_duel(text,uuid,uuid,integer,integer) from public, anon;
+grant execute on function public.arena_duel(text,uuid,uuid,integer,integer) to authenticated;
+
+create function public.arena_activate_season(p_season_id uuid) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare s public.arena_seasons%rowtype; n integer;
+begin
+  select * into s from public.arena_seasons where id=p_season_id for update;
+  if s.id is null then raise exception 'Season unavailable' using errcode='22023'; end if;
+  if s.status='active' then return jsonb_build_object('seasonId',s.id,'status','active'); end if;
+  if s.status<>'scheduled' or clock_timestamp()<s.starts_at or clock_timestamp()>=s.ends_at then
+    raise exception 'Season outside activation window' using errcode='22023'; end if;
+  update public.arena_seasons set status='active' where id=s.id;
+  insert into public.arena_season_participants(season_id,user_id,league)
+    select s.id,user_id,league from public.arena_members
+    where joined_at<s.ends_at on conflict do nothing;
+  select count(*) into n from public.arena_season_participants where season_id=s.id;
+  return jsonb_build_object('seasonId',s.id,'status','active','participants',n);
+end $$;
+revoke all on function public.arena_activate_season(uuid) from public, anon, authenticated;
+grant execute on function public.arena_activate_season(uuid) to service_role;
+
+create function public.arena_close_season(p_season_id uuid) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare s public.arena_seasons%rowtype; r public.arena_rules%rowtype; n integer;
+  closed timestamptz := clock_timestamp(); digest text;
+begin
+  select * into s from public.arena_seasons where id=p_season_id for update;
+  if s.id is null then raise exception 'Season unavailable' using errcode='22023'; end if;
+  if s.status='closed' then
+    select participants into n from public.arena_season_close_audit where season_id=s.id;
+    return jsonb_build_object('seasonId',s.id,'status','closed','participants',n);
+  end if;
+  if s.status<>'active' or closed<s.ends_at then
+    raise exception 'Season still active or not started' using errcode='22023'; end if;
+  select * into r from public.arena_rules where version=s.rule_version;
+  if r.version is null then raise exception 'Rules unavailable' using errcode='22023'; end if;
+  insert into public.arena_season_results
+    (season_id,user_id,league_before,league_after,points,minutes,league_rank,movement,closed_at)
+    with scores as (
+      select p.user_id,p.league,
+        coalesce(sum(e.eligible_minutes),0)::bigint as minutes,
+        min(e.created_at) as first_event
+      from public.arena_season_participants p
+      left join public.focus_competitive_events e on e.user_id=p.user_id
+        and e.created_at>=greatest(p.enrolled_at,s.starts_at)
+        and e.created_at<s.ends_at
+      where p.season_id=s.id group by p.user_id,p.league
+    ), ranked as (
+      select *,minutes*r.points_per_minute as points,
+        row_number() over(partition by league
+          order by minutes desc,first_event asc nulls last,user_id asc) as place,
+        count(*) over(partition by league) as league_size
+      from scores
+    ), moved as (
+      select *,case
+        when league<>'mestre' and place<=r.promote_top_count
+          and points>=r.minimum_promotion_points then 'promoted'
+        when league<>'bronze' and place>league_size-r.relegate_bottom_count
+          and place>r.promote_top_count then 'relegated'
+        else 'retained' end as movement
+      from ranked
+    )
+    select s.id,user_id,league,
+      case when movement='promoted' then
+        case league when 'bronze' then 'prata' when 'prata' then 'ouro'
+          when 'ouro' then 'diamante' else 'mestre' end
+      when movement='relegated' then
+        case league when 'mestre' then 'diamante' when 'diamante' then 'ouro'
+          when 'ouro' then 'prata' else 'bronze' end
+      else league end,
+      points,minutes,place,movement,closed from moved;
+  update public.arena_members m set league=x.league_after
+    from public.arena_season_results x where x.season_id=s.id and x.user_id=m.user_id;
+  select count(*),md5(coalesce(string_agg(user_id::text || ':' || points::text || ':' || league_after,
+    ',' order by user_id),'empty')) into n,digest
+    from public.arena_season_results where season_id=s.id;
+  insert into public.arena_season_close_audit(season_id,rule_version,participants,closed_at,result_digest)
+    values(s.id,r.version,n,closed,digest);
+  update public.arena_seasons set status='closed',closed_at=closed where id=s.id;
+  return jsonb_build_object('seasonId',s.id,'status','closed','participants',n,'digest',digest);
+end $$;
+revoke all on function public.arena_close_season(uuid) from public, anon, authenticated;
+grant execute on function public.arena_close_season(uuid) to service_role;
+
+create function public.arena_rewards_for_user() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); source uuid; member_joined_at timestamptz;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  select joined_at into member_joined_at from public.arena_members where user_id=u;
+  if member_joined_at is not null then
+  select id into source from public.focus_competitive_events
+    where user_id=u and eligible_minutes>0 and created_at>=member_joined_at
+    order by created_at,id limit 1;
+  if source is not null then
+    insert into public.arena_reward_grants(user_id,reward_code,source_id)
+      values(u,'first_focus',source) on conflict do nothing;
+  end if;
+  select id into source from public.focus_competitive_events e
+    where e.user_id=u and e.eligible_minutes>0 and e.created_at>=member_joined_at and
+      (select count(distinct competitive_date) from public.focus_competitive_events x
+        where x.user_id=u and x.eligible_minutes>0 and x.created_at>=member_joined_at
+          and x.competitive_date between e.competitive_date-6 and e.competitive_date)=7
+    order by e.created_at,e.id limit 1;
+  if source is not null then
+    insert into public.arena_reward_grants(user_id,reward_code,source_id)
+      values(u,'seven_days',source) on conflict do nothing;
+  end if;
+  select id into source from public.arena_duels
+    where status='completed' and winner=u order by finalized_at,id limit 1;
+  if source is not null then
+    insert into public.arena_reward_grants(user_id,reward_code,source_id)
+      values(u,'duel_winner',source) on conflict do nothing;
+  end if;
+  select season_id into source from public.arena_season_results
+    where user_id=u and movement='promoted' order by closed_at,season_id limit 1;
+  if source is not null then
+    insert into public.arena_reward_grants(user_id,reward_code,source_id)
+      values(u,'league_promotion',source) on conflict do nothing;
+  end if;
+  end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('code',r.code,
+    'kind',r.kind,'label',r.label,'description',r.description,
+    'unlockRule',r.unlock_rule,'unlocked',g.user_id is not null,
+    'grantedAt',g.granted_at) order by r.code)
+    from public.arena_rewards r left join public.arena_reward_grants g
+      on g.reward_code=r.code and g.user_id=u),'[]'::jsonb);
+end $$;
+revoke all on function public.arena_rewards_for_user() from public, anon;
+grant execute on function public.arena_rewards_for_user() to authenticated;
+
+create function public.arena_overview() returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); m public.arena_members%rowtype; s public.arena_seasons%rowtype;
+  total bigint; pending integer;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  select * into m from public.arena_members where user_id=u;
+  select * into s from public.arena_seasons where status='active' and clock_timestamp()<ends_at;
+  select coalesce(sum(eligible_minutes),0) into total from public.focus_competitive_events
+    where user_id=u and competitive_date >= (date_trunc('week',clock_timestamp() at time zone 'UTC'))::date;
+  select count(*) into pending from public.arena_friendships
+    where status='pending' and requested_by<>u and (user_low=u or user_high=u);
+  return jsonb_build_object('member',case when m.user_id is null then null else
+    jsonb_build_object('handle',m.handle,'league',m.league,'discoverable',m.discoverable,
+      'rankedVisible',m.ranked_visible,'allowDuels',m.allow_duels) end,
+    'weeklyMinutes',total,'pendingRequests',pending,
+    'season',case when s.id is null then null else jsonb_build_object('id',s.id,
+      'name',s.name,'endsAt',s.ends_at,'ruleVersion',s.rule_version) end);
+end $$;
+revoke all on function public.arena_overview() from public, anon;
+grant execute on function public.arena_overview() to authenticated;
+
+create function public.arena_season_info(p_season_id uuid default null) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); s public.arena_seasons%rowtype; r public.arena_rules%rowtype;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  select * into s from public.arena_seasons where (p_season_id is null or id=p_season_id)
+    and status in ('active','closed') order by starts_at desc limit 1;
+  if s.id is null then return jsonb_build_object('season',null,'myResult',null); end if;
+  select * into r from public.arena_rules where version=s.rule_version;
+  return jsonb_build_object('season',jsonb_build_object('id',s.id,'name',s.name,
+    'startsAt',s.starts_at,'endsAt',s.ends_at,'status',s.status,'ruleVersion',r.version,
+    'pointsPerMinute',r.points_per_minute,'promoteTopCount',r.promote_top_count,
+    'relegateBottomCount',r.relegate_bottom_count,
+    'minimumPromotionPoints',r.minimum_promotion_points,'description',r.description),
+    'myResult',(select to_jsonb(x) from public.arena_season_results x
+      where x.season_id=s.id and x.user_id=u));
+end $$;
+revoke all on function public.arena_season_info(uuid) from public, anon;
+grant execute on function public.arena_season_info(uuid) to authenticated;
+
+create function public.arena_leagues() returns jsonb
+language sql security definer set search_path = pg_catalog, public as $$
+  select case when auth.uid() is null then null else jsonb_build_array(
+    'bronze','prata','ouro','diamante','mestre') end
+$$;
+revoke all on function public.arena_leagues() from public, anon;
+grant execute on function public.arena_leagues() to authenticated;
