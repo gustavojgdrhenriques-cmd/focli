@@ -29,6 +29,8 @@ export type ArenaLeaderboard = {
   scope: "global" | "friends" | "league";
   limit: number;
   offset: number;
+  total: number;
+  myRank: number | null;
   rows: ArenaLeaderboardRow[];
 };
 export type ArenaSeasonLeaderboard = {
@@ -74,7 +76,7 @@ export type ArenaDuel = {
   opponent: string;
   goal_minutes: number;
   duration_hours: number;
-  status: "invited" | "active" | "declined" | "cancelled" | "completed";
+  status: "invited" | "active" | "declined" | "expired" | "cancelled" | "completed";
   invited_at: string;
   accepted_at: string | null;
   ends_at: string | null;
@@ -87,5 +89,8 @@ export type ArenaReward = {
   code: string;
   kind: "medal" | "title" | "cosmetic";
   label: string;
-  grantedAt: string;
+  description: string;
+  unlockRule: string;
+  unlocked: boolean;
+  grantedAt: string | null;
 };

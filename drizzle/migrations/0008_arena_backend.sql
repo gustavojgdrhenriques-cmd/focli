@@ -94,7 +94,7 @@ create table public.arena_duels (
   opponent uuid not null references auth.users(id) on delete cascade,
   goal_minutes integer not null check (goal_minutes between 5 and 240),
   duration_hours integer not null check (duration_hours between 1 and 168),
-  status text not null default 'invited' check (status in ('invited','active','declined','cancelled','completed')),
+  status text not null default 'invited' check (status in ('invited','active','declined','expired','cancelled','completed')),
   invited_at timestamptz not null default clock_timestamp(),
   accepted_at timestamptz,
   ends_at timestamptz,
@@ -112,13 +112,15 @@ create table public.arena_rewards (
   code text primary key,
   kind text not null check (kind in ('medal','title','cosmetic')),
   label text not null,
+  description text not null,
+  unlock_rule text not null,
   rule_version integer not null default 1
 );
-insert into public.arena_rewards(code,kind,label) values
-  ('first_focus','medal','Primeiro foco validado'),
-  ('seven_days','medal','Sete dias de constância'),
-  ('duel_winner','title','Vencedor de duelo'),
-  ('league_promotion','cosmetic','Insígnia de promoção');
+insert into public.arena_rewards(code,kind,label,description,unlock_rule) values
+  ('first_focus','medal','Primeiro foco validado','Primeira sessão competitiva com minutos elegíveis.','1 sessão competitiva validada'),
+  ('seven_days','medal','Sete dias de constância','Foco elegível em sete dias UTC consecutivos.','7 dias consecutivos com foco competitivo validado'),
+  ('duel_winner','title','Vencedor de duelo','Primeira vitória em um duelo concluído.','1 duelo concluído com vitória'),
+  ('league_promotion','cosmetic','Insígnia de promoção','Primeira promoção registrada no encerramento de uma temporada.','1 promoção oficial de liga');
 create table public.arena_reward_grants (
   user_id uuid not null references auth.users(id) on delete cascade,
   reward_code text not null references public.arena_rewards(code),
@@ -165,13 +167,19 @@ declare u uuid := auth.uid(); m public.arena_members%rowtype; s public.arena_sea
 begin
   if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
   if p_handle !~ '^[a-z0-9_]{3,20}$' then raise exception 'Invalid handle' using errcode='22023'; end if;
+  select * into s from public.arena_seasons where status='active' and clock_timestamp() < ends_at
+    for share;
+  -- Serialize consent changes with duel creation/acceptance for this user.
+  perform pg_advisory_xact_lock(hashtextextended(u::text, 445));
   insert into public.arena_members(user_id,handle,discoverable,ranked_visible,allow_duels)
     values(u,p_handle,p_discoverable,p_ranked_visible,p_allow_duels)
     on conflict(user_id) do update set handle=excluded.handle,
       discoverable=excluded.discoverable,ranked_visible=excluded.ranked_visible,
       allow_duels=excluded.allow_duels returning * into m;
-  select * into s from public.arena_seasons where status='active' and clock_timestamp() < ends_at
-    for share;
+  if not m.allow_duels then
+    update public.arena_duels set status='cancelled',finalized_at=clock_timestamp()
+      where status in ('invited','active') and (inviter=u or opponent=u);
+  end if;
   if s.id is not null then
     insert into public.arena_season_participants(season_id,user_id,league)
       values(s.id,u,m.league) on conflict do nothing;
@@ -211,6 +219,8 @@ begin
   if p_target is null or p_target=u then raise exception 'Invalid target' using errcode='22023'; end if;
   lo := least(u,p_target); hi := greatest(u,p_target);
   perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 31337));
+  -- Serialize friendship and block changes with duel creation and acceptance.
+  perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
   if p_action='block' then
     insert into public.arena_blocks(blocker,blocked) values(u,p_target) on conflict do nothing;
     delete from public.arena_friendships where user_low=lo and user_high=hi;
@@ -249,6 +259,9 @@ begin
     return jsonb_build_object('status','declined');
   elsif p_action='remove' then
     delete from public.arena_friendships where user_low=lo and user_high=hi;
+    update public.arena_duels set status='cancelled',finalized_at=clock_timestamp()
+      where status in ('invited','active') and
+        ((inviter=u and opponent=p_target) or (inviter=p_target and opponent=u));
     return jsonb_build_object('status','removed');
   end if;
   raise exception 'Invalid social action' using errcode='22023';
@@ -259,7 +272,7 @@ grant execute on function public.arena_social(text,uuid,text) to authenticated;
 create function public.arena_rankings(p_scope text default 'global', p_week date default null,
   p_league text default null, p_limit integer default 20, p_offset integer default 0)
 returns jsonb language plpgsql security definer set search_path = pg_catalog, public as $$
-declare u uuid := auth.uid(); monday date; season public.arena_seasons%rowtype;
+declare u uuid := auth.uid(); monday date; season public.arena_seasons%rowtype; result jsonb;
 begin
   if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
   if p_scope not in ('global','friends','league') or p_limit not between 1 and 50 or
@@ -269,15 +282,14 @@ begin
     monday < (clock_timestamp() at time zone 'UTC')::date-371 then
     raise exception 'Invalid week' using errcode='22023';
   end if;
-  select * into season from public.arena_seasons where starts_at < (monday+7)::timestamptz
+  select * into season from public.arena_seasons where status in ('active','closed')
+    and starts_at < (monday+7)::timestamptz
     and ends_at > monday::timestamptz order by starts_at desc limit 1;
   if p_scope='league' and (season.id is null or p_league is null or
      p_league not in ('bronze','prata','ouro','diamante','mestre')) then
     raise exception 'League unavailable' using errcode='22023';
   end if;
-  return jsonb_build_object('week',monday,'scope',p_scope,'limit',p_limit,'offset',p_offset,
-    'rows',coalesce((
-      with scored as (
+  with scored as (
         select m.user_id,m.handle,m.league,
           coalesce(sum(e.eligible_minutes),0)::bigint as minutes,
           coalesce(sum(e.eligible_minutes),0)::bigint as points
@@ -285,7 +297,7 @@ begin
         left join public.focus_competitive_events e on e.user_id=m.user_id
           and e.competitive_date>=monday and e.competitive_date<monday+7
           and e.created_at>=m.joined_at
-        where (m.ranked_visible or m.user_id=u) and not public.arena_is_blocked(u,m.user_id)
+        where m.ranked_visible and not public.arena_is_blocked(u,m.user_id)
           and (p_scope<>'friends' or m.user_id=u or exists(
             select 1 from public.arena_friendships f where f.status='accepted'
               and f.user_low=least(u,m.user_id) and f.user_high=greatest(u,m.user_id)))
@@ -296,10 +308,14 @@ begin
         select *,row_number() over(order by points desc,minutes desc,user_id asc) as position
         from scored
       )
-      select jsonb_agg(jsonb_build_object('userId',user_id,'handle',handle,
-        'league',league,'minutes',minutes,'points',points,'rank',position) order by position)
-      from (select * from ranked order by position limit p_limit offset p_offset) page
-    ),'[]'::jsonb));
+  select jsonb_build_object('week',monday,'scope',p_scope,'limit',p_limit,'offset',p_offset,
+    'total',(select count(*) from ranked),
+    'myRank',(select position from ranked where user_id=u),
+    'rows',coalesce((select jsonb_agg(jsonb_build_object('userId',user_id,'handle',handle,
+      'league',league,'minutes',minutes,'points',points,'rank',position) order by position)
+      from (select * from ranked order by position limit p_limit offset p_offset) page),'[]'::jsonb))
+    into result;
+  return result;
 end $$;
 revoke all on function public.arena_rankings(text,date,text,integer,integer) from public, anon;
 grant execute on function public.arena_rankings(text,date,text,integer,integer) to authenticated;
@@ -341,6 +357,9 @@ declare u uuid := auth.uid(); d public.arena_duels%rowtype; m public.arena_membe
 begin
   if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
   if p_action='list' then
+    update public.arena_duels set status='expired',finalized_at=now_at
+      where status='invited' and invited_at<now_at-interval '48 hours'
+        and (inviter=u or opponent=u);
     return coalesce((select jsonb_agg(to_jsonb(x) order by x.invited_at desc)
       from (select * from public.arena_duels where inviter=u or opponent=u
         order by invited_at desc limit 50) x),'[]'::jsonb);
@@ -351,9 +370,13 @@ begin
       raise exception 'Invalid duel' using errcode='22023'; end if;
     lo := least(u,p_opponent); hi := greatest(u,p_opponent);
     perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
+    perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
+    perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
     if public.arena_is_blocked(u,p_opponent) then raise exception 'Unavailable' using errcode='42501'; end if;
     select * into m from public.arena_members where user_id=p_opponent and allow_duels;
-    if m.user_id is null or not exists(select 1 from public.arena_members where user_id=u) then
+    if m.user_id is null or not exists(select 1 from public.arena_members
+      where user_id=u and allow_duels) or not exists(select 1 from public.arena_friendships
+      where user_low=lo and user_high=hi and status='accepted') then
       raise exception 'Unavailable' using errcode='42501'; end if;
     if exists(select 1 from public.arena_duels where status='invited' and
       inviter=u and opponent=p_opponent and invited_at > now_at-interval '24 hours') then
@@ -370,6 +393,8 @@ begin
   if d.id is null then raise exception 'Duel unavailable' using errcode='42501'; end if;
   lo := least(d.inviter,d.opponent); hi := greatest(d.inviter,d.opponent);
   perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
+  perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
+  perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
   select * into d from public.arena_duels where id=p_duel_id for update;
   if p_action in ('accept','decline') then
     if d.opponent<>u then raise exception 'Duel unavailable' using errcode='42501'; end if;
@@ -379,9 +404,12 @@ begin
     if p_action='decline' then
       update public.arena_duels set status='declined',finalized_at=now_at where id=d.id returning * into d;
     else
-      -- Lock both users in stable order. No participant may have another live duel.
-      perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
-      perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
+      -- Both users were locked in stable order before reading the duel row.
+      if public.arena_is_blocked(lo,hi) or not exists(select 1 from public.arena_friendships
+        where user_low=lo and user_high=hi and status='accepted') or
+        (select count(*) from public.arena_members
+          where user_id in (lo,hi) and allow_duels)<>2 then
+        raise exception 'Duel consent unavailable' using errcode='42501'; end if;
       if exists(select 1 from public.arena_duels where status='active'
         and (inviter in (lo,hi) or opponent in (lo,hi))) then
         raise exception 'Active duel exists' using errcode='23505'; end if;
@@ -503,19 +531,22 @@ grant execute on function public.arena_close_season(uuid) to service_role;
 
 create function public.arena_rewards_for_user() returns jsonb
 language plpgsql security definer set search_path = pg_catalog, public as $$
-declare u uuid := auth.uid(); source uuid;
+declare u uuid := auth.uid(); source uuid; member_joined_at timestamptz;
 begin
   if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  select joined_at into member_joined_at from public.arena_members where user_id=u;
+  if member_joined_at is not null then
   select id into source from public.focus_competitive_events
-    where user_id=u and eligible_minutes>0 order by created_at,id limit 1;
+    where user_id=u and eligible_minutes>0 and created_at>=member_joined_at
+    order by created_at,id limit 1;
   if source is not null then
     insert into public.arena_reward_grants(user_id,reward_code,source_id)
       values(u,'first_focus',source) on conflict do nothing;
   end if;
   select id into source from public.focus_competitive_events e
-    where e.user_id=u and e.eligible_minutes>0 and
+    where e.user_id=u and e.eligible_minutes>0 and e.created_at>=member_joined_at and
       (select count(distinct competitive_date) from public.focus_competitive_events x
-        where x.user_id=u and x.eligible_minutes>0
+        where x.user_id=u and x.eligible_minutes>0 and x.created_at>=member_joined_at
           and x.competitive_date between e.competitive_date-6 and e.competitive_date)=7
     order by e.created_at,e.id limit 1;
   if source is not null then
@@ -534,10 +565,13 @@ begin
     insert into public.arena_reward_grants(user_id,reward_code,source_id)
       values(u,'league_promotion',source) on conflict do nothing;
   end if;
-  return coalesce((select jsonb_agg(jsonb_build_object('code',g.reward_code,
-    'kind',r.kind,'label',r.label,'grantedAt',g.granted_at) order by g.granted_at,g.reward_code)
-    from public.arena_reward_grants g join public.arena_rewards r on r.code=g.reward_code
-    where g.user_id=u),'[]'::jsonb);
+  end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('code',r.code,
+    'kind',r.kind,'label',r.label,'description',r.description,
+    'unlockRule',r.unlock_rule,'unlocked',g.user_id is not null,
+    'grantedAt',g.granted_at) order by r.code)
+    from public.arena_rewards r left join public.arena_reward_grants g
+      on g.reward_code=r.code and g.user_id=u),'[]'::jsonb);
 end $$;
 revoke all on function public.arena_rewards_for_user() from public, anon;
 grant execute on function public.arena_rewards_for_user() to authenticated;

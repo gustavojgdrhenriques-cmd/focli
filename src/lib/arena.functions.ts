@@ -28,6 +28,7 @@ type RpcClient = {
 async function arenaRpc<T>(
   client: unknown,
   name: string,
+  schema: z.ZodType<T>,
   args?: Record<string, unknown>,
 ): Promise<ArenaResult<T>> {
   const { data, error } = await (client as RpcClient).rpc(name, args);
@@ -42,11 +43,112 @@ async function arenaRpc<T>(
             : "UNAVAILABLE";
     return { ok: false, code, message: "A operação da Arena não pôde ser concluída." };
   }
-  return { ok: true, value: data as T };
+  const parsed = schema.safeParse(data);
+  if (!parsed.success) {
+    return { ok: false, code: "UNAVAILABLE", message: "A resposta da Arena está indisponível." };
+  }
+  return { ok: true, value: parsed.data };
 }
 
 const uuid = z.string().uuid();
 const handle = z.string().regex(/^[a-z0-9_]{3,20}$/);
+const league = z.enum(["bronze", "prata", "ouro", "diamante", "mestre"]);
+const memberSchema: z.ZodType<ArenaMember> = z.object({
+  handle,
+  league,
+  discoverable: z.boolean(),
+  rankedVisible: z.boolean(),
+  allowDuels: z.boolean(),
+});
+const overviewSchema: z.ZodType<ArenaOverview> = z.object({
+  member: memberSchema.nullable(),
+  weeklyMinutes: z.number().int().nonnegative(),
+  pendingRequests: z.number().int().nonnegative(),
+  season: z
+    .object({ id: uuid, name: z.string(), endsAt: z.string(), ruleVersion: z.number().int() })
+    .nullable(),
+});
+const leaderboardRowSchema = z.object({
+  userId: uuid,
+  handle,
+  league,
+  minutes: z.number().int().nonnegative(),
+  points: z.number().int().nonnegative(),
+  rank: z.number().int().positive(),
+});
+const leaderboardSchema: z.ZodType<ArenaLeaderboard> = z.object({
+  week: z.string(),
+  scope: z.enum(["global", "friends", "league"]),
+  limit: z.number().int().min(1).max(50),
+  offset: z.number().int().nonnegative(),
+  total: z.number().int().nonnegative(),
+  myRank: z.number().int().positive().nullable(),
+  rows: z.array(leaderboardRowSchema),
+});
+const seasonLeaderboardSchema: z.ZodType<ArenaSeasonLeaderboard> = z.object({
+  seasonId: uuid,
+  league,
+  limit: z.number().int().min(1).max(50),
+  offset: z.number().int().nonnegative(),
+  rows: z.array(
+    leaderboardRowSchema.extend({ movement: z.enum(["promoted", "retained", "relegated"]) }),
+  ),
+});
+const seasonSchema: z.ZodType<ArenaSeason> = z.object({
+  id: uuid,
+  name: z.string(),
+  startsAt: z.string(),
+  endsAt: z.string(),
+  status: z.enum(["active", "closed"]),
+  ruleVersion: z.number().int(),
+  pointsPerMinute: z.number().int(),
+  promoteTopCount: z.number().int(),
+  relegateBottomCount: z.number().int(),
+  minimumPromotionPoints: z.number().int(),
+  description: z.string(),
+});
+const seasonResultSchema: z.ZodType<ArenaSeasonResult> = z.object({
+  season_id: uuid,
+  user_id: uuid,
+  league_before: league,
+  league_after: league,
+  points: z.number().int(),
+  minutes: z.number().int(),
+  league_rank: z.number().int(),
+  movement: z.enum(["promoted", "retained", "relegated"]),
+  closed_at: z.string(),
+});
+const friendSchema: z.ZodType<ArenaFriend> = z.object({
+  userId: uuid,
+  handle,
+  status: z.enum(["pending", "accepted"]),
+  direction: z.enum(["incoming", "outgoing"]),
+});
+const duelSchema: z.ZodType<ArenaDuel> = z.object({
+  id: uuid,
+  inviter: uuid,
+  opponent: uuid,
+  goal_minutes: z.number().int().min(5).max(240),
+  duration_hours: z.number().int().min(1).max(168),
+  status: z.enum(["invited", "active", "declined", "expired", "cancelled", "completed"]),
+  invited_at: z.string(),
+  accepted_at: z.string().nullable(),
+  ends_at: z.string().nullable(),
+  finalized_at: z.string().nullable(),
+  inviter_minutes: z.number().int().nullable(),
+  opponent_minutes: z.number().int().nullable(),
+  winner: uuid.nullable(),
+});
+const rewardSchema: z.ZodType<ArenaReward> = z.object({
+  code: z.string(),
+  kind: z.enum(["medal", "title", "cosmetic"]),
+  label: z.string(),
+  description: z.string(),
+  unlockRule: z.string(),
+  unlocked: z.boolean(),
+  grantedAt: z.string().nullable(),
+});
+const statusSchema = z.object({ status: z.string() });
 const memberInput = z.object({
   handle,
   discoverable: z.boolean(),
@@ -61,7 +163,7 @@ const leaderboardInput = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .nullable()
     .default(null),
-  league: z.enum(["bronze", "prata", "ouro", "diamante", "mestre"]).nullable().default(null),
+  league: league.nullable().default(null),
   limit: z.number().int().min(1).max(50).default(20),
   offset: z.number().int().min(0).max(1000).default(0),
 });
@@ -69,14 +171,14 @@ const leaderboardInput = z.object({
 export const getArenaOverview = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ArenaResult<ArenaOverview>> =>
-    arenaRpc(context.supabase, "arena_overview"),
+    arenaRpc(context.supabase, "arena_overview", overviewSchema),
   );
 
 export const setArenaMember = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => memberInput.parse(input))
   .handler(async ({ context, data }) =>
-    arenaRpc<ArenaMember>(context.supabase, "arena_member", {
+    arenaRpc(context.supabase, "arena_member", memberSchema, {
       p_handle: data.handle,
       p_discoverable: data.discoverable,
       p_ranked_visible: data.rankedVisible,
@@ -88,7 +190,7 @@ export const getArenaLeaderboard = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => leaderboardInput.parse(input))
   .handler(async ({ context, data }): Promise<ArenaResult<ArenaLeaderboard>> =>
-    arenaRpc(context.supabase, "arena_rankings", {
+    arenaRpc(context.supabase, "arena_rankings", leaderboardSchema, {
       p_scope: data.scope,
       p_week: data.week,
       p_league: data.league,
@@ -103,14 +205,14 @@ export const getArenaSeasonLeaderboard = createServerFn({ method: "POST" })
     z
       .object({
         seasonId: uuid,
-        league: z.enum(["bronze", "prata", "ouro", "diamante", "mestre"]),
+        league,
         limit: z.number().int().min(1).max(50).default(20),
         offset: z.number().int().min(0).max(1000).default(0),
       })
       .parse(input),
   )
   .handler(async ({ context, data }) =>
-    arenaRpc<ArenaSeasonLeaderboard>(context.supabase, "arena_season_leaderboard", {
+    arenaRpc(context.supabase, "arena_season_leaderboard", seasonLeaderboardSchema, {
       p_season_id: data.seasonId,
       p_league: data.league,
       p_limit: data.limit,
@@ -121,7 +223,7 @@ export const getArenaSeasonLeaderboard = createServerFn({ method: "POST" })
 export const getArenaLeagues = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ArenaResult<ArenaLeague[]>> =>
-    arenaRpc(context.supabase, "arena_leagues"),
+    arenaRpc(context.supabase, "arena_leagues", z.array(league)),
   );
 
 export const getArenaSeason = createServerFn({ method: "POST" })
@@ -134,13 +236,21 @@ export const getArenaSeason = createServerFn({ method: "POST" })
       context,
       data,
     }): Promise<ArenaResult<{ season: ArenaSeason | null; myResult: ArenaSeasonResult | null }>> =>
-      arenaRpc(context.supabase, "arena_season_info", { p_season_id: data.seasonId }),
+      arenaRpc(
+        context.supabase,
+        "arena_season_info",
+        z.object({
+          season: seasonSchema.nullable(),
+          myResult: seasonResultSchema.nullable(),
+        }),
+        { p_season_id: data.seasonId },
+      ),
   );
 
 export const getArenaFriends = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ArenaResult<ArenaFriend[]>> =>
-    arenaRpc(context.supabase, "arena_social", { p_action: "list" }),
+    arenaRpc(context.supabase, "arena_social", z.array(friendSchema), { p_action: "list" }),
   );
 
 export const searchArenaUsers = createServerFn({ method: "POST" })
@@ -148,7 +258,10 @@ export const searchArenaUsers = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ prefix: handle }).parse(input))
   .handler(
     async ({ context, data }): Promise<ArenaResult<Array<{ userId: string; handle: string }>>> =>
-      arenaRpc(context.supabase, "arena_social", { p_action: "search", p_query: data.prefix }),
+      arenaRpc(context.supabase, "arena_social", z.array(z.object({ userId: uuid, handle })), {
+        p_action: "search",
+        p_query: data.prefix,
+      }),
   );
 
 function socialAction(action: "request" | "accept" | "decline" | "remove" | "block" | "unblock") {
@@ -156,7 +269,10 @@ function socialAction(action: "request" | "accept" | "decline" | "remove" | "blo
     .middleware([requireSupabaseAuth])
     .inputValidator((input: unknown) => targetInput.parse(input))
     .handler(async ({ context, data }): Promise<ArenaResult<{ status: string }>> =>
-      arenaRpc(context.supabase, "arena_social", { p_action: action, p_target: data.userId }),
+      arenaRpc(context.supabase, "arena_social", statusSchema, {
+        p_action: action,
+        p_target: data.userId,
+      }),
     );
 }
 export const sendFriendRequest = socialAction("request");
@@ -177,13 +293,16 @@ export const respondFriendRequest = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ context, data }): Promise<ArenaResult<{ status: string }>> =>
-    arenaRpc(context.supabase, "arena_social", { p_action: data.decision, p_target: data.userId }),
+    arenaRpc(context.supabase, "arena_social", statusSchema, {
+      p_action: data.decision,
+      p_target: data.userId,
+    }),
   );
 
 export const getArenaDuels = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ArenaResult<ArenaDuel[]>> =>
-    arenaRpc(context.supabase, "arena_duel", { p_action: "list" }),
+    arenaRpc(context.supabase, "arena_duel", z.array(duelSchema), { p_action: "list" }),
   );
 
 export const createArenaDuel = createServerFn({ method: "POST" })
@@ -198,7 +317,7 @@ export const createArenaDuel = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ context, data }): Promise<ArenaResult<ArenaDuel>> =>
-    arenaRpc(context.supabase, "arena_duel", {
+    arenaRpc(context.supabase, "arena_duel", duelSchema, {
       p_action: "create",
       p_opponent: data.opponentId,
       p_goal_minutes: data.goalMinutes,
@@ -211,7 +330,10 @@ function duelAction(action: "accept" | "decline" | "cancel" | "finish") {
     .middleware([requireSupabaseAuth])
     .inputValidator((input: unknown) => z.object({ duelId: uuid }).parse(input))
     .handler(async ({ context, data }): Promise<ArenaResult<ArenaDuel>> =>
-      arenaRpc(context.supabase, "arena_duel", { p_action: action, p_duel_id: data.duelId }),
+      arenaRpc(context.supabase, "arena_duel", duelSchema, {
+        p_action: action,
+        p_duel_id: data.duelId,
+      }),
     );
 }
 export const acceptArenaDuel = duelAction("accept");
@@ -230,11 +352,14 @@ export const respondArenaDuel = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ context, data }): Promise<ArenaResult<ArenaDuel>> =>
-    arenaRpc(context.supabase, "arena_duel", { p_action: data.decision, p_duel_id: data.duelId }),
+    arenaRpc(context.supabase, "arena_duel", duelSchema, {
+      p_action: data.decision,
+      p_duel_id: data.duelId,
+    }),
   );
 
 export const getArenaRewards = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<ArenaResult<ArenaReward[]>> =>
-    arenaRpc(context.supabase, "arena_rewards_for_user"),
+    arenaRpc(context.supabase, "arena_rewards_for_user", z.array(rewardSchema)),
   );

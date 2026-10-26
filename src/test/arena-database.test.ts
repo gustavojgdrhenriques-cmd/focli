@@ -37,7 +37,7 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
       const [row] = await sql`select public.arena_social(${action},${target},${query}) as value`;
       return row?.["value"] as unknown;
     });
-  const duel = (
+  const duel = <T = ArenaDuel>(
     user: string,
     action: string,
     id: string | null = null,
@@ -48,8 +48,12 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     asUser(user, async (sql) => {
       const [row] =
         await sql`select public.arena_duel(${action},${id},${opponent},${goal},${hours}) as value`;
-      return row?.["value"] as ArenaDuel;
+      return row?.["value"] as T;
     });
+  const friend = async (sender: string, recipient: string) => {
+    await social(sender, "request", recipient);
+    await social(recipient, "accept", sender);
+  };
   const credit = async (user: string, minutes: number, completedAt: Date = new Date()) => {
     const started = new Date(completedAt.getTime() - minutes * 60_000);
     const [attempt] = await db`insert into public.validated_focus_attempts
@@ -138,6 +142,8 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
         ] as ArenaLeaderboard,
     );
     expect(result.rows).toHaveLength(1);
+    expect(result.total).toBe(2);
+    expect(result.myRank).toBe(2);
     expect(result.rows[0]).toMatchObject({ userId: bob, minutes: 15, points: 15, rank: 1 });
     const next = await asUser(
       alice,
@@ -147,6 +153,13 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
         ] as ArenaLeaderboard,
     );
     expect(next.rows[0]).toMatchObject({ userId: alice, minutes: 5, rank: 2 });
+    const hidden = await asUser(
+      carol,
+      async (sql) =>
+        (await sql`select public.arena_rankings() as value`)[0]?.["value"] as ArenaLeaderboard,
+    );
+    expect(hidden.myRank).toBeNull();
+    expect(hidden.total).toBe(2);
   });
 
   it("applies stable UUID tie break and rejects invalid pagination", async () => {
@@ -197,6 +210,7 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
   it("scores a duel only from validated attempts wholly inside its window, once", async () => {
     await member(alice, "alice_arena");
     await member(bob, "bob_arena");
+    await friend(alice, bob);
     const invited = await duel(alice, "create", null, bob, 20, 1);
     await credit(alice, 20, new Date(Date.now() - 40 * 60_000));
     await expect(duel(alice, "accept", invited.id)).rejects.toMatchObject({ code: "42501" });
@@ -223,10 +237,93 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await member(alice, "alice_arena");
     await member(bob, "bob_arena");
     await member(carol, "carol_arena");
+    await friend(alice, bob);
+    await friend(carol, bob);
     const a = await duel(alice, "create", null, bob, 5, 1);
     const b = await duel(carol, "create", null, bob, 5, 1);
     await duel(bob, "accept", a.id);
     await expect(duel(bob, "accept", b.id)).rejects.toMatchObject({ code: "23505" });
+  });
+
+  it("requires accepted friendship and opt-in from both sides before invitation", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await expect(duel(alice, "create", null, bob, 5, 1)).rejects.toMatchObject({ code: "42501" });
+    await social(alice, "request", bob);
+    await expect(duel(alice, "create", null, bob, 5, 1)).rejects.toMatchObject({ code: "42501" });
+    await social(bob, "accept", alice);
+    await member(alice, "alice_arena", true, true, false);
+    await expect(duel(alice, "create", null, bob, 5, 1)).rejects.toMatchObject({ code: "42501" });
+    await member(alice, "alice_arena");
+    expect((await duel(alice, "create", null, bob, 5, 1)).status).toBe("invited");
+  });
+
+  it("does not create a duel after a concurrent friendship removal", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await friend(alice, bob);
+    const [removal, invitation] = await Promise.allSettled([
+      social(bob, "remove", alice),
+      duel(alice, "create", null, bob, 5, 1),
+    ]);
+    expect(removal.status).toBe("fulfilled");
+    if (invitation.status === "fulfilled") {
+      expect(invitation.value.status).toBe("invited");
+      const [saved] =
+        await db`select status from public.arena_duels where id=${invitation.value.id}`;
+      expect(saved?.["status"]).toBe("cancelled");
+    } else {
+      expect(invitation.reason).toMatchObject({ code: "42501" });
+    }
+    await expect(duel(alice, "create", null, bob, 5, 1)).rejects.toMatchObject({ code: "42501" });
+    expect(
+      await db`select id from public.arena_duels where status in ('invited','active')`,
+    ).toHaveLength(0);
+  });
+
+  it("cancels active duels when either participant blocks the other", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await friend(alice, bob);
+    const challenge = await duel(alice, "create", null, bob, 5, 1);
+    await duel(bob, "accept", challenge.id);
+    await social(alice, "block", bob);
+    expect((await duel<ArenaDuel[]>(bob, "list")).find((d) => d.id === challenge.id)?.status).toBe(
+      "cancelled",
+    );
+    await expect(duel(bob, "create", null, alice, 5, 1)).rejects.toMatchObject({ code: "42501" });
+  });
+
+  it("revokes duel consent when friendship or duel opt-in is withdrawn", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await friend(alice, bob);
+    const pending = await duel(alice, "create", null, bob, 5, 1);
+    await social(bob, "remove", alice);
+    expect((await duel<ArenaDuel[]>(alice, "list")).find((d) => d.id === pending.id)?.status).toBe(
+      "cancelled",
+    );
+    await expect(duel(bob, "accept", pending.id)).rejects.toMatchObject({ code: "22023" });
+    await friend(alice, bob);
+    const active = await duel(alice, "create", null, bob, 5, 1);
+    await duel(bob, "accept", active.id);
+    await member(bob, "bob_arena", true, true, false);
+    expect((await duel<ArenaDuel[]>(alice, "list")).find((d) => d.id === active.id)?.status).toBe(
+      "cancelled",
+    );
+  });
+
+  it("marks stale invitations expired without inventing an accepted state", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await friend(alice, bob);
+    const invitation = await duel(alice, "create", null, bob, 5, 1);
+    await db`update public.arena_duels set invited_at=clock_timestamp()-interval '49 hours'
+      where id=${invitation.id}`;
+    expect((await duel<ArenaDuel[]>(bob, "list")).find((d) => d.id === invitation.id)?.status).toBe(
+      "expired",
+    );
+    await expect(duel(bob, "accept", invitation.id)).rejects.toMatchObject({ code: "22023" });
   });
 
   it("creates an immutable season snapshot and closes idempotently", async () => {
@@ -313,13 +410,20 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
 
   it("grants the seven-day reward only for distinct validated UTC days", async () => {
     await member(alice, "alice_arena");
+    await db`update public.arena_members set joined_at=clock_timestamp()-interval '8 days'
+      where user_id=${alice}`;
     for (let i = 6; i >= 0; i--) await credit(alice, 5, new Date(Date.now() - i * 86400000));
     const rewards = await asUser(
       alice,
       async (sql) =>
         (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
     );
-    expect(rewards.map((x) => x.code).sort()).toEqual(["first_focus", "seven_days"]);
+    expect(
+      rewards
+        .filter((x) => x.unlocked)
+        .map((x) => x.code)
+        .sort(),
+    ).toEqual(["first_focus", "seven_days"]);
   });
 
   it("grants rewards from server evidence and retries without duplicates", async () => {
@@ -335,10 +439,42 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
       async (sql) =>
         (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
     );
-    expect(first.map((x) => x.code)).toEqual(["first_focus"]);
+    expect(first).toHaveLength(4);
+    expect(first.filter((x) => x.unlocked).map((x) => x.code)).toEqual(["first_focus"]);
+    expect(first.find((x) => x.code === "duel_winner")).toMatchObject({
+      unlocked: false,
+      grantedAt: null,
+    });
     expect(second).toEqual(first);
     expect(
       await db`select reward_code from public.arena_reward_grants where user_id=${alice}`,
     ).toHaveLength(1);
+  });
+
+  it("does not grant Arena rewards for focus before opt-in", async () => {
+    await credit(alice, 5);
+    const before = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
+    );
+    expect(before).toHaveLength(4);
+    expect(before.every((reward) => !reward.unlocked)).toBe(true);
+    await member(alice, "alice_arena");
+    const after = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
+    );
+    expect(after.every((reward) => !reward.unlocked)).toBe(true);
+    await credit(alice, 5);
+    const earned = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
+    );
+    expect(earned.filter((reward) => reward.unlocked).map((reward) => reward.code)).toEqual([
+      "first_focus",
+    ]);
   });
 });
