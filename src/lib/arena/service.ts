@@ -1,20 +1,22 @@
-import { LEAGUE_DEFINITIONS, REWARD_CATALOG_PLACEHOLDER } from "./constants";
+import { FUTURE_REWARDS_LOCKED, LEAGUE_DEFINITIONS, REAL_REWARD_CATALOG } from "./constants";
 import {
   ARENA_BACKEND_MESSAGE,
+  type ArenaEnrollmentInput,
   type ArenaOverview,
   type ArenaResult,
   type Duel,
   type FriendRelation,
   type RankingBoard,
+  type RankingScope,
   type RewardItem,
   type SeasonInfo,
 } from "./types";
 
 /**
  * Camada de serviços da Arena.
- * Enquanto os endpoints Codex não estiverem revisados e disponíveis,
- * todas as leituras retornam estado vazio/indisponível — sem pontuação fictícia.
- * Mutações sociais retornam erro explícito e não tocam o banco.
+ * Após o merge/autorização do PR #27, as leituras devem chamar as server functions
+ * e passar o resultado pelos adaptadores em `./adapters`.
+ * Até lá: estados vazios honestos; mutações indisponíveis; sem placares fictícios.
  */
 
 const unavailable = <T>(): ArenaResult<T> => ({
@@ -25,12 +27,14 @@ const unavailable = <T>(): ArenaResult<T> => ({
 
 function emptyOverview(): ArenaOverview {
   return {
+    member: null,
     competitiveScore: null,
     weeklyRank: null,
     consistencyLabel: null,
     consistencyDays: [],
     rankingPreview: [],
     activeDuels: [],
+    pendingRequests: 0,
     progress: {
       leagueId: null,
       score: null,
@@ -41,15 +45,19 @@ function emptyOverview(): ArenaOverview {
   };
 }
 
-function emptyBoard(scope: RankingBoard["scope"]): RankingBoard {
+function emptyBoard(scope: RankingScope): RankingBoard {
   return { scope, entries: [], currentUserRank: null };
 }
 
-function plannedRewards(): RewardItem[] {
-  return REWARD_CATALOG_PLACEHOLDER.map((item) => ({
-    ...item,
-    unlocked: false,
-  }));
+function plannedRewards(): { items: RewardItem[]; future: RewardItem[] } {
+  return {
+    items: REAL_REWARD_CATALOG.map((item) => ({
+      ...item,
+      unlocked: false,
+      grantedAt: null,
+    })),
+    future: FUTURE_REWARDS_LOCKED,
+  };
 }
 
 export const arenaService = {
@@ -64,7 +72,7 @@ export const arenaService = {
 
   async getRanking(
     _userId: string | null,
-    scope: RankingBoard["scope"],
+    scope: RankingScope,
   ): Promise<ArenaResult<RankingBoard>> {
     void _userId;
     return {
@@ -134,16 +142,22 @@ export const arenaService = {
     };
   },
 
-  async getRewards(_userId: string | null): Promise<ArenaResult<{ items: RewardItem[] }>> {
+  async getRewards(
+    _userId: string | null,
+  ): Promise<ArenaResult<{ items: RewardItem[]; future: RewardItem[] }>> {
     void _userId;
     return {
       status: "empty",
       message: ARENA_BACKEND_MESSAGE,
-      data: { items: plannedRewards() },
+      data: plannedRewards(),
     };
   },
 
-  /** Mutações bloqueadas até contratos Codex. */
+  async enroll(_input: ArenaEnrollmentInput): Promise<ArenaResult<null>> {
+    void _input;
+    return unavailable();
+  },
+
   async inviteFriend(): Promise<ArenaResult<null>> {
     return unavailable();
   },

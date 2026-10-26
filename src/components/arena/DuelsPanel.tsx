@@ -12,19 +12,17 @@ import {
 
 const STATUS_LABEL: Record<DuelStatus, string> = {
   pending: "Convite pendente",
-  accepted: "Aceito",
-  declined: "Recusado",
-  expired: "Expirado",
   active: "Em andamento",
+  declined: "Recusado",
+  cancelled: "Cancelado",
   completed: "Concluído",
 };
 
 const STATUS_TONE: Record<DuelStatus, "muted" | "primary" | "mint" | "gold" | "peach" | "rose"> = {
   pending: "gold",
-  accepted: "mint",
-  declined: "rose",
-  expired: "muted",
   active: "primary",
+  declined: "rose",
+  cancelled: "muted",
   completed: "mint",
 };
 

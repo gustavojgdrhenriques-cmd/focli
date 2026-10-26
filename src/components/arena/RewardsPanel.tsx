@@ -1,4 +1,4 @@
-import { Award, Clock3, Flame, Lock, Medal, Swords, Users, type LucideIcon } from "lucide-react";
+import { Award, Lock, Medal, Sparkles, Swords, type LucideIcon } from "lucide-react";
 import { Mascot } from "@/components/volta/Mascot";
 import type { RewardItem, RewardKind } from "@/lib/arena/types";
 import { useArenaRewards } from "@/lib/arena/use-arena-data";
@@ -9,15 +9,14 @@ const KIND_LABEL: Record<RewardKind, string> = {
   title: "Títulos",
   inventory: "Inventário",
   season: "Temporada",
+  cosmetic: "Cosmético",
 };
 
 const ICON_BY_ID: Record<string, LucideIcon> = {
-  constancia: Flame,
-  duelista: Swords,
-  "rumo-ouro": Medal,
-  "sempre-perto": Users,
-  platina: Award,
-  "mestre-foco": Clock3,
+  first_validated_focus: Sparkles,
+  seven_distinct_days: Medal,
+  first_duel_win: Swords,
+  first_league_promotion: Award,
 };
 
 export function RewardsPanel({ userId }: { userId: string | null }) {
@@ -36,6 +35,7 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
   }
 
   const items = result?.data?.items ?? [];
+  const future = result?.data?.future ?? [];
   const unlocked = items.filter((item) => item.unlocked);
   const locked = items.filter((item) => !item.unlocked);
 
@@ -49,8 +49,8 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
           Celebre cada conquista. ✦
         </h2>
         <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
-          Medalhas, títulos e itens cosméticos. Sem necessidade de gastar dinheiro. Desbloqueios só
-          com progresso real e validado.
+          Quatro recompensas cosméticas reais no contrato V1. Sem XP geral, sem Premium e sem
+          cobrança. Propostas futuras ficam separadas.
         </p>
         <Mascot
           stage={3}
@@ -59,22 +59,17 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
         />
       </section>
 
-      <div className="flex flex-wrap gap-2">
-        {(Object.keys(KIND_LABEL) as RewardKind[]).map((kind) => (
-          <StatusBadge key={kind} tone="primary">
-            {KIND_LABEL[kind]}
-          </StatusBadge>
-        ))}
-      </div>
-
       <section>
-        <h2 className="font-display text-lg font-extrabold">Seu mural de conquistas</h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-display text-lg font-extrabold">Recompensas V1</h2>
+          <StatusBadge tone="mint">Contrato real</StatusBadge>
+        </div>
         <p className="mt-2 text-sm text-muted-foreground">
           {unlocked.length === 0
-            ? "Nenhuma recompensa desbloqueada ainda — o catálogo abaixo mostra as regras planejadas."
-            : `${unlocked.length} desbloqueada(s).`}
+            ? "Nenhuma recompensa concedida ainda — o servidor entrega o inventário de forma idempotente."
+            : `${unlocked.length} desbloqueada(s) no inventário.`}
         </p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <RewardCard key={item.id} item={item} />
           ))}
@@ -83,7 +78,7 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
 
       {locked.length > 0 && (
         <section className={`${arenaCard} p-6`}>
-          <h2 className="font-display text-lg font-extrabold">Regras de desbloqueio</h2>
+          <h2 className="font-display text-lg font-extrabold">Regras de desbloqueio (V1)</h2>
           <ul className="mt-4 space-y-3">
             {locked.map((item) => (
               <li
@@ -100,11 +95,26 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
           </ul>
         </section>
       )}
+
+      <section>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-display text-lg font-extrabold">Propostas futuras</h2>
+          <StatusBadge>Fora do inventário V1</StatusBadge>
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Ideias de produto ainda não implementadas no backend — não são concedidas.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {future.map((item) => (
+            <RewardCard key={item.id} item={item} future />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
 
-function RewardCard({ item }: { item: RewardItem }) {
+function RewardCard({ item, future = false }: { item: RewardItem; future?: boolean }) {
   const Icon = ICON_BY_ID[item.id] ?? Award;
   const tone = item.unlocked ? "bg-primary-soft text-primary" : "bg-muted text-muted-foreground";
 
@@ -123,8 +133,8 @@ function RewardCard({ item }: { item: RewardItem }) {
       <h3 className="mt-2 font-display text-lg font-extrabold">{item.title}</h3>
       <p className="mt-2 text-xs leading-6 text-muted-foreground">{item.description}</p>
       <div className="mt-4">
-        <StatusBadge tone={item.unlocked ? "mint" : "muted"}>
-          {item.unlocked ? "Desbloqueada" : "Bloqueada · em preparação"}
+        <StatusBadge tone={item.unlocked ? "mint" : future ? "gold" : "muted"}>
+          {item.unlocked ? "Desbloqueada" : future ? "Proposta futura" : "Bloqueada · contrato V1"}
         </StatusBadge>
       </div>
     </article>

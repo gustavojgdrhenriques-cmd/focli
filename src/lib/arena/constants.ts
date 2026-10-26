@@ -1,5 +1,7 @@
-import type { ArenaSection, LeagueDefinition } from "./types";
+import type { ArenaSection, LeagueDefinition, RewardItem } from "./types";
 import { Crown, Gift, Sparkles, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
+
+export { ARENA_BACKEND_MESSAGE } from "./types";
 
 export const ARENA_SECTIONS: {
   id: ArenaSection;
@@ -32,8 +34,8 @@ export const LEAGUE_DEFINITIONS: LeagueDefinition[] = [
     description: "Foco consistente e metas cumpridas.",
   },
   {
-    id: "platina",
-    label: "Platina",
+    id: "diamante",
+    label: "Diamante",
     description: "Quase no topo — ritmo firme e saudável.",
   },
   {
@@ -50,52 +52,83 @@ export const LEAGUE_TONE: Record<
   bronze: "peach",
   prata: "muted",
   ouro: "gold",
-  platina: "primary",
+  diamante: "primary",
   mestre: "rose",
 };
 
-export const REWARD_CATALOG_PLACEHOLDER = [
+/** Quatro recompensas cosméticas reais do contrato backend. */
+export const REAL_REWARD_CATALOG: Omit<RewardItem, "unlocked" | "grantedAt">[] = [
   {
-    id: "constancia",
-    kind: "medal" as const,
-    title: "Constância",
-    description: "Complete sete dias de foco elegível na temporada.",
-    unlockRule: "7 dias com sessão competitiva validada",
+    id: "first_validated_focus",
+    kind: "medal",
+    title: "Primeiro foco",
+    description: "Conclua sua primeira sessão de foco competitivo validada.",
+    unlockRule: "1 evento em focus_competitive_events",
+    source: "v1",
   },
   {
-    id: "duelista",
-    kind: "title" as const,
+    id: "seven_distinct_days",
+    kind: "title",
+    title: "Sete dias de presença",
+    description: "Acumule sete dias distintos com foco validado.",
+    unlockRule: "7 dias distintos com evento competitivo",
+    source: "v1",
+  },
+  {
+    id: "first_duel_win",
+    kind: "medal",
+    title: "Primeira vitória",
+    description: "Vença seu primeiro duelo de foco.",
+    unlockRule: "1 duelo concluído com você como vencedor",
+    source: "v1",
+  },
+  {
+    id: "first_league_promotion",
+    kind: "cosmetic",
+    title: "Primeira promoção",
+    description: "Seja promovido de liga ao encerrar uma temporada.",
+    unlockRule: "1 movimento promoted no fechamento de temporada",
+    source: "v1",
+  },
+];
+
+/** Propostas para versões futuras — não fazem parte do inventário V1. */
+export const FUTURE_REWARDS_LOCKED: RewardItem[] = [
+  {
+    id: "constancia-streak",
+    kind: "medal",
+    title: "Constância",
+    description: "Proposta futura: sequência contínua de dias elegíveis.",
+    unlocked: false,
+    unlockRule: "Ainda não implementada no backend",
+    source: "future",
+  },
+  {
+    id: "duelista-cinco",
+    kind: "title",
     title: "Duelista",
-    description: "Conclua cinco duelos de foco com sucesso.",
-    unlockRule: "5 duelos concluídos",
+    description: "Proposta futura: concluir cinco duelos com sucesso.",
+    unlocked: false,
+    unlockRule: "Ainda não implementada no backend",
+    source: "future",
   },
   {
     id: "rumo-ouro",
-    kind: "medal" as const,
+    kind: "medal",
     title: "Rumo ao Ouro",
-    description: "Alcance a liga Ouro em uma temporada.",
-    unlockRule: "Promoção para Ouro",
+    description: "Proposta futura: alcançar a liga Ouro.",
+    unlocked: false,
+    unlockRule: "Ainda não implementada no backend",
+    source: "future",
   },
   {
-    id: "sempre-perto",
-    kind: "inventory" as const,
-    title: "Sempre por perto",
-    description: "Crie três amizades na Arena.",
-    unlockRule: "3 amizades aceitas",
-  },
-  {
-    id: "platina",
-    kind: "medal" as const,
-    title: "Brilho de Platina",
-    description: "Alcance a liga Platina.",
-    unlockRule: "Promoção para Platina",
-  },
-  {
-    id: "mestre-foco",
-    kind: "season" as const,
+    id: "mestre-foco-30h",
+    kind: "season",
     title: "Mestre do Foco",
-    description: "Registre 30 horas elegíveis na temporada.",
-    unlockRule: "30h competitivas validadas",
+    description: "Proposta futura: 30 horas elegíveis na temporada.",
+    unlocked: false,
+    unlockRule: "Ainda não implementada no backend",
+    source: "future",
   },
 ];
 
@@ -113,3 +146,5 @@ export function leagueToneClass(id: LeagueDefinition["id"] | "muted" | undefined
     return "bg-[color-mix(in_oklch,var(--primary-soft)_70%,oklch(0.94_0.04_350))] text-[oklch(0.48_0.12_350)]";
   return "bg-muted text-muted-foreground";
 }
+
+export const HANDLE_PATTERN = /^[a-z0-9_]{3,20}$/;

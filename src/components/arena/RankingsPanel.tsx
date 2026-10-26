@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Medal, ShieldCheck, Trophy } from "lucide-react";
-import type { RankingBoard } from "@/lib/arena/types";
+import type { RankingBoard, RankingScope } from "@/lib/arena/types";
 import { useArenaRanking } from "@/lib/arena/use-arena-data";
 import { ArenaEmptyState, ArenaErrorNotice, ArenaSkeleton, arenaCard } from "./primitives";
 
-const SCOPES: { id: RankingBoard["scope"]; label: string }[] = [
-  { id: "weekly", label: "Pódio semanal" },
-  { id: "global", label: "Ranking global" },
+/** Escopos reais do backend: ranking semanal em global / amigos / liga. */
+const SCOPES: { id: RankingScope; label: string }[] = [
+  { id: "global", label: "Semanal global" },
   { id: "friends", label: "Amigos" },
   { id: "league", label: "Por liga" },
 ];
@@ -18,7 +18,7 @@ export function RankingsPanel({
   userId: string | null;
   displayName: string;
 }) {
-  const [scope, setScope] = useState<RankingBoard["scope"]>("weekly");
+  const [scope, setScope] = useState<RankingScope>("global");
   const { loading, result } = useArenaRanking(userId, scope);
 
   return (
@@ -49,14 +49,14 @@ export function RankingsPanel({
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <section className={`${arenaCard} p-6`}>
           <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-primary">
-            Destaques
+            Ranking semanal
           </p>
           <h2 className="mt-2 font-display text-xl font-extrabold tracking-tight">
             Cada passo conta ✦
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Classificação justa depende de minutos validados pelo servidor, não apenas do contador
-            local.
+            Semana UTC (segunda a domingo). Pontuação = minutos competitivos validados. Não há
+            ranking histórico global neste contrato.
           </p>
 
           {loading ? (

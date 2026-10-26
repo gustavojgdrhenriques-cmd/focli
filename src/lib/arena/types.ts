@@ -1,14 +1,18 @@
-/** Contratos de UI da Arena — alinhados ao futuro backend Codex. */
+/** Modelos de UI da Arena — alimentados pelos adaptadores dos contratos Codex. */
 
 export type ArenaSection = "inicio" | "ranking" | "ligas" | "amigos" | "duelos" | "recompensas";
 
 export type ArenaLoadState = "idle" | "loading" | "ready" | "empty" | "error" | "unavailable";
 
-export type LeagueId = "bronze" | "prata" | "ouro" | "platina" | "mestre";
+export type LeagueId = "bronze" | "prata" | "ouro" | "diamante" | "mestre";
 
-export type DuelStatus = "pending" | "accepted" | "declined" | "expired" | "active" | "completed";
+/** Status exibidos após adaptar o DTO do backend (invited→pending, etc.). */
+export type DuelStatus = "pending" | "active" | "declined" | "cancelled" | "completed";
 
 export type FriendRequestStatus = "incoming" | "outgoing" | "accepted";
+
+/** Escopos reais do ranking semanal (backend). Não há ranking histórico global separado. */
+export type RankingScope = "global" | "friends" | "league";
 
 export type ArenaUserSummary = {
   id: string;
@@ -17,15 +21,25 @@ export type ArenaUserSummary = {
   leagueId?: LeagueId;
 };
 
+export type ArenaMemberProfile = {
+  handle: string;
+  leagueId: LeagueId;
+  discoverable: boolean;
+  rankedVisible: boolean;
+  allowDuels: boolean;
+};
+
 export type RankingEntry = {
   rank: number;
   user: ArenaUserSummary;
   score: number;
+  minutes?: number;
   isCurrentUser?: boolean;
 };
 
 export type RankingBoard = {
-  scope: "weekly" | "global" | "friends" | "league";
+  scope: RankingScope;
+  week?: string;
   entries: RankingEntry[];
   currentUserRank: number | null;
 };
@@ -42,6 +56,7 @@ export type SeasonInfo = {
   startsAt: string | null;
   endsAt: string | null;
   rewardsSummary: string;
+  status?: "active" | "closed";
 };
 
 export type CompetitiveProgress = {
@@ -61,13 +76,16 @@ export type Duel = {
   id: string;
   opponent: ArenaUserSummary;
   goalMinutes: number;
+  durationHours?: number;
   deadlineAt: string | null;
+  invitedAt?: string;
   status: DuelStatus;
   myProgressMinutes: number | null;
   opponentProgressMinutes: number | null;
+  winnerId?: string | null;
 };
 
-export type RewardKind = "medal" | "title" | "inventory" | "season";
+export type RewardKind = "medal" | "title" | "inventory" | "season" | "cosmetic";
 
 export type RewardItem = {
   id: string;
@@ -76,6 +94,8 @@ export type RewardItem = {
   description: string;
   unlocked: boolean;
   unlockRule: string;
+  grantedAt?: string | null;
+  source: "v1" | "future";
 };
 
 export type ConsistencyDay = {
@@ -84,14 +104,23 @@ export type ConsistencyDay = {
 };
 
 export type ArenaOverview = {
+  member: ArenaMemberProfile | null;
   competitiveScore: number | null;
   weeklyRank: number | null;
   consistencyLabel: string | null;
   consistencyDays: ConsistencyDay[];
   rankingPreview: RankingEntry[];
   activeDuels: Duel[];
+  pendingRequests?: number;
   progress: CompetitiveProgress;
   season: SeasonInfo | null;
+};
+
+export type ArenaEnrollmentInput = {
+  handle: string;
+  discoverable: boolean;
+  rankedVisible: boolean;
+  allowDuels: boolean;
 };
 
 export type ArenaResult<T> =
@@ -101,4 +130,4 @@ export type ArenaResult<T> =
   | { status: "ready"; message?: string; data: T };
 
 export const ARENA_BACKEND_MESSAGE =
-  "A Arena visual está pronta. Rankings, amigos, duelos e recompensas serão ligados após a revisão dos contratos do backend Codex.";
+  "A Arena visual está pronta. Rankings, amigos, duelos e recompensas serão ligados após a integração com o backend Codex (PR #27).";

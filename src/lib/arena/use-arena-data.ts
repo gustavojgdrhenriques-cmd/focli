@@ -88,7 +88,8 @@ export function useArenaDuels(userId: string | null) {
 }
 
 export function useArenaRewards(userId: string | null) {
-  return useAsyncArena<{ items: RewardItem[] }>(`rewards:${userId ?? "guest"}`, () =>
-    arenaService.getRewards(userId),
+  return useAsyncArena<{ items: RewardItem[]; future: RewardItem[] }>(
+    `rewards:${userId ?? "guest"}`,
+    () => arenaService.getRewards(userId),
   );
 }

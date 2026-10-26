@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { DuelsPanel } from "@/components/arena/DuelsPanel";
+import { EnrollmentPanel } from "@/components/arena/EnrollmentPanel";
 import { FriendsPanel } from "@/components/arena/FriendsPanel";
 import { LeaguesPanel } from "@/components/arena/LeaguesPanel";
 import { OverviewPanel } from "@/components/arena/OverviewPanel";
@@ -8,6 +9,7 @@ import { RankingsPanel } from "@/components/arena/RankingsPanel";
 import { RewardsPanel } from "@/components/arena/RewardsPanel";
 import { ARENA_SECTIONS, isArenaSection } from "@/lib/arena/constants";
 import type { ArenaSection } from "@/lib/arena/types";
+import { useArenaOverview } from "@/lib/arena/use-arena-data";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
 
@@ -46,6 +48,8 @@ function ArenaPage() {
   const name = state.profile.display_name || "Você";
   const isAccount = mode === "user";
   const userId = isAccount ? (session?.user.id ?? null) : null;
+  const overview = useArenaOverview(userId);
+  const member = overview.result?.data?.member ?? null;
 
   const goTo = (next: ArenaSection) => {
     void navigate({
@@ -68,6 +72,8 @@ function ArenaPage() {
           do Focli.
         </p>
       </header>
+
+      <EnrollmentPanel isAccount={isAccount} member={member} />
 
       <nav
         aria-label="Seções da Arena"

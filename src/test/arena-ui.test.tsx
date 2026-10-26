@@ -58,9 +58,13 @@ describe("Arena UI", () => {
   });
   afterEach(cleanup);
 
-  it("mostra visão geral com Volti e estados vazios honestos", async () => {
+  it("mostra visão geral com Volti, adesão e estados vazios honestos", async () => {
     render(<ArenaPage />);
     expect(screen.getByRole("heading", { name: "A Arena é sua!" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Entrar na Arena/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/Aparecer no ranking semanal/i)).not.toBeChecked();
+    expect(screen.getByLabelText(/Permitir descoberta na busca/i)).not.toBeChecked();
+    expect(screen.getByLabelText(/Permitir convites de duelo/i)).not.toBeChecked();
     await waitFor(() => {
       expect(screen.getByTestId("volti")).toBeInTheDocument();
       expect(screen.getByText("Aguardando integração")).toBeInTheDocument();
@@ -85,12 +89,13 @@ describe("Arena UI", () => {
     expect(screen.getByRole("button", { name: "Convidar amigo" })).toBeDisabled();
   });
 
-  it("exibe as cinco ligas e o mural de recompensas bloqueadas", async () => {
+  it("exibe Diamante nas ligas e separa recompensas V1 das futuras", async () => {
     harness.sec = "ligas";
     render(<ArenaPage />);
     await waitFor(() => {
       expect(screen.getByText("Bronze")).toBeInTheDocument();
-      expect(screen.getByText("Platina")).toBeInTheDocument();
+      expect(screen.getByText("Diamante")).toBeInTheDocument();
+      expect(screen.queryByText("Platina")).not.toBeInTheDocument();
       expect(screen.getByText("Mestre")).toBeInTheDocument();
     });
 
@@ -98,8 +103,20 @@ describe("Arena UI", () => {
     harness.sec = "recompensas";
     render(<ArenaPage />);
     await waitFor(() => {
-      expect(screen.getByText("Seu mural de conquistas")).toBeInTheDocument();
-      expect(screen.getAllByText(/Bloqueada/i).length).toBeGreaterThan(0);
+      expect(screen.getByText("Recompensas V1")).toBeInTheDocument();
+      expect(screen.getByText("Propostas futuras")).toBeInTheDocument();
+      expect(screen.getAllByText(/Contrato V1|Proposta futura/i).length).toBeGreaterThan(0);
+    });
+  });
+
+  it("ranking só oferece escopos semanais reais", async () => {
+    harness.sec = "ranking";
+    render(<ArenaPage />);
+    await waitFor(() => {
+      expect(screen.getByRole("tab", { name: /Semanal global/i })).toBeInTheDocument();
+      expect(screen.getByRole("tab", { name: /^Amigos$/i })).toBeInTheDocument();
+      expect(screen.getByRole("tab", { name: /Por liga/i })).toBeInTheDocument();
+      expect(screen.queryByRole("tab", { name: /Ranking global$/i })).not.toBeInTheDocument();
     });
   });
 
