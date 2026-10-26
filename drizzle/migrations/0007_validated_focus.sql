@@ -1,5 +1,5 @@
--- Additive competitive focus ledger. No historical sessions are imported.
-create table public.validated_focus_attempts (
+-- Additive competitive focus ledger. Idempotent: safe to run when some objects already exist.
+create table if not exists public.validated_focus_attempts (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   selected_duration_seconds integer not null check (selected_duration_seconds in (300, 900, 1500, 2700)),
@@ -13,17 +13,18 @@ create table public.validated_focus_attempts (
   created_at timestamptz not null default clock_timestamp(),
   updated_at timestamptz not null default clock_timestamp()
 );
-create unique index validated_focus_one_active_per_user
+create unique index if not exists validated_focus_one_active_per_user
   on public.validated_focus_attempts(user_id) where status in ('running', 'paused');
-create index validated_focus_user_created on public.validated_focus_attempts(user_id, created_at desc);
+create index if not exists validated_focus_user_created on public.validated_focus_attempts(user_id, created_at desc);
 alter table public.validated_focus_attempts enable row level security;
+drop policy if exists validated_focus_own_read on public.validated_focus_attempts;
 create policy validated_focus_own_read on public.validated_focus_attempts
   for select to authenticated using (auth.uid() = user_id);
 revoke all on public.validated_focus_attempts from public, anon, authenticated;
 grant select on public.validated_focus_attempts to authenticated;
 grant all on public.validated_focus_attempts to service_role;
 
-create table public.focus_competitive_events (
+create table if not exists public.focus_competitive_events (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   attempt_id uuid not null references public.validated_focus_attempts(id) on delete cascade,
@@ -34,30 +35,32 @@ create table public.focus_competitive_events (
   created_at timestamptz not null default clock_timestamp(),
   unique (attempt_id, event_type)
 );
-create index focus_competitive_user_day on public.focus_competitive_events(user_id, competitive_date);
+create index if not exists focus_competitive_user_day on public.focus_competitive_events(user_id, competitive_date);
 alter table public.focus_competitive_events enable row level security;
+drop policy if exists focus_competitive_own_read on public.focus_competitive_events;
 create policy focus_competitive_own_read on public.focus_competitive_events
   for select to authenticated using (auth.uid() = user_id);
 revoke all on public.focus_competitive_events from public, anon, authenticated;
 grant select on public.focus_competitive_events to authenticated;
 grant all on public.focus_competitive_events to service_role;
 
-create table public.validated_focus_config (
+create table if not exists public.validated_focus_config (
   id boolean primary key default true check (id),
   daily_limit_minutes integer not null check (daily_limit_minutes between 1 and 1440)
 );
-insert into public.validated_focus_config(id, daily_limit_minutes) values (true, 240);
+insert into public.validated_focus_config(id, daily_limit_minutes) values (true, 240)
+  on conflict (id) do nothing;
 revoke all on public.validated_focus_config from public, anon, authenticated;
 grant all on public.validated_focus_config to service_role;
 
-create function public.focus_competitive_day(p_completed_at timestamptz) returns date
+create or replace function public.focus_competitive_day(p_completed_at timestamptz) returns date
 language sql immutable set search_path = pg_catalog, public as $$
   select (p_completed_at at time zone 'UTC')::date
 $$;
 revoke all on function public.focus_competitive_day(timestamptz) from public, anon;
 grant execute on function public.focus_competitive_day(timestamptz) to authenticated, service_role;
 
-create function public.manage_validated_focus(
+create or replace function public.manage_validated_focus(
   p_action text,
   p_attempt_id uuid default null,
   p_duration_seconds integer default null,

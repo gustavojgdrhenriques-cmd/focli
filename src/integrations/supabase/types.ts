@@ -95,6 +95,47 @@ export type Database = {
         }
         Relationships: []
       }
+      focus_competitive_events: {
+        Row: {
+          attempt_id: string
+          competitive_date: string
+          competitive_xp: number | null
+          created_at: string
+          eligible_minutes: number
+          event_type: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          attempt_id: string
+          competitive_date: string
+          competitive_xp?: number | null
+          created_at?: string
+          eligible_minutes: number
+          event_type?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          attempt_id?: string
+          competitive_date?: string
+          competitive_xp?: number | null
+          created_at?: string
+          eligible_minutes?: number
+          event_type?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "focus_competitive_events_attempt_id_fkey"
+            columns: ["attempt_id"]
+            isOneToOne: false
+            referencedRelation: "validated_focus_attempts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       focus_sessions: {
         Row: {
           created_at: string
@@ -254,6 +295,66 @@ export type Database = {
         }
         Relationships: []
       }
+      validated_focus_attempts: {
+        Row: {
+          accumulated_seconds: number
+          completed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          revision: number
+          running_since: string | null
+          selected_duration_seconds: number
+          started_at: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          accumulated_seconds?: number
+          completed_at?: string | null
+          created_at?: string
+          expires_at: string
+          id?: string
+          revision?: number
+          running_since?: string | null
+          selected_duration_seconds: number
+          started_at: string
+          status: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accumulated_seconds?: number
+          completed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          revision?: number
+          running_since?: string | null
+          selected_duration_seconds?: number
+          started_at?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      validated_focus_config: {
+        Row: {
+          daily_limit_minutes: number
+          id: boolean
+        }
+        Insert: {
+          daily_limit_minutes: number
+          id?: boolean
+        }
+        Update: {
+          daily_limit_minutes?: number
+          id?: boolean
+        }
+        Relationships: []
+      }
       weekly_plans: {
         Row: {
           created_at: string
@@ -292,6 +393,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      focus_competitive_day: {
+        Args: { p_completed_at: string }
+        Returns: string
+      }
       has_premium_access: { Args: never; Returns: boolean }
       manage_checkout_attempt: {
         Args: {
@@ -305,6 +410,15 @@ export type Database = {
           p_session_id?: string
           p_stripe_price_id?: string
           p_user_id: string
+        }
+        Returns: Json
+      }
+      manage_validated_focus: {
+        Args: {
+          p_action: string
+          p_attempt_id?: string
+          p_duration_seconds?: number
+          p_revision?: number
         }
         Returns: Json
       }
