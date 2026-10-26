@@ -1,5 +1,16 @@
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, Bell, Cat, Clock, Compass, Home, LogOut, User } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  Bell,
+  Cat,
+  Clock,
+  Compass,
+  Home,
+  LogOut,
+  Swords,
+  User,
+} from "lucide-react";
 import { useEffect } from "react";
 import { Logo, Sparkle } from "@/components/volta/Logo";
 import { useVolta } from "@/lib/volta-store";
@@ -12,6 +23,7 @@ export const Route = createFileRoute("/_volta")({
 const NAV = [
   { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
   { to: "/foco", label: "Hora do foco", short: "Foco", icon: Clock },
+  { to: "/arena", label: "Arena", short: "Arena", icon: Swords },
   { to: "/progresso", label: "Meu progresso", short: "Progresso", icon: BarChart3 },
   { to: "/mascote", label: "Meu mascote", short: "Mascote", icon: Cat },
   { to: "/jornadas", label: "Jornadas", short: "Jornadas", icon: Compass },
@@ -20,6 +32,7 @@ const NAV = [
 const TITLES: Record<string, string> = {
   "/hoje": "Hoje",
   "/foco": "Hora do foco",
+  "/arena": "Arena",
   "/progresso": "Meu progresso",
   "/mascote": "Meu mascote",
   "/jornadas": "Jornadas",
@@ -216,7 +229,7 @@ function AppShell() {
 
       <nav
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-border bg-card/95 px-0.5 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
         {NAV.map(({ to, short, icon: Icon }) => (
           <Link

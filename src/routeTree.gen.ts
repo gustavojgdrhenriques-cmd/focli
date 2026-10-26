@@ -18,6 +18,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as VoltaArenaRouteImport } from './routes/_volta.arena'
 import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
 import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
 import { Route as VoltaJornadasRouteImport } from './routes/_volta.jornadas'
@@ -74,6 +75,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const VoltaArenaRoute = VoltaArenaRouteImport.update({
+  id: '/arena',
+  path: '/arena',
+  getParentRoute: () => VoltaRoute,
+} as any)
 const VoltaFocoRoute = VoltaFocoRouteImport.update({
   id: '/foco',
   path: '/foco',
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/arena': typeof VoltaArenaRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
@@ -155,6 +162,7 @@ export interface FileRoutesByTo {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/arena': typeof VoltaArenaRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/_volta/arena': typeof VoltaArenaRoute
   '/_volta/foco': typeof VoltaFocoRoute
   '/_volta/hoje': typeof VoltaHojeRoute
   '/_volta/jornadas': typeof VoltaJornadasRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
+    | '/arena'
     | '/foco'
     | '/hoje'
     | '/jornadas'
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
+    | '/arena'
     | '/foco'
     | '/hoje'
     | '/jornadas'
@@ -240,6 +251,7 @@ export interface FileRouteTypes {
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
+    | '/_volta/arena'
     | '/_volta/foco'
     | '/_volta/hoje'
     | '/_volta/jornadas'
@@ -333,6 +345,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_volta/arena': {
+      id: '/_volta/arena'
+      path: '/arena'
+      fullPath: '/arena'
+      preLoaderRoute: typeof VoltaArenaRouteImport
+      parentRoute: typeof VoltaRoute
+    }
     '/_volta/foco': {
       id: '/_volta/foco'
       path: '/foco'
@@ -407,6 +426,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface VoltaRouteChildren {
+  VoltaArenaRoute: typeof VoltaArenaRoute
   VoltaFocoRoute: typeof VoltaFocoRoute
   VoltaHojeRoute: typeof VoltaHojeRoute
   VoltaJornadasRoute: typeof VoltaJornadasRoute
@@ -416,6 +436,7 @@ interface VoltaRouteChildren {
 }
 
 const VoltaRouteChildren: VoltaRouteChildren = {
+  VoltaArenaRoute: VoltaArenaRoute,
   VoltaFocoRoute: VoltaFocoRoute,
   VoltaHojeRoute: VoltaHojeRoute,
   VoltaJornadasRoute: VoltaJornadasRoute,
