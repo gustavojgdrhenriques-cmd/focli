@@ -111,11 +111,6 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867"
-          crossOrigin="anonymous"
-        />
-        <script
-          async
           src="https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0"
           data-focli-gtag="true"
         />
@@ -131,6 +126,7 @@ gtag('config', 'G-NSWHCDRVK0');`,
         <HeadContent />
       </head>
       <body>
+        <AdSenseLoader />
         <a
           href="#conteudo-principal"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-3 focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
@@ -142,6 +138,26 @@ gtag('config', 'G-NSWHCDRVK0');`,
       </body>
     </html>
   );
+}
+
+export function AdSenseLoader() {
+  useEffect(() => {
+    // AdSense can edit the SSR markup before React hydrates it.
+    const source =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867";
+    if (
+      Array.from(document.head.querySelectorAll<HTMLScriptElement>("script[src]")).some(
+        (script) => script.src === source,
+      )
+    )
+      return;
+    const script = document.createElement("script");
+    script.setAttribute("async", "");
+    script.src = source;
+    script.crossOrigin = "anonymous";
+    document.head.appendChild(script);
+  }, []);
+  return null;
 }
 
 function RootComponent() {

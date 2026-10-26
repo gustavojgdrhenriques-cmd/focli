@@ -1,7 +1,8 @@
 import { runInNewContext } from "node:vm";
 import type { ComponentType, PropsWithChildren } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@tanstack/react-router", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@tanstack/react-router")>()),
@@ -9,7 +10,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
   Scripts: () => null,
 }));
 
-import { Route } from "@/routes/__root";
+import { AdSenseLoader, Route } from "@/routes/__root";
 
 function renderShell(page: string) {
   const { shellComponent: Shell } = Route.options as unknown as {
@@ -56,19 +57,40 @@ describe("Google tag in the shared page shell", () => {
 });
 
 describe("AdSense loader in the shared page shell", () => {
-  for (const page of ["Página pública", "Área Free", "Área Premium"]) {
-    it(`renders the supplied AdSense script once in head for ${page}`, () => {
+  const adSelector =
+    'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="]';
+  afterEach(() => {
+    cleanup();
+    document.head.querySelectorAll(adSelector).forEach((script) => script.remove());
+  });
+
+  it("keeps the DOM-mutating loader out of SSR on public, Free and Premium pages", () => {
+    for (const page of ["Página pública", "Área Free", "Área Premium"]) {
       const doc = renderShell(page);
-      const scripts = doc.querySelectorAll(
-        'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
-      );
-      expect(scripts).toHaveLength(1);
-      expect(scripts[0]?.parentElement).toBe(doc.head);
-      expect(scripts[0]?.getAttribute("src")).toBe(
-        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867",
-      );
-      expect(scripts[0]?.hasAttribute("async")).toBe(true);
-      expect(scripts[0]?.getAttribute("crossorigin")).toBe("anonymous");
-    });
-  }
+      expect(
+        doc.querySelectorAll(
+          'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
+        ),
+      ).toHaveLength(0);
+    }
+  });
+
+  it("adds the supplied script once to head after mounting", () => {
+    const { rerender } = render(<AdSenseLoader />);
+    rerender(<AdSenseLoader />);
+    const scripts = document.head.querySelectorAll(adSelector);
+    expect(scripts).toHaveLength(1);
+    expect(scripts[0]?.getAttribute("src")).toBe(
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867",
+    );
+    expect(scripts[0]?.hasAttribute("async")).toBe(true);
+    expect(scripts[0]?.getAttribute("crossorigin")).toBe("anonymous");
+  });
+
+  it("does not duplicate the script when the loader remounts", () => {
+    const first = render(<AdSenseLoader />);
+    first.unmount();
+    render(<AdSenseLoader />);
+    expect(document.head.querySelectorAll(adSelector)).toHaveLength(1);
+  });
 });
