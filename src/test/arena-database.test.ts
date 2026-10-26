@@ -54,7 +54,23 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await social(sender, "request", recipient);
     await social(recipient, "accept", sender);
   };
-  const credit = async (user: string, minutes: number, completedAt: Date = new Date()) => {
+  const databaseNow = async (): Promise<Date> => {
+    const [row] = await db`select clock_timestamp() as current_time`;
+    const value = row?.["current_time"];
+    if (!(value instanceof Date)) throw new Error("PostgreSQL clock unavailable");
+    return value;
+  };
+  const currentWeekFixture = async (users: string[]): Promise<Date> => {
+    const [row] = await db`select to_char(
+      date_trunc('week',clock_timestamp() at time zone 'UTC'),'YYYY-MM-DD') as monday`;
+    const eventAt = new Date(`${row?.["monday"]}T12:00:00.000Z`);
+    const joinedAt = new Date(eventAt.getTime() - 24 * 60 * 60_000);
+    for (const user of users) {
+      await db`update public.arena_members set joined_at=${joinedAt} where user_id=${user}`;
+    }
+    return eventAt;
+  };
+  const credit = async (user: string, minutes: number, completedAt: Date) => {
     const started = new Date(completedAt.getTime() - minutes * 60_000);
     const [attempt] = await db`insert into public.validated_focus_attempts
       (user_id,selected_duration_seconds,status,started_at,completed_at,expires_at)
@@ -130,9 +146,10 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await member(alice, "alice_arena");
     await member(bob, "bob_arena");
     await member(carol, "carol_arena", true, false);
-    await credit(alice, 5);
-    await credit(bob, 15);
-    await credit(carol, 45);
+    const eventAt = await currentWeekFixture([alice, bob, carol]);
+    await credit(alice, 5, eventAt);
+    await credit(bob, 15, eventAt);
+    await credit(carol, 45, eventAt);
     await db`insert into public.focus_sessions(user_id,minutes,xp) values (${alice},45,999999)`;
     const result = await asUser(
       alice,
@@ -165,8 +182,9 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
   it("applies stable UUID tie break and rejects invalid pagination", async () => {
     await member(alice, "alice_arena");
     await member(bob, "bob_arena");
-    await credit(alice, 5);
-    await credit(bob, 5);
+    const eventAt = await currentWeekFixture([alice, bob]);
+    await credit(alice, 5, eventAt);
+    await credit(bob, 5, eventAt);
     const result = await asUser(
       alice,
       async (sql) =>
@@ -212,13 +230,14 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await member(bob, "bob_arena");
     await friend(alice, bob);
     const invited = await duel(alice, "create", null, bob, 20, 1);
-    await credit(alice, 20, new Date(Date.now() - 40 * 60_000));
+    const clock = await databaseNow();
+    await credit(alice, 20, new Date(clock.getTime() - 40 * 60_000));
     await expect(duel(alice, "accept", invited.id)).rejects.toMatchObject({ code: "42501" });
     await duel(bob, "accept", invited.id);
     await db`update public.arena_duels set accepted_at=clock_timestamp()-interval '30 minutes'
       where id=${invited.id}`;
-    await credit(alice, 5, new Date(Date.now() - 10 * 60_000));
-    await credit(bob, 10, new Date(Date.now() - 5 * 60_000));
+    await credit(alice, 5, new Date(clock.getTime() - 10 * 60_000));
+    await credit(bob, 10, new Date(clock.getTime() - 5 * 60_000));
     await db`update public.arena_duels set ends_at=clock_timestamp()-interval '1 second' where id=${invited.id}`;
     const [first, retry] = await Promise.all([
       duel(alice, "finish", invited.id),
@@ -342,8 +361,9 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await db`select public.arena_activate_season(${season?.["id"]})`;
     await db`update public.arena_season_participants
       set enrolled_at=clock_timestamp()-interval '1 day' where season_id=${season?.["id"]}`;
-    await credit(alice, 5, new Date(Date.now() - 30 * 60_000));
-    await credit(bob, 10, new Date(Date.now() - 15 * 60_000));
+    const clock = await databaseNow();
+    await credit(alice, 5, new Date(clock.getTime() - 30 * 60_000));
+    await credit(bob, 10, new Date(clock.getTime() - 15 * 60_000));
     await db`update public.arena_seasons set ends_at=clock_timestamp()-interval '1 second'
       where id=${season?.["id"]}`;
     const [[first], [second]] = await Promise.all([
@@ -410,9 +430,11 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
 
   it("grants the seven-day reward only for distinct validated UTC days", async () => {
     await member(alice, "alice_arena");
-    await db`update public.arena_members set joined_at=clock_timestamp()-interval '8 days'
+    await db`update public.arena_members set joined_at='2026-09-30T00:00:00Z'
       where user_id=${alice}`;
-    for (let i = 6; i >= 0; i--) await credit(alice, 5, new Date(Date.now() - i * 86400000));
+    for (let day = 1; day <= 7; day++) {
+      await credit(alice, 5, new Date(`2026-10-0${day}T12:00:00.000Z`));
+    }
     const rewards = await asUser(
       alice,
       async (sql) =>
@@ -428,7 +450,13 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
 
   it("grants rewards from server evidence and retries without duplicates", async () => {
     await member(alice, "alice_arena");
-    await credit(alice, 5);
+    await db`update public.arena_members set joined_at='2026-10-01T00:00:00Z'
+      where user_id=${alice}`;
+    await credit(alice, 5, new Date("2026-10-02T12:00:00.000Z"));
+    const [ordering] = await db`select m.joined_at < e.created_at as after_opt_in
+      from public.arena_members m join public.focus_competitive_events e on e.user_id=m.user_id
+      where m.user_id=${alice}`;
+    expect(ordering?.["after_opt_in"]).toBe(true);
     const first = await asUser(
       alice,
       async (sql) =>
@@ -452,7 +480,8 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
   });
 
   it("does not grant Arena rewards for focus before opt-in", async () => {
-    await credit(alice, 5);
+    // JS dates have millisecond precision; PostgreSQL stores the join instant in microseconds.
+    await credit(alice, 5, new Date("2026-10-02T00:00:00.000Z"));
     const before = await asUser(
       alice,
       async (sql) =>
@@ -461,13 +490,19 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     expect(before).toHaveLength(4);
     expect(before.every((reward) => !reward.unlocked)).toBe(true);
     await member(alice, "alice_arena");
+    await db`update public.arena_members set joined_at='2026-10-02T00:00:00.000500Z'
+      where user_id=${alice}`;
+    const [ordering] = await db`select e.created_at < m.joined_at as before_opt_in
+      from public.arena_members m join public.focus_competitive_events e on e.user_id=m.user_id
+      where m.user_id=${alice}`;
+    expect(ordering?.["before_opt_in"]).toBe(true);
     const after = await asUser(
       alice,
       async (sql) =>
         (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
     );
     expect(after.every((reward) => !reward.unlocked)).toBe(true);
-    await credit(alice, 5);
+    await credit(alice, 5, new Date("2026-10-03T12:00:00.000Z"));
     const earned = await asUser(
       alice,
       async (sql) =>
