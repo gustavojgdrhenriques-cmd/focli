@@ -6,8 +6,8 @@ export type ArenaLoadState = "idle" | "loading" | "ready" | "empty" | "error" | 
 
 export type LeagueId = "bronze" | "prata" | "ouro" | "diamante" | "mestre";
 
-/** Status exibidos após adaptar o DTO do backend (invited→pending, etc.). */
-export type DuelStatus = "pending" | "active" | "declined" | "cancelled" | "completed";
+/** Status exibidos após adaptar o DTO do backend (`invited` → `pending`). */
+export type DuelStatus = "pending" | "active" | "declined" | "expired" | "cancelled" | "completed";
 
 export type FriendRequestStatus = "incoming" | "outgoing" | "accepted";
 
@@ -41,7 +41,9 @@ export type RankingBoard = {
   scope: RankingScope;
   week?: string;
   entries: RankingEntry[];
+  /** Posição oficial, inclusive quando o usuário não está na página carregada. */
   currentUserRank: number | null;
+  total: number;
 };
 
 export type LeagueDefinition = {
@@ -80,9 +82,12 @@ export type Duel = {
   deadlineAt: string | null;
   invitedAt?: string;
   status: DuelStatus;
+  /** Minutos confirmados. `null` ainda não é um placar — não tratar como zero. */
   myProgressMinutes: number | null;
   opponentProgressMinutes: number | null;
   winnerId?: string | null;
+  awaitingMyResponse: boolean;
+  canCancel: boolean;
 };
 
 export type RewardKind = "medal" | "title" | "inventory" | "season" | "cosmetic";
@@ -103,6 +108,23 @@ export type ConsistencyDay = {
   active: boolean;
 };
 
+export type SeasonStanding = {
+  rank: number;
+  handle: string;
+  points: number;
+  movement: "promoted" | "retained" | "relegated";
+  isCurrentUser: boolean;
+};
+
+export type ArenaLeaguesData = {
+  leagues: LeagueDefinition[];
+  progress: CompetitiveProgress;
+  season: SeasonInfo | null;
+  history: SeasonInfo[];
+  seasonNotice: string | null;
+  standings: SeasonStanding[];
+};
+
 export type ArenaOverview = {
   member: ArenaMemberProfile | null;
   competitiveScore: number | null;
@@ -112,6 +134,7 @@ export type ArenaOverview = {
   rankingPreview: RankingEntry[];
   activeDuels: Duel[];
   pendingRequests?: number;
+  rankingMessage?: string | null;
   progress: CompetitiveProgress;
   season: SeasonInfo | null;
 };
@@ -129,5 +152,8 @@ export type ArenaResult<T> =
   | { status: "empty"; message: string; data: T }
   | { status: "ready"; message?: string; data: T };
 
-export const ARENA_BACKEND_MESSAGE =
-  "A Arena visual está pronta. Rankings, amigos, duelos e recompensas serão ligados após a integração com o backend Codex (PR #27).";
+export const ARENA_SIGN_IN_MESSAGE = "Entre na sua conta para participar da Arena.";
+
+export const ARENA_NO_SEASON_MESSAGE = "Não há temporada ativa.";
+
+export const ARENA_BACKEND_MESSAGE = "Ainda não há dados competitivos para mostrar.";

@@ -1,4 +1,4 @@
-import type { ArenaSection, LeagueDefinition, RewardItem } from "./types";
+import type { ArenaSection, LeagueDefinition, LeagueId, RewardItem } from "./types";
 import { Crown, Gift, Sparkles, Swords, Trophy, Users, type LucideIcon } from "lucide-react";
 
 export { ARENA_BACKEND_MESSAGE } from "./types";
@@ -56,38 +56,48 @@ export const LEAGUE_TONE: Record<
   mestre: "rose",
 };
 
-/** Quatro recompensas cosméticas reais do contrato backend. */
+const LEAGUE_LADDER: LeagueId[] = ["bronze", "prata", "ouro", "diamante", "mestre"];
+
+/** Próximo degrau da escada oficial. Não é percentual de progresso. */
+export function nextLeagueId(id: LeagueId | null): LeagueId | null {
+  if (!id) return null;
+  const index = LEAGUE_LADDER.indexOf(id);
+  if (index < 0 || index >= LEAGUE_LADDER.length - 1) return null;
+  return LEAGUE_LADDER[index + 1] ?? null;
+}
+
+/** Quatro recompensas cosméticas gravadas em `arena_rewards`. */
 export const REAL_REWARD_CATALOG: Omit<RewardItem, "unlocked" | "grantedAt">[] = [
   {
-    id: "first_validated_focus",
+    id: "first_focus",
     kind: "medal",
-    title: "Primeiro foco",
-    description: "Conclua sua primeira sessão de foco competitivo validada.",
-    unlockRule: "1 evento em focus_competitive_events",
+    title: "Primeiro foco validado",
+    description: "Primeira sessão competitiva com minutos elegíveis.",
+    unlockRule: "1 sessão competitiva validada",
     source: "v1",
   },
   {
-    id: "seven_distinct_days",
+    id: "seven_days",
+    kind: "medal",
+    title: "Sete dias de constância",
+    description: "Foco elegível em sete dias UTC consecutivos.",
+    unlockRule: "7 dias consecutivos com foco competitivo validado",
+    source: "v1",
+  },
+  {
+    id: "duel_winner",
     kind: "title",
-    title: "Sete dias de presença",
-    description: "Acumule sete dias distintos com foco validado.",
-    unlockRule: "7 dias distintos com evento competitivo",
+    title: "Vencedor de duelo",
+    description: "Primeira vitória em um duelo concluído.",
+    unlockRule: "1 duelo concluído com vitória",
     source: "v1",
   },
   {
-    id: "first_duel_win",
-    kind: "medal",
-    title: "Primeira vitória",
-    description: "Vença seu primeiro duelo de foco.",
-    unlockRule: "1 duelo concluído com você como vencedor",
-    source: "v1",
-  },
-  {
-    id: "first_league_promotion",
+    id: "league_promotion",
     kind: "cosmetic",
-    title: "Primeira promoção",
-    description: "Seja promovido de liga ao encerrar uma temporada.",
-    unlockRule: "1 movimento promoted no fechamento de temporada",
+    title: "Insígnia de promoção",
+    description: "Primeira promoção registrada no encerramento de uma temporada.",
+    unlockRule: "1 promoção oficial de liga",
     source: "v1",
   },
 ];

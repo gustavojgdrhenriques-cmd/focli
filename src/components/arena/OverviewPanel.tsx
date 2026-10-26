@@ -45,10 +45,14 @@ export function OverviewPanel({
   }
 
   const data = result?.data;
-  const scoreLabel =
-    data?.competitiveScore != null ? String(data.competitiveScore) : "Aguardando integração";
-  const rankLabel = data?.weeklyRank != null ? `#${data.weeklyRank}` : "A definir";
-  const consistencyLabel = data?.consistencyLabel ?? "Em preparação";
+  const scoreLabel = data?.competitiveScore != null ? `${data.competitiveScore} min` : "Sem adesão";
+  const rankLabel =
+    data?.weeklyRank != null
+      ? `#${data.weeklyRank}`
+      : data?.member
+        ? "Sem colocação"
+        : "Sem adesão";
+  const consistencyLabel = data?.consistencyLabel ?? "Sem série nesta versão";
 
   return (
     <div className="space-y-5">
@@ -82,8 +86,10 @@ export function OverviewPanel({
             </span>
             <h2 className="mt-5 font-display text-2xl font-extrabold">Uma conquista por vez</h2>
             <p className="mt-3 text-xs leading-6 text-muted-foreground">
-              Sua liga e sua pontuação competitiva serão exibidas aqui quando o ranking estiver
-              conectado aos registros validados. Não mostramos placares fictícios.
+              {data?.member
+                ? `Liga ${data.member.leagueId}. A promoção acontece no encerramento da temporada.`
+                : "Sua liga aparece depois da adesão. Não mostramos placares fictícios."}
+              {data?.season ? "" : " Não há temporada ativa."}
             </p>
           </div>
           <button
@@ -97,7 +103,7 @@ export function OverviewPanel({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <ArenaInfoTile icon={Target} label="Pontuação da Arena" value={scoreLabel} />
+        <ArenaInfoTile icon={Target} label="Minutos validados na semana" value={scoreLabel} />
         <ArenaInfoTile
           icon={Flame}
           label="Constância competitiva"
@@ -177,7 +183,7 @@ export function OverviewPanel({
             </span>
             <h2 className="mt-4 font-display text-lg font-extrabold">Crescer em companhia</h2>
             <p className="mt-2 text-xs leading-6 text-muted-foreground">
-              Em breve, convites e amizades tornarão sua jornada ainda mais especial.
+              Convites e amizades ficam nesta Arena, só com quem aceitou ser encontrado.
             </p>
             <button
               type="button"

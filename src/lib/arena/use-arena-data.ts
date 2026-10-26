@@ -1,22 +1,48 @@
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  createElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { arenaService } from "./service";
 import type {
+  ArenaLeaguesData,
   ArenaOverview,
   ArenaResult,
   Duel,
   FriendRelation,
   RankingBoard,
   RewardItem,
-  SeasonInfo,
 } from "./types";
-import { LEAGUE_DEFINITIONS } from "./constants";
 
 type AsyncState<T> = {
   loading: boolean;
   result: ArenaResult<T> | null;
+  reload: () => void;
 };
 
+const ArenaRefreshContext = createContext<{ version: number; refresh: () => void }>({
+  version: 0,
+  refresh: () => {},
+});
+
+export function ArenaRefreshProvider({ children }: { children: ReactNode }) {
+  const [version, setVersion] = useState(0);
+  const refresh = useCallback(() => setVersion((current) => current + 1), []);
+  const value = useMemo(() => ({ version, refresh }), [version, refresh]);
+  return createElement(ArenaRefreshContext.Provider, { value }, children);
+}
+
+export function useArenaRefresh() {
+  return useContext(ArenaRefreshContext);
+}
+
 function useAsyncArena<T>(key: string, load: () => Promise<ArenaResult<T>>): AsyncState<T> {
+  const { version, refresh } = useArenaRefresh();
   const [loading, setLoading] = useState(true);
   const [result, setResult] = useState<ArenaResult<T> | null>(null);
 
@@ -45,9 +71,9 @@ function useAsyncArena<T>(key: string, load: () => Promise<ArenaResult<T>>): Asy
     };
     // load is intentionally omitted — callers recreate closures per key
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, version]);
 
-  return { loading, result };
+  return { loading, result, reload: refresh };
 }
 
 export function useArenaOverview(userId: string | null) {
@@ -63,12 +89,9 @@ export function useArenaRanking(userId: string | null, scope: RankingBoard["scop
 }
 
 export function useArenaLeagues(userId: string | null) {
-  return useAsyncArena<{
-    leagues: typeof LEAGUE_DEFINITIONS;
-    progress: ArenaOverview["progress"];
-    season: SeasonInfo | null;
-    history: SeasonInfo[];
-  }>(`leagues:${userId ?? "guest"}`, () => arenaService.getLeagues(userId));
+  return useAsyncArena<ArenaLeaguesData>(`leagues:${userId ?? "guest"}`, () =>
+    arenaService.getLeagues(userId),
+  );
 }
 
 export function useArenaFriends(userId: string | null) {

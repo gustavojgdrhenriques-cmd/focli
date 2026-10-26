@@ -46,6 +46,59 @@ vi.mock("@/lib/seo", () => ({
   pageSeo: () => ({ meta: [], links: [] }),
 }));
 
+vi.mock("@/lib/arena.functions", () => ({
+  getArenaOverview: vi.fn(async () => ({
+    ok: true,
+    value: { member: null, weeklyMinutes: 0, pendingRequests: 0, season: null },
+  })),
+  getArenaLeaderboard: vi.fn(
+    async (args?: { data?: { scope?: "global" | "friends" | "league" } }) => ({
+      ok: true,
+      value: {
+        week: "2026-10-20",
+        scope: args?.data?.scope ?? "global",
+        limit: 20,
+        offset: 0,
+        total: 0,
+        myRank: null,
+        rows: [],
+      },
+    }),
+  ),
+  getArenaDuels: vi.fn(async () => ({ ok: true, value: [] })),
+  getArenaFriends: vi.fn(async () => ({ ok: true, value: [] })),
+  getArenaLeagues: vi.fn(async () => ({
+    ok: true,
+    value: ["bronze", "prata", "ouro", "diamante", "mestre"],
+  })),
+  getArenaSeason: vi.fn(async () => ({ ok: true, value: { season: null, myResult: null } })),
+  getArenaSeasonLeaderboard: vi.fn(),
+  getArenaRewards: vi.fn(async () => ({
+    ok: true,
+    value: [
+      {
+        code: "first_focus",
+        kind: "medal",
+        label: "Primeiro foco validado",
+        description: "Primeira sessão competitiva com minutos elegíveis.",
+        unlockRule: "1 sessão competitiva validada",
+        unlocked: false,
+        grantedAt: null,
+      },
+    ],
+  })),
+  setArenaMember: vi.fn(),
+  searchArenaUsers: vi.fn(async () => ({ ok: true, value: [] })),
+  sendFriendRequest: vi.fn(),
+  respondFriendRequest: vi.fn(),
+  removeArenaFriend: vi.fn(),
+  createArenaDuel: vi.fn(),
+  acceptArenaDuel: vi.fn(),
+  declineArenaDuel: vi.fn(),
+  cancelArenaDuel: vi.fn(),
+  finishArenaDuel: vi.fn(),
+}));
+
 import { Route } from "@/routes/_volta.arena";
 
 const ArenaPage = (Route as unknown as { component: ComponentType }).component;
@@ -67,12 +120,12 @@ describe("Arena UI", () => {
     expect(screen.getByLabelText(/Permitir convites de duelo/i)).not.toBeChecked();
     await waitFor(() => {
       expect(screen.getByTestId("volti")).toBeInTheDocument();
-      expect(screen.getByText("Aguardando integração")).toBeInTheDocument();
+      expect(screen.getAllByText("Sem adesão").length).toBeGreaterThan(0);
     });
     expect(screen.getByText(/Não exibimos participantes fictícios/i)).toBeInTheDocument();
   });
 
-  it("navega entre seções via search e mantém ações sociais desabilitadas", async () => {
+  it("navega entre seções e habilita a busca de amigos para quem está autenticado", async () => {
     render(<ArenaPage />);
     fireEvent.click(screen.getByRole("button", { name: /Amigos/i }));
     expect(harness.navigate).toHaveBeenCalledWith({
@@ -86,7 +139,8 @@ describe("Arena UI", () => {
     await waitFor(() => {
       expect(screen.getByRole("heading", { name: /Foco em companhia/i })).toBeInTheDocument();
     });
-    expect(screen.getByRole("button", { name: "Convidar amigo" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Buscar" })).toBeEnabled();
+    expect(screen.getByPlaceholderText("Prefixo do handle")).toBeEnabled();
   });
 
   it("exibe Diamante nas ligas e separa recompensas V1 das futuras", async () => {
@@ -120,10 +174,15 @@ describe("Arena UI", () => {
     });
   });
 
-  it("orienta visitantes a entrar antes de participar", () => {
+  it("orienta visitantes a entrar antes de participar", async () => {
     harness.mode = "guest";
     render(<ArenaPage />);
     expect(screen.getByText(/modo visitante não participa/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Entrar/i })).toHaveAttribute("href", "/entrar");
+    await waitFor(() => {
+      expect(
+        screen.getAllByText(/Entre na sua conta para participar da Arena/i).length,
+      ).toBeGreaterThan(0);
+    });
   });
 });

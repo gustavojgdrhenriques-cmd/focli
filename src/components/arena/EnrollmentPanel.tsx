@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Shield } from "lucide-react";
 import { HANDLE_PATTERN } from "@/lib/arena/constants";
 import { arenaService } from "@/lib/arena/service";
 import type { ArenaEnrollmentInput, ArenaMemberProfile } from "@/lib/arena/types";
+import { useArenaRefresh } from "@/lib/arena/use-arena-data";
 import { DisabledAction, StatusBadge, arenaCard } from "./primitives";
 
 export function EnrollmentPanel({
@@ -12,38 +13,22 @@ export function EnrollmentPanel({
   isAccount: boolean;
   member: ArenaMemberProfile | null;
 }) {
-  const [handle, setHandle] = useState("");
-  const [discoverable, setDiscoverable] = useState(false);
-  const [rankedVisible, setRankedVisible] = useState(false);
-  const [allowDuels, setAllowDuels] = useState(false);
+  const { refresh } = useArenaRefresh();
+  const [handle, setHandle] = useState(member?.handle ?? "");
+  const [discoverable, setDiscoverable] = useState(member?.discoverable ?? false);
+  const [rankedVisible, setRankedVisible] = useState(member?.rankedVisible ?? false);
+  const [allowDuels, setAllowDuels] = useState(member?.allowDuels ?? false);
+  const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedbackTone, setFeedbackTone] = useState<"ok" | "error">("ok");
 
-  if (member) {
-    return (
-      <section className={`${arenaCard} p-5`} aria-label="Perfil na Arena">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-primary">
-              Membro inscrito
-            </p>
-            <p className="mt-2 font-display text-lg font-extrabold">@{member.handle}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Liga {member.leagueId}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <StatusBadge tone={member.rankedVisible ? "mint" : "muted"}>
-              Ranking {member.rankedVisible ? "visível" : "privado"}
-            </StatusBadge>
-            <StatusBadge tone={member.discoverable ? "primary" : "muted"}>
-              Descoberta {member.discoverable ? "ligada" : "desligada"}
-            </StatusBadge>
-            <StatusBadge tone={member.allowDuels ? "peach" : "muted"}>
-              Duelos {member.allowDuels ? "permitidos" : "bloqueados"}
-            </StatusBadge>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  useEffect(() => {
+    if (!member) return;
+    setHandle(member.handle);
+    setDiscoverable(member.discoverable);
+    setRankedVisible(member.rankedVisible);
+    setAllowDuels(member.allowDuels);
+  }, [member]);
 
   const valid = HANDLE_PATTERN.test(handle);
   const payload: ArenaEnrollmentInput = {
@@ -51,6 +36,23 @@ export function EnrollmentPanel({
     discoverable,
     rankedVisible,
     allowDuels,
+  };
+
+  const submit = () => {
+    if (!valid || pending) return;
+    setPending(true);
+    setFeedback(null);
+    void arenaService.enroll(payload).then((result) => {
+      setPending(false);
+      if (result.status === "ready") {
+        setFeedbackTone("ok");
+        setFeedback(result.message ?? "Adesão salva.");
+        refresh();
+        return;
+      }
+      setFeedbackTone("error");
+      setFeedback(result.message);
+    });
   };
 
   return (
@@ -61,14 +63,21 @@ export function EnrollmentPanel({
         </span>
         <div>
           <h2 id="arena-enroll-title" className="font-display text-xl font-extrabold">
-            Entrar na Arena
+            {member ? "Privacidade na Arena" : "Entrar na Arena"}
           </h2>
           <p className="mt-2 text-xs leading-6 text-muted-foreground">
-            A adesão é opt-in. Privacidade começa desligada: você escolhe aparecer no ranking, ser
-            descoberta na busca e aceitar duelos.
+            A adesão é voluntária. Privacidade começa desligada: você escolhe aparecer no ranking,
+            ser encontrado na busca e aceitar duelos.
           </p>
         </div>
       </div>
+
+      {member && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <StatusBadge tone="primary">@{member.handle}</StatusBadge>
+          <StatusBadge>Liga {member.leagueId}</StatusBadge>
+        </div>
+      )}
 
       {!isAccount ? (
         <p className="mt-5 text-sm text-muted-foreground">
@@ -79,21 +88,14 @@ export function EnrollmentPanel({
           className="mt-5 space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            if (!valid) return;
-            void arenaService.enroll(payload).then((result) => {
-              setFeedback(
-                result.status === "unavailable" || result.status === "error"
-                  ? result.message
-                  : "Inscrição registrada.",
-              );
-            });
+            submit();
           }}
         >
           <label className="block">
             <span className="text-xs font-semibold text-foreground">Handle público</span>
             <input
               value={handle}
-              onChange={(e) => setHandle(e.target.value.toLowerCase())}
+              onChange={(event) => setHandle(event.target.value.toLowerCase())}
               placeholder="ex.: focli_ana"
               autoComplete="off"
               spellCheck={false}
@@ -121,26 +123,30 @@ export function EnrollmentPanel({
             checked={allowDuels}
             onChange={setAllowDuels}
             label="Permitir convites de duelo"
-            hint="Você pode mudar depois; o padrão é não receber desafios."
+            hint="Desligar esta opção cancela duelos abertos dos quais você participa."
           />
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {valid ? (
-              <button type="submit" className="btn-primary min-h-11 px-5 text-xs">
-                Salvar adesão
+              <button
+                type="submit"
+                className="btn-primary min-h-11 px-5 text-xs"
+                disabled={pending}
+              >
+                {pending ? "Salvando..." : member ? "Salvar privacidade" : "Salvar adesão"}
               </button>
             ) : (
               <DisabledAction
-                label="Salvar adesão"
+                label={member ? "Salvar privacidade" : "Salvar adesão"}
                 reason="Informe um handle válido (3–20: a-z, 0-9, _)."
               />
             )}
-            <p className="text-[0.7rem] text-subtle">
-              O envio fica pendente até a integração com o backend Codex.
-            </p>
           </div>
           {feedback && (
-            <p role="status" className="text-xs text-muted-foreground">
+            <p
+              role={feedbackTone === "error" ? "alert" : "status"}
+              className={`text-xs ${feedbackTone === "error" ? "text-[oklch(0.48_0.12_25)]" : "text-muted-foreground"}`}
+            >
               {feedback}
             </p>
           )}
@@ -166,7 +172,7 @@ function PrivacyToggle({
       <input
         type="checkbox"
         checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
+        onChange={(event) => onChange(event.target.checked)}
         className="mt-1 h-4 w-4 rounded border-border text-primary focus-visible:ring-2 focus-visible:ring-ring"
       />
       <span>

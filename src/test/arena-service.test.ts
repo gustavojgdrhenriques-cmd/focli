@@ -1,57 +1,211 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LEAGUE_DEFINITIONS, isArenaSection } from "@/lib/arena/constants";
+
+const fns = vi.hoisted(() => ({
+  getArenaOverview: vi.fn(),
+  getArenaLeaderboard: vi.fn(),
+  getArenaDuels: vi.fn(),
+  getArenaFriends: vi.fn(),
+  getArenaLeagues: vi.fn(),
+  getArenaSeason: vi.fn(),
+  getArenaSeasonLeaderboard: vi.fn(),
+  getArenaRewards: vi.fn(),
+  setArenaMember: vi.fn(),
+  searchArenaUsers: vi.fn(),
+  sendFriendRequest: vi.fn(),
+  respondFriendRequest: vi.fn(),
+  removeArenaFriend: vi.fn(),
+  createArenaDuel: vi.fn(),
+  acceptArenaDuel: vi.fn(),
+  declineArenaDuel: vi.fn(),
+  cancelArenaDuel: vi.fn(),
+  finishArenaDuel: vi.fn(),
+}));
+
+vi.mock("@/lib/arena.functions", () => fns);
+
 import { arenaService } from "@/lib/arena/service";
-import { ARENA_BACKEND_MESSAGE } from "@/lib/arena/types";
+import { ARENA_NO_SEASON_MESSAGE, ARENA_SIGN_IN_MESSAGE } from "@/lib/arena/types";
+
+const emptyOverview = {
+  member: null,
+  weeklyMinutes: 0,
+  pendingRequests: 0,
+  season: null,
+};
+
+const emptyBoard = {
+  week: "2026-10-20",
+  scope: "global" as const,
+  limit: 20,
+  offset: 0,
+  total: 0,
+  myRank: null,
+  rows: [],
+};
 
 describe("arenaService", () => {
-  it("retorna visão geral vazia sem pontuação fictícia nem membro inscrito", async () => {
-    const result = await arenaService.getOverview("user-1");
+  beforeEach(() => {
+    for (const fn of Object.values(fns)) fn.mockReset();
+    fns.getArenaOverview.mockResolvedValue({ ok: true, value: emptyOverview });
+    fns.getArenaLeaderboard.mockResolvedValue({ ok: true, value: emptyBoard });
+    fns.getArenaDuels.mockResolvedValue({ ok: true, value: [] });
+    fns.getArenaFriends.mockResolvedValue({ ok: true, value: [] });
+    fns.getArenaLeagues.mockResolvedValue({
+      ok: true,
+      value: ["bronze", "prata", "ouro", "diamante", "mestre"],
+    });
+    fns.getArenaSeason.mockResolvedValue({ ok: true, value: { season: null, myResult: null } });
+    fns.getArenaRewards.mockResolvedValue({
+      ok: true,
+      value: [
+        {
+          code: "first_focus",
+          kind: "medal",
+          label: "Primeiro foco validado",
+          description: "Primeira sessão.",
+          unlockRule: "1 sessão",
+          unlocked: false,
+          grantedAt: null,
+        },
+        {
+          code: "seven_days",
+          kind: "medal",
+          label: "Sete dias",
+          description: "Sete dias.",
+          unlockRule: "7 dias",
+          unlocked: false,
+          grantedAt: "2026-10-26T00:00:00Z",
+        },
+      ],
+    });
+  });
+
+  it("não chama o backend para visitante e não inventa pontuação", async () => {
+    const result = await arenaService.getOverview(null);
+    expect(fns.getArenaOverview).not.toHaveBeenCalled();
     expect(result.status).toBe("empty");
-    expect(result.message).toBe(ARENA_BACKEND_MESSAGE);
+    expect(result.message).toBe(ARENA_SIGN_IN_MESSAGE);
     expect(result.data?.member).toBeNull();
     expect(result.data?.competitiveScore).toBeNull();
     expect(result.data?.rankingPreview).toEqual([]);
   });
 
-  it("expõe as cinco ligas com Diamante e sem progresso inventado", async () => {
-    const result = await arenaService.getLeagues(null);
-    expect(result.status).toBe("empty");
-    expect(result.data?.leagues).toHaveLength(5);
-    expect(result.data?.leagues.map((l) => l.id)).toEqual(LEAGUE_DEFINITIONS.map((l) => l.id));
-    expect(result.data?.leagues.some((l) => l.id === "diamante")).toBe(true);
-    expect(result.data?.leagues.some((l) => l.label === "Platina")).toBe(false);
-    expect(result.data?.progress.leagueId).toBeNull();
+  it("liga a visão geral ao overview e usa myRank fora da página", async () => {
+    fns.getArenaLeaderboard.mockResolvedValue({
+      ok: true,
+      value: {
+        ...emptyBoard,
+        total: 90,
+        myRank: 42,
+        rows: [
+          {
+            userId: "22222222-2222-4222-8222-222222222222",
+            handle: "bia",
+            league: "ouro",
+            minutes: 10,
+            points: 10,
+            rank: 1,
+          },
+        ],
+      },
+    });
+    const result = await arenaService.getOverview("user-1");
+    expect(fns.getArenaOverview).toHaveBeenCalledOnce();
+    expect(fns.getArenaLeaderboard).toHaveBeenCalledOnce();
+    expect(result.message).toBe(ARENA_NO_SEASON_MESSAGE);
+    expect(result.data?.weeklyRank).toBe(42);
+    expect(result.data?.competitiveScore).toBeNull();
+  });
+
+  it("expõe Diamante e avisa quando não há temporada ativa", async () => {
+    const guest = await arenaService.getLeagues(null);
+    expect(fns.getArenaLeagues).not.toHaveBeenCalled();
+    expect(guest.data?.leagues.map((league) => league.id)).toEqual(
+      LEAGUE_DEFINITIONS.map((league) => league.id),
+    );
+    expect(guest.data?.leagues.some((league) => league.label === "Platina")).toBe(false);
+
+    const result = await arenaService.getLeagues("user-1");
+    expect(result.data?.leagues.some((league) => league.id === "diamante")).toBe(true);
+    expect(result.data?.season).toBeNull();
+    expect(result.message).toBe(ARENA_NO_SEASON_MESSAGE);
+    expect(result.data?.progress.progressRatio).toBeNull();
   });
 
   it("só oferece escopos reais de ranking semanal", async () => {
     for (const scope of ["global", "friends", "league"] as const) {
-      const board = await arenaService.getRanking("u", scope);
-      expect(board.data?.scope).toBe(scope);
-      expect(board.data?.entries).toEqual([]);
+      fns.getArenaLeaderboard.mockResolvedValue({
+        ok: true,
+        value: { ...emptyBoard, scope },
+      });
+      const board = await arenaService.getRanking("user-1", scope);
+      if (scope === "league") {
+        expect(board.message).toBe("Entre na Arena para ver o ranking da sua liga.");
+        expect(board.data?.entries).toEqual([]);
+      } else {
+        expect(board.data?.scope).toBe(scope);
+        expect(board.data?.entries).toEqual([]);
+      }
     }
   });
 
-  it("separa recompensas V1 das propostas futuras", async () => {
-    const rewards = await arenaService.getRewards("u");
+  it("não trata recompensa bloqueada como conquistada", async () => {
+    const rewards = await arenaService.getRewards("user-1");
     expect(rewards.data?.items).toHaveLength(4);
-    expect(rewards.data?.items.every((item) => item.source === "v1")).toBe(true);
-    expect(rewards.data?.future.every((item) => item.source === "future")).toBe(true);
+    expect(rewards.data?.items.every((item) => item.unlocked === false)).toBe(true);
+    expect(rewards.data?.items.find((item) => item.id === "seven_days")?.grantedAt).toBeNull();
+    expect(rewards.data?.future.every((item) => item.source === "future" && !item.unlocked)).toBe(
+      true,
+    );
   });
 
-  it("bloqueia adesão e mutações sociais até o backend Codex", async () => {
+  it("envia adesão com privacidade explícita e propaga erro de duelo", async () => {
+    fns.setArenaMember.mockResolvedValue({
+      ok: true,
+      value: {
+        handle: "ana_focli",
+        league: "bronze",
+        discoverable: false,
+        rankedVisible: false,
+        allowDuels: false,
+      },
+    });
     const enroll = await arenaService.enroll({
       handle: "ana_focli",
       discoverable: false,
       rankedVisible: false,
       allowDuels: false,
     });
-    expect(enroll.status).toBe("unavailable");
-    expect((await arenaService.createDuel()).status).toBe("unavailable");
+    expect(enroll.status).toBe("ready");
+    expect(fns.setArenaMember).toHaveBeenCalledWith({
+      data: {
+        handle: "ana_focli",
+        discoverable: false,
+        rankedVisible: false,
+        allowDuels: false,
+      },
+    });
+
+    fns.createArenaDuel.mockResolvedValue({
+      ok: false,
+      code: "INVALID_INPUT",
+      message: "A operação da Arena não pôde ser concluída.",
+    });
+    const duel = await arenaService.createDuel({
+      opponentId: "22222222-2222-4222-8222-222222222222",
+      goalMinutes: 25,
+      durationHours: 24,
+    });
+    expect(duel.status).toBe("error");
   });
 
-  it("valida seções da Arena", () => {
+  it("não pesquisa handle curto e valida seções", async () => {
+    const search = await arenaService.searchUsers("user-1", "ab");
+    expect(search.status).toBe("error");
+    expect(fns.searchArenaUsers).not.toHaveBeenCalled();
     expect(isArenaSection("inicio")).toBe(true);
     expect(isArenaSection("ranking")).toBe(true);
-    expect(isArenaSection("xyz")).toBe(false);
+    expect(isArenaSection("xls")).toBe(false);
   });
 });

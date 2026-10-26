@@ -1,4 +1,9 @@
-import { ARENA_BACKEND_MESSAGE, FUTURE_REWARDS_LOCKED, REAL_REWARD_CATALOG } from "./constants";
+import {
+  ARENA_BACKEND_MESSAGE,
+  FUTURE_REWARDS_LOCKED,
+  REAL_REWARD_CATALOG,
+  nextLeagueId,
+} from "./constants";
 import type {
   ArenaDuelDto,
   ArenaFriendDto,
@@ -18,10 +23,12 @@ import type {
   Duel,
   DuelStatus,
   FriendRelation,
+  LeagueId,
   RankingBoard,
   RankingEntry,
   RewardItem,
   SeasonInfo,
+  SeasonStanding,
 } from "./types";
 
 export function fromBackendResult<T, U>(
@@ -54,21 +61,31 @@ export function adaptMember(member: ArenaMember | null): ArenaMemberProfile | nu
   };
 }
 
-export function adaptOverview(dto: ArenaOverviewDto): ArenaOverview {
+export function adaptOverview(
+  dto: ArenaOverviewDto,
+  extras?: {
+    weeklyRank?: number | null;
+    rankingPreview?: RankingEntry[];
+    activeDuels?: Duel[];
+    rankingMessage?: string | null;
+  },
+): ArenaOverview {
   const member = adaptMember(dto.member);
+  const leagueId = member?.leagueId ?? null;
   return {
     member,
-    competitiveScore: dto.member ? dto.weeklyMinutes : null,
-    weeklyRank: null,
+    competitiveScore: member ? dto.weeklyMinutes : null,
+    weeklyRank: extras?.weeklyRank ?? null,
     consistencyLabel: null,
     consistencyDays: [],
-    rankingPreview: [],
-    activeDuels: [],
+    rankingPreview: extras?.rankingPreview ?? [],
+    activeDuels: extras?.activeDuels ?? [],
     pendingRequests: dto.pendingRequests,
+    rankingMessage: extras?.rankingMessage ?? null,
     progress: {
-      leagueId: member?.leagueId ?? null,
-      score: dto.member ? dto.weeklyMinutes : null,
-      nextLeagueId: null,
+      leagueId,
+      score: member ? dto.weeklyMinutes : null,
+      nextLeagueId: nextLeagueId(leagueId),
       progressRatio: null,
     },
     season: dto.season
@@ -78,6 +95,7 @@ export function adaptOverview(dto: ArenaOverviewDto): ArenaOverview {
           startsAt: null,
           endsAt: dto.season.endsAt,
           rewardsSummary: `Regra v${dto.season.ruleVersion}`,
+          status: "active",
         }
       : null,
   };
@@ -105,12 +123,12 @@ export function adaptLeaderboard(
   currentUserId?: string | null,
 ): RankingBoard {
   const entries = dto.rows.map((row) => adaptLeaderboardRow(row, currentUserId));
-  const mine = entries.find((entry) => entry.isCurrentUser);
   return {
     scope: dto.scope,
     week: dto.week,
     entries,
-    currentUserRank: mine?.rank ?? null,
+    total: dto.total,
+    currentUserRank: dto.myRank,
   };
 }
 
@@ -141,11 +159,18 @@ const DUEL_STATUS_MAP: Record<ArenaDuelDto["status"], DuelStatus> = {
   invited: "pending",
   active: "active",
   declined: "declined",
+  expired: "expired",
   cancelled: "cancelled",
   completed: "completed",
 };
 
-export function adaptDuel(dto: ArenaDuelDto, currentUserId: string | null): Duel {
+const HISTORY_STATUSES = new Set<DuelStatus>(["completed", "declined", "expired", "cancelled"]);
+
+export function adaptDuel(
+  dto: ArenaDuelDto,
+  currentUserId: string | null,
+  handles?: ReadonlyMap<string, string>,
+): Duel {
   const iAmInviter = currentUserId != null && dto.inviter === currentUserId;
   const opponentId = iAmInviter ? dto.opponent : dto.inviter;
   const myMinutes = iAmInviter ? dto.inviter_minutes : dto.opponent_minutes;
@@ -153,7 +178,10 @@ export function adaptDuel(dto: ArenaDuelDto, currentUserId: string | null): Duel
 
   return {
     id: dto.id,
-    opponent: { id: opponentId, displayName: opponentId.slice(0, 8) },
+    opponent: {
+      id: opponentId,
+      displayName: handles?.get(opponentId) ?? "Participante",
+    },
     goalMinutes: dto.goal_minutes,
     durationHours: dto.duration_hours,
     deadlineAt: dto.ends_at,
@@ -162,20 +190,22 @@ export function adaptDuel(dto: ArenaDuelDto, currentUserId: string | null): Duel
     myProgressMinutes: myMinutes,
     opponentProgressMinutes: theirMinutes,
     winnerId: dto.winner,
+    awaitingMyResponse:
+      currentUserId != null && dto.status === "invited" && dto.opponent === currentUserId,
+    canCancel: currentUserId != null && dto.status === "invited" && dto.inviter === currentUserId,
   };
 }
 
 export function adaptDuels(
   list: ArenaDuelDto[],
   currentUserId: string | null,
+  handles?: ReadonlyMap<string, string>,
 ): { active: Duel[]; pending: Duel[]; history: Duel[] } {
-  const mapped = list.map((item) => adaptDuel(item, currentUserId));
+  const mapped = list.map((item) => adaptDuel(item, currentUserId, handles));
   return {
-    active: mapped.filter((d) => d.status === "active"),
-    pending: mapped.filter((d) => d.status === "pending"),
-    history: mapped.filter(
-      (d) => d.status === "completed" || d.status === "declined" || d.status === "cancelled",
-    ),
+    active: mapped.filter((duel) => duel.status === "active"),
+    pending: mapped.filter((duel) => duel.status === "pending"),
+    history: mapped.filter((duel) => HISTORY_STATUSES.has(duel.status)),
   };
 }
 
@@ -191,18 +221,47 @@ export function adaptSeason(dto: ArenaSeasonDto | null): SeasonInfo | null {
   };
 }
 
+const MOVEMENT_LABEL = {
+  promoted: "promovido",
+  retained: "permaneceu",
+  relegated: "rebaixado",
+} as const;
+
 export function adaptSeasonHistory(results: ArenaSeasonResultDto[]): SeasonInfo[] {
   return results.map((item) => ({
     id: item.season_id,
     title: `Temporada · ${item.league_after}`,
     startsAt: null,
     endsAt: item.closed_at,
-    rewardsSummary: `${item.points} pts · ${item.movement} · liga ${item.league_before} → ${item.league_after}`,
+    rewardsSummary: `${item.points} pts · ${MOVEMENT_LABEL[item.movement]} · liga ${item.league_before} → ${item.league_after}`,
     status: "closed" as const,
   }));
 }
 
-/** Une inventário real do backend com catálogo V1 e propostas futuras. */
+export function adaptSeasonStandings(
+  rows: Array<ArenaLeaderboardRow & { movement: SeasonStanding["movement"] }>,
+  currentUserId: string | null,
+): SeasonStanding[] {
+  return rows.map((row) => ({
+    rank: row.rank,
+    handle: row.handle,
+    points: row.points,
+    movement: row.movement,
+    isCurrentUser: currentUserId != null && row.userId === currentUserId,
+  }));
+}
+
+export function isOfficialLeague(value: string): value is LeagueId {
+  return (
+    value === "bronze" ||
+    value === "prata" ||
+    value === "ouro" ||
+    value === "diamante" ||
+    value === "mestre"
+  );
+}
+
+/** Une o catálogo V1 com o inventário do servidor. `unlocked: false` nunca vira conquista. */
 export function adaptRewards(granted: ArenaRewardDto[]): {
   items: RewardItem[];
   future: RewardItem[];
@@ -210,12 +269,20 @@ export function adaptRewards(granted: ArenaRewardDto[]): {
   const byCode = new Map(granted.map((item) => [item.code, item]));
   const items: RewardItem[] = REAL_REWARD_CATALOG.map((catalog) => {
     const hit = byCode.get(catalog.id);
+    const unlocked = hit?.unlocked === true;
     return {
       ...catalog,
-      unlocked: Boolean(hit),
-      grantedAt: hit?.grantedAt ?? null,
+      kind: hit?.kind ?? catalog.kind,
+      title: hit?.label || catalog.title,
+      description: hit?.description || catalog.description,
+      unlockRule: hit?.unlockRule || catalog.unlockRule,
+      unlocked,
+      grantedAt: unlocked ? (hit?.grantedAt ?? null) : null,
       source: "v1" as const,
     };
   });
-  return { items, future: FUTURE_REWARDS_LOCKED };
+  return {
+    items,
+    future: FUTURE_REWARDS_LOCKED.map((item) => ({ ...item, unlocked: false })),
+  };
 }

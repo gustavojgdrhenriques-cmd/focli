@@ -9,7 +9,7 @@ import { RankingsPanel } from "@/components/arena/RankingsPanel";
 import { RewardsPanel } from "@/components/arena/RewardsPanel";
 import { ARENA_SECTIONS, isArenaSection } from "@/lib/arena/constants";
 import type { ArenaSection } from "@/lib/arena/types";
-import { useArenaOverview } from "@/lib/arena/use-arena-data";
+import { ArenaRefreshProvider, useArenaOverview } from "@/lib/arena/use-arena-data";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
 
@@ -41,6 +41,14 @@ export const Route = createFileRoute("/_volta/arena")({
 });
 
 function ArenaPage() {
+  return (
+    <ArenaRefreshProvider>
+      <ArenaPageBody />
+    </ArenaRefreshProvider>
+  );
+}
+
+function ArenaPageBody() {
   const { sec } = Route.useSearch();
   const navigate = Route.useNavigate();
   const section: ArenaSection = sec ?? "inicio";
@@ -123,8 +131,8 @@ function ArenaPage() {
 
       <p className="flex items-center gap-2 border-t border-border pt-5 text-[0.7rem] text-subtle">
         <Check className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Interface fiel ao Figma Arena 2.0. Recursos sociais e competitivos serão habilitados após a
-        integração segura com o backend Codex — sem placares fictícios.
+        Interface fiel ao Figma Arena 2.0. Rankings, amigos, duelos e recompensas usam as funções
+        autenticadas da Arena. Visitantes não participam e esta tela não abre temporada.
       </p>
     </div>
   );

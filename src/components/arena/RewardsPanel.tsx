@@ -13,10 +13,10 @@ const KIND_LABEL: Record<RewardKind, string> = {
 };
 
 const ICON_BY_ID: Record<string, LucideIcon> = {
-  first_validated_focus: Sparkles,
-  seven_distinct_days: Medal,
-  first_duel_win: Swords,
-  first_league_promotion: Award,
+  first_focus: Sparkles,
+  seven_days: Medal,
+  duel_winner: Swords,
+  league_promotion: Award,
 };
 
 export function RewardsPanel({ userId }: { userId: string | null }) {

@@ -1,7 +1,8 @@
 import { CalendarDays, Medal } from "lucide-react";
 import { Bar } from "@/components/volta/ui";
-import { useArenaLeagues } from "@/lib/arena/use-arena-data";
 import { leagueToneClass } from "@/lib/arena/constants";
+import { ARENA_NO_SEASON_MESSAGE } from "@/lib/arena/types";
+import { useArenaLeagues } from "@/lib/arena/use-arena-data";
 import { ArenaErrorNotice, ArenaSkeleton, StatusBadge, arenaCard } from "./primitives";
 
 export function LeaguesPanel({ userId }: { userId: string | null }) {
@@ -23,10 +24,13 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
   const progress = result?.data?.progress;
   const season = result?.data?.season;
   const history = result?.data?.history ?? [];
+  const standings = result?.data?.standings ?? [];
+  const seasonNotice = result?.data?.seasonNotice ?? result?.message ?? null;
   const ratio =
     progress?.progressRatio != null
       ? Math.round(Math.min(1, Math.max(0, progress.progressRatio)) * 100)
-      : 0;
+      : null;
+  const nextLeague = leagues.find((league) => league.id === progress?.nextLeagueId);
 
   return (
     <div className="space-y-5">
@@ -36,8 +40,8 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
         </span>
         <h2 className="mt-3 font-display text-2xl font-extrabold">Sua evolução tem capítulos.</h2>
         <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
-          Cada temporada terá metas, promoção e reconhecimento. As datas e as regras serão
-          divulgadas antes da estreia — sem rankings improvisados.
+          {seasonNotice ??
+            "A temporada ativa usa a regra publicada no servidor. A promoção só acontece no encerramento oficial."}
         </p>
         <CalendarDays className="absolute right-7 top-7 h-16 w-16 text-primary/15" aria-hidden />
       </section>
@@ -59,7 +63,7 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
             </p>
             <div className="mt-4">
               <StatusBadge>
-                {progress?.leagueId === league.id ? "Sua liga atual" : "Liga planejada"}
+                {progress?.leagueId === league.id ? "Sua liga atual" : "Liga do contrato"}
               </StatusBadge>
             </div>
           </article>
@@ -70,21 +74,38 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-extrabold">
-              {season?.title ?? "Temporada inaugural"}
+              {season?.title ?? "Nenhuma temporada carregada"}
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               {season?.rewardsSummary ??
-                "Classificações, critérios de promoção, duração e recompensas serão publicados de forma transparente antes da abertura."}
+                "Quando uma temporada for ativada por uma operação autorizada, as regras e as datas aparecem aqui."}
             </p>
           </div>
-          <StatusBadge tone="primary">Em preparação</StatusBadge>
+          <StatusBadge tone={season?.status === "active" ? "mint" : "gold"}>
+            {season?.status === "active"
+              ? "Temporada ativa"
+              : season?.status === "closed"
+                ? "Temporada encerrada"
+                : ARENA_NO_SEASON_MESSAGE}
+          </StatusBadge>
         </div>
         <div className="mt-6">
           <div className="mb-2 flex justify-between text-[0.7rem] text-muted-foreground">
-            <span>Progresso competitivo</span>
-            <span>{progress?.score != null ? `${progress.score} pts` : "Aguardando dados"}</span>
+            <span>
+              {nextLeague ? `Próxima liga da escada: ${nextLeague.label}` : "Progresso competitivo"}
+            </span>
+            <span>
+              {progress?.score != null ? `${progress.score} min na semana` : "Sem pontuação"}
+            </span>
           </div>
-          <Bar value={ratio} max={100} />
+          {ratio != null ? (
+            <Bar value={ratio} max={100} />
+          ) : (
+            <p className="text-xs leading-6 text-muted-foreground">
+              Não há percentual de progresso. A promoção e o rebaixamento saem do ranking oficial no
+              encerramento da temporada.
+            </p>
+          )}
         </div>
       </section>
 
@@ -92,8 +113,8 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
         <h2 className="font-display text-lg font-extrabold">Histórico de temporadas</h2>
         {history.length === 0 ? (
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Nenhuma temporada concluída ainda. O histórico aparecerá aqui após a primeira temporada
-            oficial.
+            Nenhuma temporada concluída no seu histórico. O servidor ainda não devolve uma lista de
+            temporadas anteriores além do último resultado disponível.
           </p>
         ) : (
           <ul className="mt-4 space-y-3">
@@ -104,6 +125,24 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
               </li>
             ))}
           </ul>
+        )}
+        {standings.length > 0 && (
+          <ol className="mt-4 divide-y divide-border rounded-2xl border border-border">
+            {standings.map((row) => (
+              <li
+                key={`${row.rank}-${row.handle}`}
+                className="flex items-center justify-between px-4 py-3 text-sm"
+              >
+                <span>
+                  {row.rank}. @{row.handle}
+                  {row.isCurrentUser ? " · você" : ""}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {row.points} pts · {row.movement}
+                </span>
+              </li>
+            ))}
+          </ol>
         )}
       </section>
     </div>

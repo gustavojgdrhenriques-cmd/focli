@@ -97,7 +97,10 @@ export function RankingsPanel({
             <ArenaEmptyState
               icon={Trophy}
               title="Ainda não há classificação disponível"
-              description="O ranking será conectado à pontuação validada antes de permitir disputas entre usuários."
+              description={
+                result?.message ??
+                "O ranking mostra só minutos competitivos validados. Não há participantes de exemplo."
+              }
               actionToFocus
             />
           )}
@@ -109,8 +112,9 @@ export function RankingsPanel({
           </p>
           <h2 className="mt-2 font-display text-xl font-extrabold">{displayName}</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Sua posição, os minutos elegíveis e a evolução semanal aparecerão aqui após a ativação
-            do ranking.
+            {result?.data?.currentUserRank != null
+              ? "Sua colocação vem do ranking oficial, mesmo quando você não está nesta página."
+              : "Sem colocação nesta lista. Isso acontece se o ranking estiver privado ou se ainda não houver minutos válidos."}
           </p>
           <div className="mt-8 rounded-xl bg-mint p-4 text-xs leading-6 text-mint-foreground">
             <ShieldCheck className="mb-2 h-5 w-5" aria-hidden />
@@ -125,8 +129,8 @@ export function RankingsPanel({
               <p className="text-[0.7rem] text-muted-foreground">Posição atual</p>
               <p className="font-display text-lg font-extrabold">
                 {result?.data?.currentUserRank != null
-                  ? `#${result.data.currentUserRank}`
-                  : "A definir"}
+                  ? `#${result.data.currentUserRank}${result.data.total > 0 ? ` de ${result.data.total}` : ""}`
+                  : "Sem colocação"}
               </p>
             </div>
           </div>
