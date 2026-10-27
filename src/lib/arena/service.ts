@@ -1,10 +1,12 @@
 import {
   acceptArenaDuel,
+  blockArenaUser,
   cancelArenaDuel,
   createArenaDuel,
   declineArenaDuel,
   finishArenaDuel,
   getArenaDuels,
+  getArenaBlockedUsers,
   getArenaFriends,
   getArenaLeaderboard,
   getArenaLeagues,
@@ -17,6 +19,7 @@ import {
   searchArenaUsers,
   sendFriendRequest,
   setArenaMember,
+  unblockArenaUser,
 } from "@/lib/arena.functions";
 import {
   adaptDuels,
@@ -39,6 +42,7 @@ import type {
   ArenaMemberProfile,
   ArenaOverview,
   ArenaResult,
+  ArenaUserSummary,
   Duel,
   FriendRelation,
   LeagueId,
@@ -255,6 +259,16 @@ export const arenaService = {
     );
   },
 
+  async getBlockedUsers(userId: string | null): Promise<ArenaResult<ArenaUserSummary[]>> {
+    if (!userId) return signIn([]);
+    const result = await call(() => getArenaBlockedUsers());
+    return fromBackendResult(
+      result,
+      (rows) => rows.map((row) => ({ id: row.userId, displayName: row.handle ?? "Participante" })),
+      (rows) => rows.length === 0,
+    );
+  },
+
   async searchUsers(
     userId: string | null,
     query: string,
@@ -352,6 +366,18 @@ export const arenaService = {
     const result = await call(() => removeArenaFriend({ data: { userId: targetUserId } }));
     if (!result.ok) return fromBackendResult(result, () => null);
     return confirmed("Amizade removida.");
+  },
+
+  async blockUser(targetUserId: string): Promise<ArenaResult<null>> {
+    const result = await call(() => blockArenaUser({ data: { userId: targetUserId } }));
+    if (!result.ok) return fromBackendResult(result, () => null);
+    return confirmed("Participante bloqueado. Amizade e duelos abertos foram encerrados.");
+  },
+
+  async unblockUser(targetUserId: string): Promise<ArenaResult<null>> {
+    const result = await call(() => unblockArenaUser({ data: { userId: targetUserId } }));
+    if (!result.ok) return fromBackendResult(result, () => null);
+    return confirmed("Participante desbloqueado.");
   },
 
   async createDuel(input: {

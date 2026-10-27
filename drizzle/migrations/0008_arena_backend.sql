@@ -216,6 +216,12 @@ begin
       join public.arena_members m on m.user_id=friends.other_id
       where not public.arena_is_blocked(u,friends.other_id)),'[]'::jsonb);
   end if;
+  if p_action='blocked' then
+    return coalesce((select jsonb_agg(jsonb_build_object('userId',b.blocked,
+      'handle',case when m.discoverable then m.handle else null end) order by b.created_at desc)
+      from public.arena_blocks b left join public.arena_members m on m.user_id=b.blocked
+      where b.blocker=u),'[]'::jsonb);
+  end if;
   if p_target is null or p_target=u then raise exception 'Invalid target' using errcode='22023'; end if;
   lo := least(u,p_target); hi := greatest(u,p_target);
   perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 31337));
@@ -235,6 +241,8 @@ begin
   if public.arena_is_blocked(u,p_target) then raise exception 'Unavailable' using errcode='42501'; end if;
   select * into f from public.arena_friendships where user_low=lo and user_high=hi for update;
   if p_action='request' then
+    if not exists(select 1 from public.arena_members where user_id=u) then
+      raise exception 'Arena membership required' using errcode='42501'; end if;
     perform pg_advisory_xact_lock(hashtextextended(u::text, 31338));
     select * into target_member from public.arena_members where user_id=p_target and discoverable;
     if target_member.user_id is null then raise exception 'Unavailable' using errcode='42501'; end if;

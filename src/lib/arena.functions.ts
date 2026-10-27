@@ -253,6 +253,18 @@ export const getArenaFriends = createServerFn({ method: "POST" })
     arenaRpc(context.supabase, "arena_social", z.array(friendSchema), { p_action: "list" }),
   );
 
+export const getArenaBlockedUsers = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(
+    async ({ context }): Promise<ArenaResult<Array<{ userId: string; handle: string | null }>>> =>
+      arenaRpc(
+        context.supabase,
+        "arena_social",
+        z.array(z.object({ userId: uuid, handle: handle.nullable() })),
+        { p_action: "blocked" },
+      ),
+  );
+
 export const searchArenaUsers = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ prefix: handle }).parse(input))

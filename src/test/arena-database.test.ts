@@ -345,6 +345,27 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await expect(duel(bob, "accept", invitation.id)).rejects.toMatchObject({ code: "22023" });
   });
 
+  it("serializes an invitation cancellation against recipient acceptance", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await friend(alice, bob);
+    const invitation = await duel(alice, "create", null, bob, 5, 1);
+    const [cancellation, acceptance] = await Promise.allSettled([
+      duel(alice, "cancel", invitation.id),
+      duel(bob, "accept", invitation.id),
+    ]);
+    const [saved] = await db`select status from public.arena_duels where id=${invitation.id}`;
+    expect(["cancelled", "active"]).toContain(saved?.["status"]);
+    expect([cancellation.status, acceptance.status].sort()).toEqual(["fulfilled", "rejected"]);
+    if (saved?.["status"] === "cancelled") {
+      expect(cancellation.status).toBe("fulfilled");
+      await expect(duel(bob, "accept", invitation.id)).rejects.toMatchObject({ code: "22023" });
+    } else {
+      expect(acceptance.status).toBe("fulfilled");
+      await expect(duel(alice, "cancel", invitation.id)).rejects.toMatchObject({ code: "42501" });
+    }
+  });
+
   it("creates an immutable season snapshot and closes idempotently", async () => {
     await member(alice, "alice_arena");
     await member(bob, "bob_arena");
@@ -511,5 +532,101 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     expect(earned.filter((reward) => reward.unlocked).map((reward) => reward.code)).toEqual([
       "first_focus",
     ]);
+  });
+
+  it("integrates two opted-in accounts through friendship, trusted focus, duel and privacy", async () => {
+    const initial = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_overview() as value`)[0]?.["value"] as {
+          member: unknown;
+        },
+    );
+    expect(initial.member).toBeNull();
+    await member(bob, "bob_arena", true, true, true);
+    await expect(social(alice, "request", bob)).rejects.toMatchObject({ code: "42501" });
+    expect(await db`select id from public.arena_friend_request_log`).toHaveLength(0);
+    await member(alice, "alice_arena", false, false, false);
+    expect(await social(bob, "search", null, "ali")).toEqual([]);
+    expect(await social(alice, "search", null, "bob")).toEqual([
+      { userId: bob, handle: "bob_arena" },
+    ]);
+    await friend(alice, bob);
+    await expect(duel(alice, "create", null, bob, 5, 1)).rejects.toMatchObject({ code: "42501" });
+
+    await member(alice, "alice_arena", true, true, true);
+    const invitation = await duel(alice, "create", null, bob, 5, 1);
+    await expect(duel(alice, "accept", invitation.id)).rejects.toMatchObject({ code: "42501" });
+    expect((await duel(bob, "accept", invitation.id)).status).toBe("active");
+
+    const attempt = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.manage_validated_focus('start',null,300,null) as value`)[0]?.[
+          "value"
+        ] as { attempt: { id: string; revision: number } },
+    );
+    await db`update public.validated_focus_attempts
+      set running_since=clock_timestamp()-interval '5 minutes'
+      where id=${attempt.attempt.id}`;
+    const completion = await asUser(
+      alice,
+      async (sql) =>
+        (
+          await sql`select public.manage_validated_focus('complete',${attempt.attempt.id},null,${attempt.attempt.revision}) as value`
+        )[0]?.["value"] as { event: { eligible_minutes: number; id: string } },
+    );
+    expect(completion.event.eligible_minutes).toBe(5);
+    expect(
+      await db`select id from public.focus_competitive_events where user_id=${alice}`,
+    ).toHaveLength(1);
+
+    const board = await asUser(
+      bob,
+      async (sql) =>
+        (await sql`select public.arena_rankings('global',null,null,1,0) as value`)[0]?.[
+          "value"
+        ] as ArenaLeaderboard,
+    );
+    expect(board.total).toBe(2);
+    expect(board.myRank).toBe(2);
+    expect(board.rows[0]).toMatchObject({ userId: alice, minutes: 5, points: 5, rank: 1 });
+
+    await db`update public.arena_duels set ends_at=(
+      select completed_at + interval '100 milliseconds' from public.validated_focus_attempts
+      where id=${attempt.attempt.id}) where id=${invitation.id}`;
+    await db`select pg_sleep(0.2)`;
+    const [first, second] = await Promise.all([
+      duel(alice, "finish", invitation.id),
+      duel(bob, "finish", invitation.id),
+    ]);
+    expect(first).toMatchObject({ status: "completed", winner: alice, inviter_minutes: 5 });
+    expect(second).toMatchObject({ status: "completed", winner: alice, inviter_minutes: 5 });
+    const rewards = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
+    );
+    expect(
+      rewards
+        .filter((reward) => reward.unlocked)
+        .map((reward) => reward.code)
+        .sort(),
+    ).toEqual(["duel_winner", "first_focus"]);
+
+    await member(alice, "alice_arena", false, false, false);
+    const privateBoard = await asUser(
+      bob,
+      async (sql) =>
+        (await sql`select public.arena_rankings() as value`)[0]?.["value"] as ArenaLeaderboard,
+    );
+    expect(privateBoard.rows.map((row) => row.userId)).toEqual([bob]);
+    await social(bob, "block", alice);
+    expect(await social(alice, "list")).toEqual([]);
+    expect(await social(alice, "search", null, "bob")).toEqual([]);
+    expect(await social(bob, "blocked")).toEqual([{ userId: alice, handle: null }]);
+    expect(await social(alice, "blocked")).toEqual([]);
+    await social(bob, "unblock", alice);
+    expect(await social(bob, "blocked")).toEqual([]);
   });
 });

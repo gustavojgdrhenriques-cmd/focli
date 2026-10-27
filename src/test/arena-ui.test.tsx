@@ -67,6 +67,10 @@ vi.mock("@/lib/arena.functions", () => ({
   ),
   getArenaDuels: vi.fn(async () => ({ ok: true, value: [] })),
   getArenaFriends: vi.fn(async () => ({ ok: true, value: [] })),
+  getArenaBlockedUsers: vi.fn(async () => ({
+    ok: true,
+    value: [{ userId: "22222222-2222-4222-8222-222222222222", handle: null }],
+  })),
   getArenaLeagues: vi.fn(async () => ({
     ok: true,
     value: ["bronze", "prata", "ouro", "diamante", "mestre"],
@@ -92,6 +96,8 @@ vi.mock("@/lib/arena.functions", () => ({
   sendFriendRequest: vi.fn(),
   respondFriendRequest: vi.fn(),
   removeArenaFriend: vi.fn(),
+  blockArenaUser: vi.fn(),
+  unblockArenaUser: vi.fn(async () => ({ ok: true, value: { status: "unblocked" } })),
   createArenaDuel: vi.fn(),
   acceptArenaDuel: vi.fn(),
   declineArenaDuel: vi.fn(),
@@ -100,6 +106,7 @@ vi.mock("@/lib/arena.functions", () => ({
 }));
 
 import { Route } from "@/routes/_volta.arena";
+import { unblockArenaUser } from "@/lib/arena.functions";
 
 const ArenaPage = (Route as unknown as { component: ComponentType }).component;
 
@@ -141,6 +148,22 @@ describe("Arena UI", () => {
     });
     expect(screen.getByRole("button", { name: "Buscar" })).toBeEnabled();
     expect(screen.getByPlaceholderText("Prefixo do handle")).toBeEnabled();
+    expect(screen.getByRole("heading", { name: "Participantes bloqueados" })).toBeInTheDocument();
+  });
+
+  it("oferece reversão de um bloqueio sem revelar handle privado", async () => {
+    harness.sec = "amigos";
+    render(<ArenaPage />);
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Participantes bloqueados" })).toBeInTheDocument();
+      expect(screen.getByText("@Participante")).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Desbloquear" }));
+    await waitFor(() => {
+      expect(unblockArenaUser).toHaveBeenCalledWith({
+        data: { userId: "22222222-2222-4222-8222-222222222222" },
+      });
+    });
   });
 
   it("exibe Diamante nas ligas e separa recompensas V1 das futuras", async () => {

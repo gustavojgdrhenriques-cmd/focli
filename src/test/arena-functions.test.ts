@@ -19,6 +19,7 @@ vi.mock("@/integrations/supabase/auth-middleware", () => ({ requireSupabaseAuth:
 
 import {
   createArenaDuel,
+  getArenaBlockedUsers,
   getArenaDuels,
   getArenaRewards,
   respondArenaDuel,
@@ -120,5 +121,12 @@ describe("Arena server contract over SQL-shaped RPC responses", () => {
       },
     ];
     expect(await invoke(getArenaRewards)).toMatchObject({ ok: false, code: "UNAVAILABLE" });
+  });
+
+  it("reads only the authenticated account's blocked list through the social RPC", async () => {
+    rpcData = [{ userId: bob, handle: null }];
+    expect(await invoke(getArenaBlockedUsers)).toEqual({ ok: true, value: rpcData });
+    expect(rpcName).toBe("arena_social");
+    expect(rpcArgs).toEqual({ p_action: "blocked" });
   });
 });

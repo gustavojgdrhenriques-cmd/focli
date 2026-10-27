@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Search, UserPlus, Users } from "lucide-react";
 import { arenaService } from "@/lib/arena/service";
 import type { ArenaUserSummary } from "@/lib/arena/types";
-import { useArenaFriends, useArenaRefresh } from "@/lib/arena/use-arena-data";
+import { useArenaBlockedUsers, useArenaFriends, useArenaRefresh } from "@/lib/arena/use-arena-data";
 import {
   ArenaEmptyState,
   ArenaErrorNotice,
@@ -13,12 +13,14 @@ import {
 
 export function FriendsPanel({ userId }: { userId: string | null }) {
   const { loading, result } = useArenaFriends(userId);
+  const blocked = useArenaBlockedUsers(userId);
   const { refresh } = useArenaRefresh();
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const [results, setResults] = useState<ArenaUserSummary[] | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
+  const [confirmBlock, setConfirmBlock] = useState<ArenaUserSummary | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [feedbackError, setFeedbackError] = useState(false);
 
@@ -58,13 +60,15 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
     if (next.status === "ready") {
       report(next.message ?? "Pronto.");
       setConfirmRemove(null);
+      setConfirmBlock(null);
+      setResults(null);
       refresh();
       return;
     }
     report(next.message ?? "Não foi possível concluir a ação.", true);
   };
 
-  if (loading) {
+  if (loading || blocked.loading) {
     return (
       <div className={arenaCard}>
         <ArenaSkeleton rows={4} />
@@ -75,10 +79,14 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
   if (result?.status === "error" || result?.status === "unavailable") {
     return <ArenaErrorNotice message={result.message} />;
   }
+  if (blocked.result?.status === "error" || blocked.result?.status === "unavailable") {
+    return <ArenaErrorNotice message={blocked.result.message} />;
+  }
 
   const friends = result?.data?.friends ?? [];
   const incoming = result?.data?.incoming ?? [];
   const outgoing = result?.data?.outgoing ?? [];
+  const blockedUsers = blocked.result?.data ?? [];
   const signedIn = userId != null;
 
   return (
@@ -143,6 +151,34 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
           </p>
         )}
 
+        {confirmBlock && (
+          <div className="mt-4 rounded-xl border border-border bg-primary-softer p-4 text-xs">
+            <p className="font-semibold">Bloquear @{confirmBlock.displayName}?</p>
+            <p className="mt-1 text-muted-foreground">
+              A amizade será removida e os duelos abertos serão cancelados.
+            </p>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                className="btn-primary min-h-11 px-4"
+                disabled={pendingId === confirmBlock.id}
+                onClick={() =>
+                  void mutate(confirmBlock.id, () => arenaService.blockUser(confirmBlock.id))
+                }
+              >
+                Confirmar bloqueio
+              </button>
+              <button
+                type="button"
+                className="btn-outline min-h-11 px-4"
+                onClick={() => setConfirmBlock(null)}
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        )}
+
         {results && (
           <ul className="mt-4 divide-y divide-border rounded-2xl border border-border">
             {results.length === 0 ? (
@@ -154,16 +190,25 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                   className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
                 >
                   <span className="text-sm font-semibold">@{person.displayName}</span>
-                  <button
-                    type="button"
-                    className="btn-primary min-h-11 px-4 text-xs"
-                    disabled={pendingId === person.id}
-                    onClick={() =>
-                      void mutate(person.id, () => arenaService.inviteFriend(person.id))
-                    }
-                  >
-                    {pendingId === person.id ? "Enviando..." : "Convidar"}
-                  </button>
+                  <span className="flex gap-2">
+                    <button
+                      type="button"
+                      className="btn-primary min-h-11 px-4 text-xs"
+                      disabled={pendingId === person.id}
+                      onClick={() =>
+                        void mutate(person.id, () => arenaService.inviteFriend(person.id))
+                      }
+                    >
+                      {pendingId === person.id ? "Enviando..." : "Convidar"}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-outline min-h-11 px-4 text-xs"
+                      onClick={() => setConfirmBlock(person)}
+                    >
+                      Bloquear
+                    </button>
+                  </span>
                 </li>
               ))
             )}
@@ -210,13 +255,22 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                     </button>
                   </span>
                 ) : (
-                  <button
-                    type="button"
-                    className="btn-outline min-h-11 px-4 text-xs"
-                    onClick={() => setConfirmRemove(friend.user.id)}
-                  >
-                    Remover
-                  </button>
+                  <span className="flex gap-2">
+                    <button
+                      type="button"
+                      className="btn-outline min-h-11 px-4 text-xs"
+                      onClick={() => setConfirmRemove(friend.user.id)}
+                    >
+                      Remover
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-outline min-h-11 px-4 text-xs"
+                      onClick={() => setConfirmBlock(friend.user)}
+                    >
+                      Bloquear
+                    </button>
+                  </span>
                 )}
               </li>
             ))}
@@ -259,6 +313,13 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                     >
                       Recusar
                     </button>
+                    <button
+                      type="button"
+                      className="btn-outline min-h-11 px-4 text-xs"
+                      onClick={() => setConfirmBlock(item.user)}
+                    >
+                      Bloquear
+                    </button>
                   </div>
                 </li>
               ))}
@@ -278,7 +339,44 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                   className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
                 >
                   <span className="font-semibold">@{item.user.displayName}</span>
-                  <StatusBadge>Pendente</StatusBadge>
+                  <span className="flex items-center gap-2">
+                    <StatusBadge>Pendente</StatusBadge>
+                    <button
+                      type="button"
+                      className="btn-outline min-h-11 px-4 text-xs"
+                      onClick={() => setConfirmBlock(item.user)}
+                    >
+                      Bloquear
+                    </button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className={`${arenaCard} p-6`}>
+          <h2 className="font-display text-lg font-extrabold">Participantes bloqueados</h2>
+          {blockedUsers.length === 0 ? (
+            <p className="mt-3 text-sm text-muted-foreground">Ninguém bloqueado.</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {blockedUsers.map((person) => (
+                <li
+                  key={person.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
+                >
+                  <span>@{person.displayName}</span>
+                  <button
+                    type="button"
+                    className="btn-outline min-h-11 px-4 text-xs"
+                    disabled={pendingId === person.id}
+                    onClick={() =>
+                      void mutate(person.id, () => arenaService.unblockUser(person.id))
+                    }
+                  >
+                    Desbloquear
+                  </button>
                 </li>
               ))}
             </ul>

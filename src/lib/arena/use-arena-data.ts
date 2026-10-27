@@ -13,6 +13,7 @@ import type {
   ArenaLeaguesData,
   ArenaOverview,
   ArenaResult,
+  ArenaUserSummary,
   Duel,
   FriendRelation,
   RankingBoard,
@@ -100,6 +101,12 @@ export function useArenaFriends(userId: string | null) {
     incoming: FriendRelation[];
     outgoing: FriendRelation[];
   }>(`friends:${userId ?? "guest"}`, () => arenaService.getFriends(userId));
+}
+
+export function useArenaBlockedUsers(userId: string | null) {
+  return useAsyncArena<ArenaUserSummary[]>(`blocked:${userId ?? "guest"}`, () =>
+    arenaService.getBlockedUsers(userId),
+  );
 }
 
 export function useArenaDuels(userId: string | null) {

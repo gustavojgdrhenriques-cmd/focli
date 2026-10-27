@@ -6,6 +6,7 @@ const fns = vi.hoisted(() => ({
   getArenaLeaderboard: vi.fn(),
   getArenaDuels: vi.fn(),
   getArenaFriends: vi.fn(),
+  getArenaBlockedUsers: vi.fn(),
   getArenaLeagues: vi.fn(),
   getArenaSeason: vi.fn(),
   getArenaSeasonLeaderboard: vi.fn(),
@@ -15,6 +16,8 @@ const fns = vi.hoisted(() => ({
   sendFriendRequest: vi.fn(),
   respondFriendRequest: vi.fn(),
   removeArenaFriend: vi.fn(),
+  blockArenaUser: vi.fn(),
+  unblockArenaUser: vi.fn(),
   createArenaDuel: vi.fn(),
   acceptArenaDuel: vi.fn(),
   declineArenaDuel: vi.fn(),
@@ -51,6 +54,7 @@ describe("arenaService", () => {
     fns.getArenaLeaderboard.mockResolvedValue({ ok: true, value: emptyBoard });
     fns.getArenaDuels.mockResolvedValue({ ok: true, value: [] });
     fns.getArenaFriends.mockResolvedValue({ ok: true, value: [] });
+    fns.getArenaBlockedUsers.mockResolvedValue({ ok: true, value: [] });
     fns.getArenaLeagues.mockResolvedValue({
       ok: true,
       value: ["bronze", "prata", "ouro", "diamante", "mestre"],
@@ -207,5 +211,29 @@ describe("arenaService", () => {
     expect(isArenaSection("inicio")).toBe(true);
     expect(isArenaSection("ranking")).toBe(true);
     expect(isArenaSection("xls")).toBe(false);
+  });
+
+  it("lista bloqueios próprios e permite desfazer o bloqueio", async () => {
+    fns.getArenaBlockedUsers.mockResolvedValue({
+      ok: true,
+      value: [{ userId: "22222222-2222-4222-8222-222222222222", handle: null }],
+    });
+    const listed = await arenaService.getBlockedUsers("user-1");
+    expect(listed.data).toEqual([
+      { id: "22222222-2222-4222-8222-222222222222", displayName: "Participante" },
+    ]);
+    fns.blockArenaUser.mockResolvedValue({ ok: true, value: { status: "blocked" } });
+    fns.unblockArenaUser.mockResolvedValue({ ok: true, value: { status: "unblocked" } });
+    expect((await arenaService.blockUser("22222222-2222-4222-8222-222222222222")).status).toBe(
+      "ready",
+    );
+    expect((await arenaService.unblockUser("22222222-2222-4222-8222-222222222222")).status).toBe(
+      "ready",
+    );
+    expect(fns.blockArenaUser).toHaveBeenCalledWith({
+      data: { userId: "22222222-2222-4222-8222-222222222222" },
+    });
+    const guest = await arenaService.getBlockedUsers(null);
+    expect(guest.data).toEqual([]);
   });
 });
