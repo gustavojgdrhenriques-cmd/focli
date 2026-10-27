@@ -104,11 +104,17 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
       has_table_privilege('authenticated','public.arena_members','INSERT') as member_insert,
       has_table_privilege('authenticated','public.arena_reward_grants','SELECT') as reward_read,
       has_function_privilege('authenticated','public.arena_close_season(uuid)','EXECUTE') as close_season,
+      has_function_privilege('authenticated','public.arena_finalize_due_duels(integer)','EXECUTE') as finalize_duels,
+      has_function_privilege('service_role','public.arena_finalize_due_duels(integer)','EXECUTE') as service_finalize,
+      has_schema_privilege('authenticated','arena_internal','USAGE') as internal_usage,
       has_function_privilege('anon','public.arena_rankings(text,date,text,integer,integer)','EXECUTE') as anon_rank`;
     expect(grants).toEqual({
       member_insert: false,
       reward_read: false,
       close_season: false,
+      finalize_duels: false,
+      service_finalize: true,
+      internal_usage: false,
       anon_rank: false,
     });
     await expect(
@@ -364,6 +370,75 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
       expect(acceptance.status).toBe("fulfilled");
       await expect(duel(alice, "cancel", invitation.id)).rejects.toMatchObject({ code: "42501" });
     }
+  });
+
+  it("finalizes an overdue duel on participant read and keeps the result immutable", async () => {
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await friend(alice, bob);
+    const invitation = await duel(alice, "create", null, bob, 5, 1);
+    await duel(bob, "accept", invitation.id);
+    await db`update public.arena_duels set ends_at=clock_timestamp()-interval '1 second'
+      where id=${invitation.id}`;
+    const [aliceList, bobList] = await Promise.all([
+      duel<ArenaDuel[]>(alice, "list"),
+      duel<ArenaDuel[]>(bob, "list"),
+    ]);
+    const first = aliceList.find((d) => d.id === invitation.id);
+    const second = bobList.find((d) => d.id === invitation.id);
+    expect(first).toMatchObject({ status: "completed", inviter_minutes: 0, opponent_minutes: 0 });
+    expect(second?.finalized_at).toEqual(first?.finalized_at);
+    expect((await duel(alice, "finish", invitation.id)).finalized_at).toEqual(first?.finalized_at);
+  });
+
+  it("runs bounded service-only finalization repeatedly without duplicate rewards", async () => {
+    const runBatch = () =>
+      db.begin(async (sql) => {
+        await sql`set local role service_role`;
+        return sql`select public.arena_finalize_due_duels(10) as result`;
+      });
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await member(carol, "carol_arena");
+    await friend(alice, bob);
+    await friend(carol, bob);
+    const active = await duel(alice, "create", null, bob, 5, 1);
+    await duel(bob, "accept", active.id);
+    const waiting = await duel(carol, "create", null, bob, 5, 1);
+    const clock = await databaseNow();
+    await db`update public.arena_members set joined_at=${new Date(clock.getTime() - 3600000)}
+      where user_id=${alice}`;
+    await db`update public.arena_duels set accepted_at=${new Date(clock.getTime() - 1800000)},
+      ends_at=${new Date(clock.getTime() - 1000)} where id=${active.id}`;
+    await db`update public.arena_duels set invited_at=clock_timestamp()-interval '49 hours'
+      where id=${waiting.id}`;
+    await credit(alice, 5, new Date(clock.getTime() - 300000));
+    await expect(
+      asUser(alice, (sql) => sql`select public.arena_finalize_due_duels(10)`),
+    ).rejects.toMatchObject({ code: "42501" });
+    await expect(db`select public.arena_finalize_due_duels(101)`).rejects.toMatchObject({
+      code: "22023",
+    });
+    await Promise.all([runBatch(), runBatch()]);
+    expect(
+      await db`select id,status,winner from public.arena_duels where id in (${active.id},${waiting.id}) order by id`,
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: active.id, status: "completed", winner: alice }),
+        expect.objectContaining({ id: waiting.id, status: "expired", winner: null }),
+      ]),
+    );
+    const completed = await duel(alice, "finish", active.id);
+    expect((await runBatch())[0]?.["result"]).toEqual({
+      examinedActive: 0,
+      expiredInvitations: 0,
+    });
+    expect((await duel(alice, "finish", active.id)).finalized_at).toEqual(completed.finalized_at);
+    await asUser(alice, (sql) => sql`select public.arena_rewards_for_user()`);
+    await asUser(alice, (sql) => sql`select public.arena_rewards_for_user()`);
+    expect(
+      await db`select reward_code from public.arena_reward_grants where user_id=${alice} order by reward_code`,
+    ).toEqual([{ reward_code: "duel_winner" }, { reward_code: "first_focus" }]);
   });
 
   it("creates an immutable season snapshot and closes idempotently", async () => {

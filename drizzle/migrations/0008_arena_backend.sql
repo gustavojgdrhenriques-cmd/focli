@@ -107,6 +107,7 @@ create table public.arena_duels (
 );
 create index arena_duels_inviter on public.arena_duels(inviter, invited_at desc);
 create index arena_duels_opponent on public.arena_duels(opponent, invited_at desc);
+create index arena_duels_due on public.arena_duels(ends_at, id) where status='active';
 
 create table public.arena_rewards (
   code text primary key,
@@ -356,15 +357,60 @@ end $$;
 revoke all on function public.arena_season_leaderboard(uuid,text,integer,integer) from public, anon;
 grant execute on function public.arena_season_leaderboard(uuid,text,integer,integer) to authenticated;
 
+-- Shared scorer for participant reads and a separately authorized batch runner.
+-- The internal schema is not exposed through the Data API and has no client grants.
+create schema arena_internal;
+revoke all on schema arena_internal from public, anon, authenticated, service_role;
+create function arena_internal.finish_due_duel(p_duel_id uuid) returns jsonb
+language plpgsql set search_path = pg_catalog, public as $$
+declare d public.arena_duels%rowtype; lo uuid; hi uuid; now_at timestamptz;
+  a integer; b integer;
+begin
+  select * into d from public.arena_duels where id=p_duel_id;
+  if d.id is null then raise exception 'Duel unavailable' using errcode='42501'; end if;
+  lo := least(d.inviter,d.opponent); hi := greatest(d.inviter,d.opponent);
+  perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
+  perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
+  perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
+  select * into d from public.arena_duels where id=p_duel_id for update;
+  if d.status<>'active' then return to_jsonb(d); end if;
+  now_at := clock_timestamp();
+  if now_at<d.ends_at then
+    raise exception 'Duel still active' using errcode='22023'; end if;
+  select coalesce(sum(e.eligible_minutes),0)::integer into a
+    from public.focus_competitive_events e
+    join public.validated_focus_attempts f on f.id=e.attempt_id
+    where e.user_id=d.inviter and f.started_at>=d.accepted_at
+      and f.completed_at<=d.ends_at and f.completed_at is not null;
+  select coalesce(sum(e.eligible_minutes),0)::integer into b
+    from public.focus_competitive_events e
+    join public.validated_focus_attempts f on f.id=e.attempt_id
+    where e.user_id=d.opponent and f.started_at>=d.accepted_at
+      and f.completed_at<=d.ends_at and f.completed_at is not null;
+  a:=least(a,d.goal_minutes); b:=least(b,d.goal_minutes);
+  update public.arena_duels set status='completed',finalized_at=now_at,
+    inviter_minutes=a,opponent_minutes=b,
+    winner=case when a>b then d.inviter when b>a then d.opponent else null end
+    where id=d.id returning * into d;
+  return to_jsonb(d);
+end $$;
+revoke all on function arena_internal.finish_due_duel(uuid) from public, anon, authenticated, service_role;
+
 create function public.arena_duel(p_action text, p_duel_id uuid default null,
   p_opponent uuid default null, p_goal_minutes integer default null,
   p_duration_hours integer default null) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, public as $$
 declare u uuid := auth.uid(); d public.arena_duels%rowtype; m public.arena_members%rowtype;
-  lo uuid; hi uuid; a integer; b integer; now_at timestamptz := clock_timestamp();
+  lo uuid; hi uuid; due_id uuid; finalized jsonb; now_at timestamptz := clock_timestamp();
 begin
   if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
   if p_action='list' then
+    -- A participant read repairs their own overdue active duel without a scheduler.
+    select id into due_id from public.arena_duels
+      where status='active' and ends_at<=clock_timestamp() and (inviter=u or opponent=u)
+      order by ends_at,id limit 1;
+    if due_id is not null then perform arena_internal.finish_due_duel(due_id); end if;
+    now_at := clock_timestamp();
     update public.arena_duels set status='expired',finalized_at=now_at
       where status='invited' and invited_at<now_at-interval '48 hours'
         and (inviter=u or opponent=u);
@@ -380,6 +426,7 @@ begin
     perform pg_advisory_xact_lock(hashtextextended(lo::text || hi::text, 444));
     perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
     perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
+    now_at := clock_timestamp();
     if public.arena_is_blocked(u,p_opponent) then raise exception 'Unavailable' using errcode='42501'; end if;
     select * into m from public.arena_members where user_id=p_opponent and allow_duels;
     if m.user_id is null or not exists(select 1 from public.arena_members
@@ -404,6 +451,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended(lo::text, 445));
   perform pg_advisory_xact_lock(hashtextextended(hi::text, 445));
   select * into d from public.arena_duels where id=p_duel_id for update;
+  now_at := clock_timestamp();
   if p_action in ('accept','decline') then
     if d.opponent<>u then raise exception 'Duel unavailable' using errcode='42501'; end if;
     if d.status<>'invited' or d.invited_at<now_at-interval '48 hours' then
@@ -430,30 +478,42 @@ begin
     update public.arena_duels set status='cancelled',finalized_at=now_at where id=d.id returning * into d;
     return to_jsonb(d);
   elsif p_action='finish' then
-    if d.status='completed' then return to_jsonb(d); end if;
-    if d.status<>'active' or now_at<d.ends_at then
+    finalized := arena_internal.finish_due_duel(d.id);
+    if finalized->>'status'<>'completed' then
       raise exception 'Duel still active' using errcode='22023'; end if;
-    select coalesce(sum(e.eligible_minutes),0)::integer into a
-      from public.focus_competitive_events e
-      join public.validated_focus_attempts f on f.id=e.attempt_id
-      where e.user_id=d.inviter and f.started_at>=d.accepted_at
-        and f.completed_at<=d.ends_at and f.completed_at is not null;
-    select coalesce(sum(e.eligible_minutes),0)::integer into b
-      from public.focus_competitive_events e
-      join public.validated_focus_attempts f on f.id=e.attempt_id
-      where e.user_id=d.opponent and f.started_at>=d.accepted_at
-        and f.completed_at<=d.ends_at and f.completed_at is not null;
-    a:=least(a,d.goal_minutes); b:=least(b,d.goal_minutes);
-    update public.arena_duels set status='completed',finalized_at=now_at,
-      inviter_minutes=a,opponent_minutes=b,
-      winner=case when a>b then d.inviter when b>a then d.opponent else null end
-      where id=d.id returning * into d;
-    return to_jsonb(d);
+    return finalized;
   end if;
   raise exception 'Invalid duel action' using errcode='22023';
 end $$;
 revoke all on function public.arena_duel(text,uuid,uuid,integer,integer) from public, anon;
 grant execute on function public.arena_duel(text,uuid,uuid,integer,integer) to authenticated;
+
+-- Deliberately unscheduled. An owner-approved job may call this bounded,
+-- service-only runner; repeated or overlapping calls are safe.
+create function public.arena_finalize_due_duels(p_limit integer default 100) returns jsonb
+language plpgsql security definer set search_path = pg_catalog, public as $$
+declare duel_id uuid; examined integer := 0; expired integer := 0;
+begin
+  if p_limit not between 1 and 100 then
+    raise exception 'Invalid batch size' using errcode='22023'; end if;
+  for duel_id in select id from public.arena_duels
+    where status='active' and ends_at<=clock_timestamp()
+    order by ends_at,id limit p_limit
+  loop
+    perform arena_internal.finish_due_duel(duel_id);
+    examined := examined + 1;
+  end loop;
+  -- Expire untouched invitations after active scoring, preserving lock order.
+  with due as (select id from public.arena_duels
+      where status='invited' and invited_at<clock_timestamp()-interval '48 hours'
+      order by invited_at,id limit p_limit for update skip locked)
+  update public.arena_duels d set status='expired',finalized_at=clock_timestamp()
+    from due where d.id=due.id;
+  get diagnostics expired = row_count;
+  return jsonb_build_object('examinedActive',examined,'expiredInvitations',expired);
+end $$;
+revoke all on function public.arena_finalize_due_duels(integer) from public, anon, authenticated;
+grant execute on function public.arena_finalize_due_duels(integer) to service_role;
 
 create function public.arena_activate_season(p_season_id uuid) returns jsonb
 language plpgsql security definer set search_path = pg_catalog, public as $$
