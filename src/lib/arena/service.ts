@@ -14,6 +14,7 @@ import {
   getArenaRewards,
   getArenaSeason,
   getArenaSeasonLeaderboard,
+  getArenaSeasonStandings,
   removeArenaFriend,
   respondFriendRequest,
   searchArenaUsers,
@@ -35,7 +36,12 @@ import {
   isOfficialLeague,
 } from "./adapters";
 import { HANDLE_PATTERN, LEAGUE_DEFINITIONS, nextLeagueId } from "./constants";
-import type { ArenaFriendDto, ArenaLeague, BackendArenaResult } from "./contracts";
+import type {
+  ArenaFriendDto,
+  ArenaLeague,
+  ArenaSeasonStandings,
+  BackendArenaResult,
+} from "./contracts";
 import type {
   ArenaEnrollmentInput,
   ArenaLeaguesData,
@@ -185,6 +191,32 @@ export const arenaService = {
     const board = adaptLeaderboard(result.value, userId);
     const empty = board.entries.length === 0 && board.currentUserRank == null;
     return present(empty, "Ainda não há classificação nesta semana.", board);
+  },
+
+  async getSeasonStandings(
+    userId: string | null,
+    input: {
+      seasonId?: string | null;
+      league?: ArenaLeague | null;
+      limit?: number;
+      offset?: number;
+    } = {},
+  ): Promise<ArenaResult<ArenaSeasonStandings | null>> {
+    if (!userId) return signIn(null);
+    const result = await call(() =>
+      getArenaSeasonStandings({
+        data: {
+          seasonId: input.seasonId ?? null,
+          league: input.league ?? null,
+          limit: input.limit ?? 20,
+          offset: input.offset ?? 0,
+        },
+      }),
+    );
+    if (!result.ok && result.code === "INVALID_INPUT") {
+      return { status: "empty", message: ARENA_NO_SEASON_MESSAGE, data: null };
+    }
+    return fromBackendResult(result, (standings) => standings);
   },
 
   async getLeagues(userId: string | null): Promise<ArenaResult<ArenaLeaguesData>> {

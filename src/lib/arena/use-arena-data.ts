@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { arenaService } from "./service";
+import type { ArenaLeague, ArenaSeasonStandings } from "./contracts";
 import type {
   ArenaLeaguesData,
   ArenaOverview,
@@ -86,6 +87,17 @@ export function useArenaOverview(userId: string | null) {
 export function useArenaRanking(userId: string | null, scope: RankingBoard["scope"]) {
   return useAsyncArena<RankingBoard>(`ranking:${scope}:${userId ?? "guest"}`, () =>
     arenaService.getRanking(userId, scope),
+  );
+}
+
+export function useArenaSeasonStandings(
+  userId: string | null,
+  league: ArenaLeague | null = null,
+  seasonId: string | null = null,
+) {
+  return useAsyncArena<ArenaSeasonStandings | null>(
+    `season-standings:${seasonId ?? "current"}:${league ?? "own"}:${userId ?? "guest"}`,
+    () => arenaService.getSeasonStandings(userId, { seasonId, league }),
   );
 }
 

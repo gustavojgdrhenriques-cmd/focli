@@ -38,7 +38,35 @@ export type ArenaSeasonLeaderboard = {
   league: ArenaLeague;
   limit: number;
   offset: number;
-  rows: (ArenaLeaderboardRow & { movement: "promoted" | "retained" | "relegated" })[];
+  rows: (ArenaLeaderboardRow & {
+    movement: "promoted" | "retained" | "relegated";
+    leagueSize?: number | undefined;
+    promotionSlots?: number | undefined;
+    relegationSlots?: number | undefined;
+    reachedAt?: string | null | undefined;
+  })[];
+};
+/** Live 14-day standings. Weekly rankings remain a separate endpoint. */
+export type ArenaSeasonStandings = {
+  seasonId: string;
+  league: ArenaLeague;
+  startsAt: string;
+  endsAt: string;
+  limit: number;
+  offset: number;
+  pointsPerMinute: number;
+  minimumPromotionPoints: number;
+  leagueSize: number;
+  promotionSlots: number;
+  relegationSlots: number;
+  bandMinParticipants: number | null;
+  bandMaxParticipants: number | null;
+  visibleTotal: number;
+  myRank: number | null;
+  myPoints: number | null;
+  /** Eligibility threshold only; a slot and final placement are still required. */
+  pointsToEligibility: number | null;
+  rows: (ArenaLeaderboardRow & { reachedAt: string | null })[];
 };
 export type ArenaSeason = {
   id: string;
@@ -62,6 +90,10 @@ export type ArenaSeasonResult = {
   minutes: number;
   league_rank: number;
   movement: "promoted" | "retained" | "relegated";
+  league_size?: number | undefined;
+  promotion_slots?: number | undefined;
+  relegation_slots?: number | undefined;
+  tie_reached_at?: string | null | undefined;
   closed_at: string;
 };
 export type ArenaFriend = {

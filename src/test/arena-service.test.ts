@@ -10,6 +10,7 @@ const fns = vi.hoisted(() => ({
   getArenaLeagues: vi.fn(),
   getArenaSeason: vi.fn(),
   getArenaSeasonLeaderboard: vi.fn(),
+  getArenaSeasonStandings: vi.fn(),
   getArenaRewards: vi.fn(),
   setArenaMember: vi.fn(),
   searchArenaUsers: vi.fn(),
@@ -152,6 +153,45 @@ describe("arenaService", () => {
         expect(board.data?.entries).toEqual([]);
       }
     }
+  });
+
+  it("mantém classificação acumulada separada do ranking semanal e não promete promoção", async () => {
+    const guest = await arenaService.getSeasonStandings(null);
+    expect(guest.data).toBeNull();
+    expect(fns.getArenaSeasonStandings).not.toHaveBeenCalled();
+    const standings = {
+      seasonId: "11111111-1111-4111-8111-111111111111",
+      league: "bronze" as const,
+      startsAt: "2026-11-09T00:00:00Z",
+      endsAt: "2026-11-23T00:00:00Z",
+      limit: 20,
+      offset: 0,
+      pointsPerMinute: 1,
+      minimumPromotionPoints: 300,
+      leagueSize: 4,
+      promotionSlots: 1,
+      relegationSlots: 0,
+      bandMinParticipants: 4,
+      bandMaxParticipants: 6,
+      visibleTotal: 4,
+      myRank: 2,
+      myPoints: 300,
+      pointsToEligibility: 0,
+      rows: [],
+    };
+    fns.getArenaSeasonStandings.mockResolvedValue({ ok: true, value: standings });
+    const result = await arenaService.getSeasonStandings("user-1");
+    expect(result.data).toEqual(standings);
+    expect(fns.getArenaSeasonStandings).toHaveBeenCalledWith({
+      data: { seasonId: null, league: null, limit: 20, offset: 0 },
+    });
+    expect(fns.getArenaLeaderboard).not.toHaveBeenCalled();
+    fns.getArenaSeasonStandings.mockResolvedValue({
+      ok: false,
+      code: "INVALID_INPUT",
+      message: "Sem temporada ativa",
+    });
+    expect((await arenaService.getSeasonStandings("user-1")).status).toBe("empty");
   });
 
   it("não trata recompensa bloqueada como conquistada", async () => {

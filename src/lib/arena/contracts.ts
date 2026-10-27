@@ -14,6 +14,7 @@ export type {
   ArenaReward as ArenaRewardDto,
   ArenaSeason as ArenaSeasonDto,
   ArenaSeasonLeaderboard,
+  ArenaSeasonStandings,
   ArenaSeasonResult as ArenaSeasonResultDto,
   ArenaResult as BackendArenaResult,
 } from "@/lib/arena-contracts";

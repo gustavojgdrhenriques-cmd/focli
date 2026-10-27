@@ -22,6 +22,7 @@ import {
   getArenaBlockedUsers,
   getArenaDuels,
   getArenaRewards,
+  getArenaSeasonStandings,
   respondArenaDuel,
 } from "@/lib/arena.functions";
 
@@ -128,5 +129,57 @@ describe("Arena server contract over SQL-shaped RPC responses", () => {
     expect(await invoke(getArenaBlockedUsers)).toEqual({ ok: true, value: rpcData });
     expect(rpcName).toBe("arena_social");
     expect(rpcArgs).toEqual({ p_action: "blocked" });
+  });
+
+  it("validates the live season contract without accepting a client-supplied owner", async () => {
+    const seasonId = "11111111-1111-4111-8111-111111111111";
+    rpcData = {
+      seasonId,
+      league: "bronze",
+      startsAt: "2026-11-09T00:00:00Z",
+      endsAt: "2026-11-23T00:00:00Z",
+      limit: 20,
+      offset: 0,
+      pointsPerMinute: 1,
+      minimumPromotionPoints: 300,
+      leagueSize: 4,
+      promotionSlots: 1,
+      relegationSlots: 0,
+      bandMinParticipants: 4,
+      bandMaxParticipants: 6,
+      visibleTotal: 3,
+      myRank: 2,
+      myPoints: 300,
+      pointsToEligibility: 0,
+      rows: [
+        {
+          userId: alice,
+          handle: "alice_arena",
+          league: "bronze",
+          minutes: 300,
+          points: 300,
+          rank: 2,
+          reachedAt: "2026-11-15T12:00:00Z",
+        },
+      ],
+    };
+    expect(
+      await invoke(getArenaSeasonStandings, { seasonId, league: "bronze", userId: bob }),
+    ).toMatchObject({
+      ok: true,
+      value: { myRank: 2, promotionSlots: 1, rows: [{ rank: 2 }] },
+    });
+    expect(rpcName).toBe("arena_season_standings");
+    expect(rpcArgs).toEqual({
+      p_season_id: seasonId,
+      p_league: "bronze",
+      p_limit: 20,
+      p_offset: 0,
+    });
+    rpcData = { ...(rpcData as Record<string, unknown>), pointsToEligibility: -1 };
+    expect(await invoke(getArenaSeasonStandings, { seasonId, league: "bronze" })).toMatchObject({
+      ok: false,
+      code: "UNAVAILABLE",
+    });
   });
 });

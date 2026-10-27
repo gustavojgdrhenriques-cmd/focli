@@ -42,8 +42,19 @@ create table public.arena_rules (
   promote_top_count integer not null check (promote_top_count between 0 and 1000),
   relegate_bottom_count integer not null check (relegate_bottom_count between 0 and 1000),
   minimum_promotion_points integer not null check (minimum_promotion_points >= 0),
+  allocation_policy text not null default 'fixed' check (allocation_policy in ('fixed','size_bands')),
+  season_duration_days integer check (season_duration_days between 1 and 366),
   description text not null check (length(description) between 1 and 1000),
   created_at timestamptz not null default clock_timestamp()
+);
+create table public.arena_rule_bands (
+  rule_version integer not null references public.arena_rules(version),
+  min_participants integer not null check (min_participants > 0),
+  max_participants integer check (max_participants >= min_participants),
+  promote_slots integer not null check (promote_slots >= 0),
+  relegate_slots integer not null check (relegate_slots >= 0),
+  primary key (rule_version,min_participants),
+  check (promote_slots + relegate_slots <= min_participants)
 );
 create table public.arena_seasons (
   id uuid primary key default gen_random_uuid(),
@@ -75,6 +86,10 @@ create table public.arena_season_results (
   minutes bigint not null,
   league_rank bigint not null,
   movement text not null check (movement in ('promoted','retained','relegated')),
+  league_size integer not null check (league_size > 0),
+  promotion_slots integer not null check (promotion_slots >= 0),
+  relegation_slots integer not null check (relegation_slots >= 0),
+  tie_reached_at timestamptz,
   closed_at timestamptz not null,
   primary key (season_id, user_id)
 );
@@ -139,11 +154,72 @@ create trigger arena_rule_no_change before update or delete on public.arena_rule
   for each row execute function public.arena_immutable_rule();
 revoke all on function public.arena_immutable_rule() from public, anon, authenticated;
 
+create function public.arena_guard_rule_band() returns trigger
+language plpgsql set search_path = pg_catalog, public as $$
+begin
+  if tg_op<>'INSERT' then
+    raise exception 'Arena rule bands are immutable' using errcode='23514'; end if;
+  perform pg_advisory_xact_lock(hashtextextended('arena-rule:'||new.rule_version::text, 91234));
+  if not exists(select 1 from public.arena_rules
+    where version=new.rule_version and allocation_policy='size_bands') then
+    raise exception 'Rule version does not use bands' using errcode='23514'; end if;
+  if exists(select 1 from public.arena_seasons where rule_version=new.rule_version) then
+    raise exception 'Rule version already assigned to a season' using errcode='23514'; end if;
+  return new;
+end $$;
+create trigger arena_band_no_change before insert or update or delete on public.arena_rule_bands
+  for each row execute function public.arena_guard_rule_band();
+revoke all on function public.arena_guard_rule_band() from public, anon, authenticated;
+
+create function public.arena_validate_rule_bands(p_version integer) returns void
+language plpgsql set search_path = pg_catalog, public as $$
+declare policy text; expected_min integer := 1; band public.arena_rule_bands%rowtype;
+  found_band boolean := false;
+begin
+  select allocation_policy into policy from public.arena_rules where version=p_version;
+  if policy is null then raise exception 'Rule version unavailable' using errcode='22023'; end if;
+  if policy='fixed' then return; end if;
+  for band in select * from public.arena_rule_bands
+    where rule_version=p_version order by min_participants
+  loop
+    if expected_min is null or band.min_participants<>expected_min then
+      raise exception 'Rule bands have a gap or overlap' using errcode='22023'; end if;
+    found_band := true;
+    expected_min := case when band.max_participants is null then null
+      else band.max_participants+1 end;
+  end loop;
+  if not found_band or expected_min is not null then
+    raise exception 'Rule bands must cover every positive league size' using errcode='22023'; end if;
+end $$;
+revoke all on function public.arena_validate_rule_bands(integer) from public, anon, authenticated;
+
+create function public.arena_guard_season_config() returns trigger
+language plpgsql set search_path = pg_catalog, public as $$
+declare required_days integer;
+begin
+  perform pg_advisory_xact_lock(hashtextextended('arena-rule:'||new.rule_version::text, 91234));
+  if tg_op='UPDATE' and old.status<>'scheduled' and
+    (new.starts_at,new.ends_at,new.rule_version) is distinct from
+    (old.starts_at,old.ends_at,old.rule_version) then
+    raise exception 'Active or closed season configuration is immutable' using errcode='23514'; end if;
+  select season_duration_days into required_days from public.arena_rules
+    where version=new.rule_version;
+  if required_days is not null and new.ends_at-new.starts_at<>
+    make_interval(days=>required_days) then
+    raise exception 'Invalid season duration' using errcode='22023'; end if;
+  perform public.arena_validate_rule_bands(new.rule_version);
+  return new;
+end $$;
+create trigger arena_season_config_guard before insert or update of
+  starts_at,ends_at,rule_version on public.arena_seasons
+  for each row execute function public.arena_guard_season_config();
+revoke all on function public.arena_guard_season_config() from public, anon, authenticated;
+
 -- All Arena tables are server-owned. RPC responses are the only public interface.
 do $$ declare t text; begin
   foreach t in array array[
     'arena_members','arena_blocks','arena_friendships','arena_friend_request_log',
-    'arena_rules','arena_seasons','arena_season_participants','arena_season_results',
+    'arena_rules','arena_rule_bands','arena_seasons','arena_season_participants','arena_season_results',
     'arena_season_close_audit','arena_duels','arena_rewards','arena_reward_grants'
   ] loop
     execute format('alter table public.%I enable row level security', t);
@@ -301,7 +377,8 @@ begin
   with scored as (
         select m.user_id,m.handle,m.league,
           coalesce(sum(e.eligible_minutes),0)::bigint as minutes,
-          coalesce(sum(e.eligible_minutes),0)::bigint as points
+          coalesce(sum(e.eligible_minutes),0)::bigint as points,
+          max(e.created_at) filter (where e.eligible_minutes>0) as reached_at
         from public.arena_members m
         left join public.focus_competitive_events e on e.user_id=m.user_id
           and e.competitive_date>=monday and e.competitive_date<monday+7
@@ -314,7 +391,7 @@ begin
             where sp.season_id=season.id and sp.user_id=m.user_id and sp.league=p_league))
         group by m.user_id,m.handle,m.league
       ), ranked as (
-        select *,row_number() over(order by points desc,minutes desc,user_id asc) as position
+        select *,row_number() over(order by points desc,reached_at asc nulls last,user_id asc) as position
         from scored
       )
   select jsonb_build_object('week',monday,'scope',p_scope,'limit',p_limit,'offset',p_offset,
@@ -344,7 +421,9 @@ begin
     'offset',p_offset,'rows',coalesce((select jsonb_agg(jsonb_build_object(
       'userId',r.user_id,'handle',m.handle,'league',r.league_before,
       'minutes',r.minutes,'points',r.points,'rank',r.league_rank,
-      'movement',r.movement) order by r.league_rank)
+      'movement',r.movement,'leagueSize',r.league_size,
+      'promotionSlots',r.promotion_slots,'relegationSlots',r.relegation_slots,
+      'reachedAt',r.tie_reached_at) order by r.league_rank)
       from (select result.* from public.arena_season_results result
         join public.arena_members member on member.user_id=result.user_id
         where result.season_id=p_season_id and result.league_before=p_league
@@ -395,6 +474,117 @@ begin
   return to_jsonb(d);
 end $$;
 revoke all on function arena_internal.finish_due_duel(uuid) from public, anon, authenticated, service_role;
+
+-- One scoring source for live standings and the immutable close snapshot.
+create function arena_internal.season_scores(p_season_id uuid, p_cutoff timestamptz)
+returns table(user_id uuid, league text, minutes bigint, points bigint,
+  reached_at timestamptz, league_rank bigint, league_size bigint,
+  promotion_slots integer, relegation_slots integer)
+language sql stable set search_path = pg_catalog, public as $$
+  with config as (
+    select s.id,s.starts_at,s.ends_at,r.version,r.points_per_minute,
+      r.allocation_policy,r.promote_top_count,r.relegate_bottom_count
+    from public.arena_seasons s join public.arena_rules r on r.version=s.rule_version
+    where s.id=p_season_id
+  ), scores as (
+    select p.user_id,p.league,c.version,c.allocation_policy,
+      c.promote_top_count,c.relegate_bottom_count,
+      coalesce(sum(e.eligible_minutes),0)::bigint as minutes,
+      max(e.created_at) filter (where e.eligible_minutes>0) as reached_at,
+      c.points_per_minute
+    from public.arena_season_participants p
+    join config c on c.id=p.season_id
+    join public.arena_members m on m.user_id=p.user_id
+    left join public.focus_competitive_events e on e.user_id=p.user_id
+      and e.created_at>=greatest(p.enrolled_at,m.joined_at,c.starts_at)
+      and e.created_at<least(c.ends_at,p_cutoff)
+    group by p.user_id,p.league,c.version,c.allocation_policy,
+      c.promote_top_count,c.relegate_bottom_count,c.points_per_minute
+  ), ranked as (
+    select scores.*,minutes*points_per_minute as total_points,
+      row_number() over(partition by league
+        order by minutes*points_per_minute desc,reached_at asc nulls last,user_id asc) as place,
+      count(*) over(partition by league) as participants
+    from scores
+  )
+  select r.user_id,r.league,r.minutes,r.total_points,r.reached_at,r.place,r.participants,
+    case when r.league='mestre' then 0 else
+      case when r.allocation_policy='size_bands' then b.promote_slots
+        else r.promote_top_count end end,
+    case when r.league='bronze' then 0 else
+      case when r.allocation_policy='size_bands' then b.relegate_slots
+        else r.relegate_bottom_count end end
+  from ranked r left join public.arena_rule_bands b
+    on r.allocation_policy='size_bands' and b.rule_version=r.version
+      and r.participants>=b.min_participants
+      and (b.max_participants is null or r.participants<=b.max_participants)
+$$;
+revoke all on function arena_internal.season_scores(uuid,timestamptz)
+  from public, anon, authenticated, service_role;
+
+create function public.arena_season_standings(p_season_id uuid default null,
+  p_league text default null, p_limit integer default 20, p_offset integer default 0)
+returns jsonb language plpgsql security definer set search_path = pg_catalog, public as $$
+declare u uuid := auth.uid(); s public.arena_seasons%rowtype; r public.arena_rules%rowtype;
+  selected_league text; cutoff timestamptz := clock_timestamp(); result jsonb;
+begin
+  if u is null then raise exception 'Authentication required' using errcode='42501'; end if;
+  if p_limit not between 1 and 50 or p_offset not between 0 and 1000 then
+    raise exception 'Invalid pagination' using errcode='22023'; end if;
+  select * into s from public.arena_seasons
+    where (p_season_id is null or id=p_season_id) and status='active'
+      and starts_at<=cutoff and ends_at>cutoff
+    order by starts_at desc limit 1;
+  if s.id is null or not exists(select 1 from public.arena_season_participants
+    where season_id=s.id and user_id=u) then
+    raise exception 'Active season unavailable' using errcode='22023'; end if;
+  select * into r from public.arena_rules where version=s.rule_version;
+  select coalesce(p_league,league) into selected_league
+    from public.arena_season_participants where season_id=s.id and user_id=u;
+  if selected_league not in ('bronze','prata','ouro','diamante','mestre') then
+    raise exception 'League unavailable' using errcode='22023'; end if;
+  with standings as materialized (
+    select * from arena_internal.season_scores(s.id,cutoff) where league=selected_league
+  ), band as (
+    select min_participants,max_participants from public.arena_rule_bands
+      where rule_version=r.version and r.allocation_policy='size_bands'
+        and min_participants<=(select coalesce(max(league_size),0) from standings)
+        and (max_participants is null or
+          max_participants>=(select coalesce(max(league_size),0) from standings))
+      limit 1
+  ), visible as (
+    select x.*,m.handle from standings x
+      join public.arena_members m on m.user_id=x.user_id
+      where (m.ranked_visible or x.user_id=u)
+        and not public.arena_is_blocked(u,x.user_id)
+  )
+  select jsonb_build_object('seasonId',s.id,'league',selected_league,
+    'startsAt',s.starts_at,'endsAt',s.ends_at,'limit',p_limit,'offset',p_offset,
+    'pointsPerMinute',r.points_per_minute,
+    'minimumPromotionPoints',r.minimum_promotion_points,
+    'leagueSize',(select coalesce(max(league_size),0) from standings),
+    'promotionSlots',(select coalesce(max(promotion_slots),0) from standings),
+    'relegationSlots',(select coalesce(max(relegation_slots),0) from standings),
+    'bandMinParticipants',(select min_participants from band),
+    'bandMaxParticipants',(select max_participants from band),
+    'visibleTotal',(select count(*) from visible),
+    'myRank',(select league_rank from standings where user_id=u),
+    'myPoints',(select points from standings where user_id=u),
+    'pointsToEligibility',case when
+      (select coalesce(max(promotion_slots),0) from standings)=0 or
+      not exists(select 1 from standings where user_id=u) then null
+      else greatest(0,r.minimum_promotion_points-
+        (select points from standings where user_id=u)) end,
+    'rows',coalesce((select jsonb_agg(jsonb_build_object(
+      'userId',user_id,'handle',handle,'league',league,'minutes',minutes,
+      'points',points,'rank',league_rank,'reachedAt',reached_at)
+      order by league_rank) from (select * from visible
+        order by league_rank limit p_limit offset p_offset) page),'[]'::jsonb))
+    into result;
+  return result;
+end $$;
+revoke all on function public.arena_season_standings(uuid,text,integer,integer) from public, anon;
+grant execute on function public.arena_season_standings(uuid,text,integer,integer) to authenticated;
 
 create function public.arena_duel(p_action text, p_duel_id uuid default null,
   p_opponent uuid default null, p_goal_minutes integer default null,
@@ -524,9 +714,10 @@ begin
   if s.status='active' then return jsonb_build_object('seasonId',s.id,'status','active'); end if;
   if s.status<>'scheduled' or clock_timestamp()<s.starts_at or clock_timestamp()>=s.ends_at then
     raise exception 'Season outside activation window' using errcode='22023'; end if;
+  perform public.arena_validate_rule_bands(s.rule_version);
   update public.arena_seasons set status='active' where id=s.id;
-  insert into public.arena_season_participants(season_id,user_id,league)
-    select s.id,user_id,league from public.arena_members
+  insert into public.arena_season_participants(season_id,user_id,league,enrolled_at)
+    select s.id,user_id,league,greatest(joined_at,s.starts_at) from public.arena_members
     where joined_at<s.ends_at on conflict do nothing;
   select count(*) into n from public.arena_season_participants where season_id=s.id;
   return jsonb_build_object('seasonId',s.id,'status','active','participants',n);
@@ -550,30 +741,16 @@ begin
   select * into r from public.arena_rules where version=s.rule_version;
   if r.version is null then raise exception 'Rules unavailable' using errcode='22023'; end if;
   insert into public.arena_season_results
-    (season_id,user_id,league_before,league_after,points,minutes,league_rank,movement,closed_at)
-    with scores as (
-      select p.user_id,p.league,
-        coalesce(sum(e.eligible_minutes),0)::bigint as minutes,
-        min(e.created_at) as first_event
-      from public.arena_season_participants p
-      left join public.focus_competitive_events e on e.user_id=p.user_id
-        and e.created_at>=greatest(p.enrolled_at,s.starts_at)
-        and e.created_at<s.ends_at
-      where p.season_id=s.id group by p.user_id,p.league
-    ), ranked as (
-      select *,minutes*r.points_per_minute as points,
-        row_number() over(partition by league
-          order by minutes desc,first_event asc nulls last,user_id asc) as place,
-        count(*) over(partition by league) as league_size
-      from scores
-    ), moved as (
+    (season_id,user_id,league_before,league_after,points,minutes,league_rank,
+      movement,league_size,promotion_slots,relegation_slots,tie_reached_at,closed_at)
+    with moved as (
       select *,case
-        when league<>'mestre' and place<=r.promote_top_count
+        when league_rank<=promotion_slots
           and points>=r.minimum_promotion_points then 'promoted'
-        when league<>'bronze' and place>league_size-r.relegate_bottom_count
-          and place>r.promote_top_count then 'relegated'
+        when league_rank>league_size-relegation_slots
+          and league_rank>promotion_slots then 'relegated'
         else 'retained' end as movement
-      from ranked
+      from arena_internal.season_scores(s.id,s.ends_at)
     )
     select s.id,user_id,league,
       case when movement='promoted' then
@@ -583,10 +760,13 @@ begin
         case league when 'mestre' then 'diamante' when 'diamante' then 'ouro'
           when 'ouro' then 'prata' else 'bronze' end
       else league end,
-      points,minutes,place,movement,closed from moved;
+      points,minutes,league_rank,movement,league_size,promotion_slots,
+      relegation_slots,reached_at,closed from moved;
   update public.arena_members m set league=x.league_after
     from public.arena_season_results x where x.season_id=s.id and x.user_id=m.user_id;
-  select count(*),md5(coalesce(string_agg(user_id::text || ':' || points::text || ':' || league_after,
+  select count(*),md5(coalesce(string_agg(user_id::text || ':' || points::text || ':' || league_after ||
+    ':' || league_size::text || ':' || promotion_slots::text || ':' || relegation_slots::text ||
+    ':' || coalesce(tie_reached_at::text,'none'),
     ',' order by user_id),'empty')) into n,digest
     from public.arena_season_results where season_id=s.id;
   insert into public.arena_season_close_audit(season_id,rule_version,participants,closed_at,result_digest)
@@ -653,7 +833,8 @@ begin
   select * into m from public.arena_members where user_id=u;
   select * into s from public.arena_seasons where status='active' and clock_timestamp()<ends_at;
   select coalesce(sum(eligible_minutes),0) into total from public.focus_competitive_events
-    where user_id=u and competitive_date >= (date_trunc('week',clock_timestamp() at time zone 'UTC'))::date;
+    where user_id=u and m.user_id is not null and created_at>=m.joined_at
+      and competitive_date >= (date_trunc('week',clock_timestamp() at time zone 'UTC'))::date;
   select count(*) into pending from public.arena_friendships
     where status='pending' and requested_by<>u and (user_low=u or user_high=u);
   return jsonb_build_object('member',case when m.user_id is null then null else

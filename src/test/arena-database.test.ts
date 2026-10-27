@@ -12,6 +12,11 @@ import { assertIsolatedPostgres, isolatedPgEnabled, isolatedPgOptions } from "./
 const alice = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const bob = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
 const carol = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+const dave = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const bandUsers = Array.from(
+  { length: 15 },
+  (_, index) => `11111111-1111-4111-8111-${String(index + 1).padStart(12, "0")}`,
+);
 
 describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
   const db = postgres({ ...isolatedPgOptions, max: 8 });
@@ -80,20 +85,59 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
       (user_id,attempt_id,eligible_minutes,competitive_date,created_at)
       values (${user},${attempt?.["id"]},${minutes},${completedAt.toISOString().slice(0, 10)},${completedAt})`;
   };
+  const ascensionRule = async (version = 100) => {
+    await db`insert into public.arena_rules(version,points_per_minute,promote_top_count,
+      relegate_bottom_count,minimum_promotion_points,allocation_policy,season_duration_days,description)
+      values (${version},1,0,0,300,'size_bands',14,'Ascensão: 1 ponto por minuto, mínimo 300')`;
+    for (const [minimum, maximum, promotion, relegation] of [
+      [1, 3, 0, 0],
+      [4, 6, 1, 0],
+      [7, 11, 2, 1],
+      [12, 14, 2, 2],
+      [15, null, 3, 3],
+    ] as Array<[number, number | null, number, number]>) {
+      await db`insert into public.arena_rule_bands
+        (rule_version,min_participants,max_participants,promote_slots,relegate_slots)
+        values (${version},${minimum},${maximum},${promotion},${relegation})`;
+    }
+  };
+  const creditDays = async (user: string, total: number, lastDay: Date) => {
+    let remaining = total;
+    let day = 0;
+    while (remaining > 0) {
+      const minutes = Math.min(45, remaining);
+      await credit(user, minutes, new Date(lastDay.getTime() - day * 86400000));
+      remaining -= minutes;
+      day += 1;
+    }
+  };
+  const seedBandMembers = async () => {
+    for (const [index, user] of bandUsers.entries()) {
+      await db`insert into auth.users(id,email)
+        values (${user},${`arena-band-${index}@example.invalid`}) on conflict do nothing`;
+      await db`insert into public.arena_members(user_id,handle,league,ranked_visible)
+        values (${user},${`band_${String(index).padStart(2, "0")}`},'prata',true)`;
+    }
+  };
 
   beforeAll(async () => {
     await assertIsolatedPostgres(db);
     await db`insert into auth.users(id,email) values
       (${alice},'arena-alice@example.invalid'),(${bob},'arena-bob@example.invalid'),
-      (${carol},'arena-carol@example.invalid') on conflict do nothing`;
+      (${carol},'arena-carol@example.invalid'),(${dave},'arena-dave@example.invalid')
+      on conflict do nothing`;
   });
   beforeEach(async () => {
     await db`truncate public.arena_reward_grants,public.arena_season_close_audit,
       public.arena_season_results,public.arena_season_participants,public.arena_seasons,
       public.arena_rules,public.arena_duels,public.arena_friend_request_log,
       public.arena_friendships,public.arena_blocks,public.arena_members cascade`;
-    await db`delete from public.focus_competitive_events where user_id in (${alice},${bob},${carol})`;
-    await db`delete from public.validated_focus_attempts where user_id in (${alice},${bob},${carol})`;
+    await db`delete from public.focus_competitive_events where user_id in (${alice},${bob},${carol},${dave})`;
+    await db`delete from public.validated_focus_attempts where user_id in (${alice},${bob},${carol},${dave})`;
+    await db`delete from public.focus_competitive_events
+      where user_id::text like '11111111-1111-4111-8111-%'`;
+    await db`delete from public.validated_focus_attempts
+      where user_id::text like '11111111-1111-4111-8111-%'`;
   });
   afterAll(async () => {
     await db.end();
@@ -130,7 +174,7 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     const tables = await db`select relname,relrowsecurity from pg_class
       where relnamespace='public'::regnamespace and relkind='r' and relname like 'arena_%'
       order by relname`;
-    expect(tables).toHaveLength(12);
+    expect(tables).toHaveLength(13);
     expect(tables.every((table) => table["relrowsecurity"] === true)).toBe(true);
     await expect(
       asUser(alice, (sql) => sql`select * from public.arena_rules`),
@@ -441,14 +485,270 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     ).toEqual([{ reward_code: "duel_winner" }, { reward_code: "first_focus" }]);
   });
 
+  it("requires complete immutable bands and exactly 14 UTC days for Ascensão", async () => {
+    await ascensionRule();
+    await expect(db`insert into public.arena_seasons(name,starts_at,ends_at,rule_version)
+      values ('Short','2026-11-09T00:00:00Z','2026-11-22T00:00:00Z',100)`).rejects.toMatchObject({
+      code: "22023",
+    });
+    const [season] = await db`insert into public.arena_seasons(name,starts_at,ends_at,rule_version)
+      values ('Ascensão','2026-11-09T00:00:00Z','2026-11-23T00:00:00Z',100)
+      returning starts_at,ends_at`;
+    expect(
+      new Date(season?.["ends_at"] as Date).getTime() -
+        new Date(season?.["starts_at"] as Date).getTime(),
+    ).toBe(14 * 86400000);
+    await expect(db`update public.arena_rule_bands set promote_slots=2
+      where rule_version=100 and min_participants=4`).rejects.toMatchObject({ code: "23514" });
+    await expect(db`insert into public.arena_rule_bands
+      (rule_version,min_participants,max_participants,promote_slots,relegate_slots)
+      values (100,20,null,3,3)`).rejects.toMatchObject({ code: "23514" });
+    for (const version of [101, 102]) {
+      await db`insert into public.arena_rules(version,points_per_minute,promote_top_count,
+        relegate_bottom_count,minimum_promotion_points,allocation_policy,season_duration_days,description)
+        values (${version},1,0,0,300,'size_bands',14,'Incomplete test rule')`;
+    }
+    await db`insert into public.arena_rule_bands
+      (rule_version,min_participants,max_participants,promote_slots,relegate_slots)
+      values (101,1,3,0,0),(101,5,null,1,0),(102,1,4,0,0),(102,4,null,1,0)`;
+    for (const version of [101, 102]) {
+      await expect(db`insert into public.arena_seasons(name,starts_at,ends_at,rule_version)
+        values ('Invalid bands','2027-01-01T00:00:00Z','2027-01-15T00:00:00Z',${version})`).rejects.toMatchObject(
+        { code: "22023" },
+      );
+    }
+  });
+
+  it("selects versioned slots at every league-size boundary and applies Bronze/Mestre caps", async () => {
+    await ascensionRule();
+    await seedBandMembers();
+    const cases = [
+      [3, 0, 0],
+      [4, 1, 0],
+      [6, 1, 0],
+      [7, 2, 1],
+      [11, 2, 1],
+      [12, 2, 2],
+      [14, 2, 2],
+      [15, 3, 3],
+    ];
+    for (const [index, [size, promotion, relegation]] of cases.entries()) {
+      const startsAt = new Date(Date.UTC(2026, 0, 1 + index * 15));
+      const endsAt = new Date(startsAt.getTime() + 14 * 86400000);
+      const [season] = await db`insert into public.arena_seasons
+        (name,starts_at,ends_at,rule_version)
+        values (${`Band ${size}`},${startsAt},${endsAt},100) returning id`;
+      for (const user of bandUsers.slice(0, size)) {
+        await db`insert into public.arena_season_participants(season_id,user_id,league,enrolled_at)
+          values (${season?.["id"]},${user},'prata',${startsAt})`;
+      }
+      const [row] = await db`select league_size,promotion_slots,relegation_slots
+        from arena_internal.season_scores(${season?.["id"]},${endsAt}) limit 1`;
+      expect([
+        Number(row?.["league_size"]),
+        row?.["promotion_slots"],
+        row?.["relegation_slots"],
+      ]).toEqual([size, promotion, relegation]);
+    }
+    for (const [index, leagueName] of ["bronze", "mestre"].entries()) {
+      const startsAt = new Date(Date.UTC(2026, 4, 1 + index * 15));
+      const endsAt = new Date(startsAt.getTime() + 14 * 86400000);
+      const [season] = await db`insert into public.arena_seasons
+        (name,starts_at,ends_at,rule_version)
+        values (${leagueName},${startsAt},${endsAt},100) returning id`;
+      for (const user of bandUsers) {
+        await db`insert into public.arena_season_participants(season_id,user_id,league,enrolled_at)
+          values (${season?.["id"]},${user},${leagueName},${startsAt})`;
+      }
+      const [row] = await db`select promotion_slots,relegation_slots
+        from arena_internal.season_scores(${season?.["id"]},${endsAt}) limit 1`;
+      expect([row?.["promotion_slots"], row?.["relegation_slots"]]).toEqual(
+        leagueName === "bronze" ? [3, 0] : [0, 3],
+      );
+    }
+  });
+
+  it("matches live and closed Ascensão ranking after delayed activation and preserves privacy", async () => {
+    await ascensionRule();
+    await member(alice, "alice_arena");
+    await member(bob, "bob_arena");
+    await member(carol, "carol_arena", true, false, true);
+    await member(dave, "dave_arena");
+    const clock = await databaseNow();
+    await db`update public.arena_members set joined_at=${new Date(clock.getTime() - 10 * 86400000)}
+      where user_id in (${alice},${bob},${carol},${dave})`;
+    const startsAt = new Date(clock.getTime() - 14 * 86400000 + 6000);
+    const endsAt = new Date(startsAt.getTime() + 14 * 86400000);
+    const [season] = await db`insert into public.arena_seasons(name,starts_at,ends_at,rule_version)
+      values ('Ascensão',${startsAt},${endsAt},100) returning id`;
+    await creditDays(bob, 300, new Date(clock.getTime() - 3 * 86400000));
+    await creditDays(alice, 300, new Date(clock.getTime() - 2 * 86400000));
+    await creditDays(carol, 299, new Date(clock.getTime() - 86400000));
+    await db`select public.arena_activate_season(${season?.["id"]})`;
+    const [enrollment] = await db`select enrolled_at from public.arena_season_participants
+      where season_id=${season?.["id"]} and user_id=${bob}`;
+    expect(new Date(enrollment?.["enrolled_at"] as Date).getTime()).toBe(
+      clock.getTime() - 10 * 86400000,
+    );
+    const live = await asUser(
+      bob,
+      async (sql) =>
+        (
+          await sql`select public.arena_season_standings(${season?.["id"]},'bronze',20,0) as value`
+        )[0]?.["value"] as {
+          leagueSize: number;
+          promotionSlots: number;
+          relegationSlots: number;
+          visibleTotal: number;
+          myRank: number;
+          myPoints: number;
+          pointsToEligibility: number;
+          rows: Array<{ userId: string; points: number; rank: number; reachedAt: string | null }>;
+        },
+    );
+    expect(live).toMatchObject({
+      leagueSize: 4,
+      promotionSlots: 1,
+      relegationSlots: 0,
+      visibleTotal: 3,
+      myRank: 1,
+      myPoints: 300,
+      pointsToEligibility: 0,
+    });
+    expect(live.rows.map((row) => [row.userId, row.points, row.rank])).toEqual([
+      [bob, 300, 1],
+      [alice, 300, 2],
+      [dave, 0, 4],
+    ]);
+    const privateView = await asUser(
+      carol,
+      async (sql) =>
+        (
+          await sql`select public.arena_season_standings(${season?.["id"]},'bronze',20,0) as value`
+        )[0]?.["value"] as {
+          myRank: number;
+          myPoints: number;
+          pointsToEligibility: number;
+          rows: Array<{ userId: string }>;
+        },
+    );
+    expect(privateView).toMatchObject({ myRank: 3, myPoints: 299, pointsToEligibility: 1 });
+    expect(privateView.rows.map((row) => row.userId)).toContain(carol);
+    await expect(
+      asUser(
+        carol,
+        (sql) =>
+          sql`select * from arena_internal.season_scores(${season?.["id"]},clock_timestamp())`,
+      ),
+    ).rejects.toMatchObject({ code: "42501" });
+    await db`select pg_sleep(greatest(0,(select extract(epoch from ends_at-clock_timestamp())+0.1
+      from public.arena_seasons where id=${season?.["id"]})))`;
+    const [first, retry] = await Promise.all([
+      db`select public.arena_close_season(${season?.["id"]}) as value`,
+      db`select public.arena_close_season(${season?.["id"]}) as value`,
+    ]);
+    expect(first?.[0]?.["value"]).toMatchObject({ status: "closed", participants: 4 });
+    expect(retry?.[0]?.["value"]).toMatchObject({ status: "closed", participants: 4 });
+    const final = await db`select user_id,points,league_rank,league_after,league_size,
+      promotion_slots,relegation_slots,tie_reached_at
+      from public.arena_season_results where season_id=${season?.["id"]} order by league_rank`;
+    expect(
+      final.map((row) => [row["user_id"], Number(row["points"]), Number(row["league_rank"])]),
+    ).toEqual([
+      [bob, 300, 1],
+      [alice, 300, 2],
+      [carol, 299, 3],
+      [dave, 0, 4],
+    ]);
+    expect(final[0]?.["league_after"]).toBe("prata");
+    expect(final[1]?.["league_after"]).toBe("bronze");
+    expect(final[0]?.["tie_reached_at"]).toEqual(new Date(live.rows[0]?.reachedAt ?? ""));
+    expect(final.every((row) => row["league_size"] === 4 && row["promotion_slots"] === 1)).toBe(
+      true,
+    );
+    expect(await db`select season_id from public.arena_season_close_audit`).toHaveLength(1);
+    const rewards = await asUser(
+      bob,
+      async (sql) =>
+        (await sql`select public.arena_rewards_for_user() as value`)[0]?.["value"] as ArenaReward[],
+    );
+    expect(rewards.find((reward) => reward.code === "league_promotion")).toMatchObject({
+      kind: "cosmetic",
+      unlocked: true,
+    });
+    expect(rewards.every((reward) => ["medal", "title", "cosmetic"].includes(reward.kind))).toBe(
+      true,
+    );
+  }, 15000);
+
+  it("leaves a promotion vacancy at 299 points and relegates only the eligible bottom slot", async () => {
+    await ascensionRule();
+    await seedBandMembers();
+    const clock = await databaseNow();
+    const startsAt = new Date(clock.getTime() - 14 * 86400000 - 1000);
+    const endsAt = new Date(startsAt.getTime() + 14 * 86400000);
+    const [season] = await db`insert into public.arena_seasons
+      (name,starts_at,ends_at,rule_version)
+      values ('Seven players',${startsAt},${endsAt},100) returning id`;
+    for (const user of bandUsers.slice(0, 7)) {
+      await db`update public.arena_members set joined_at=${startsAt} where user_id=${user}`;
+      await db`insert into public.arena_season_participants(season_id,user_id,league,enrolled_at)
+        values (${season?.["id"]},${user},'prata',${startsAt})`;
+    }
+    await creditDays(bandUsers[0]!, 300, new Date(clock.getTime() - 3 * 86400000));
+    await creditDays(bandUsers[1]!, 299, new Date(clock.getTime() - 2 * 86400000));
+    await db`update public.arena_seasons set status='active' where id=${season?.["id"]}`;
+    await db`select public.arena_close_season(${season?.["id"]})`;
+    const results = await db`select user_id,points,league_rank,movement,league_after,
+      promotion_slots,relegation_slots from public.arena_season_results
+      where season_id=${season?.["id"]} order by league_rank`;
+    expect(results[0]).toMatchObject({
+      user_id: bandUsers[0],
+      movement: "promoted",
+      league_after: "ouro",
+      promotion_slots: 2,
+      relegation_slots: 1,
+    });
+    expect(results[1]).toMatchObject({ user_id: bandUsers[1], movement: "retained" });
+    expect(Number(results[1]?.["points"])).toBe(299);
+    expect(results.filter((row) => row["movement"] === "promoted")).toHaveLength(1);
+    expect(results.filter((row) => row["movement"] === "relegated")).toHaveLength(1);
+    expect(results[6]).toMatchObject({ movement: "relegated", league_after: "bronze" });
+  });
+
+  it("does not include pre-enrollment focus in the weekly overview", async () => {
+    const before = await databaseNow();
+    await credit(alice, 5, before);
+    await member(alice, "alice_arena");
+    const first = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_overview() as value`)[0]?.["value"] as {
+          weeklyMinutes: number;
+        },
+    );
+    expect(first.weeklyMinutes).toBe(0);
+    await credit(alice, 5, await databaseNow());
+    const after = await asUser(
+      alice,
+      async (sql) =>
+        (await sql`select public.arena_overview() as value`)[0]?.["value"] as {
+          weeklyMinutes: number;
+        },
+    );
+    expect(after.weeklyMinutes).toBe(5);
+  });
+
   it("creates an immutable season snapshot and closes idempotently", async () => {
     await member(alice, "alice_arena");
     await member(bob, "bob_arena");
+    await db`update public.arena_members set joined_at=clock_timestamp()-interval '1 day'
+      where user_id in (${alice},${bob})`;
     await db`insert into public.arena_rules(version,points_per_minute,promote_top_count,
       relegate_bottom_count,minimum_promotion_points,description)
       values (1,2,1,0,5,'Synthetic test rule')`;
     const [season] = await db`insert into public.arena_seasons(name,starts_at,ends_at,rule_version)
-      values ('Synthetic',clock_timestamp()-interval '1 day',clock_timestamp()+interval '1 hour',1)
+      values ('Synthetic',clock_timestamp()-interval '1 day',clock_timestamp()+interval '5 seconds',1)
       returning id`;
     await expect(db`insert into public.arena_seasons(name,starts_at,ends_at,rule_version)
       values ('Overlapping',clock_timestamp(),clock_timestamp()+interval '2 hours',1)`).rejects.toMatchObject(
@@ -460,8 +760,8 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     const clock = await databaseNow();
     await credit(alice, 5, new Date(clock.getTime() - 30 * 60_000));
     await credit(bob, 10, new Date(clock.getTime() - 15 * 60_000));
-    await db`update public.arena_seasons set ends_at=clock_timestamp()-interval '1 second'
-      where id=${season?.["id"]}`;
+    await db`select pg_sleep(greatest(0,(select extract(epoch from ends_at-clock_timestamp())+0.1
+      from public.arena_seasons where id=${season?.["id"]})))`;
     const [[first], [second]] = await Promise.all([
       db`select public.arena_close_season(${season?.["id"]}) as value`,
       db`select public.arena_close_season(${season?.["id"]}) as value`,
@@ -486,7 +786,7 @@ describe.skipIf(!isolatedPgEnabled)("Arena on isolated PostgreSQL", () => {
     await expect(
       db`update public.arena_rules set points_per_minute=99 where version=1`,
     ).rejects.toMatchObject({ code: "23514" });
-  });
+  }, 15000);
 
   it("enrolls members joining an already active season", async () => {
     await member(alice, "alice_arena");

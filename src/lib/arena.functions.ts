@@ -12,6 +12,7 @@ import type {
   ArenaReward,
   ArenaSeason,
   ArenaSeasonLeaderboard,
+  ArenaSeasonStandings,
   ArenaSeasonResult,
 } from "./arena-contracts";
 
@@ -91,8 +92,34 @@ const seasonLeaderboardSchema: z.ZodType<ArenaSeasonLeaderboard> = z.object({
   limit: z.number().int().min(1).max(50),
   offset: z.number().int().nonnegative(),
   rows: z.array(
-    leaderboardRowSchema.extend({ movement: z.enum(["promoted", "retained", "relegated"]) }),
+    leaderboardRowSchema.extend({
+      movement: z.enum(["promoted", "retained", "relegated"]),
+      leagueSize: z.number().int().positive().optional(),
+      promotionSlots: z.number().int().nonnegative().optional(),
+      relegationSlots: z.number().int().nonnegative().optional(),
+      reachedAt: z.string().nullable().optional(),
+    }),
   ),
+});
+const seasonStandingsSchema: z.ZodType<ArenaSeasonStandings> = z.object({
+  seasonId: uuid,
+  league,
+  startsAt: z.string(),
+  endsAt: z.string(),
+  limit: z.number().int().min(1).max(50),
+  offset: z.number().int().min(0).max(1000),
+  pointsPerMinute: z.number().int().positive(),
+  minimumPromotionPoints: z.number().int().nonnegative(),
+  leagueSize: z.number().int().nonnegative(),
+  promotionSlots: z.number().int().nonnegative(),
+  relegationSlots: z.number().int().nonnegative(),
+  bandMinParticipants: z.number().int().positive().nullable(),
+  bandMaxParticipants: z.number().int().positive().nullable(),
+  visibleTotal: z.number().int().nonnegative(),
+  myRank: z.number().int().positive().nullable(),
+  myPoints: z.number().int().nonnegative().nullable(),
+  pointsToEligibility: z.number().int().nonnegative().nullable(),
+  rows: z.array(leaderboardRowSchema.extend({ reachedAt: z.string().nullable() })),
 });
 const seasonSchema: z.ZodType<ArenaSeason> = z.object({
   id: uuid,
@@ -116,6 +143,10 @@ const seasonResultSchema: z.ZodType<ArenaSeasonResult> = z.object({
   minutes: z.number().int(),
   league_rank: z.number().int(),
   movement: z.enum(["promoted", "retained", "relegated"]),
+  league_size: z.number().int().positive().optional(),
+  promotion_slots: z.number().int().nonnegative().optional(),
+  relegation_slots: z.number().int().nonnegative().optional(),
+  tie_reached_at: z.string().nullable().optional(),
   closed_at: z.string(),
 });
 const friendSchema: z.ZodType<ArenaFriend> = z.object({
@@ -213,6 +244,27 @@ export const getArenaSeasonLeaderboard = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) =>
     arenaRpc(context.supabase, "arena_season_leaderboard", seasonLeaderboardSchema, {
+      p_season_id: data.seasonId,
+      p_league: data.league,
+      p_limit: data.limit,
+      p_offset: data.offset,
+    }),
+  );
+
+export const getArenaSeasonStandings = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        seasonId: uuid.nullable().default(null),
+        league: league.nullable().default(null),
+        limit: z.number().int().min(1).max(50).default(20),
+        offset: z.number().int().min(0).max(1000).default(0),
+      })
+      .parse(input),
+  )
+  .handler(async ({ context, data }): Promise<ArenaResult<ArenaSeasonStandings>> =>
+    arenaRpc(context.supabase, "arena_season_standings", seasonStandingsSchema, {
       p_season_id: data.seasonId,
       p_league: data.league,
       p_limit: data.limit,
