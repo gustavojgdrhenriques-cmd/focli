@@ -94,10 +94,13 @@ export function useArenaSeasonStandings(
   userId: string | null,
   league: ArenaLeague | null = null,
   seasonId: string | null = null,
+  page: { limit?: number; offset?: number } = {},
 ) {
+  const limit = page.limit ?? 20;
+  const offset = page.offset ?? 0;
   return useAsyncArena<ArenaSeasonStandings | null>(
-    `season-standings:${seasonId ?? "current"}:${league ?? "own"}:${userId ?? "guest"}`,
-    () => arenaService.getSeasonStandings(userId, { seasonId, league }),
+    `season-standings:${seasonId ?? "current"}:${league ?? "own"}:${limit}:${offset}:${userId ?? "guest"}`,
+    () => arenaService.getSeasonStandings(userId, { seasonId, league, limit, offset }),
   );
 }
 

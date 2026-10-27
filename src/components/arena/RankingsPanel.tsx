@@ -55,8 +55,8 @@ export function RankingsPanel({
             Cada passo conta ✦
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Semana UTC (segunda a domingo). Pontuação = minutos competitivos validados. Não há
-            ranking histórico global neste contrato.
+            Semana UTC (segunda a domingo). Pontuação = minutos competitivos validados nesta semana.
+            A classificação acumulada da temporada fica em Ligas e temporadas.
           </p>
 
           {loading ? (

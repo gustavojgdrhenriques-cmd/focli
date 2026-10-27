@@ -192,6 +192,11 @@ describe("arenaService", () => {
       message: "Sem temporada ativa",
     });
     expect((await arenaService.getSeasonStandings("user-1")).status).toBe("empty");
+    fns.getArenaSeasonStandings.mockResolvedValue({ ok: true, value: standings });
+    await arenaService.getSeasonStandings("user-1", { limit: 20, offset: 40 });
+    expect(fns.getArenaSeasonStandings).toHaveBeenLastCalledWith({
+      data: { seasonId: null, league: null, limit: 20, offset: 40 },
+    });
   });
 
   it("não trata recompensa bloqueada como conquistada", async () => {

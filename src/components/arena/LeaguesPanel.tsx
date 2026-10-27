@@ -3,6 +3,7 @@ import { Bar } from "@/components/volta/ui";
 import { leagueToneClass } from "@/lib/arena/constants";
 import { ARENA_NO_SEASON_MESSAGE } from "@/lib/arena/types";
 import { useArenaLeagues } from "@/lib/arena/use-arena-data";
+import { SeasonStandingsPanel } from "./SeasonStandingsPanel";
 import { ArenaErrorNotice, ArenaSkeleton, StatusBadge, arenaCard } from "./primitives";
 
 export function LeaguesPanel({ userId }: { userId: string | null }) {
@@ -95,22 +96,30 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
               {nextLeague ? `Próxima liga da escada: ${nextLeague.label}` : "Progresso competitivo"}
             </span>
             <span>
-              {progress?.score != null ? `${progress.score} min na semana` : "Sem pontuação"}
+              {progress?.score != null
+                ? `${progress.score} min no ranking semanal`
+                : "Sem pontuação semanal"}
             </span>
           </div>
           {ratio != null ? (
             <Bar value={ratio} max={100} />
           ) : (
             <p className="text-xs leading-6 text-muted-foreground">
-              Não há percentual de progresso. A promoção e o rebaixamento saem do ranking oficial no
-              encerramento da temporada.
+              Os minutos acima são do ranking semanal. A classificação acumulada da temporada está
+              no painel seguinte e usa os pontos oficiais do backend.
             </p>
           )}
         </div>
       </section>
 
+      <SeasonStandingsPanel userId={userId} />
+
       <section className={`${arenaCard} p-6`}>
-        <h2 className="font-display text-lg font-extrabold">Histórico de temporadas</h2>
+        <h2 className="font-display text-lg font-extrabold">Histórico de temporadas encerradas</h2>
+        <p className="mt-2 text-xs leading-6 text-muted-foreground">
+          Resultados oficiais após o fechamento. Diferente da classificação ao vivo e do ranking
+          semanal.
+        </p>
         {history.length === 0 ? (
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Nenhuma temporada concluída no seu histórico. O servidor ainda não devolve uma lista de

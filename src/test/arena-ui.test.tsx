@@ -77,6 +77,11 @@ vi.mock("@/lib/arena.functions", () => ({
   })),
   getArenaSeason: vi.fn(async () => ({ ok: true, value: { season: null, myResult: null } })),
   getArenaSeasonLeaderboard: vi.fn(),
+  getArenaSeasonStandings: vi.fn(async () => ({
+    ok: false,
+    code: "INVALID_INPUT",
+    message: "Não há temporada ativa.",
+  })),
   getArenaRewards: vi.fn(async () => ({
     ok: true,
     value: [
@@ -174,6 +179,8 @@ describe("Arena UI", () => {
       expect(screen.getByText("Diamante")).toBeInTheDocument();
       expect(screen.queryByText("Platina")).not.toBeInTheDocument();
       expect(screen.getByText("Mestre")).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Classificação ao vivo" })).toBeInTheDocument();
+      expect(screen.getByText("Histórico de temporadas encerradas")).toBeInTheDocument();
     });
 
     cleanup();
@@ -194,6 +201,9 @@ describe("Arena UI", () => {
       expect(screen.getByRole("tab", { name: /^Amigos$/i })).toBeInTheDocument();
       expect(screen.getByRole("tab", { name: /Por liga/i })).toBeInTheDocument();
       expect(screen.queryByRole("tab", { name: /Ranking global$/i })).not.toBeInTheDocument();
+      expect(
+        screen.getByText(/classificação acumulada da temporada fica em Ligas/i),
+      ).toBeInTheDocument();
     });
   });
 
