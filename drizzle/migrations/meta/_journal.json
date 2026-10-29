@@ -57,6 +57,13 @@
       "when": 1793021172123,
       "tag": "0008_arena_backend",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793296313030,
+      "tag": "0009_restrict-api-privileges",
+      "breakpoints": true
     }
   ]
 }
