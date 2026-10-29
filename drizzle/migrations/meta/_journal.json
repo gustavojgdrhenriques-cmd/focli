@@ -64,6 +64,13 @@
       "when": 1793296313030,
       "tag": "0009_restrict-api-privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793297944826,
+      "tag": "0010_optimize-rls-and-fkeys",
+      "breakpoints": true
     }
   ]
 }
