@@ -174,3 +174,20 @@ describe("server-owned payment policy", () => {
     expect(() => paymentEnvironment("anything")).toThrow();
   });
 });
+
+describe("homologation payment isolation", () => {
+  it("rejects live payments before contacting Stripe", async () => {
+    vi.stubEnv("FOCLI_HOMOLOGATION", "true");
+    mock.environment = "live";
+    expect(await invoke(createCheckoutSession, { priceId: "premium_monthly" })).toHaveProperty(
+      "error",
+    );
+    expect(mock.stripe).not.toHaveBeenCalled();
+    expect(mock.prepare).not.toHaveBeenCalled();
+  });
+
+  it("keeps sandbox payments available in homologation", () => {
+    vi.stubEnv("FOCLI_HOMOLOGATION", "true");
+    expect(paymentEnvironment("sandbox")).toBe("sandbox");
+  });
+});

@@ -4,6 +4,8 @@ import type { StripeEnv } from "./stripe.server";
 export function paymentEnvironment(value: unknown): StripeEnv {
   if (value !== "sandbox" && value !== "live")
     throw new Error("Ambiente de pagamento indisponível.");
+  if (process.env["FOCLI_HOMOLOGATION"] === "true" && value !== "sandbox")
+    throw new Error("Homologação aceita somente pagamentos sandbox.");
   return value;
 }
 
