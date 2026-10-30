@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Clock, Heart, Leaf, Play } from "lucide-react";
+import { ArrowRight, Check, Clock, Heart, Instagram, Leaf, Play } from "lucide-react";
 import { Logo, Sparkle } from "@/components/volta/Logo";
 import { LandingHeader } from "@/components/volta/LandingHeader";
 import { Mascot } from "@/components/volta/Mascot";
@@ -180,6 +180,16 @@ function Landing() {
         <div className="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-3 px-5 text-xs text-subtle md:flex-row">
           <Logo size="sm" />
           <p>Um espaço para voltar para você. © 2026 Focli</p>
+          <a
+            href="https://www.instagram.com/usefocli_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram do Focli"
+            className="inline-flex items-center gap-1.5 text-xs text-subtle transition-colors hover:text-primary"
+          >
+            <Instagram className="h-3.5 w-3.5" />
+            @usefocli_
+          </a>
         </div>
       </footer>
     </div>
