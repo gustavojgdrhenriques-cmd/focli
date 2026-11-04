@@ -395,17 +395,24 @@ export const createArenaDuel = createServerFn({ method: "POST" })
     }),
   );
 
-function duelAction(action: "accept" | "decline" | "cancel" | "finish") {
-  return createServerFn({ method: "POST" })
-    .middleware([requireSupabaseAuth])
-    .inputValidator((input: unknown) => z.object({ duelId: uuid }).parse(input))
-    .handler(async ({ context, data }): Promise<ArenaResult<ArenaDuel>> =>
-      arenaRpc(context.supabase, "arena_duel", duelSchema, {
-        p_action: action,
-        p_duel_id: data.duelId,
-      }),
-    );
+const duelActionSchema = z.enum(["accept", "decline", "cancel", "finish"]);
+
+const runDuelAction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z.object({ duelId: uuid, action: duelActionSchema }).parse(input),
+  )
+  .handler(async ({ context, data }): Promise<ArenaResult<ArenaDuel>> =>
+    arenaRpc(context.supabase, "arena_duel", duelSchema, {
+      p_action: data.action,
+      p_duel_id: data.duelId,
+    }),
+  );
+
+function duelAction(action: z.infer<typeof duelActionSchema>) {
+  return ({ data }: { data: { duelId: string } }) => runDuelAction({ data: { ...data, action } });
 }
+
 export const acceptArenaDuel = duelAction("accept");
 export const declineArenaDuel = duelAction("decline");
 export const cancelArenaDuel = duelAction("cancel");
