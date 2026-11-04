@@ -73,6 +73,8 @@ jobs:
           const password = `Local!${randomBytes(16).toString("hex")}a1`;
           const passed = [];
           let step = "launch";
+          let currentPage;
+          const pageErrorTypes = new Set();
           const browser = await chromium.launch({headless:true, channel:"chromium"});
           async function context() {
             const c = await browser.newContext({viewport:{width:1280,height:850}, reducedMotion:"reduce", serviceWorkers:"block"});
@@ -82,22 +84,28 @@ jobs:
             });
             return c;
           }
+          function track(page) {
+            currentPage = page;
+            page.on("pageerror", error => pageErrorTypes.add(error.name));
+            return page;
+          }
           async function section(page, name) {
             await page.getByRole("navigation",{name:"Seções da Arena"}).getByRole("button",{name,exact:true}).click();
           }
           async function signup(label) {
-            const c=await context(), p=await c.newPage();
+            const c=await context(), p=track(await c.newPage());
             await p.goto(base+"/cadastro",{waitUntil:"domcontentloaded",timeout:90000});
             await p.getByLabel("Como podemos chamar você?").fill("Teste "+label);
             await p.getByLabel("E-mail").fill(`arena_ui_${label}_${suffix}@example.test`);
             await p.getByLabel("Senha").fill(password);
             await p.waitForTimeout(3000);
             await p.getByRole("button",{name:/Criar minha conta/i}).click();
-            await p.waitForURL(/\/hoje/, {timeout:60000});
+            await p.getByRole("navigation",{name:"Navegação principal"}).getByRole("link",{name:"Arena",exact:true}).waitFor({timeout:60000});
             passed.push("cadastro_"+label);
             return {c,p};
           }
           async function enroll(page, handle) {
+            currentPage=page;
             await page.goto(base+"/arena",{waitUntil:"domcontentloaded",timeout:90000});
             await page.getByLabel("Handle público").fill(handle);
             await page.getByLabel(/Aparecer no ranking semanal/).check();
@@ -109,11 +117,13 @@ jobs:
           }
           try {
             step="visitante";
-            const guest=await context(), gp=await guest.newPage();
+            const guest=await context(), gp=track(await guest.newPage());
             await gp.goto(base+"/cadastro",{waitUntil:"domcontentloaded",timeout:90000});
             await gp.getByRole("button",{name:/Explorar como visitante/}).click({timeout:60000});
-            await gp.waitForURL(/\/hoje/,{timeout:60000});
-            await gp.goto(base+"/arena",{waitUntil:"domcontentloaded",timeout:90000});
+            step="visitante_navegacao";
+            const guestArena=gp.getByRole("navigation",{name:"Navegação principal"}).getByRole("link",{name:"Arena",exact:true});
+            await guestArena.click({timeout:60000});
+            step="visitante_arena";
             await gp.getByText(/modo visitante não participa de rankings/).waitFor({timeout:60000});
             passed.push("visitante");
             await guest.close();
@@ -159,7 +169,7 @@ jobs:
             passed.push("bloqueio");
             console.log(JSON.stringify({result:"LOCAL_ARENA_BROWSER_OK",scenarios:passed}));
           } catch(e) {
-            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
+            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,pathname:currentPage ? new URL(currentPage.url()).pathname : null,pageErrorTypes:[...pageErrorTypes],error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
             process.exitCode=1;
           } finally { await browser.close(); }
           ARENA_TEST
