@@ -30,24 +30,41 @@ jobs:
           "$work/node_modules/.bin/playwright-core" install --with-deps chromium
           cli="$work/node_modules/.bin/supabase"
           "$cli" init --workdir "$work"
-          "$cli" start --workdir "$work" -x studio,imgproxy,edge-runtime,logflare,vector,realtime
-          db="$(docker ps --filter name=supabase_db_arena-smoke --format '{{.Names}}')"
-          test "$db" = supabase_db_arena-smoke
+          echo "Starting disposable Supabase"
+          "$cli" start --workdir "$work" -x studio,imgproxy,edge-runtime,logflare,vector,realtime > "$work/supabase-start.log"
+          mapfile -t databases < <(docker ps --format '{{.Names}}' | grep '^supabase_db_')
+          if ((${#databases[@]} != 1)); then
+            echo "::error::Expected exactly one running disposable Supabase database container."
+            docker ps -a --format '{{.Names}} {{.Status}}'
+            exit 1
+          fi
+          db="${databases[0]}"
+          echo "Applying migrations to $db"
           for migration in drizzle/migrations/*.sql; do
             docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < "$migration"
           done
+          echo "Reading disposable Supabase connection settings"
           status="$("$cli" status --workdir "$work" -o json)"
           export VITE_SUPABASE_URL=http://127.0.0.1:54321
           export SUPABASE_URL="$VITE_SUPABASE_URL"
           export VITE_SUPABASE_PROJECT_ID=local
-          export VITE_SUPABASE_PUBLISHABLE_KEY="$(jq -er '.ANON_KEY // .PUBLISHABLE_KEY' <<< "$status")"
+          key="$(jq -er '.ANON_KEY // .PUBLISHABLE_KEY | select(type == "string" and length > 0)' <<< "$status")" || {
+            echo "::error::Supabase status did not provide a local browser key."
+            exit 1
+          }
+          export VITE_SUPABASE_PUBLISHABLE_KEY="$key"
           export SUPABASE_PUBLISHABLE_KEY="$VITE_SUPABASE_PUBLISHABLE_KEY"
           rm -f .env .env.development .env.production .env.local .env.development.local
           node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4174 --strictPort > "$work/vite.log" 2>&1 &
           trap 'kill "$!" 2>/dev/null || true' EXIT
-          curl --fail --silent --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:4174/cadastro > /dev/null
+          echo "Waiting for Vite"
+          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:4174/cadastro > /dev/null || {
+            tail -n 25 "$work/vite.log"
+            exit 1
+          }
+          echo "Running browser scenarios"
           cat > "$work/browser.mjs" <<'ARENA_TEST'
-          import { chromium }from "playwright-core";
+          import { chromium } from "playwright-core";
           import { randomBytes } from "node:crypto";
           
           const base = "http://127.0.0.1:4174";
@@ -58,7 +75,7 @@ jobs:
           let step = "launch";
           const browser = await chromium.launch({headless:true, channel:"chromium"});
           async function context() {
-            const c = await browser.newContext({viewport:{width:1280,height:850}, reducedMotion:"reduce"});
+            const c = await browser.newContext({viewport:{width:1280,height:850}, reducedMotion:"reduce", serviceWorkers:"block"});
             await c.route("**/*", route => {
               const url = new URL(route.request().url());
               return allowed.has(url.origin) ? route.continue() : route.abort();
@@ -115,22 +132,22 @@ jobs:
             const incoming=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Solicitações recebidas"})});
             await incoming.getByText("@"+ha,{exact:true}).waitFor({timeout:60000});
             await incoming.getByRole("button",{name:"Aceitar",exact:true}).click();
-            await b.p.getByText("@"+ha,{exact:true}).first().waitFor({timeout:30000});
+            await b.p.getByText("Solicitação aceita.",{exact:true}).waitFor({timeout:30000});
             passed.push("amizade");
             step="criar_duelo"; await a.p.goto(base+"/arena?sec=duelos",{waitUntil:"domcontentloaded"});
             const select=a.p.getByLabel("Escolher amigo");
-            await select.locator("option").filter({hasText:"@"+hb}).waitFor({timeout:60000});
-            await select.selectOption({label:"@"+hb});
+            await select.selectOption({label:"@"+hb},{timeout:60000});
             await a.p.getByRole("button",{name:"Criar duelo"}).click();
             await a.p.getByText("Convite de duelo enviado.").waitFor({timeout:60000});
             passed.push("convite_duelo");
             step="aceitar_duelo"; await b.p.goto(base+"/arena?sec=duelos",{waitUntil:"domcontentloaded"});
             const pending=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Convites pendentes"})});
             await pending.getByRole("button",{name:"Aceitar",exact:true}).click({timeout:60000});
-            await b.p.getByRole("heading",{name:"Duelos ativos"}).waitFor({timeout:60000});
+            const active=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Duelos ativos",exact:true})});
+            await active.getByText(`Você × @${ha}`,{exact:true}).waitFor({timeout:60000});
             passed.push("aceitar_duelo");
             step="ranking_recompensas"; await section(a.p,"Rankings");
-            await a.p.getByRole("heading",{name:/Ranking/i}).first().waitFor({timeout:60000});
+            await a.p.getByText("Ranking semanal",{exact:true}).waitFor({timeout:60000});
             await section(a.p,"Recompensas");
             await a.p.getByRole("heading",{name:"Recompensas da Arena"}).waitFor({timeout:60000});
             passed.push("ranking_e_recompensas");
@@ -138,7 +155,7 @@ jobs:
             const friend=a.p.locator("li").filter({hasText:"@"+hb});
             await friend.getByRole("button",{name:"Bloquear",exact:true}).click({timeout:60000});
             await a.p.getByRole("button",{name:"Confirmar bloqueio"}).click();
-            await a.p.getByText(/bloquead/i).first().waitFor({timeout:60000});
+            await a.p.getByText("Participante bloqueado. Amizade e duelos abertos foram encerrados.",{exact:true}).waitFor({timeout:60000});
             passed.push("bloqueio");
             console.log(JSON.stringify({result:"LOCAL_ARENA_BROWSER_OK",scenarios:passed}));
           } catch(e) {
