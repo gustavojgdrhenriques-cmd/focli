@@ -75,6 +75,7 @@ jobs:
           let step = "launch";
           let currentPage;
           const pageErrorTypes = new Set();
+          const scriptFailures = new Set();
           const browser = await chromium.launch({headless:true, channel:"chromium"});
           async function context() {
             const c = await browser.newContext({viewport:{width:1280,height:850}, reducedMotion:"reduce", serviceWorkers:"block"});
@@ -87,6 +88,16 @@ jobs:
           function track(page) {
             currentPage = page;
             page.on("pageerror", error => pageErrorTypes.add(error.name));
+            page.on("response", response => {
+              const url = new URL(response.url());
+              if (response.request().resourceType() === "script" && allowed.has(url.origin) && response.status() >= 400) {
+                scriptFailures.add(response.status() + " " + url.pathname);
+              }
+            });
+            page.on("requestfailed", request => {
+              const url = new URL(request.url());
+              if (request.resourceType() === "script") scriptFailures.add("request failed " + url.host + url.pathname);
+            });
             return page;
           }
           async function section(page, name) {
@@ -94,7 +105,7 @@ jobs:
           }
           async function signup(label) {
             const c=await context(), p=track(await c.newPage());
-            await p.goto(base+"/cadastro",{waitUntil:"domcontentloaded",timeout:90000});
+            await p.goto(base+"/cadastro",{waitUntil:"networkidle",timeout:90000});
             await p.getByLabel("Como podemos chamar você?").fill("Teste "+label);
             await p.getByLabel("E-mail").fill(`arena_ui_${label}_${suffix}@example.test`);
             await p.getByLabel("Senha").fill(password);
@@ -118,8 +129,18 @@ jobs:
           try {
             step="visitante";
             const guest=await context(), gp=track(await guest.newPage());
-            await gp.goto(base+"/cadastro",{waitUntil:"domcontentloaded",timeout:90000});
-            await gp.getByRole("button",{name:/Explorar como visitante/}).click({timeout:60000});
+            await gp.goto(base+"/cadastro",{waitUntil:"networkidle",timeout:90000});
+            const guestButton=gp.getByRole("button",{name:/Explorar como visitante/});
+            for (let attempt=0; attempt<2; attempt++) {
+              await guestButton.click({timeout:30000});
+              try {
+                await gp.waitForFunction(() => localStorage.getItem("volta-guest") === "1", null, {timeout:5000});
+                break;
+              } catch (error) {
+                if (attempt === 1 || new URL(gp.url()).pathname !== "/cadastro") throw error;
+                await gp.waitForLoadState("networkidle",{timeout:15000});
+              }
+            }
             step="visitante_navegacao";
             const guestArena=gp.getByRole("navigation",{name:"Navegação principal"}).getByRole("link",{name:"Arena",exact:true});
             await guestArena.click({timeout:60000});
@@ -169,7 +190,7 @@ jobs:
             passed.push("bloqueio");
             console.log(JSON.stringify({result:"LOCAL_ARENA_BROWSER_OK",scenarios:passed}));
           } catch(e) {
-            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,pathname:currentPage ? new URL(currentPage.url()).pathname : null,pageErrorTypes:[...pageErrorTypes],error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
+            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,pathname:currentPage ? new URL(currentPage.url()).pathname : null,pageErrorTypes:[...pageErrorTypes],scriptFailures:[...scriptFailures].slice(0,8),guestFlag:await currentPage?.evaluate(() => localStorage.getItem("volta-guest") === "1").catch(() => null),error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
             process.exitCode=1;
           } finally { await browser.close(); }
           ARENA_TEST
