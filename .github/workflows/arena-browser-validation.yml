@@ -75,6 +75,7 @@ jobs:
           let step = "launch";
           let currentPage;
           const pageErrorTypes = new Set();
+          const rpcStatuses = new Set();
           const scriptFailures = new Set();
           const browser = await chromium.launch({headless:true, channel:"chromium"});
           async function context() {
@@ -90,6 +91,9 @@ jobs:
             page.on("pageerror", error => pageErrorTypes.add(error.name));
             page.on("response", response => {
               const url = new URL(response.url());
+              if (url.origin === "http://127.0.0.1:54321" && url.pathname.startsWith("/rest/v1/rpc/")) {
+                rpcStatuses.add(response.status() + " " + url.pathname);
+              }
               if (response.request().resourceType() === "script" && allowed.has(url.origin) && response.status() >= 400) {
                 scriptFailures.add(response.status() + " " + url.pathname);
               }
@@ -158,8 +162,9 @@ jobs:
             await a.p.getByRole("button",{name:"Buscar",exact:true}).click();
             const result=a.p.locator("li").filter({hasText:"@"+hb});
             await result.getByRole("button",{name:"Convidar",exact:true}).click();
+            await a.p.getByText("Convite enviado.",{exact:true}).waitFor({timeout:30000});
             passed.push("busca_e_convite");
-            step="aceitar_amizade"; await b.p.goto(base+"/arena?sec=amigos",{waitUntil:"domcontentloaded"});
+            step="aceitar_amizade"; currentPage=b.p; await section(b.p,"Amigos");
             const incoming=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Solicitações recebidas"})});
             await incoming.getByText("@"+ha,{exact:true}).waitFor({timeout:60000});
             await incoming.getByRole("button",{name:"Aceitar",exact:true}).click();
@@ -190,7 +195,7 @@ jobs:
             passed.push("bloqueio");
             console.log(JSON.stringify({result:"LOCAL_ARENA_BROWSER_OK",scenarios:passed}));
           } catch(e) {
-            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,pathname:currentPage ? new URL(currentPage.url()).pathname : null,pageErrorTypes:[...pageErrorTypes],scriptFailures:[...scriptFailures].slice(0,8),guestFlag:await currentPage?.evaluate(() => localStorage.getItem("volta-guest") === "1").catch(() => null),error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
+            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,pathname:currentPage ? new URL(currentPage.url()).pathname : null,pageErrorTypes:[...pageErrorTypes],scriptFailures:[...scriptFailures].slice(0,8),rpcStatuses:[...rpcStatuses].slice(-16),guestFlag:await currentPage?.evaluate(() => localStorage.getItem("volta-guest") === "1").catch(() => null),error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
             process.exitCode=1;
           } finally { await browser.close(); }
           ARENA_TEST
