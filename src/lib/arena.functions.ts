@@ -328,17 +328,23 @@ export const searchArenaUsers = createServerFn({ method: "POST" })
       }),
   );
 
-function socialAction(action: "request" | "accept" | "decline" | "remove" | "block" | "unblock") {
-  return createServerFn({ method: "POST" })
-    .middleware([requireSupabaseAuth])
-    .inputValidator((input: unknown) => targetInput.parse(input))
-    .handler(async ({ context, data }): Promise<ArenaResult<{ status: string }>> =>
-      arenaRpc(context.supabase, "arena_social", statusSchema, {
-        p_action: action,
-        p_target: data.userId,
-      }),
-    );
+const socialActionSchema = z.enum(["request", "accept", "decline", "remove", "block", "unblock"]);
+
+const runSocialAction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => targetInput.extend({ action: socialActionSchema }).parse(input))
+  .handler(async ({ context, data }): Promise<ArenaResult<{ status: string }>> =>
+    arenaRpc(context.supabase, "arena_social", statusSchema, {
+      p_action: data.action,
+      p_target: data.userId,
+    }),
+  );
+
+function socialAction(action: z.infer<typeof socialActionSchema>) {
+  return ({ data }: { data: z.input<typeof targetInput> }) =>
+    runSocialAction({ data: { ...data, action } });
 }
+
 export const sendFriendRequest = socialAction("request");
 export const acceptFriendRequest = socialAction("accept");
 export const declineFriendRequest = socialAction("decline");
