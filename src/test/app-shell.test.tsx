@@ -77,5 +77,7 @@ describe("AppShell", () => {
     expect(screen.getByText("Salvar progresso")).toBeInTheDocument();
     expect(screen.getByText("Modo visitante · salvar progresso")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Meu mascote" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Arena" }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /Mais/i })).toBeInTheDocument();
   });
 });

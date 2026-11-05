@@ -1,6 +1,18 @@
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BarChart3, Bell, Cat, Clock, Compass, Home, LogOut, User } from "lucide-react";
-import { useEffect } from "react";
+import {
+  ArrowRight,
+  BarChart3,
+  Bell,
+  Cat,
+  Clock,
+  Compass,
+  Home,
+  LogOut,
+  MoreHorizontal,
+  Swords,
+  User,
+} from "lucide-react";
+import { useEffect, useState } from "react";
 import { Logo, Sparkle } from "@/components/volta/Logo";
 import { useVolta } from "@/lib/volta-store";
 
@@ -12,14 +24,22 @@ export const Route = createFileRoute("/_volta")({
 const NAV = [
   { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
   { to: "/foco", label: "Hora do foco", short: "Foco", icon: Clock },
+  { to: "/arena", label: "Arena", short: "Arena", icon: Swords },
   { to: "/progresso", label: "Meu progresso", short: "Progresso", icon: BarChart3 },
   { to: "/mascote", label: "Meu mascote", short: "Mascote", icon: Cat },
   { to: "/jornadas", label: "Jornadas", short: "Jornadas", icon: Compass },
 ] as const;
 
+/** Em viewports estreitos (≈320px), 6 itens espremem o toque — “Mais” agrupa o restante. */
+const MOBILE_PRIMARY_PATHS = new Set(["/hoje", "/foco", "/arena", "/progresso"]);
+const MOBILE_MORE_PATHS = new Set(["/mascote", "/jornadas"]);
+const MOBILE_PRIMARY = NAV.filter((item) => MOBILE_PRIMARY_PATHS.has(item.to));
+const MOBILE_MORE = NAV.filter((item) => MOBILE_MORE_PATHS.has(item.to));
+
 const TITLES: Record<string, string> = {
   "/hoje": "Hoje",
   "/foco": "Hora do foco",
+  "/arena": "Arena",
   "/progresso": "Meu progresso",
   "/mascote": "Meu mascote",
   "/jornadas": "Jornadas",
@@ -30,7 +50,9 @@ function AppShell() {
   const { mode, state, signOut, isPremium, dataError, refreshData } = useVolta();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [moreOpen, setMoreOpen] = useState(false);
   const privatePage = NAV.some(({ to }) => to === pathname);
+  const moreActive = MOBILE_MORE.some(({ to }) => to === pathname);
 
   useEffect(() => {
     if (mode === "none" && privatePage && !dataError) navigate({ to: "/entrar" });
@@ -216,18 +238,55 @@ function AppShell() {
 
       <nav
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-border bg-card/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
-        {NAV.map(({ to, short, icon: Icon }) => (
-          <Link
-            key={to}
-            to={to}
-            className="flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground"
-            activeProps={{ className: "!text-primary font-semibold", "aria-current": "page" }}
+        {moreOpen && (
+          <div
+            className="absolute inset-x-0 bottom-full border-t border-border bg-card p-3 shadow-[0_-12px_40px_-28px_rgba(85,64,139,.45)]"
+            role="menu"
+            aria-label="Mais páginas"
           >
-            <Icon className="h-5 w-5" strokeWidth={1.6} /> {short}
-          </Link>
-        ))}
+            <div className="grid grid-cols-2 gap-2">
+              {MOBILE_MORE.map(({ to, label, icon: Icon }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  role="menuitem"
+                  onClick={() => setMoreOpen(false)}
+                  className="flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-primary-softer"
+                  activeProps={{ className: "border-primary/20 bg-primary-soft text-primary" }}
+                >
+                  <Icon className="h-4 w-4" strokeWidth={1.6} /> {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="grid grid-cols-5 px-0.5">
+          {MOBILE_PRIMARY.map(({ to, short, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              onClick={() => setMoreOpen(false)}
+              className="flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground"
+              activeProps={{ className: "!text-primary font-semibold", "aria-current": "page" }}
+            >
+              <Icon className="h-5 w-5" strokeWidth={1.6} /> {short}
+            </Link>
+          ))}
+          <button
+            type="button"
+            aria-expanded={moreOpen}
+            aria-controls={undefined}
+            onClick={() => setMoreOpen((open) => !open)}
+            className={`flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] ${
+              moreOpen || moreActive ? "font-semibold text-primary" : "text-muted-foreground"
+            }`}
+          >
+            <MoreHorizontal className="h-5 w-5" strokeWidth={1.6} aria-hidden />
+            Mais
+          </button>
+        </div>
       </nav>
     </div>
   );
