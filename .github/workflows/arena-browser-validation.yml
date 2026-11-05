@@ -1,0 +1,203 @@
+name: Arena browser validation
+on:
+  pull_request:
+    branches: [codex/focli-function-acl]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.head_ref == 'codex/arena-browser-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - name: Install locked application dependencies
+        run: bun install --frozen-lockfile --ignore-scripts --no-env-file
+      - name: Exercise Arena against disposable Supabase
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/arena-smoke"
+          mkdir -p "$work"
+          npm install --prefix "$work" --no-audit --no-fund supabase@2.122.0 playwright-core@1.64.1
+          "$work/node_modules/.bin/playwright-core" install --with-deps chromium
+          cli="$work/node_modules/.bin/supabase"
+          "$cli" init --workdir "$work"
+          echo "Starting disposable Supabase"
+          "$cli" start --workdir "$work" -x studio,imgproxy,edge-runtime,logflare,vector,realtime > "$work/supabase-start.log"
+          mapfile -t databases < <(docker ps --format '{{.Names}}' | grep '^supabase_db_')
+          if ((${#databases[@]} != 1)); then
+            echo "::error::Expected exactly one running disposable Supabase database container."
+            docker ps -a --format '{{.Names}} {{.Status}}'
+            exit 1
+          fi
+          db="${databases[0]}"
+          echo "Applying migrations to $db"
+          for migration in drizzle/migrations/*.sql; do
+            docker exec -i "$db" psql -U postgres -d postgres -v ON_ERROR_STOP=1 -q < "$migration"
+          done
+          echo "Reading disposable Supabase connection settings"
+          status="$("$cli" status --workdir "$work" -o json)"
+          export VITE_SUPABASE_URL=http://127.0.0.1:54321
+          export SUPABASE_URL="$VITE_SUPABASE_URL"
+          export VITE_SUPABASE_PROJECT_ID=local
+          key="$(jq -er '.ANON_KEY // .PUBLISHABLE_KEY | select(type == "string" and length > 0)' <<< "$status")" || {
+            echo "::error::Supabase status did not provide a local browser key."
+            exit 1
+          }
+          export VITE_SUPABASE_PUBLISHABLE_KEY="$key"
+          export SUPABASE_PUBLISHABLE_KEY="$VITE_SUPABASE_PUBLISHABLE_KEY"
+          rm -f .env .env.development .env.production .env.local .env.development.local
+          node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4174 --strictPort > "$work/vite.log" 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          echo "Waiting for Vite"
+          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:4174/cadastro > /dev/null || {
+            tail -n 25 "$work/vite.log"
+            exit 1
+          }
+          echo "Running browser scenarios"
+          cat > "$work/browser.mjs" <<'ARENA_TEST'
+          import { chromium } from "playwright-core";
+          import { randomBytes } from "node:crypto";
+          
+          const base = "http://127.0.0.1:4174";
+          const allowed = new Set(["http://127.0.0.1:4174", "http://127.0.0.1:54321"]);
+          const suffix = randomBytes(4).toString("hex");
+          const password = `Local!${randomBytes(16).toString("hex")}a1`;
+          const passed = [];
+          let step = "launch";
+          let currentPage;
+          const pageErrorTypes = new Set();
+          const rpcStatuses = new Set();
+          const scriptFailures = new Set();
+          const browser = await chromium.launch({headless:true, channel:"chromium"});
+          async function context() {
+            const c = await browser.newContext({viewport:{width:1280,height:850}, reducedMotion:"reduce", serviceWorkers:"block"});
+            await c.route("**/*", route => {
+              const url = new URL(route.request().url());
+              return allowed.has(url.origin) ? route.continue() : route.abort();
+            });
+            return c;
+          }
+          function track(page) {
+            currentPage = page;
+            page.on("pageerror", error => pageErrorTypes.add(error.name));
+            page.on("response", response => {
+              const url = new URL(response.url());
+              if (url.origin === "http://127.0.0.1:54321" && url.pathname.startsWith("/rest/v1/rpc/")) {
+                rpcStatuses.add(response.status() + " " + url.pathname);
+              }
+              if (response.request().resourceType() === "script" && allowed.has(url.origin) && response.status() >= 400) {
+                scriptFailures.add(response.status() + " " + url.pathname);
+              }
+            });
+            page.on("requestfailed", request => {
+              const url = new URL(request.url());
+              if (request.resourceType() === "script") scriptFailures.add("request failed " + url.host + url.pathname);
+            });
+            return page;
+          }
+          async function section(page, name) {
+            await page.getByRole("navigation",{name:"Seções da Arena"}).getByRole("button",{name,exact:true}).click();
+          }
+          async function signup(label) {
+            const c=await context(), p=track(await c.newPage());
+            await p.goto(base+"/cadastro",{waitUntil:"networkidle",timeout:90000});
+            await p.getByLabel("Como podemos chamar você?").fill("Teste "+label);
+            await p.getByLabel("E-mail").fill(`arena_ui_${label}_${suffix}@example.test`);
+            await p.getByLabel("Senha").fill(password);
+            await p.waitForTimeout(3000);
+            await p.getByRole("button",{name:/Criar minha conta/i}).click();
+            await p.getByRole("navigation",{name:"Navegação principal"}).getByRole("link",{name:"Arena",exact:true}).waitFor({timeout:60000});
+            passed.push("cadastro_"+label);
+            return {c,p};
+          }
+          async function enroll(page, handle) {
+            currentPage=page;
+            await page.goto(base+"/arena",{waitUntil:"domcontentloaded",timeout:90000});
+            await page.getByLabel("Handle público").fill(handle);
+            await page.getByLabel(/Aparecer no ranking semanal/).check();
+            await page.getByLabel(/Permitir descoberta na busca/).check();
+            await page.getByLabel(/Permitir convites de duelo/).check();
+            await page.getByRole("button",{name:"Salvar adesão"}).click();
+            await page.getByText("Adesão salva.",{exact:true}).waitFor({timeout:60000});
+            passed.push("adesao_e_privacidade");
+          }
+          try {
+            step="visitante";
+            const guest=await context(), gp=track(await guest.newPage());
+            await gp.goto(base+"/cadastro",{waitUntil:"networkidle",timeout:90000});
+            const guestButton=gp.getByRole("button",{name:/Explorar como visitante/});
+            for (let attempt=0; attempt<2; attempt++) {
+              await guestButton.click({timeout:30000});
+              try {
+                await gp.waitForFunction(() => localStorage.getItem("volta-guest") === "1", null, {timeout:5000});
+                break;
+              } catch (error) {
+                if (attempt === 1 || new URL(gp.url()).pathname !== "/cadastro") throw error;
+                await gp.waitForLoadState("networkidle",{timeout:15000});
+              }
+            }
+            step="visitante_navegacao";
+            const guestArena=gp.getByRole("navigation",{name:"Navegação principal"}).getByRole("link",{name:"Arena",exact:true});
+            await guestArena.click({timeout:60000});
+            step="visitante_arena";
+            await gp.getByText(/modo visitante não participa de rankings/).waitFor({timeout:60000});
+            passed.push("visitante");
+            await guest.close();
+            step="cadastro_a"; const a=await signup("a");
+            step="cadastro_b"; const b=await signup("b");
+            const ha=`ui_a_${suffix}`, hb=`ui_b_${suffix}`;
+            step="adesao_a"; await enroll(a.p,ha);
+            step="adesao_b"; await enroll(b.p,hb);
+            step="busca_e_convite"; await section(a.p,"Amigos");
+            await a.p.getByLabel("Pesquisar usuários").fill(hb);
+            await a.p.getByRole("button",{name:"Buscar",exact:true}).click();
+            const result=a.p.locator("li").filter({hasText:"@"+hb});
+            await result.getByRole("button",{name:"Convidar",exact:true}).click();
+            await a.p.getByText("Convite enviado.",{exact:true}).waitFor({timeout:30000});
+            passed.push("busca_e_convite");
+            step="aceitar_amizade"; currentPage=b.p; await section(b.p,"Amigos");
+            const incoming=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Solicitações recebidas"})});
+            await incoming.getByText("@"+ha,{exact:true}).waitFor({timeout:60000});
+            await incoming.getByRole("button",{name:"Aceitar",exact:true}).click();
+            await b.p.getByText("Solicitação aceita.",{exact:true}).waitFor({timeout:30000});
+            passed.push("amizade");
+            step="criar_duelo"; await a.p.goto(base+"/arena?sec=duelos",{waitUntil:"domcontentloaded"});
+            const select=a.p.getByLabel("Escolher amigo");
+            await select.selectOption({label:"@"+hb},{timeout:60000});
+            await a.p.getByRole("button",{name:"Criar duelo"}).click();
+            await a.p.getByText("Convite de duelo enviado.").waitFor({timeout:60000});
+            passed.push("convite_duelo");
+            step="aceitar_duelo"; await b.p.goto(base+"/arena?sec=duelos",{waitUntil:"domcontentloaded"});
+            const pending=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Convites pendentes"})});
+            await pending.getByRole("button",{name:"Aceitar",exact:true}).click({timeout:60000});
+            const active=b.p.locator("section").filter({has:b.p.getByRole("heading",{name:"Duelos ativos",exact:true})});
+            await active.getByText(`Você × @${ha}`,{exact:true}).waitFor({timeout:60000});
+            passed.push("aceitar_duelo");
+            step="ranking_recompensas"; await section(a.p,"Rankings");
+            await a.p.getByText("Ranking semanal",{exact:true}).waitFor({timeout:60000});
+            await section(a.p,"Recompensas");
+            await a.p.getByRole("heading",{name:"Recompensas V1",exact:true}).waitFor({timeout:60000});
+            passed.push("ranking_e_recompensas");
+            step="bloqueio"; currentPage=a.p; await section(a.p,"Amigos");
+            const friend=a.p.locator("li").filter({hasText:"@"+hb});
+            await friend.getByRole("button",{name:"Bloquear",exact:true}).click({timeout:60000});
+            await a.p.getByRole("button",{name:"Confirmar bloqueio"}).click();
+            await a.p.getByText("Participante bloqueado. Amizade e duelos abertos foram encerrados.",{exact:true}).waitFor({timeout:60000});
+            passed.push("bloqueio");
+            console.log(JSON.stringify({result:"LOCAL_ARENA_BROWSER_OK",scenarios:passed}));
+          } catch(e) {
+            console.error(JSON.stringify({result:"LOCAL_ARENA_BROWSER_FAILED",step,passed,pathname:currentPage ? new URL(currentPage.url()).pathname : null,pageErrorTypes:[...pageErrorTypes],scriptFailures:[...scriptFailures].slice(0,8),rpcStatuses:[...rpcStatuses].slice(-16),guestFlag:await currentPage?.evaluate(() => localStorage.getItem("volta-guest") === "1").catch(() => null),error:String(e.message||e).replace(/https?:\/\/\S+/g,"[url]").slice(0,300)}));
+            process.exitCode=1;
+          } finally { await browser.close(); }
+          ARENA_TEST
+          node "$work/browser.mjs"
