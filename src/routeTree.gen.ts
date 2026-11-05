@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VoltaRouteImport } from './routes/_volta'
 import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as EnemRouteImport } from './routes/enem'
 import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as GuiaTimerDeEstudoRouteImport } from './routes/guia-timer-de-estudo'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -19,12 +20,17 @@ import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as VoltaArenaRouteImport } from './routes/_volta.arena'
+import { Route as VoltaCadernoDeErrosRouteImport } from './routes/_volta.caderno-de-erros'
 import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
 import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
 import { Route as VoltaJornadasRouteImport } from './routes/_volta.jornadas'
 import { Route as VoltaMascoteRouteImport } from './routes/_volta.mascote'
+import { Route as VoltaPlanosEnemRouteImport } from './routes/_volta.planos-enem'
 import { Route as VoltaPremiumRouteImport } from './routes/_volta.premium'
 import { Route as VoltaProgressoRouteImport } from './routes/_volta.progresso'
+import { Route as VoltaProgressoEnemRouteImport } from './routes/_volta.progresso-enem'
+import { Route as VoltaQuestoesRouteImport } from './routes/_volta.questoes'
+import { Route as VoltaRotinaRouteImport } from './routes/_volta.rotina'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -42,6 +48,11 @@ const VoltaRoute = VoltaRouteImport.update({
 const CadastroRoute = CadastroRouteImport.update({
   id: '/cadastro',
   path: '/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnemRoute = EnemRouteImport.update({
+  id: '/enem',
+  path: '/enem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrarRoute = EntrarRouteImport.update({
@@ -80,6 +91,11 @@ const VoltaArenaRoute = VoltaArenaRouteImport.update({
   path: '/arena',
   getParentRoute: () => VoltaRoute,
 } as any)
+const VoltaCadernoDeErrosRoute = VoltaCadernoDeErrosRouteImport.update({
+  id: '/caderno-de-erros',
+  path: '/caderno-de-erros',
+  getParentRoute: () => VoltaRoute,
+} as any)
 const VoltaFocoRoute = VoltaFocoRouteImport.update({
   id: '/foco',
   path: '/foco',
@@ -100,6 +116,11 @@ const VoltaMascoteRoute = VoltaMascoteRouteImport.update({
   path: '/mascote',
   getParentRoute: () => VoltaRoute,
 } as any)
+const VoltaPlanosEnemRoute = VoltaPlanosEnemRouteImport.update({
+  id: '/planos-enem',
+  path: '/planos-enem',
+  getParentRoute: () => VoltaRoute,
+} as any)
 const VoltaPremiumRoute = VoltaPremiumRouteImport.update({
   id: '/premium',
   path: '/premium',
@@ -108,6 +129,21 @@ const VoltaPremiumRoute = VoltaPremiumRouteImport.update({
 const VoltaProgressoRoute = VoltaProgressoRouteImport.update({
   id: '/progresso',
   path: '/progresso',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaProgressoEnemRoute = VoltaProgressoEnemRouteImport.update({
+  id: '/progresso-enem',
+  path: '/progresso-enem',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaQuestoesRoute = VoltaQuestoesRouteImport.update({
+  id: '/questoes',
+  path: '/questoes',
+  getParentRoute: () => VoltaRoute,
+} as any)
+const VoltaRotinaRoute = VoltaRotinaRouteImport.update({
+  id: '/rotina',
+  path: '/rotina',
   getParentRoute: () => VoltaRoute,
 } as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
@@ -135,6 +171,7 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
+  '/enem': typeof EnemRoute
   '/entrar': typeof EntrarRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
@@ -142,12 +179,17 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/arena': typeof VoltaArenaRoute
+  '/caderno-de-erros': typeof VoltaCadernoDeErrosRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
   '/mascote': typeof VoltaMascoteRoute
+  '/planos-enem': typeof VoltaPlanosEnemRoute
   '/premium': typeof VoltaPremiumRoute
   '/progresso': typeof VoltaProgressoRoute
+  '/progresso-enem': typeof VoltaProgressoEnemRoute
+  '/questoes': typeof VoltaQuestoesRoute
+  '/rotina': typeof VoltaRotinaRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -156,6 +198,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof CadastroRoute
+  '/enem': typeof EnemRoute
   '/entrar': typeof EntrarRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
@@ -163,12 +206,17 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/arena': typeof VoltaArenaRoute
+  '/caderno-de-erros': typeof VoltaCadernoDeErrosRoute
   '/foco': typeof VoltaFocoRoute
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
   '/mascote': typeof VoltaMascoteRoute
+  '/planos-enem': typeof VoltaPlanosEnemRoute
   '/premium': typeof VoltaPremiumRoute
   '/progresso': typeof VoltaProgressoRoute
+  '/progresso-enem': typeof VoltaProgressoEnemRoute
+  '/questoes': typeof VoltaQuestoesRoute
+  '/rotina': typeof VoltaRotinaRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -179,6 +227,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_volta': typeof VoltaRouteWithChildren
   '/cadastro': typeof CadastroRoute
+  '/enem': typeof EnemRoute
   '/entrar': typeof EntrarRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
@@ -186,12 +235,17 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_volta/arena': typeof VoltaArenaRoute
+  '/_volta/caderno-de-erros': typeof VoltaCadernoDeErrosRoute
   '/_volta/foco': typeof VoltaFocoRoute
   '/_volta/hoje': typeof VoltaHojeRoute
   '/_volta/jornadas': typeof VoltaJornadasRoute
   '/_volta/mascote': typeof VoltaMascoteRoute
+  '/_volta/planos-enem': typeof VoltaPlanosEnemRoute
   '/_volta/premium': typeof VoltaPremiumRoute
   '/_volta/progresso': typeof VoltaProgressoRoute
+  '/_volta/progresso-enem': typeof VoltaProgressoEnemRoute
+  '/_volta/questoes': typeof VoltaQuestoesRoute
+  '/_volta/rotina': typeof VoltaRotinaRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -202,6 +256,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cadastro'
+    | '/enem'
     | '/entrar'
     | '/guia-timer-de-estudo'
     | '/mcp'
@@ -209,12 +264,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/arena'
+    | '/caderno-de-erros'
     | '/foco'
     | '/hoje'
     | '/jornadas'
     | '/mascote'
+    | '/planos-enem'
     | '/premium'
     | '/progresso'
+    | '/progresso-enem'
+    | '/questoes'
+    | '/rotina'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -223,6 +283,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cadastro'
+    | '/enem'
     | '/entrar'
     | '/guia-timer-de-estudo'
     | '/mcp'
@@ -230,12 +291,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/arena'
+    | '/caderno-de-erros'
     | '/foco'
     | '/hoje'
     | '/jornadas'
     | '/mascote'
+    | '/planos-enem'
     | '/premium'
     | '/progresso'
+    | '/progresso-enem'
+    | '/questoes'
+    | '/rotina'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -245,6 +311,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_volta'
     | '/cadastro'
+    | '/enem'
     | '/entrar'
     | '/guia-timer-de-estudo'
     | '/mcp'
@@ -252,12 +319,17 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
     | '/_volta/arena'
+    | '/_volta/caderno-de-erros'
     | '/_volta/foco'
     | '/_volta/hoje'
     | '/_volta/jornadas'
     | '/_volta/mascote'
+    | '/_volta/planos-enem'
     | '/_volta/premium'
     | '/_volta/progresso'
+    | '/_volta/progresso-enem'
+    | '/_volta/questoes'
+    | '/_volta/rotina'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -268,6 +340,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   VoltaRoute: typeof VoltaRouteWithChildren
   CadastroRoute: typeof CadastroRoute
+  EnemRoute: typeof EnemRoute
   EntrarRoute: typeof EntrarRoute
   GuiaTimerDeEstudoRoute: typeof GuiaTimerDeEstudoRoute
   McpRoute: typeof McpRoute
@@ -301,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/cadastro'
       fullPath: '/cadastro'
       preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enem': {
+      id: '/enem'
+      path: '/enem'
+      fullPath: '/enem'
+      preLoaderRoute: typeof EnemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrar': {
@@ -352,6 +432,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoltaArenaRouteImport
       parentRoute: typeof VoltaRoute
     }
+    '/_volta/caderno-de-erros': {
+      id: '/_volta/caderno-de-erros'
+      path: '/caderno-de-erros'
+      fullPath: '/caderno-de-erros'
+      preLoaderRoute: typeof VoltaCadernoDeErrosRouteImport
+      parentRoute: typeof VoltaRoute
+    }
     '/_volta/foco': {
       id: '/_volta/foco'
       path: '/foco'
@@ -380,6 +467,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoltaMascoteRouteImport
       parentRoute: typeof VoltaRoute
     }
+    '/_volta/planos-enem': {
+      id: '/_volta/planos-enem'
+      path: '/planos-enem'
+      fullPath: '/planos-enem'
+      preLoaderRoute: typeof VoltaPlanosEnemRouteImport
+      parentRoute: typeof VoltaRoute
+    }
     '/_volta/premium': {
       id: '/_volta/premium'
       path: '/premium'
@@ -392,6 +486,27 @@ declare module '@tanstack/react-router' {
       path: '/progresso'
       fullPath: '/progresso'
       preLoaderRoute: typeof VoltaProgressoRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/progresso-enem': {
+      id: '/_volta/progresso-enem'
+      path: '/progresso-enem'
+      fullPath: '/progresso-enem'
+      preLoaderRoute: typeof VoltaProgressoEnemRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/questoes': {
+      id: '/_volta/questoes'
+      path: '/questoes'
+      fullPath: '/questoes'
+      preLoaderRoute: typeof VoltaQuestoesRouteImport
+      parentRoute: typeof VoltaRoute
+    }
+    '/_volta/rotina': {
+      id: '/_volta/rotina'
+      path: '/rotina'
+      fullPath: '/rotina'
+      preLoaderRoute: typeof VoltaRotinaRouteImport
       parentRoute: typeof VoltaRoute
     }
     '/.lovable/oauth/consent': {
@@ -427,22 +542,32 @@ declare module '@tanstack/react-router' {
 
 interface VoltaRouteChildren {
   VoltaArenaRoute: typeof VoltaArenaRoute
+  VoltaCadernoDeErrosRoute: typeof VoltaCadernoDeErrosRoute
   VoltaFocoRoute: typeof VoltaFocoRoute
   VoltaHojeRoute: typeof VoltaHojeRoute
   VoltaJornadasRoute: typeof VoltaJornadasRoute
   VoltaMascoteRoute: typeof VoltaMascoteRoute
+  VoltaPlanosEnemRoute: typeof VoltaPlanosEnemRoute
   VoltaPremiumRoute: typeof VoltaPremiumRoute
   VoltaProgressoRoute: typeof VoltaProgressoRoute
+  VoltaProgressoEnemRoute: typeof VoltaProgressoEnemRoute
+  VoltaQuestoesRoute: typeof VoltaQuestoesRoute
+  VoltaRotinaRoute: typeof VoltaRotinaRoute
 }
 
 const VoltaRouteChildren: VoltaRouteChildren = {
   VoltaArenaRoute: VoltaArenaRoute,
+  VoltaCadernoDeErrosRoute: VoltaCadernoDeErrosRoute,
   VoltaFocoRoute: VoltaFocoRoute,
   VoltaHojeRoute: VoltaHojeRoute,
   VoltaJornadasRoute: VoltaJornadasRoute,
   VoltaMascoteRoute: VoltaMascoteRoute,
+  VoltaPlanosEnemRoute: VoltaPlanosEnemRoute,
   VoltaPremiumRoute: VoltaPremiumRoute,
   VoltaProgressoRoute: VoltaProgressoRoute,
+  VoltaProgressoEnemRoute: VoltaProgressoEnemRoute,
+  VoltaQuestoesRoute: VoltaQuestoesRoute,
+  VoltaRotinaRoute: VoltaRotinaRoute,
 }
 
 const VoltaRouteWithChildren = VoltaRoute._addFileChildren(VoltaRouteChildren)
@@ -451,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   VoltaRoute: VoltaRouteWithChildren,
   CadastroRoute: CadastroRoute,
+  EnemRoute: EnemRoute,
   EntrarRoute: EntrarRoute,
   GuiaTimerDeEstudoRoute: GuiaTimerDeEstudoRoute,
   McpRoute: McpRoute,
