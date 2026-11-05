@@ -1,11 +1,12 @@
 name: Arena browser validation
 on:
-  push:
-    branches: [codex/arena-browser-validation]
+  pull_request:
+    branches: [codex/focli-function-acl]
 permissions:
   contents: read
 jobs:
   browser:
+    if: github.head_ref == 'codex/arena-browser-validation'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -185,9 +186,9 @@ jobs:
             step="ranking_recompensas"; await section(a.p,"Rankings");
             await a.p.getByText("Ranking semanal",{exact:true}).waitFor({timeout:60000});
             await section(a.p,"Recompensas");
-            await a.p.getByRole("heading",{name:"Recompensas da Arena"}).waitFor({timeout:60000});
+            await a.p.getByRole("heading",{name:"Recompensas V1",exact:true}).waitFor({timeout:60000});
             passed.push("ranking_e_recompensas");
-            step="bloqueio"; await a.p.goto(base+"/arena?sec=amigos",{waitUntil:"domcontentloaded"});
+            step="bloqueio"; currentPage=a.p; await section(a.p,"Amigos");
             const friend=a.p.locator("li").filter({hasText:"@"+hb});
             await friend.getByRole("button",{name:"Bloquear",exact:true}).click({timeout:60000});
             await a.p.getByRole("button",{name:"Confirmar bloqueio"}).click();
