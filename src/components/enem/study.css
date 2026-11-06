@@ -1,0 +1,118 @@
+.enem-shell {
+  --enem-ink: #211a30;
+  --enem-plum: #5222aa;
+  --enem-line: #e4e0eb;
+  --enem-paper: #f7f6f2;
+  background: var(--enem-paper);
+  color: var(--enem-ink);
+}
+
+.enem-card {
+  min-width: 0;
+  border: 1px solid var(--enem-line, #e4e0eb);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.enem-hero {
+  background: #281348;
+  color: #fff;
+}
+
+.enem-kicker {
+  color: var(--enem-plum, #5222aa);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.enem-button {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--enem-plum, #5222aa);
+  padding: 0.68rem 1rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.enem-button:hover {
+  filter: brightness(0.94);
+}
+
+.enem-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.enem-button-secondary {
+  border-color: var(--enem-line, #e4e0eb);
+  background: #fff;
+  color: var(--enem-ink, #211a30);
+}
+
+.enem-button-lime {
+  background: #d5ff78;
+  color: #281348;
+}
+
+.enem-source {
+  color: var(--enem-plum, #5222aa);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.enem-input,
+.enem-filter select {
+  min-height: 44px;
+  border: 1px solid var(--enem-line, #e4e0eb);
+  border-radius: 10px;
+  background: var(--enem-paper, #f7f6f2);
+  padding: 0.55rem 0.65rem;
+  color: var(--enem-ink, #211a30);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.enem-filter {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+  color: #625b72;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.enem-filter select {
+  max-width: 100%;
+}
+
+.enem-filter-pill {
+  min-height: 36px;
+  border-radius: 999px;
+  background: #f0edf4;
+  padding: 0.35rem 0.75rem;
+  color: var(--enem-ink, #211a30);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.enem-filter-pill[aria-pressed="true"] {
+  background: var(--enem-plum, #5222aa);
+  color: #fff;
+}
+
+.enem-shell :is(a, button, select, input):focus-visible {
+  outline: 2px solid #7b55a9;
+  outline-offset: 3px;
+}
