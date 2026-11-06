@@ -1,7 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
-import { AREAS, QUESTIONS, filterQuestions, origin, type Filters } from "@/lib/enem/catalog";
+import {
+  AREAS,
+  DAILY_MISSION,
+  QUESTIONS,
+  QUESTIONS_BY_ID,
+  filterQuestions,
+  origin,
+  type Filters,
+} from "@/lib/enem/catalog";
 import { todayKey } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 import { usePractice } from "./PracticeContext";
@@ -17,7 +25,7 @@ const AREA_DETAILS = [
   "História, sociedade e geografia",
 ];
 const AREA_TONES = ["purple", "orange", "mint", "rose"] as const;
-const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
+const BANK_PAGE_SIZE = 20;
 
 export function Today() {
   const { attempts } = usePractice();
@@ -59,7 +67,7 @@ export function Today() {
               Resolva questões que já caíram nas quatro áreas objetivas do ENEM.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Chip>{QUESTIONS.length} questões</Chip>
+              <Chip>{DAILY_MISSION.length} questões</Chip>
               <Chip>≈ 10 minutos</Chip>
             </div>
             <Link
@@ -151,6 +159,7 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
   const [filters, setFilters] = useState({ ...EMPTY_FILTERS, area: initialArea ?? "" });
   const [day, setDay] = useState("");
   const [status, setStatus] = useState("");
+  const [page, setPage] = useState(1);
   const latest = new Map(attempts.map((attempt) => [attempt.questionId, attempt]));
   const results = filterQuestions(filters).filter((question) => {
     const attempt = latest.get(question.id);
@@ -160,6 +169,12 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
     );
   });
 
+  const pages = Math.max(1, Math.ceil(results.length / BANK_PAGE_SIZE));
+  const currentPage = Math.min(page, pages);
+  const visibleResults = results.slice(
+    (currentPage - 1) * BANK_PAGE_SIZE,
+    currentPage * BANK_PAGE_SIZE,
+  );
   return (
     <div className="space-y-5">
       <EnemHeading
@@ -167,10 +182,23 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
         title="Banco de questões"
         description="Filtre as provas do ENEM por matéria, edição e aplicação."
       />
-      <FilterBar filters={filters} setFilters={setFilters} years={YEARS}>
+      <FilterBar
+        filters={filters}
+        setFilters={(next) => {
+          setFilters(next);
+          setPage(1);
+        }}
+        years={YEARS}
+      >
         <label className="enem-filter">
           Dia
-          <select value={day} onChange={(event) => setDay(event.target.value)}>
+          <select
+            value={day}
+            onChange={(event) => {
+              setDay(event.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Ambos os dias</option>
             <option value="1">1º dia</option>
             <option value="2">2º dia</option>
@@ -178,7 +206,13 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
         </label>
         <label className="enem-filter">
           Status
-          <select value={status} onChange={(event) => setStatus(event.target.value)}>
+          <select
+            value={status}
+            onChange={(event) => {
+              setStatus(event.target.value);
+              setPage(1);
+            }}
+          >
             <option value="">Todas</option>
             <option value="new">Não respondidas</option>
             <option value="answered">Respondidas</option>
@@ -188,16 +222,16 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-[22px] font-extrabold">Questões para praticar</h2>
         <p aria-live="polite" className="text-sm text-[#625b72]">
-          {results.length} de {QUESTIONS.length} na coleção inicial
+          {results.length} de {QUESTIONS.length} questões
         </p>
       </div>
       {results.length === 0 && (
         <p className="enem-card p-5 text-sm">
-          Nenhuma questão da coleção inicial corresponde aos filtros.
+          Nenhuma questão corresponde aos filtros. Tente escolher a área em vez da matéria.
         </p>
       )}
       <ul className="space-y-3">
-        {results.map((question) => {
+        {visibleResults.map((question) => {
           const attempt = latest.get(question.id);
           return (
             <li
@@ -209,7 +243,8 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
                 <p className="text-xs text-[#625b72]">{origin(question)}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Chip>{question.subject}</Chip>
+                <Chip>{question.subject ?? question.area}</Chip>
+                {question.explanation.length === 0 && <Chip tone="gray">Enunciado no PDF</Chip>}
                 <Chip tone="gray">{attempt ? "Respondida" : "Não respondida"}</Chip>
                 <Link to="/questoes" search={{ questao: question.id }} className="enem-button">
                   Resolver →
@@ -219,6 +254,32 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
           );
         })}
       </ul>
+      {pages > 1 && (
+        <nav
+          className="flex flex-wrap items-center justify-between gap-3"
+          aria-label="Páginas de questões"
+        >
+          <button
+            type="button"
+            className="enem-button enem-button-secondary"
+            disabled={currentPage === 1}
+            onClick={() => setPage(currentPage - 1)}
+          >
+            ← Anterior
+          </button>
+          <span className="text-sm text-[#625b72]" aria-live="polite">
+            Página {currentPage} de {pages}
+          </span>
+          <button
+            type="button"
+            className="enem-button enem-button-secondary"
+            disabled={currentPage === pages}
+            onClick={() => setPage(currentPage + 1)}
+          >
+            Próxima →
+          </button>
+        </nav>
+      )}
       <p className="text-xs text-[#625b72]">
         PPL e 2ª aplicação podem compartilhar itens. O enunciado original está na prova do Inep.
       </p>
@@ -233,7 +294,11 @@ export function Notebook() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const errors = summarizeErrors(attempts).filter((entry) => QUESTIONS_BY_ID.has(entry.questionId));
   const corrected = errors.filter((entry) => entry.lastAttempt.correct).length;
-  const matched = new Set(filterQuestions(filters).map((question) => question.id));
+  const candidates = errors.flatMap((entry) => {
+    const question = QUESTIONS_BY_ID.get(entry.questionId);
+    return question ? [question] : [];
+  });
+  const matched = new Set(filterQuestions(filters, candidates).map((question) => question.id));
   const rows = errors.filter(
     (entry) =>
       matched.has(entry.questionId) &&
@@ -315,7 +380,11 @@ export function Notebook() {
                         aria-expanded={open}
                         onClick={() => setExpanded(open ? null : question.id)}
                       >
-                        {open ? "Fechar explicação" : "Ver explicação"}
+                        {open
+                          ? "Fechar"
+                          : question.explanation.length
+                            ? "Ver explicação"
+                            : "Ver gabarito"}
                       </button>
                       <Link
                         to="/questoes"

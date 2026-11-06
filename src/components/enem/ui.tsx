@@ -64,33 +64,52 @@ export function Chip({
   );
 }
 
-export function SourceLinks({ question }: { question: Question }) {
+export function SourceLinks({
+  question,
+  includeKey = true,
+}: {
+  question: Question;
+  includeKey?: boolean;
+}) {
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
       <a className="enem-source" href={question.exam} target="_blank" rel="noreferrer">
         Abrir prova oficial ↗
       </a>
-      <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
-        Ver gabarito do Inep ↗
-      </a>
+      {includeKey && (
+        <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
+          Ver gabarito do Inep ↗
+        </a>
+      )}
     </div>
   );
 }
 
 export function Solution({ question, selected }: { question: Question; selected: number }) {
   return (
-    <section className="enem-card space-y-3 p-5 sm:p-6" aria-label="Explicação da questão">
+    <section
+      className="enem-card space-y-3 p-5 sm:p-6"
+      aria-label={question.explanation.length ? "Explicação da questão" : "Gabarito da questão"}
+    >
       <Chip tone={selected === question.answer ? "mint" : "rose"}>
         {selected === question.answer ? "Resposta correta" : "Resposta incorreta"}
       </Chip>
       <h2 className="font-display text-xl font-extrabold">
-        Gabarito {String.fromCharCode(65 + question.answer)} · {question.options[question.answer]}
+        Gabarito {String.fromCharCode(65 + question.answer)}
+        {question.prompt && " · " + question.options[question.answer]}
       </h2>
-      <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#625b72]">
-        {question.explanation.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
+      {question.explanation.length ? (
+        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#625b72]">
+          {question.explanation.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      ) : (
+        <p className="text-sm text-[#625b72]">
+          Correção pelo gabarito oficial. A resolução comentada desta questão ainda não está
+          disponível.
+        </p>
+      )}
       <SourceLinks question={question} />
     </section>
   );

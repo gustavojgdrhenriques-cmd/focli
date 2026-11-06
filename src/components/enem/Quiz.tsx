@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
-import { QUESTIONS, origin, type Question } from "@/lib/enem/catalog";
+import { DAILY_MISSION, origin, type Question } from "@/lib/enem/catalog";
 import { todayKey } from "@/lib/volta-data";
 import { usePractice } from "./PracticeContext";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
@@ -97,11 +97,25 @@ export function Quiz({
           }}
         >
           <EnemHeading label={origin(question)} title={question.title} />
-          <p className="text-xs text-[#625b72]">
-            Enunciado resumido · Consulte a prova para ler o original.
-          </p>
-          <p className="leading-relaxed">{question.prompt}</p>
-          {question.note && <p className="rounded-xl bg-[#f0edf4] p-3 text-sm">{question.note}</p>}
+          {question.prompt ? (
+            <>
+              <p className="text-xs text-[#625b72]">
+                Enunciado resumido · Consulte a prova para ler o original.
+              </p>
+              <p className="leading-relaxed">{question.prompt}</p>
+              {question.note && (
+                <p className="rounded-xl bg-[#f0edf4] p-3 text-sm">{question.note}</p>
+              )}
+            </>
+          ) : (
+            <div className="space-y-2.5 rounded-xl bg-[#f0edf4] p-4">
+              <p className="text-sm leading-relaxed">
+                Leia a questão {question.number} na página {question.page} do caderno oficial.
+                Depois, volte e marque a letra escolhida.
+              </p>
+              <SourceLinks question={question} includeKey={false} />
+            </div>
+          )}
           <fieldset className="space-y-2.5" disabled={result !== null}>
             <legend className="sr-only">Escolha uma alternativa</legend>
             {question.options.map((option, index) => {
@@ -147,7 +161,11 @@ export function Quiz({
           ) : (
             <div role="status" className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold">
-                {result === question.answer ? "Você acertou!" : "Veja como resolver na explicação."}
+                {result === question.answer
+                  ? "Você acertou!"
+                  : question.explanation.length
+                    ? "Veja como resolver na explicação."
+                    : "Confira a alternativa do gabarito oficial."}
               </span>
               {onNext && (
                 <button type="button" className="enem-button" onClick={onNext}>
@@ -174,9 +192,11 @@ export function Quiz({
             <p className="enem-kicker">Questão oficial</p>
             <h2 className="font-display text-xl font-extrabold">Sobre esta questão</h2>
             <p className="text-sm text-[#625b72]">
-              {question.area} · {question.subject}
+              {question.subject && question.subject !== question.area
+                ? question.area + " · " + question.subject
+                : question.area}
             </p>
-            <SourceLinks question={question} />
+            {question.prompt && <SourceLinks question={question} includeKey={false} />}
           </aside>
         )}
       </div>
@@ -187,12 +207,12 @@ export function Quiz({
 export function Mission() {
   const { attempts } = usePractice();
   const [index, setIndex] = useState(0);
-  const current = QUESTIONS[index];
+  const current = DAILY_MISSION[index];
   if (!current) {
     const today = attempts.filter((attempt) => todayKey(new Date(attempt.at)) === todayKey());
     const latest = new Map(today.map((attempt) => [attempt.questionId, attempt]));
     const recorded = [...latest.values()].filter((attempt) =>
-      QUESTIONS.some((question) => question.id === attempt.questionId),
+      DAILY_MISSION.some((question) => question.id === attempt.questionId),
     );
     const correct = recorded.filter((attempt) => attempt.correct).length;
     return (
@@ -219,7 +239,7 @@ export function Mission() {
     <Quiz
       key={current.id}
       question={current}
-      position={`Questão ${index + 1} de ${QUESTIONS.length}`}
+      position={`Questão ${index + 1} de ${DAILY_MISSION.length}`}
       onNext={() => setIndex(index + 1)}
     />
   );

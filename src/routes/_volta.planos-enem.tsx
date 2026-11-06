@@ -27,7 +27,7 @@ function Plans() {
           <ul className="flex-1 list-disc space-y-2 pl-5 text-sm">
             <li>Missão diária com questões oficiais</li>
             <li>Banco de questões com filtros por matéria e aplicação</li>
-            <li>Gabarito e explicação depois de responder</li>
+            <li>Gabarito oficial e resolução nas questões comentadas</li>
             <li>Progresso por área</li>
           </ul>
           <Link to="/hoje" className="enem-button enem-button-secondary">
@@ -42,7 +42,7 @@ function Plans() {
             <li>Tudo do Gratuito</li>
             <li>Prática ilimitada com as questões do banco</li>
             <li>Caderno com o histórico das questões erradas</li>
-            <li>Explicação e nova tentativa quando quiser</li>
+            <li>Gabarito, comentários disponíveis e nova tentativa quando quiser</li>
           </ul>
           <p className="text-sm text-[#e2d3f5]">
             {hasPlus

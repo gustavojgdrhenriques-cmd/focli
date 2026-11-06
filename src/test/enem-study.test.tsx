@@ -5,7 +5,7 @@ import { PracticeProvider } from "@/components/enem/PracticeContext";
 import { Quiz } from "@/components/enem/Quiz";
 import { Bank, Notebook } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts } from "@/lib/enem/attempts";
-import { QUESTIONS } from "@/lib/enem/catalog";
+import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
@@ -143,14 +143,60 @@ describe("prática do ENEM", () => {
       fireEvent.click(filter);
       expect(filter).toHaveAttribute("aria-pressed", "true");
       const expected = QUESTIONS.filter((item) => item.applications.includes(application));
-      expect(expected.length).toBeGreaterThan(0);
+      expect(expected.length).toBeGreaterThan(20);
+      expect(screen.getByText(new RegExp("^" + expected.length + " de "))).toBeInTheDocument();
       expect(
         screen
           .getAllByRole("heading", { level: 3 })
           .map((heading) => heading.textContent)
           .sort(),
-      ).toEqual(expected.map((item) => item.title).sort());
+      ).toEqual(
+        expected
+          .slice(0, 20)
+          .map((item) => item.title)
+          .sort(),
+      );
       expect(screen.queryByRole("heading", { name: question.title })).not.toBeInTheDocument();
     }
+  });
+  it("paginar o banco e filtrar novamente volta para a primeira página", () => {
+    render(practice(<Bank />));
+    expect(screen.getByText(/^Página 1 de/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /próxima/i }));
+    expect(screen.getByText(/^Página 2 de/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Digital" }));
+    expect(screen.getByText(/^Página 1 de/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Média e reajuste salarial" })).toBeInTheDocument();
+  });
+
+  it("corrige um item de caderno oficial pela letra e permite rever o erro no Plus", () => {
+    expect(DAILY_MISSION).toHaveLength(5);
+    expect(new Set(QUESTIONS.map((item) => item.id)).size).toBe(QUESTIONS.length);
+    expect(QUESTIONS_BY_ID.has("2024-regular-d2-cd7-129")).toBe(false);
+    expect(QUESTIONS_BY_ID.get("2024-ppl-d1-cd2-4-en")?.answer).toBe(3);
+    expect(QUESTIONS_BY_ID.get("2024-ppl-d1-cd2-4-es")?.answer).toBe(2);
+    const official = QUESTIONS_BY_ID.get("2022-digital-d2-cd5-91");
+    if (!official) throw new Error("Questão 91 ausente");
+    expect(official.exam).toMatch(/2022_PV_digital_D2_CD5\.pdf#page=7$/);
+    const { rerender } = render(practice(<Quiz question={official} />, true));
+    expect(screen.getByRole("link", { name: /abrir prova oficial/i })).toHaveAttribute(
+      "href",
+      official.exam,
+    );
+    expect(screen.queryByRole("link", { name: /gabarito do inep/i })).not.toBeInTheDocument();
+    selectAnswer("Alternativa A");
+    fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
+    expect(screen.getByRole("heading", { name: "Gabarito E" })).toBeInTheDocument();
+    expect(
+      screen.getByText(/resolução comentada desta questão ainda não está disponível/i),
+    ).toBeInTheDocument();
+
+    rerender(practice(<Notebook />, true));
+    fireEvent.click(screen.getByRole("button", { name: "Ver gabarito" }));
+    expect(screen.getByRole("region", { name: "Gabarito da questão" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Refazer" })).toHaveAttribute(
+      "href",
+      "/questoes?questao=2022-digital-d2-cd5-91&sessao=revisao",
+    );
   });
 });

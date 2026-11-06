@@ -1,3 +1,5 @@
+import officialBooklets from "./official-booklets.json";
+
 export const AREAS = [
   "Matemática",
   "Linguagens",
@@ -22,13 +24,14 @@ export interface Question {
   id: string;
   title: string;
   area: Area;
-  subject: string;
+  subject?: string;
   applications: readonly Application[];
   year: number;
   day: 1 | 2;
   booklet: string;
   number: number;
-  prompt: string;
+  prompt?: string;
+  page?: number;
   note?: string;
   options: readonly [string, string, string, string, string];
   answer: 0 | 1 | 2 | 3 | 4;
@@ -39,7 +42,7 @@ export interface Question {
 
 // The practice text is an editorial summary. The PDF preserves the original
 // question, illustrations and sources. Never use a booklet number as a unique ID.
-export const QUESTIONS: readonly Question[] = [
+export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2024-regular-d2-cd7-140",
     title: "Porcentagem na maratona de questões",
@@ -173,6 +176,61 @@ export const QUESTIONS: readonly Question[] = [
   },
 ];
 
+const LETTER_OPTIONS: Question["options"] = [
+  "Alternativa A",
+  "Alternativa B",
+  "Alternativa C",
+  "Alternativa D",
+  "Alternativa E",
+];
+
+function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
+  return booklet.items.map(([number, page, answer, language]) => {
+    if (
+      typeof number !== "number" ||
+      typeof page !== "number" ||
+      (answer !== 0 && answer !== 1 && answer !== 2 && answer !== 3 && answer !== 4) ||
+      (language !== undefined && language !== "Inglês" && language !== "Espanhol") ||
+      (booklet.day !== 1 && booklet.day !== 2)
+    ) {
+      throw new Error("Item inválido no índice do Inep: " + booklet.id);
+    }
+    const area =
+      number <= 45
+        ? "Linguagens"
+        : number <= 90
+          ? "Ciências Humanas"
+          : number <= 135
+            ? "Ciências da Natureza"
+            : "Matemática";
+    const suffix = language === "Inglês" ? "-en" : language === "Espanhol" ? "-es" : "";
+    return {
+      id: booklet.id + "-" + number + suffix,
+      title: "Questão " + number + " · " + (language ?? area),
+      area,
+      ...(language ? { subject: language } : area === "Matemática" ? { subject: area } : {}),
+      applications: APPLICATIONS.filter((app) => booklet.applications.includes(app)),
+      year: booklet.year,
+      day: booklet.day,
+      booklet: booklet.booklet,
+      number,
+      page,
+      options: LETTER_OPTIONS,
+      answer,
+      explanation: [],
+      exam: booklet.exam + "#page=" + page,
+      key: booklet.key,
+    };
+  });
+}
+
+const commentedIds = new Set(DAILY_MISSION.map((question) => question.id));
+export const QUESTIONS: readonly Question[] = [
+  ...DAILY_MISSION,
+  ...officialBooklets.flatMap(fromBooklet).filter((question) => !commentedIds.has(question.id)),
+];
+export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
+
 export function origin(question: Question) {
   return `ENEM ${question.year} · ${question.applications.join(" / ")} · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
 }
@@ -193,19 +251,25 @@ export type Filters = {
   application: string;
 };
 
-export function filterQuestions(filters: Filters) {
+const searchIndex = new Map(
+  QUESTIONS.map((question) => [
+    question.id,
+    normalized(
+      [question.title, question.area, question.subject, question.prompt, origin(question)].join(
+        " ",
+      ),
+    ),
+  ]),
+);
+
+export function filterQuestions(filters: Filters, questions = QUESTIONS) {
   const query = normalized(filters.query);
-  return QUESTIONS.filter((question) => {
+  return questions.filter((question) => {
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
     if (filters.year && String(question.year) !== filters.year) return false;
     if (filters.application && !question.applications.some((app) => app === filters.application))
       return false;
-    return (
-      !query ||
-      normalized(
-        [question.title, question.subject, question.prompt, origin(question)].join(" "),
-      ).includes(query)
-    );
+    return !query || Boolean(searchIndex.get(question.id)?.includes(query));
   });
 }
