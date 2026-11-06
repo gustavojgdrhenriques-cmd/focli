@@ -241,10 +241,14 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
               <div>
                 <h3 className="text-base font-bold">{question.title}</h3>
                 <p className="text-xs text-[#625b72]">{origin(question)}</p>
+                {question.topic && (
+                  <p className="mt-1 text-xs font-semibold text-[#5222aa]">{question.topic}</p>
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <Chip>{question.subject ?? question.area}</Chip>
-                {question.explanation.length === 0 && <Chip tone="gray">Enunciado no PDF</Chip>}
+                {!question.prompt && <Chip tone="gray">Enunciado no PDF</Chip>}
+                {question.explanation.length > 0 && <Chip tone="mint">Comentada</Chip>}
                 <Chip tone="gray">{attempt ? "Respondida" : "Não respondida"}</Chip>
                 <Link to="/questoes" search={{ questao: question.id }} className="enem-button">
                   Resolver →

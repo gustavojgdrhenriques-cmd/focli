@@ -199,4 +199,29 @@ describe("prática do ENEM", () => {
       "/questoes?questao=2022-digital-d2-cd5-91&sessao=revisao",
     );
   });
+  it("encontra resoluções novas por assunto e conserva as variantes de idioma", () => {
+    const regular = QUESTIONS.filter((q) => q.year === 2024 && q.applications.includes("Regular"));
+    expect(regular.filter((q) => q.day === 1)).toHaveLength(95);
+    expect(regular.filter((q) => q.day === 2)).toHaveLength(89);
+    const digital = QUESTIONS.filter((q) => q.year === 2022 && q.applications.includes("Digital"));
+    expect(digital.filter((q) => q.day === 1)).toHaveLength(95);
+    expect(
+      digital
+        .filter((q) => q.day === 1 && q.number === 1)
+        .map((q) => q.subject)
+        .sort(),
+    ).toEqual(["Espanhol", "Inglês"]);
+    expect(digital.filter((q) => q.day === 1 && q.number === 46)).toHaveLength(1);
+
+    render(practice(<Bank />));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
+    expect(screen.getByText("15 de 642 questões")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
+      target: { value: "porcentagens sucessivas" },
+    });
+    expect(
+      screen.getByRole("heading", { name: "Desconto sobre o preço normal" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("1 de 642 questões")).toBeInTheDocument();
+  });
 });

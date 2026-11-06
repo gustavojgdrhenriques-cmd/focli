@@ -1,4 +1,5 @@
 import officialBooklets from "./official-booklets.json";
+import { COMMENTARIES } from "./commentaries";
 
 export const AREAS = [
   "Matemática",
@@ -25,6 +26,7 @@ export interface Question {
   title: string;
   area: Area;
   subject?: string;
+  topic?: string;
   applications: readonly Application[];
   year: number;
   day: 1 | 2;
@@ -46,6 +48,7 @@ export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2024-regular-d2-cd7-140",
     title: "Porcentagem na maratona de questões",
+    topic: "Porcentagem",
     area: "Matemática",
     subject: "Matemática",
     applications: ["Regular"],
@@ -75,6 +78,7 @@ export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2022-digital-d2-cd5-136",
     title: "Média e reajuste salarial",
+    topic: "Média ponderada",
     area: "Matemática",
     subject: "Matemática",
     applications: ["Digital"],
@@ -97,6 +101,7 @@ export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2024-ppl-d1-cd2-49",
     title: "Modernização e concentração de terras",
+    topic: "Estrutura fundiária",
     area: "Ciências Humanas",
     subject: "Geografia",
     applications: ["PPL", "2ª aplicação"],
@@ -124,6 +129,7 @@ export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2020-reaplicacao-d2-cd7-91",
     title: "Alcance de um salto na Lua",
+    topic: "Gravitação e movimento",
     area: "Ciências da Natureza",
     subject: "Física",
     applications: ["2ª aplicação", "PPL"],
@@ -151,6 +157,7 @@ export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2024-regular-d1-cd4-7",
     title: "O sentido da viagem em um poema",
+    topic: "Interpretação de texto",
     area: "Linguagens",
     subject: "Português",
     applications: ["Regular"],
@@ -204,9 +211,15 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
             ? "Ciências da Natureza"
             : "Matemática";
     const suffix = language === "Inglês" ? "-en" : language === "Espanhol" ? "-es" : "";
+    const id = booklet.id + "-" + number + suffix;
+    const commentary = COMMENTARIES[id];
+    if (commentary && commentary.answer !== answer) {
+      throw new Error("A resolução não corresponde ao gabarito oficial: " + id);
+    }
     return {
-      id: booklet.id + "-" + number + suffix,
-      title: "Questão " + number + " · " + (language ?? area),
+      id,
+      title: commentary?.title ?? "Questão " + number + " · " + (language ?? area),
+      ...(commentary ? { topic: commentary.topic } : {}),
       area,
       ...(language ? { subject: language } : area === "Matemática" ? { subject: area } : {}),
       applications: APPLICATIONS.filter((app) => booklet.applications.includes(app)),
@@ -217,7 +230,7 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
       page,
       options: LETTER_OPTIONS,
       answer,
-      explanation: [],
+      explanation: commentary?.explanation ?? [],
       exam: booklet.exam + "#page=" + page,
       key: booklet.key,
     };
@@ -249,15 +262,21 @@ export type Filters = {
   subject: string;
   year: string;
   application: string;
+  commented?: boolean;
 };
 
 const searchIndex = new Map(
   QUESTIONS.map((question) => [
     question.id,
     normalized(
-      [question.title, question.area, question.subject, question.prompt, origin(question)].join(
-        " ",
-      ),
+      [
+        question.title,
+        question.area,
+        question.subject,
+        question.topic,
+        question.prompt,
+        origin(question),
+      ].join(" "),
     ),
   ]),
 );
@@ -265,6 +284,7 @@ const searchIndex = new Map(
 export function filterQuestions(filters: Filters, questions = QUESTIONS) {
   const query = normalized(filters.query);
   return questions.filter((question) => {
+    if (filters.commented && question.explanation.length === 0) return false;
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
     if (filters.year && String(question.year) !== filters.year) return false;

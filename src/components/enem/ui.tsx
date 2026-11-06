@@ -224,6 +224,15 @@ export function FilterBar({
           ))}
         </div>
       </fieldset>
+      <label className="flex min-h-9 w-fit cursor-pointer items-center gap-2 text-sm font-bold">
+        <input
+          type="checkbox"
+          checked={filters.commented ?? false}
+          onChange={(event) => setFilters({ ...filters, commented: event.target.checked })}
+          className="size-4 accent-[#5222aa]"
+        />
+        Com resolução comentada
+      </label>
     </div>
   );
 }
