@@ -203,6 +203,31 @@ describe("prática do ENEM", () => {
     const regular = QUESTIONS.filter((q) => q.year === 2024 && q.applications.includes("Regular"));
     expect(regular.filter((q) => q.day === 1)).toHaveLength(95);
     expect(regular.filter((q) => q.day === 2)).toHaveLength(89);
+    expect(regular.every((q) => q.subject)).toBe(true);
+    expect(new Set(regular.map((q) => q.subject))).toEqual(
+      new Set([
+        "Português",
+        "Literatura",
+        "Artes",
+        "Educação Física",
+        "Inglês",
+        "Espanhol",
+        "História",
+        "Geografia",
+        "Filosofia",
+        "Sociologia",
+        "Biologia",
+        "Física",
+        "Química",
+        "Matemática",
+      ]),
+    );
+    const commentedAreas = new Set(
+      QUESTIONS.filter((q) => q.explanation.length > 0).map((q) => q.area),
+    );
+    expect(commentedAreas).toEqual(
+      new Set(["Matemática", "Linguagens", "Ciências da Natureza", "Ciências Humanas"]),
+    );
     const digital = QUESTIONS.filter((q) => q.year === 2022 && q.applications.includes("Digital"));
     expect(digital.filter((q) => q.day === 1)).toHaveLength(95);
     expect(
@@ -215,7 +240,7 @@ describe("prática do ENEM", () => {
 
     render(practice(<Bank />));
     fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(screen.getByText("15 de 642 questões")).toBeInTheDocument();
+    expect(screen.getByText("45 de 642 questões")).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });
@@ -223,5 +248,11 @@ describe("prática do ENEM", () => {
       screen.getByRole("heading", { name: "Desconto sobre o preço normal" }),
     ).toBeInTheDocument();
     expect(screen.getByText("1 de 642 questões")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
+      target: { value: "efeito doppler" },
+    });
+    expect(
+      screen.getByRole("heading", { name: "A sirene e o radar na aproximação" }),
+    ).toBeInTheDocument();
   });
 });

@@ -1,12 +1,20 @@
+import { HUMANAS } from "./commentaries-humanas";
+import { LINGUAGENS } from "./commentaries-linguagens";
+import { NATUREZA } from "./commentaries-natureza";
+
 type Commentary = {
   title: string;
   topic: string;
+  subject?: string;
   answer: 0 | 1 | 2 | 3 | 4;
   explanation: readonly string[];
 };
 
 // The IDs identify the exact booklet and number. The letter must match its official key.
 export const COMMENTARIES: Readonly<Partial<Record<string, Commentary>>> = {
+  ...LINGUAGENS,
+  ...HUMANAS,
+  ...NATUREZA,
   "2022-digital-d2-cd5-137": {
     title: "Volume liberado a cada disparo",
     topic: "Proporcionalidade e conversão de unidades",

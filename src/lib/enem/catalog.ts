@@ -1,5 +1,6 @@
 import officialBooklets from "./official-booklets.json";
 import { COMMENTARIES } from "./commentaries";
+import { classifyRegular2024 } from "./taxonomy-2024";
 
 export const AREAS = [
   "Matemática",
@@ -157,9 +158,9 @@ export const DAILY_MISSION: readonly Question[] = [
   {
     id: "2024-regular-d1-cd4-7",
     title: "O sentido da viagem em um poema",
-    topic: "Interpretação de texto",
+    topic: "Metáfora no poema",
     area: "Linguagens",
-    subject: "Português",
+    subject: "Literatura",
     applications: ["Regular"],
     year: 2024,
     day: 1,
@@ -213,15 +214,28 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
     const suffix = language === "Inglês" ? "-en" : language === "Espanhol" ? "-es" : "";
     const id = booklet.id + "-" + number + suffix;
     const commentary = COMMENTARIES[id];
+    const classification = classifyRegular2024(booklet.id, number);
+    const subject =
+      language ??
+      commentary?.subject ??
+      classification?.[0] ??
+      (area === "Matemática" ? area : undefined);
+    const topic = commentary?.topic ?? classification?.[1];
+    if (
+      (subject && !SUBJECTS[area].includes(subject)) ||
+      (language && commentary?.subject && commentary.subject !== language)
+    ) {
+      throw new Error("Matéria incompatível com o caderno oficial: " + id);
+    }
     if (commentary && commentary.answer !== answer) {
       throw new Error("A resolução não corresponde ao gabarito oficial: " + id);
     }
     return {
       id,
       title: commentary?.title ?? "Questão " + number + " · " + (language ?? area),
-      ...(commentary ? { topic: commentary.topic } : {}),
+      ...(topic ? { topic } : {}),
       area,
-      ...(language ? { subject: language } : area === "Matemática" ? { subject: area } : {}),
+      ...(subject ? { subject } : {}),
       applications: APPLICATIONS.filter((app) => booklet.applications.includes(app)),
       year: booklet.year,
       day: booklet.day,
