@@ -142,6 +142,7 @@ export function makeServer(
   // Bound and expiring throttle for this single-process local prototype.
   const limits = new Map<string, { count: number; reset: number }>();
   async function accountLink(email: string, purpose: "verify" | "reset") {
+    const started = Date.now();
     const token = randomBytes(32).toString("hex");
     const recipient = await db.begin(async (sql) => {
       await sql`set local role focli_enem_api`;
@@ -158,27 +159,30 @@ export function makeServer(
         values(${hashToken(token)},${account["id"]},${purpose},now() + ${purpose === "verify" ? "24 hours" : "30 minutes"}::interval)`;
       return account["email"] as string;
     });
-    if (!recipient) return;
-    const link = new URL(
-      purpose === "verify" ? "/entrar?conta=confirmar" : "/redefinir-senha",
-      publicOrigin,
-    );
-    link.hash = "token=" + token;
-    try {
-      await sendMail({
-        to: recipient,
-        subject:
-          purpose === "verify" ? "Confirme sua conta no Focli" : "Redefina sua senha do Focli",
-        text:
-          (purpose === "verify"
-            ? "Confirme seu e-mail. O link vale por 24 horas."
-            : "Crie uma nova senha. O link vale por 30 minutos.") +
-          "\n\n" +
-          link.href,
-      });
-    } catch {
-      console.error("Falha na entrega de e-mail de conta. Solicite novo envio.");
+    if (recipient) {
+      const link = new URL(
+        purpose === "verify" ? "/entrar?conta=confirmar" : "/redefinir-senha",
+        publicOrigin,
+      );
+      link.hash = "token=" + token;
+      try {
+        void sendMail({
+          to: recipient,
+          subject:
+            purpose === "verify" ? "Confirme sua conta no Focli" : "Redefina sua senha do Focli",
+          text:
+            (purpose === "verify"
+              ? "Confirme seu e-mail. O link vale por 24 horas."
+              : "Crie uma nova senha. O link vale por 30 minutos.") +
+            "\n\n" +
+            link.href,
+        }).catch(() => console.error("Falha na entrega de e-mail de conta. Solicite novo envio."));
+      } catch {
+        console.error("Falha na entrega de e-mail de conta. Solicite novo envio.");
+      }
     }
+    // SMTP latency must not reveal whether a requested address exists.
+    await new Promise((resolve) => setTimeout(resolve, Math.max(0, 200 - (Date.now() - started))));
   }
   return createServer(async (request, response) => {
     response.setHeader("Content-Type", "application/json; charset=utf-8");
