@@ -109,6 +109,21 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
   );
   await suite.test("RLS isolates accounts even without an application WHERE filter", async () => {
     const b = (await call("/me", cookieB)).data.id;
+    const state = await call("/state", cookieA);
+    assert.equal(state.status, 200);
+    assert.equal(state.data.attempts.length, 1);
+    assert.equal(
+      (
+        await call(
+          "/attempts",
+          cookieA,
+          { ...first, requestId: randomUUID() },
+          { "X-Focli-Account": b },
+        )
+      ).status,
+      409,
+    );
+    assert.equal((await call("/attempts", cookieA)).data.length, 1);
     const rows = await db.begin(async (sql) => {
       await sql`set local role focli_enem_api`;
       await sql`select set_config('enem.account_id',${b},true)`;

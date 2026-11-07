@@ -187,6 +187,9 @@ export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
           for update of a`;
         if (!account) fail(401, "Entre na sua conta.");
         const owner = account["id"] as string;
+        if (request.headers["x-focli-account"] && request.headers["x-focli-account"] !== owner) {
+          fail(409, "Sua conta mudou em outra aba. Confira a sessão e tente novamente.");
+        }
         await sql`select set_config('enem.account_id',${owner},true)`;
         if (method === "POST" && path === "/logout") {
           await sql`delete from enem.sessions where token_hash=${hashToken(cookieToken(request))}`;
@@ -203,6 +206,12 @@ export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
             const { explanation: _explanation, ...question } = row["content"];
             return question;
           });
+        }
+        if (method === "GET" && path === "/state") {
+          const attempts = (await sql`select * from enem.attempts order by at,sequence`).map(
+            publicAttempt,
+          );
+          return { id: owner, hasPlus: account["plus"] === true, attempts };
         }
         if (method === "GET" && path === "/me")
           return { id: owner, hasPlus: account["plus"] === true };
@@ -283,7 +292,7 @@ async function main() {
     throw new Error("Use init ou serve.");
   }
   const port = Number(process.env["FOCLI_ENEM_PORT"] ?? "55442");
-  const server = makeServer(db, `http://127.0.0.1:${port}`);
+  const server = makeServer(db, process.env["FOCLI_ENEM_ORIGIN"] ?? `http://127.0.0.1:${port}`);
   server.listen(port, "127.0.0.1", () =>
     console.log(`Focli ENEM local em http://127.0.0.1:${port}`),
   );
