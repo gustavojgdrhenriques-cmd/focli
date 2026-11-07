@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import postgres from "postgres";
 import { z } from "zod";
 import schema from "./schema.sql?raw";
+import accountMigration from "./account-migration.sql?raw";
+import { accountMailer, type SendAccountMail } from "./mail";
 import { QUESTIONS } from "../../src/lib/enem/catalog";
 
 const derive = promisify(scrypt);
@@ -60,6 +62,16 @@ export async function initialize(db: ReturnType<typeof postgres>) {
   await db.begin(async (sql) => {
     await sql.unsafe(schema);
     await seed(sql);
+    await migrateAccountSchema(sql);
+  });
+}
+async function migrateAccountSchema(sql: postgres.TransactionSql) {
+  await sql`select pg_advisory_xact_lock(740291)`;
+  await sql.unsafe(accountMigration);
+}
+export async function upgradeAccounts(db: ReturnType<typeof postgres>) {
+  await db.begin(async (sql) => {
+    await migrateAccountSchema(sql);
   });
 }
 async function seed(sql: postgres.TransactionSql) {
@@ -115,7 +127,11 @@ function publicAttempt(row: Record<string, unknown>) {
   };
 }
 
-export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
+export function makeServer(
+  db: ReturnType<typeof postgres>,
+  origin: string,
+  sendMail: SendAccountMail,
+) {
   const publicOrigin = new URL(origin);
   if (
     publicOrigin.protocol !== "http:" ||
@@ -125,6 +141,45 @@ export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
   }
   // Bound and expiring throttle for this single-process local prototype.
   const limits = new Map<string, { count: number; reset: number }>();
+  async function accountLink(email: string, purpose: "verify" | "reset") {
+    const token = randomBytes(32).toString("hex");
+    const recipient = await db.begin(async (sql) => {
+      await sql`set local role focli_enem_api`;
+      const [account] =
+        await sql`select id,email,email_verified_at from enem.accounts where email=${email} for update`;
+      if (
+        !account ||
+        (purpose === "reset" && !account["email_verified_at"]) ||
+        (purpose === "verify" && account["email_verified_at"])
+      )
+        return null;
+      await sql`delete from enem.account_tokens where account_id=${account["id"]} and purpose=${purpose}`;
+      await sql`insert into enem.account_tokens(token_hash,account_id,purpose,expires_at)
+        values(${hashToken(token)},${account["id"]},${purpose},now() + ${purpose === "verify" ? "24 hours" : "30 minutes"}::interval)`;
+      return account["email"] as string;
+    });
+    if (!recipient) return;
+    const link = new URL(
+      purpose === "verify" ? "/entrar?conta=confirmar" : "/redefinir-senha",
+      publicOrigin,
+    );
+    link.hash = "token=" + token;
+    try {
+      await sendMail({
+        to: recipient,
+        subject:
+          purpose === "verify" ? "Confirme sua conta no Focli" : "Redefina sua senha do Focli",
+        text:
+          (purpose === "verify"
+            ? "Confirme seu e-mail. O link vale por 24 horas."
+            : "Crie uma nova senha. O link vale por 30 minutos.") +
+          "\n\n" +
+          link.href,
+      });
+    } catch {
+      console.error("Falha na entrega de e-mail de conta. Solicite novo envio.");
+    }
+  }
   return createServer(async (request, response) => {
     response.setHeader("Content-Type", "application/json; charset=utf-8");
     response.setHeader("Cache-Control", "no-store");
@@ -140,13 +195,74 @@ export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
         await db`select 1`;
         return send(response, 200, { ok: true });
       }
-      if (method === "POST" && ["/register", "/login"].includes(path)) {
-        const ip = request.socket.remoteAddress ?? "local";
+      if (
+        method === "POST" &&
+        [
+          "/register",
+          "/login",
+          "/resend-verification",
+          "/forgot-password",
+          "/verify-email",
+          "/reset-password",
+        ].includes(path)
+      ) {
+        const ip = (request.socket.remoteAddress ?? "local") + ":" + path;
         const now = Date.now();
         for (const [key, value] of limits) if (value.reset <= now) limits.delete(key);
         const limit = limits.get(ip) ?? { count: 0, reset: now + 60000 };
         limits.set(ip, limit);
         if (++limit.count > 20) fail(429, "Aguarde antes de tentar novamente.");
+        if (["/resend-verification", "/forgot-password"].includes(path)) {
+          const parsed = credentials
+            .pick({ email: true })
+            .strict()
+            .safeParse(await body(request));
+          if (!parsed.success) fail(400, "Informe um e-mail válido.");
+          await accountLink(parsed.data.email, path === "/forgot-password" ? "reset" : "verify");
+          return send(response, 202, {
+            message:
+              "Se o endereço estiver cadastrado e elegível, você receberá um link por e-mail.",
+          });
+        }
+        if (["/verify-email", "/reset-password"].includes(path)) {
+          const tokenSchema = z.object({ token: z.string().regex(/^[a-f0-9]{64}$/) });
+          const parsed = (
+            path === "/reset-password"
+              ? tokenSchema.extend({ password: credentials.shape.password })
+              : tokenSchema
+          )
+            .strict()
+            .safeParse(await body(request));
+          if (!parsed.success) fail(400, "Confira o link e os dados informados.");
+          const purpose = path === "/verify-email" ? "verify" : "reset";
+          const encoded =
+            "password" in parsed.data ? await passwordHash(parsed.data.password as string) : null;
+          await db.begin(async (sql) => {
+            await sql`set local role focli_enem_api`;
+            const tokenHash = hashToken(parsed.data.token);
+            const [account] = await sql`select a.id from enem.accounts a
+              join enem.account_tokens t on t.account_id=a.id
+              where t.token_hash=${tokenHash} and t.purpose=${purpose} for update of a`;
+            if (!account) fail(400, "Link inválido ou expirado. Solicite um novo link.");
+            const [token] = await sql`select token_hash from enem.account_tokens
+              where token_hash=${tokenHash} and purpose=${purpose} and used_at is null and expires_at > now() for update`;
+            if (!token) fail(400, "Link inválido ou expirado. Solicite um novo link.");
+            await sql`update enem.account_tokens set used_at=now() where token_hash=${tokenHash}`;
+            if (purpose === "verify") {
+              await sql`update enem.accounts set email_verified_at=coalesce(email_verified_at,now()) where id=${account["id"]}`;
+            } else {
+              await sql`update enem.accounts set password_hash=${encoded!} where id=${account["id"]}`;
+              await sql`delete from enem.sessions where account_id=${account["id"]}`;
+              await sql`delete from enem.account_tokens where account_id=${account["id"]} and token_hash<>${tokenHash}`;
+            }
+          });
+          return send(response, 200, {
+            message:
+              purpose === "verify"
+                ? "E-mail confirmado. Entre na sua conta."
+                : "Senha atualizada. Entre com a nova senha.",
+          });
+        }
         const parsed = credentials.safeParse(await body(request));
         if (!parsed.success) fail(400, "Informe e-mail válido e senha de 12 a 128 caracteres.");
         const { email, password } = parsed.data;
@@ -160,19 +276,25 @@ export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
             [account] = await sql`insert into enem.accounts (id,email,password_hash)
               values (${randomUUID()},${email},${encoded})
               on conflict (email) do nothing returning id`;
-            if (!account) fail(409, "Não foi possível criar esta conta.");
+            return;
           } else {
-            [account] = await sql`select id,password_hash from enem.accounts where email=${email}`;
+            [account] =
+              await sql`select id,password_hash,email_verified_at from enem.accounts where email=${email} for update`;
             if (
               !(await checkPassword(password, account?.["password_hash"] ?? encoded)) ||
               !account
             ) {
               fail(401, "E-mail ou senha inválidos.");
             }
+            if (!account["email_verified_at"]) fail(403, "Confirme seu e-mail antes de entrar.");
           }
           await sql`insert into enem.sessions (token_hash,account_id,expires_at)
             values (${hashToken(token)},${account["id"]},now() + interval '7 days')`;
         });
+        if (path === "/register") {
+          await accountLink(email, "verify");
+          return send(response, 202, { message: "Confira seu e-mail para confirmar a conta." });
+        }
         response.setHeader(
           "Set-Cookie",
           `focli_enem_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=604800`,
@@ -181,11 +303,13 @@ export function makeServer(db: ReturnType<typeof postgres>, origin: string) {
       }
       const value = await db.begin(async (sql) => {
         await sql`set local role focli_enem_api`;
-        const [account] = await sql`select a.id,a.plus_until > now() as plus from enem.accounts a
+        const [account] =
+          await sql`select a.id,a.email_verified_at,a.plus_until > now() as plus from enem.accounts a
           join enem.sessions s on s.account_id=a.id
           where s.token_hash=${hashToken(cookieToken(request))} and s.expires_at > now()
           for update of a`;
-        if (!account) fail(401, "Entre na sua conta.");
+        if (!account || !account["email_verified_at"])
+          fail(401, "Entre na sua conta e confirme seu e-mail.");
         const owner = account["id"] as string;
         if (request.headers["x-focli-account"] && request.headers["x-focli-account"] !== owner) {
           fail(409, "Sua conta mudou em outra aba. Confira a sessão e tente novamente.");
@@ -287,12 +411,22 @@ async function main() {
     }
     return;
   }
+  if (process.argv[2] === "upgrade-accounts") {
+    try {
+      await upgradeAccounts(db);
+      console.log("ENEM_ACCOUNT_SCHEMA_READY");
+    } finally {
+      await db.end();
+    }
+    return;
+  }
   if (process.argv[2] !== "serve") {
     await db.end();
     throw new Error("Use init ou serve.");
   }
   const port = Number(process.env["FOCLI_ENEM_PORT"] ?? "55442");
-  const server = makeServer(db, process.env["FOCLI_ENEM_ORIGIN"] ?? `http://127.0.0.1:${port}`);
+  const origin = process.env["FOCLI_ENEM_ORIGIN"] ?? `http://127.0.0.1:${port}`;
+  const server = makeServer(db, origin, accountMailer(origin));
   server.listen(port, "127.0.0.1", () =>
     console.log(`Focli ENEM local em http://127.0.0.1:${port}`),
   );

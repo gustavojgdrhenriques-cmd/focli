@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -108,28 +109,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const accountLinkPage =
+    SELF_HOSTED_ENEM && ["/entrar", "/cadastro", "/redefinir-senha"].includes(pathname);
   return (
     <html lang="pt-BR">
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867"
-          crossOrigin="anonymous"
-        />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0"
-          data-focli-gtag="true"
-        />
-        <script
-          data-focli-gtag-config="true"
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
+        {!accountLinkPage && (
+          <>
+            <script
+              async
+              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867"
+              crossOrigin="anonymous"
+            />
+            <script
+              async
+              src="https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0"
+              data-focli-gtag="true"
+            />
+            <script
+              data-focli-gtag-config="true"
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-NSWHCDRVK0');`,
-          }}
-        />
+              }}
+            />
+          </>
+        )}
         <HeadContent />
       </head>
       <body>

@@ -60,7 +60,7 @@ console.log(`Full suite: ${r.numPassedTests} passed, ${r.numPendingTests} skippe
 for(const suite of r.testResults.filter(t=>t.status==="failed"))
   for(const t of suite.assertionResults.filter(t=>t.status==="failed"))
     console.error(`Failed: ${suite.name}: ${t.fullName}: ${(t.failureMessages[0]??"").slice(0,3000)}`);
-if(dbPassed!==75||db.length!==75||r.numPassedTests!==257||r.numPendingTests!==0||r.numFailedTests!==0)
+if(dbPassed!==75||db.length!==75||r.numPassedTests!==259||r.numPendingTests!==0||r.numFailedTests!==0)
   process.exitCode=1;
 ' "$cluster_root/full-results.json"
 test "$vitest_status" -eq 0

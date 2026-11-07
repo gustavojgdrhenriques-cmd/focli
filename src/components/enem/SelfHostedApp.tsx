@@ -13,6 +13,7 @@ import {
   type Snapshot,
 } from "@/lib/enem/remote";
 import { Progress } from "./Progress";
+import { AccountLinkForm } from "./AccountLinkForm";
 import type { Attempt } from "@/lib/enem/attempts";
 import "./study.css";
 
@@ -89,6 +90,7 @@ export function SelfHostedApp() {
   }
   async function authenticate(mode: "login" | "register", email: string, password: string) {
     await enemRequest("/" + mode, { email, password });
+    if (mode === "register") return;
     announceSession();
     await refresh();
     await navigate({ to: "/hoje" });
@@ -168,7 +170,17 @@ export function SelfHostedApp() {
           )}
         </header>
         <main id="conteudo-principal">
-          {loading ? (
+          {pathname === "/redefinir-senha" ||
+          new URLSearchParams(searchStr).get("conta") === "confirmar" ? (
+            <AccountLinkForm
+              key={pathname + searchStr}
+              kind={pathname === "/redefinir-senha" ? "reset" : "verify"}
+              onComplete={() => {
+                announceSession();
+                void refresh();
+              }}
+            />
+          ) : loading ? (
             <p role="status">Carregando sua conta…</p>
           ) : error ? (
             <div role="alert" className="enem-card space-y-4 p-6">
@@ -229,17 +241,34 @@ function AccountForm({
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  async function requestLink(path: string) {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      await enemRequest(path, { email });
+      setMessage("Se o endereço estiver cadastrado e elegível, você receberá um link por e-mail.");
+    } catch (failure) {
+      setError((failure as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
+    setMessage("");
     try {
       await onSubmit(
         register ? "register" : "login",
         String(data.get("email")),
         String(data.get("password")),
       );
+      if (register) setMessage("Confira seu e-mail para confirmar a conta antes de entrar.");
     } catch (failure) {
       setError((failure as Error).message);
     } finally {
@@ -259,6 +288,8 @@ function AccountForm({
             <input
               className="field mt-2"
               name="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
               type="email"
               autoComplete="email"
               maxLength={254}
@@ -282,6 +313,31 @@ function AccountForm({
             {busy ? "Aguarde…" : register ? "Criar conta" : "Entrar"}
           </button>
         </fieldset>
+        {!register && (
+          <div className="flex flex-wrap gap-3">
+            <button
+              className="enem-source text-sm"
+              disabled={busy}
+              type="button"
+              onClick={() => void requestLink("/forgot-password")}
+            >
+              Esqueci minha senha
+            </button>
+            <button
+              className="enem-source text-sm"
+              disabled={busy}
+              type="button"
+              onClick={() => void requestLink("/resend-verification")}
+            >
+              Reenviar confirmação
+            </button>
+          </div>
+        )}
+        {message && (
+          <p role="status" className="text-sm">
+            {message}
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-sm text-[#9c3224]">
             {error}
