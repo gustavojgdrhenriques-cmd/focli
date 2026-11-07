@@ -11,8 +11,14 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
   const origin = "http://127.0.0.1:55442";
   const inbox = [];
   let failDelivery = false;
+  let holdDelivery = false;
+  let releaseDelivery;
   const server = makeServer(db, origin, async (message) => {
     if (failDelivery) throw new Error("Synthetic mail failure");
+    if (holdDelivery)
+      await new Promise((resolve) => {
+        releaseDelivery = resolve;
+      });
     inbox.push(message);
   });
   function latestToken(email) {
@@ -34,6 +40,7 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
   async function call(path, cookie = "", data, extra = {}) {
     const response = await fetch(origin + path, {
       method: data === undefined ? "GET" : "POST",
+      signal: AbortSignal.timeout(5000),
       headers: { origin, cookie, "content-type": "application/json", ...extra },
       ...(data === undefined ? {} : { body: JSON.stringify(data) }),
     });
@@ -283,6 +290,13 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
         200,
       );
       assert.equal((await call("/login", "", charlie)).status, 200);
+      holdDelivery = true;
+      try {
+        assert.equal((await call("/forgot-password", "", { email: charlie.email })).status, 202);
+      } finally {
+        holdDelivery = false;
+        releaseDelivery?.();
+      }
     },
   );
   await suite.test("expired and revoked sessions cannot read the stored history", async () => {

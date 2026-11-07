@@ -79,7 +79,7 @@ O transporte SMTP usa Nodemailer com autenticação, validação de certificado 
 | FOCLI_ENEM_SMTP_PASSWORD | Credencial SMTP                                      |
 | FOCLI_ENEM_MAIL_FROM     | Remetente autorizado no provedor                     |
 
-FOCLI_ENEM_MAIL_DIR ativa a caixa sintética local e é recusada em NODE_ENV=production. Uma falha de entrega permite solicitar outro envio, que substitui o link anterior. O envio ocorre depois do commit do token. Esta etapa utiliza reenvio solicitado pelo usuário, sem fila durável de e-mails.
+FOCLI_ENEM_MAIL_DIR ativa a caixa sintética local e é recusada em NODE_ENV=production. Uma falha de entrega permite solicitar outro envio, que substitui o link anterior. O envio ocorre de forma assíncrona depois do commit do token. Pedidos de link têm um tempo mínimo de resposta comum e não aguardam o SMTP, reduzindo diferenças observáveis entre endereços cadastrados e ausentes. Esta etapa utiliza reenvio solicitado pelo usuário, sem fila durável de e-mails.
 
 O teste PostgreSQL também cobre migração sobre histórico existente, links expirados, confirmação concorrente, finalidade incorreta, falha de entrega e reset concorrente com login. A restauração inclui as tabelas de tokens e controle de versão.
 
