@@ -11,9 +11,17 @@ REVOKE ALL ON SCHEMA enem_internal FROM PUBLIC, anon, authenticated, service_rol
 GRANT USAGE ON SCHEMA enem_internal TO authenticated, focli_enem_executor;
 -- CREATE is temporary: PostgreSQL requires it to transfer function ownership.
 GRANT CREATE ON SCHEMA enem_internal TO focli_enem_executor;
-GRANT USAGE ON SCHEMA auth, public TO focli_enem_executor;
-GRANT EXECUTE ON FUNCTION auth.uid() TO focli_enem_executor;
+GRANT USAGE ON SCHEMA public TO focli_enem_executor;
 GRANT EXECUTE ON FUNCTION public.has_premium_access() TO focli_enem_executor;
+-- Supabase owns auth: a project administrator can use auth.uid(), but cannot
+-- grant its schema privileges. Delegate only that read of request identity.
+-- This argument-free helper stays owned by the migrator (postgres); it never
+-- reads application tables and is callable only by the restricted executor.
+CREATE FUNCTION enem_internal.current_user_id() RETURNS uuid
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog
+AS $enem_identity$ SELECT auth.uid() $enem_identity$;
+REVOKE ALL ON FUNCTION enem_internal.current_user_id() FROM PUBLIC, anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION enem_internal.current_user_id() TO focli_enem_executor;
 --> statement-breakpoint
 CREATE TABLE enem_internal.question_catalog (
   id text PRIMARY KEY CHECK (length(id) BETWEEN 1 AND 160),
@@ -45,17 +53,20 @@ REVOKE ALL ON TABLE public.enem_attempts FROM PUBLIC, anon, authenticated, servi
 GRANT SELECT ON TABLE public.enem_attempts TO authenticated;
 GRANT SELECT, INSERT ON TABLE public.enem_attempts TO focli_enem_executor;
 CREATE POLICY enem_attempts_owner_read ON public.enem_attempts
-  FOR SELECT TO authenticated, focli_enem_executor
+  FOR SELECT TO authenticated
   USING (user_id = (SELECT auth.uid()));
+CREATE POLICY enem_attempts_executor_read ON public.enem_attempts
+  FOR SELECT TO focli_enem_executor
+  USING (user_id = (SELECT enem_internal.current_user_id()));
 CREATE POLICY enem_attempts_executor_insert ON public.enem_attempts
   FOR INSERT TO focli_enem_executor
-  WITH CHECK (user_id = (SELECT auth.uid()));
+  WITH CHECK (user_id = (SELECT enem_internal.current_user_id()));
 --> statement-breakpoint
 CREATE FUNCTION enem_internal.study_snapshot() RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog
 AS $enem_snapshot$
 DECLARE
-  v_user uuid := auth.uid();
+  v_user uuid := enem_internal.current_user_id();
   v_attempts jsonb;
 BEGIN
   IF v_user IS NULL THEN
@@ -87,7 +98,7 @@ CREATE FUNCTION enem_internal.submit_attempt(
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog
 AS $enem_submit$
 DECLARE
-  v_user uuid := auth.uid();
+  v_user uuid := enem_internal.current_user_id();
   v_plus boolean;
   v_at timestamptz;
   v_day_start timestamptz;
@@ -166,7 +177,7 @@ CREATE FUNCTION enem_internal.study_solution(p_question_id text) RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog
 AS $enem_solution$
 DECLARE
-  v_user uuid := auth.uid();
+  v_user uuid := enem_internal.current_user_id();
   v_catalog enem_internal.question_catalog%ROWTYPE;
 BEGIN
   IF v_user IS NULL THEN

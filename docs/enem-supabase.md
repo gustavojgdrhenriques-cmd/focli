@@ -1,6 +1,6 @@
 # ENEM com Supabase
 
-O Focli ENEM reutiliza o Supabase `bymlhnxpqnsbycjjlndx`, o login existente e o entitlement de assinatura `public.has_premium_access()`. Esta alteração se apoia na interface da PR #31, já incorporada à main. Não depende do protótipo de PostgreSQL/contas próprias das PRs #32–34. VPS e SMTP próprios não são necessários para este caminho.
+A produção do Focli em `https://focli.com.br` usa o Supabase `wrehtswkrpusloevceks`, gerenciado pelo projeto Lovable `36d21d62-0f01-488b-8718-30488ad519c9`. O ENEM reutiliza esse login e o entitlement de assinatura `public.has_premium_access()`. A confirmação do destino foi feita na configuração compilada do cliente e nos metadados do banco, e o usuário autorizou expressamente manter esse ambiente. Esta alteração se apoia na interface da PR #31, já incorporada à main. Não depende do protótipo de PostgreSQL/contas próprias das PRs #32–34. VPS e SMTP próprios não são necessários para este caminho.
 
 ## Fluxo de dados
 
@@ -12,7 +12,7 @@ O plano gratuito permite cinco respostas por dia de America/Fortaleza. Repetir u
 
 ## Alterações de banco preparadas
 
-1. `0011_enem_study.sql` cria a role interna sem login, o esquema privado `enem_internal`, o catálogo e `public.enem_attempts`, com RLS e funções de leitura, envio e explicação. O cliente tem SELECT apenas das próprias tentativas e não pode inserir, atualizar ou apagar diretamente. Os wrappers públicos usam SECURITY INVOKER; as funções internas usam uma role sem superusuário nem bypass de RLS, com privilégios limitados.
+1. `0011_enem_study.sql` cria a role interna sem login, o esquema privado `enem_internal`, o catálogo e `public.enem_attempts`, com RLS e funções de leitura, envio e explicação. O executor não recebe acesso direto ao esquema `auth`; um helper privado, sem argumentos e com corpo fixo `SELECT auth.uid()`, delega somente a obtenção da identidade usando o migrador existente. Isso permite operar quando `postgres` não pode repassar privilégios de `auth`. O cliente tem SELECT apenas das próprias tentativas e não pode inserir, atualizar ou apagar diretamente. Os wrappers públicos usam SECURITY INVOKER; as funções internas usam uma role sem superusuário nem bypass de RLS, com privilégios limitados.
 2. `0012_enem_catalog.sql` insere 642 questões oficiais validadas, com 45 explicações editoriais disponíveis. Não representa todas as edições históricas do ENEM. Gabaritos e URLs do Inep são preservados; questões sem transcrição remetem ao PDF oficial.
 
 São acréscimos. Não alteram registros de perfis, assinaturas, Arena ou outros dados existentes. O arquivo de seed é gerado e conferido por `bun scripts/generate-enem-catalog.ts [--check]`. As explicações não entram no catálogo público nem no bundle do navegador.
@@ -21,7 +21,7 @@ Envios usam identificador UUID estável. Sob bloqueio transacional por conta, um
 
 ## Aplicação hospedada pendente
 
-Nenhuma das migrations ENEM foi executada no projeto hospedado nesta etapa. Não executar novamente as migrations antigas. Aplicar somente 0011 e 0012 após autorização explícita, com o conteúdo revisado e backup/restauração testados conforme o roteiro do projeto. O plugin do Supabase permite aplicar esse SQL sem pedir a senha do usuário no chat.
+Nenhuma das migrations ENEM foi executada no projeto hospedado nesta etapa. Não executar novamente as migrations antigas. Aplicar somente 0011 e 0012 após autorização explícita, com o conteúdo revisado e backup/restauração testados conforme o roteiro do projeto. O banco gerenciado é acessível pelo plugin Lovable. A aplicação deve usar somente o destino confirmado, mantendo as variáveis de produção e as contas atuais.
 
 Antes da escrita, confirmar projeto, ausência dos objetos ENEM e estado de backup. Depois, verificar metadados, permissões e quantidade do catálogo sem criar identidades de teste no ambiente compartilhado. A publicação do código deve ocorrer depois do banco; uma conta não pode salvar prática ENEM enquanto as RPCs não estiverem disponíveis.
 
@@ -29,6 +29,14 @@ As PRs anteriores de hospedagem própria permanecem apenas como protótipos em r
 
 ## Validação
 
-A suíte do projeto inclui testes locais descartáveis de PostgreSQL e testes de integração da interface e das funções. Os 19 testes ENEM de banco verificam isolamento entre contas, ACL, identidade obrigatória, gabarito/horário do servidor, limite e concorrência, idempotência, assinatura, consulta de explicações sem gravação e criação das funções por um administrador sem superusuário. O bootstrap aplica todas as migrations a um PostgreSQL temporário chamado `focli_premium_test`, nunca ao projeto hospedado.
+A suíte do projeto inclui testes locais descartáveis de PostgreSQL e testes de integração da interface e das funções. Os 20 testes ENEM de banco verificam isolamento entre contas, ACL, identidade obrigatória, gabarito/horário do servidor, limite e concorrência, idempotência, assinatura, consulta de explicações sem gravação e criação das funções por um administrador sem superusuário e funcionamento sem acesso direto do executor ao esquema `auth`. O bootstrap aplica todas as migrations a um PostgreSQL temporário chamado `focli_premium_test`, nunca ao projeto hospedado.
 
 O teste no navegador desta etapa cobre o fluxo de visitante. Os testes de funções usam transporte simulado e as permissões/consultas são verificadas no PostgreSQL real descartável. Não equivalem a uma sessão completa autenticada contra o Supabase hospedado.
+
+## Ambientes e escopo do backup
+
+A auditoria histórica da Arena ocorreu no projeto separado `bymlhnxpqnsbycjjlndx`. O backup nativo desse ambiente foi restaurado localmente em 7 de novembro de 2026: 63 tabelas de aplicação/Auth/Storage conferidas, catálogo 642/45 e contagens preservadas na cópia. Esse resultado não substitui o backup da produção `wrehtswkrpusloevceks`.
+
+Para o banco atual, o roteiro prepara uma exportação lógica consistente das 12 tabelas públicas e de `auth.users`, com definições de tipos, funções, restrições, índices, gatilhos, RLS e concessões. A exportação é criptografada no servidor com chave pública antes de sair pelo conector; a chave privada é protegida por senha guardada via DPAPI do Windows. A restauração descartável deve conferir contagens e hashes de todas as linhas, além de aplicar as duas migrations na cópia e verificar que os dados anteriores permanecem iguais.
+
+Esse backup lógico tem escopo explícito: aplicação e contas em `auth.users`. Não representa uma restauração completa de sessões/MFA do Auth, Realtime, Vault, arquivos externos do Storage ou de todos os serviços gerenciados. Os arquivos privados de backup e recuperação ficam fora do Git em E:. Nunca exibir conteúdo de dados pessoais, hashes de senha ou chaves privadas nos resultados das ferramentas.

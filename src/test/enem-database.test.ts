@@ -122,6 +122,51 @@ describe.skipIf(!isolatedPgEnabled)(
       });
     });
 
+    it("delegates only request identity without granting the executor access to the auth schema", async () => {
+      const [privileges] = await db`select
+        has_schema_privilege('focli_enem_executor','auth','USAGE') as auth_usage,
+        exists (
+          select 1 from pg_proc p
+          cross join lateral aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a
+          where p.oid='auth.uid()'::regprocedure
+            and a.grantee='focli_enem_executor'::regrole
+            and a.privilege_type='EXECUTE'
+        ) as explicit_auth_uid,
+        has_function_privilege('anon','enem_internal.current_user_id()','EXECUTE') as anon_execute,
+        has_function_privilege('authenticated','enem_internal.current_user_id()','EXECUTE') as client_execute,
+        has_function_privilege('service_role','enem_internal.current_user_id()','EXECUTE') as service_execute,
+        has_function_privilege('focli_enem_executor','enem_internal.current_user_id()','EXECUTE') as executor_execute`;
+      expect(privileges).toMatchObject({
+        auth_usage: false,
+        explicit_auth_uid: false,
+        anon_execute: false,
+        client_execute: false,
+        service_execute: false,
+        executor_execute: true,
+      });
+      const [helper] = await db`select p.pronargs,p.prosecdef,p.provolatile,p.proconfig,p.prosrc,
+        r.rolname,l.lanname from pg_proc p
+        join pg_roles r on r.oid=p.proowner
+        join pg_language l on l.oid=p.prolang
+        where p.oid='enem_internal.current_user_id()'::regprocedure`;
+      expect(helper).toMatchObject({
+        pronargs: 0,
+        prosecdef: true,
+        provolatile: "s",
+        proconfig: ["search_path=pg_catalog"],
+        rolname: "postgres",
+        lanname: "sql",
+      });
+      expect(String(helper!["prosrc"]).trim().replace(/\s+/g, " ")).toBe("SELECT auth.uid()");
+      const user = await newUser();
+      const result = await submit(user, q(3), 3);
+      expect(result).toMatchObject({ questionId: q(3), correct: true, hasPlus: false });
+      const state = await snapshot(user);
+      expect(state.userId).toBe(user);
+      expect(state.attempts).toHaveLength(1);
+      expect(state.attempts[0]?.id).toBe(result.id);
+    });
+
     it("rejects an absent identity and anonymous RPC calls", async () => {
       await expect(
         asUser("", async (sql) => {
