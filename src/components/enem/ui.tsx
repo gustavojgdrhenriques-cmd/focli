@@ -85,25 +85,43 @@ export function SourceLinks({
   );
 }
 
-export function Solution({ question, selected }: { question: Question; selected: number }) {
+export function Solution({
+  question,
+  selected,
+  correction,
+}: {
+  question: Question;
+  selected: number;
+  correction?: { answerIndex: number; explanation: readonly string[] | null } | undefined;
+}) {
+  const answerIndex = correction?.answerIndex ?? question.answer;
+  const explanation = correction
+    ? correction.explanation
+    : question.hasExplanation && question.explanation.length === 0
+      ? null
+      : question.explanation;
   return (
     <section
       className="enem-card space-y-3 p-5 sm:p-6"
-      aria-label={question.explanation.length ? "Explicação da questão" : "Gabarito da questão"}
+      aria-label={explanation?.length ? "Explicação da questão" : "Gabarito da questão"}
     >
-      <Chip tone={selected === question.answer ? "mint" : "rose"}>
-        {selected === question.answer ? "Resposta correta" : "Resposta incorreta"}
+      <Chip tone={selected === answerIndex ? "mint" : "rose"}>
+        {selected === answerIndex ? "Resposta correta" : "Resposta incorreta"}
       </Chip>
       <h2 className="font-display text-xl font-extrabold">
-        Gabarito {String.fromCharCode(65 + question.answer)}
-        {question.prompt && " · " + question.options[question.answer]}
+        Gabarito {String.fromCharCode(65 + answerIndex)}
+        {question.prompt && " · " + question.options[answerIndex]}
       </h2>
-      {question.explanation.length ? (
+      {explanation?.length ? (
         <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#625b72]">
-          {question.explanation.map((step) => (
+          {explanation.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
+      ) : explanation === null ? (
+        <p className="text-sm text-[#625b72]">
+          Consulte explicações e refaça questões com o Focli Plus.
+        </p>
       ) : (
         <p className="text-sm text-[#625b72]">
           Correção pelo gabarito oficial. A resolução comentada desta questão ainda não está

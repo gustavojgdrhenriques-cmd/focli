@@ -1,18 +1,18 @@
+import { missionForDay } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import {
   AREAS,
-  DAILY_MISSION,
   QUESTIONS,
   QUESTIONS_BY_ID,
   filterQuestions,
   origin,
   type Filters,
 } from "@/lib/enem/catalog";
-import { todayKey } from "@/lib/volta-data";
+import { practiceDay } from "@/lib/enem/contracts";
 import { useVolta } from "@/lib/volta-store";
-import { usePractice } from "./PracticeContext";
+import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
 import { Chip, EnemHeading, EnemIcon, FilterBar, PlusGate, Solution } from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
@@ -28,20 +28,28 @@ const AREA_TONES = ["purple", "orange", "mint", "rose"] as const;
 const BANK_PAGE_SIZE = 20;
 
 export function Today() {
-  const { attempts } = usePractice();
+  const { attempts, source, ready, error, hasPlus } = usePractice();
+  const mission = missionForDay(attempts, source, hasPlus);
   const { state } = useVolta();
   const firstName = state.profile.display_name?.trim().split(/\s+/)[0];
-  const streak = practiceStreak(attempts);
-  const now = new Date();
+  const streak = practiceStreak(attempts, new Date(), source);
+  const now =
+    source === "account" ? new Date(practiceDay(new Date(), source) + "T12:00:00") : new Date();
   const monday = new Date(now);
   monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-  const active = new Set(attempts.map((attempt) => todayKey(new Date(attempt.at))));
+  const active = new Set(attempts.map((attempt) => practiceDay(new Date(attempt.at), source)));
   const week = ["S", "T", "Q", "Q", "S", "S", "D"].map((label, index) => {
     const date = new Date(monday);
     date.setDate(monday.getDate() + index);
-    return { label, key: todayKey(date), practiced: active.has(todayKey(date)) };
+    return {
+      label,
+      key: practiceDay(date, "browser"),
+      practiced: active.has(practiceDay(date, "browser")),
+    };
   });
   const weekCount = week.filter((day) => day.practiced).length;
+
+  if (!ready || error) return <PracticeFeedback />;
 
   return (
     <div className="space-y-[22px]">
@@ -67,7 +75,7 @@ export function Today() {
               Resolva questões que já caíram nas quatro áreas objetivas do ENEM.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Chip>{DAILY_MISSION.length} questões</Chip>
+              <Chip>{mission.length} questões</Chip>
               <Chip>≈ 10 minutos</Chip>
             </div>
             <Link
@@ -155,7 +163,7 @@ export function Today() {
 }
 
 export function Bank({ initialArea }: { initialArea?: string | undefined }) {
-  const { attempts } = usePractice();
+  const { attempts, ready, error } = usePractice();
   const [filters, setFilters] = useState({ ...EMPTY_FILTERS, area: initialArea ?? "" });
   const [day, setDay] = useState("");
   const [status, setStatus] = useState("");
@@ -168,6 +176,8 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
       (!status || (status === "new" ? !attempt : Boolean(attempt)))
     );
   });
+
+  if (!ready || error) return <PracticeFeedback />;
 
   const pages = Math.max(1, Math.ceil(results.length / BANK_PAGE_SIZE));
   const currentPage = Math.min(page, pages);
@@ -248,7 +258,9 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
               <div className="flex flex-wrap items-center gap-2">
                 <Chip>{question.subject ?? question.area}</Chip>
                 {!question.prompt && <Chip tone="gray">Enunciado no PDF</Chip>}
-                {question.explanation.length > 0 && <Chip tone="mint">Comentada</Chip>}
+                {(question.hasExplanation ?? question.explanation.length > 0) && (
+                  <Chip tone="mint">Comentada</Chip>
+                )}
                 <Chip tone="gray">{attempt ? "Respondida" : "Não respondida"}</Chip>
                 <Link to="/questoes" search={{ questao: question.id }} className="enem-button">
                   Resolver →
@@ -292,10 +304,27 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
 }
 
 export function Notebook() {
-  const { attempts, hasPlus, ready } = usePractice();
+  const { attempts, hasPlus, ready, error, source, solution } = usePractice();
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [status, setStatus] = useState("");
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [solutions, setSolutions] = useState<
+    Record<
+      string,
+      | { status: "loading" }
+      | { status: "ready"; correction: PracticeSolution }
+      | { status: "error" }
+    >
+  >({});
+  const loadSolution = async (questionId: string) => {
+    setSolutions((previous) => ({ ...previous, [questionId]: { status: "loading" } }));
+    try {
+      const correction = await solution(questionId);
+      setSolutions((previous) => ({ ...previous, [questionId]: { status: "ready", correction } }));
+    } catch {
+      setSolutions((previous) => ({ ...previous, [questionId]: { status: "error" } }));
+    }
+  };
   const errors = summarizeErrors(attempts).filter((entry) => QUESTIONS_BY_ID.has(entry.questionId));
   const corrected = errors.filter((entry) => entry.lastAttempt.correct).length;
   const candidates = errors.flatMap((entry) => {
@@ -316,8 +345,8 @@ export function Notebook() {
         title="Caderno de Erros"
         description="Todas as questões erradas em um lugar, com explicação e nova tentativa."
       />
-      {!ready ? (
-        <p role="status">Carregando sua revisão…</p>
+      {!ready || error ? (
+        <PracticeFeedback />
       ) : !hasPlus ? (
         <PlusGate />
       ) : (
@@ -364,6 +393,7 @@ export function Notebook() {
               const question = QUESTIONS_BY_ID.get(entry.questionId);
               if (!question) return null;
               const open = expanded === question.id;
+              const loaded = solutions[question.id];
               return (
                 <li className="enem-card space-y-3 p-4" key={question.id}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -382,11 +412,20 @@ export function Notebook() {
                         type="button"
                         className="enem-button enem-button-secondary"
                         aria-expanded={open}
-                        onClick={() => setExpanded(open ? null : question.id)}
+                        onClick={() => {
+                          setExpanded(open ? null : question.id);
+                          if (
+                            !open &&
+                            source === "account" &&
+                            solutions[question.id]?.status !== "ready"
+                          ) {
+                            void loadSolution(question.id);
+                          }
+                        }}
                       >
                         {open
                           ? "Fechar"
-                          : question.explanation.length
+                          : (question.hasExplanation ?? question.explanation.length > 0)
                             ? "Ver explicação"
                             : "Ver gabarito"}
                       </button>
@@ -399,7 +438,29 @@ export function Notebook() {
                       </Link>
                     </div>
                   </div>
-                  {open && <Solution question={question} selected={entry.firstError.selected} />}
+                  {open &&
+                    (source === "browser" ? (
+                      <Solution question={question} selected={entry.firstError.selected} />
+                    ) : loaded?.status === "ready" ? (
+                      <Solution
+                        question={question}
+                        selected={entry.firstError.selected}
+                        correction={loaded.correction}
+                      />
+                    ) : loaded?.status === "error" ? (
+                      <div className="space-y-3">
+                        <p role="alert">Não foi possível carregar a explicação. Tente novamente.</p>
+                        <button
+                          type="button"
+                          className="enem-button enem-button-secondary"
+                          onClick={() => void loadSolution(question.id)}
+                        >
+                          Tentar carregar explicação novamente
+                        </button>
+                      </div>
+                    ) : (
+                      <p role="status">Carregando explicação…</p>
+                    ))}
                 </li>
               );
             })}

@@ -90,8 +90,17 @@ const TITLES: Record<string, string> = {
 };
 
 function AppShell() {
-  const { mode, session, state, signOut, isPremium, premiumError, dataError, refreshData } =
-    useVolta();
+  const {
+    mode,
+    session,
+    state,
+    signOut,
+    isPremium,
+    premiumError,
+    dataError,
+    refreshData,
+    enemPractice,
+  } = useVolta();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
@@ -353,7 +362,12 @@ function AppShell() {
             </div>
           )}
           {enem ? (
-            <PracticeProvider key={owner} owner={owner} hasPlus={hasPlus}>
+            <PracticeProvider
+              key={owner}
+              owner={owner}
+              hasPlus={hasPlus}
+              remote={mode === "user" ? enemPractice : null}
+            >
               <Outlet />
             </PracticeProvider>
           ) : (
