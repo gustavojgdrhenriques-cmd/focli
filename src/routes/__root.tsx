@@ -109,9 +109,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  return SELF_HOSTED_ENEM ? (
+    <SelfHostedRootShell>{children}</SelfHostedRootShell>
+  ) : (
+    <DocumentShell>{children}</DocumentShell>
+  );
+}
+
+function SelfHostedRootShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const accountLinkPage =
-    SELF_HOSTED_ENEM && ["/entrar", "/cadastro", "/redefinir-senha"].includes(pathname);
+  return (
+    <DocumentShell
+      accountLinkPage={["/entrar", "/cadastro", "/redefinir-senha"].includes(pathname)}
+    >
+      {children}
+    </DocumentShell>
+  );
+}
+
+function DocumentShell({
+  children,
+  accountLinkPage = false,
+}: {
+  children: ReactNode;
+  accountLinkPage?: boolean;
+}) {
   return (
     <html lang="pt-BR">
       <head>
