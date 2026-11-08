@@ -19,6 +19,38 @@
   color: #fff;
 }
 
+.enem-mission-progress {
+  --mission-progress-color: #5222aa;
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 9999px;
+  background: #e4deed;
+  color: var(--mission-progress-color);
+}
+
+.enem-hero .enem-mission-progress {
+  --mission-progress-color: #d5ff78;
+  background: #513673;
+}
+
+.enem-mission-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.enem-mission-progress::-webkit-progress-value {
+  border-radius: 9999px;
+  background: var(--mission-progress-color);
+}
+
+.enem-mission-progress::-moz-progress-bar {
+  border-radius: 9999px;
+  background: var(--mission-progress-color);
+}
+
 .enem-kicker {
   color: var(--enem-plum, #5222aa);
   font-size: 0.6875rem;
