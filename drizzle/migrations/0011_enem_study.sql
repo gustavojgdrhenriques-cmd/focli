@@ -50,6 +50,15 @@ CREATE INDEX enem_attempts_owner_question ON public.enem_attempts(user_id, quest
 CREATE INDEX enem_attempts_question_fk ON public.enem_attempts(question_id);
 ALTER TABLE public.enem_attempts ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.enem_attempts FROM PUBLIC, anon, authenticated, service_role;
+-- This existing hosted role receives table grants through postgres defaults.
+-- Restrict only the new ENEM table; preserve defaults and all older objects.
+DO $enem_inherited_acl$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'sandbox_exec') THEN
+    REVOKE ALL ON TABLE public.enem_attempts FROM sandbox_exec;
+  END IF;
+END;
+$enem_inherited_acl$;
 GRANT SELECT ON TABLE public.enem_attempts TO authenticated;
 GRANT SELECT, INSERT ON TABLE public.enem_attempts TO focli_enem_executor;
 CREATE POLICY enem_attempts_owner_read ON public.enem_attempts

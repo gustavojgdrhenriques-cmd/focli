@@ -458,6 +458,119 @@ describe.skipIf(!isolatedPgEnabled)(
       expect((await snapshot(alice)).attempts).toHaveLength(1);
     });
 
+    it("removes inherited sandbox table grants without changing defaults or breaking the authenticated API", async () => {
+      const suffix = randomUUID().replaceAll("-", "");
+      const migrator = "enem_acl_migrator_" + suffix;
+      const owner = "enem_acl_owner_" + suffix;
+      const appSchema = "enem_acl_public_" + suffix;
+      const privateSchema = "enem_acl_private_" + suffix;
+      const user = await newUser();
+      const request = randomUUID();
+      const sandboxExisted =
+        (await db`select 1 from pg_roles where rolname='sandbox_exec'`).length > 0;
+      const migration = readFileSync(
+        new URL("../../drizzle/migrations/0011_enem_study.sql", import.meta.url),
+        "utf8",
+      )
+        .replaceAll("focli_enem_executor", owner)
+        .replaceAll("enem_internal", privateSchema)
+        .replaceAll("public.enem_", appSchema + ".enem_")
+        .replaceAll("public.has_premium_access()", appSchema + ".has_premium_access()")
+        .replaceAll("SCHEMA public TO", "SCHEMA " + appSchema + " TO");
+      const rollback = new Error("ENEM_DEFAULT_ACL_PROBE_ROLLBACK");
+      await expect(
+        db.begin(async (sql) => {
+          if (!sandboxExisted)
+            await sql.unsafe("CREATE ROLE sandbox_exec NOLOGIN NOSUPERUSER NOBYPASSRLS");
+          await sql.unsafe('CREATE ROLE "' + migrator + '" NOLOGIN CREATEROLE');
+          await sql.unsafe('GRANT CREATE ON DATABASE focli_premium_test TO "' + migrator + '"');
+          await sql.unsafe('GRANT USAGE ON SCHEMA auth TO "' + migrator + '"');
+          await sql.unsafe('GRANT EXECUTE ON FUNCTION auth.uid() TO "' + migrator + '"');
+          await sql.unsafe('GRANT REFERENCES ON TABLE auth.users TO "' + migrator + '"');
+          await sql.unsafe('CREATE SCHEMA "' + appSchema + '" AUTHORIZATION "' + migrator + '"');
+          await sql.unsafe('GRANT USAGE ON SCHEMA "' + appSchema + '" TO authenticated');
+          await sql.unsafe('SET LOCAL ROLE "' + migrator + '"');
+          expect(
+            (await sql`select rolsuper from pg_roles where rolname=current_user`)[0]!["rolsuper"],
+          ).toBe(false);
+          await sql.unsafe(
+            'CREATE FUNCTION "' +
+              appSchema +
+              '".has_premium_access() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$ SELECT false $$',
+          );
+          await sql.unsafe(
+            'ALTER DEFAULT PRIVILEGES IN SCHEMA "' +
+              appSchema +
+              '" GRANT SELECT, INSERT ON TABLES TO sandbox_exec',
+          );
+          await sql.unsafe('CREATE TABLE "' + appSchema + '".default_acl_control(id integer)');
+          const [control] = await sql`select
+          has_table_privilege('sandbox_exec',${appSchema + ".default_acl_control"},'SELECT') as readable,
+          has_table_privilege('sandbox_exec',${appSchema + ".default_acl_control"},'INSERT') as writable`;
+          expect(control).toMatchObject({ readable: true, writable: true });
+          await sql.unsafe(migration);
+          const [grants] = await sql`select exists (
+          select 1 from pg_class c
+          cross join lateral aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) a
+          where c.oid=to_regclass(${appSchema + ".enem_attempts"})
+            and a.grantee='sandbox_exec'::regrole
+        ) as sandbox_direct_grants,
+          has_table_privilege('sandbox_exec',${appSchema + ".default_acl_control"},'SELECT') as control_readable,
+          has_table_privilege('sandbox_exec',${appSchema + ".default_acl_control"},'INSERT') as control_writable`;
+          expect(grants).toMatchObject({
+            sandbox_direct_grants: false,
+            control_readable: true,
+            control_writable: true,
+          });
+          await sql.unsafe('CREATE TABLE "' + appSchema + '".default_acl_after(id integer)');
+          expect(
+            (
+              await sql`select
+          has_table_privilege('sandbox_exec',${appSchema + ".default_acl_after"},'SELECT') as readable,
+          has_table_privilege('sandbox_exec',${appSchema + ".default_acl_after"},'INSERT') as writable`
+            )[0],
+          ).toMatchObject({ readable: true, writable: true });
+          await sql.unsafe("RESET ROLE");
+          await sql.unsafe(
+            'INSERT INTO "' +
+              privateSchema +
+              "\".question_catalog(id,answer_index,explanation) VALUES ('acl-probe-question',2,'[]'::jsonb)",
+          );
+          await sql`select set_config('request.jwt.claim.sub',${user},true)`;
+          await sql.unsafe("SET LOCAL ROLE authenticated");
+          const submitted = (
+            await sql.unsafe(
+              'SELECT "' + appSchema + '".enem_submit_attempt($1::uuid,$2,$3) as result',
+              [request, "acl-probe-question", 2],
+            )
+          )[0]!["result"] as Submission;
+          expect(submitted).toMatchObject({
+            id: request,
+            questionId: "acl-probe-question",
+            correct: true,
+            hasPlus: false,
+          });
+          const state = (
+            await sql.unsafe('SELECT "' + appSchema + '".enem_study_snapshot() as result')
+          )[0]!["result"] as Snapshot;
+          expect(state.userId).toBe(user);
+          expect(state.attempts).toHaveLength(1);
+          expect(state.attempts[0]?.id).toBe(request);
+          throw rollback;
+        }),
+      ).rejects.toBe(rollback);
+      expect(
+        await db`select rolname from pg_roles where rolname in (${migrator},${owner})`,
+      ).toHaveLength(0);
+      expect(
+        (
+          await db`select to_regnamespace(${appSchema}) as app,to_regnamespace(${privateSchema}) as private`
+        )[0],
+      ).toMatchObject({ app: null, private: null });
+      if (!sandboxExisted)
+        expect(await db`select 1 from pg_roles where rolname='sandbox_exec'`).toHaveLength(0);
+    });
+
     it("runs migration role grants and owner transfer as a non-superuser administrator", async () => {
       const suffix = randomUUID().replaceAll("-", "");
       const migrator = "enem_migrator_" + suffix;
