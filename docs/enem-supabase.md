@@ -19,9 +19,9 @@ São acréscimos. Não alteram registros de perfis, assinaturas, Arena ou outros
 
 Envios usam identificador UUID estável. Sob bloqueio transacional por conta, uma repetição com o mesmo identificador e conteúdo retorna o registro original antes da verificação de cota. Conteúdo diferente é recusado. A interface aguarda confirmação, impede alteração da seleção após uma falha incerta e repete o mesmo envio.
 
-## Aplicação hospedada pendente
+## Aplicação hospedada
 
-Nenhuma das migrations ENEM foi executada no projeto hospedado nesta etapa. Não executar novamente as migrations antigas. Aplicar somente 0011 e 0012 após autorização explícita, com o conteúdo revisado e backup/restauração testados conforme o roteiro do projeto. O banco gerenciado é acessível pelo plugin Lovable. A aplicação deve usar somente o destino confirmado, mantendo as variáveis de produção e as contas atuais.
+As migrations 0011 e 0012 foram aplicadas ao banco atual wrehtswkrpusloevceks após autorização explícita e restauração testada do backup criptografado. Uma consulta independente em 8 de novembro de 2026 confirmou o commit, os dois hashes no diário Drizzle, 642 questões, 45 explicações, RLS habilitado e ausência de acesso direto de sandbox_exec à nova tabela. A transação conferiu que os dados das 13 tabelas anteriores permaneceram iguais. A função de assinatura existente manteve sua definição. Não executar novamente essas migrations ou as antigas; não usar migrate() global para repetir esta ativação. As variáveis de produção e o destino das contas foram preservados.
 
 Antes da escrita, confirmar projeto, ausência dos objetos ENEM e estado de backup. Depois, verificar metadados, permissões e quantidade do catálogo sem criar identidades de teste no ambiente compartilhado. A publicação do código deve ocorrer depois do banco; uma conta não pode salvar prática ENEM enquanto as RPCs não estiverem disponíveis.
 
@@ -29,7 +29,9 @@ As PRs anteriores de hospedagem própria permanecem apenas como protótipos em r
 
 ## Validação
 
-A suíte do projeto inclui testes locais descartáveis de PostgreSQL e testes de integração da interface e das funções. Os 20 testes ENEM de banco verificam isolamento entre contas, ACL, identidade obrigatória, gabarito/horário do servidor, limite e concorrência, idempotência, assinatura, consulta de explicações sem gravação e criação das funções por um administrador sem superusuário e funcionamento sem acesso direto do executor ao esquema `auth`. O bootstrap aplica todas as migrations a um PostgreSQL temporário chamado `focli_premium_test`, nunca ao projeto hospedado.
+A validação do commit 6abb7532dada590c9a4106d161b5cc996fe3e805 passou no GitHub: 309 testes, incluindo 96 de PostgreSQL descartável, sem falhas ou testes ignorados. TypeScript, build, catálogo gerado, ESLint, formatação e whitespace também passaram.
+
+A suíte do projeto inclui testes locais descartáveis de PostgreSQL e testes de integração da interface e das funções. Os 21 testes ENEM de banco verificam isolamento entre contas, ACL, identidade obrigatória, gabarito/horário do servidor, limite e concorrência, idempotência, assinatura, consulta de explicações sem gravação e criação das funções por um administrador sem superusuário funcionamento sem acesso direto do executor ao esquema `auth` e remoção da concessão automática de sandbox_exec somente na tabela nova, preservando os privilégios padrão e objetos anteriores. O bootstrap aplica todas as migrations a um PostgreSQL temporário chamado `focli_premium_test`, nunca ao projeto hospedado.
 
 O teste no navegador desta etapa cobre o fluxo de visitante. Os testes de funções usam transporte simulado e as permissões/consultas são verificadas no PostgreSQL real descartável. Não equivalem a uma sessão completa autenticada contra o Supabase hospedado.
 
