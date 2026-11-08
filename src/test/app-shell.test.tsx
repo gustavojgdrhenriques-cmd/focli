@@ -1,11 +1,13 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import type { ComponentType, ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePractice } from "@/components/enem/PracticeContext";
 
 const harness = vi.hoisted(() => ({
   mode: "guest" as "none" | "guest" | "user" | "loading",
   pathname: "/hoje",
   dataError: null as string | null,
+  outlet: null as ComponentType | null,
 }));
 
 vi.mock("@tanstack/react-router", () => ({
@@ -26,7 +28,10 @@ vi.mock("@tanstack/react-router", () => ({
       {children}
     </a>
   ),
-  Outlet: () => <div>conteúdo</div>,
+  Outlet: () => {
+    const Component = harness.outlet;
+    return Component ? <Component /> : <div>conteúdo</div>;
+  },
   useLocation: () => ({ pathname: harness.pathname }),
   useNavigate: () => vi.fn(),
 }));
@@ -51,11 +56,17 @@ import { Route } from "@/routes/_volta";
 
 const AppShell = (Route as unknown as { component: ComponentType }).component;
 
+function PracticeConsumer() {
+  const { source } = usePractice();
+  return <p>Prática de {source}</p>;
+}
+
 describe("AppShell", () => {
   beforeEach(() => {
     harness.mode = "guest";
     harness.pathname = "/hoje";
     harness.dataError = null;
+    harness.outlet = null;
   });
   afterEach(cleanup);
 
@@ -79,5 +90,18 @@ describe("AppShell", () => {
     expect(screen.getAllByRole("link", { name: "Meu mascote" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Arena" }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /Mais/i })).toBeInTheDocument();
+  });
+
+  it("mantém o contexto de prática quando a URL muda antes do Outlet", () => {
+    harness.pathname = "/questoes";
+    harness.outlet = PracticeConsumer;
+    const { rerender } = render(<AppShell />);
+    expect(screen.getByText("Prática de browser")).toBeInTheDocument();
+
+    // The router can update the location while the departing child is still presented.
+    harness.pathname = "/";
+    rerender(<AppShell />);
+
+    expect(screen.getByText("Prática de browser")).toBeInTheDocument();
   });
 });

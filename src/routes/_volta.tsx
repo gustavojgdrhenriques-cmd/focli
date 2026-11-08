@@ -361,18 +361,15 @@ function AppShell() {
               </button>
             </div>
           )}
-          {enem ? (
-            <PracticeProvider
-              key={owner}
-              owner={owner}
-              hasPlus={hasPlus}
-              remote={mode === "user" ? enemPractice : null}
-            >
-              <Outlet />
-            </PracticeProvider>
-          ) : (
+          {/* Keep context while the departing Outlet outlives a location change. */}
+          <PracticeProvider
+            key={owner}
+            owner={owner}
+            hasPlus={hasPlus}
+            remote={mode === "user" ? enemPractice : null}
+          >
             <Outlet />
-          )}
+          </PracticeProvider>
         </main>
       </div>
 
