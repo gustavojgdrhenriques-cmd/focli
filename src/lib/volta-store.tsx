@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useEnemAccount } from "./enem-account";
 import type { Session } from "@supabase/supabase-js";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -60,6 +61,7 @@ function readGuest() {
 }
 type Mode = "loading" | "none" | "guest" | "user";
 type Ctx = {
+  enemPractice: ReturnType<typeof useEnemAccount>;
   mode: Mode;
   session: Session | null;
   state: VoltaState;
@@ -262,6 +264,13 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
 
   const uid = session?.user.id;
   const epoch = identityEpoch.current;
+  const getIdentity = useCallback(() => identity.current, []);
+  const enemPractice = useEnemAccount({
+    userId: mode === "user" ? uid : undefined,
+    epoch,
+    current,
+    getIdentity,
+  });
   const assertIdentity = () => {
     if (
       !current(epoch) ||
@@ -513,6 +522,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     if (error) throw error;
   };
   const value: Ctx = {
+    enemPractice,
     mode,
     session,
     state,

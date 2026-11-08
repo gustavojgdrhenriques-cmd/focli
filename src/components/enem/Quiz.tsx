@@ -1,8 +1,9 @@
+import { missionForDay } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
-import { DAILY_MISSION, origin, type Question } from "@/lib/enem/catalog";
-import { todayKey } from "@/lib/volta-data";
-import { usePractice } from "./PracticeContext";
+import { origin, type Question } from "@/lib/enem/catalog";
+import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
+import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
 const FREE_LIMIT = 5;
@@ -18,13 +19,19 @@ export function Quiz({
   onNext?: () => void;
   position?: string;
 }) {
-  const { attempts, record, ready, hasPlus } = usePractice();
+  const { attempts, record, ready, hasPlus, source, error } = usePractice();
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState<number | null>(null);
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [correction, setCorrection] = useState<PracticeCorrection | null>(null);
+  const [saveFailed, setSaveFailed] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [requestId] = useState(() => crypto.randomUUID());
+  const [requestAttempt, setRequestAttempt] = useState<Parameters<typeof record>[0] | null>(null);
   const name = useId();
-  const answeredToday = attempts.filter((attempt) => todayKey(new Date(attempt.at)) === todayKey());
-  const existing = [...answeredToday]
+  const answeredToday = attempts.filter(
+    (attempt) => practiceDay(new Date(attempt.at), source) === practiceDay(new Date(), source),
+  );
+  const existing = [...(source === "account" ? attempts : answeredToday)]
     .reverse()
     .find((attempt) => attempt.questionId === question.id);
   const previousError = attempts.some(
@@ -32,9 +39,20 @@ export function Quiz({
   );
   const result = submitted ?? (!hasPlus ? (existing?.selected ?? null) : null);
   const atLimit =
-    !hasPlus && new Set(answeredToday.map((attempt) => attempt.questionId)).size >= FREE_LIMIT;
+    !hasPlus &&
+    (source === "account"
+      ? answeredToday.length
+      : new Set(answeredToday.map((attempt) => attempt.questionId)).size) >= FREE_LIMIT;
 
-  if (!ready) return <p role="status">Carregando sua prática…</p>;
+  const answerIndex = correction?.answerIndex ?? question.answer;
+  const solution = correction
+    ? { answerIndex: correction.answerIndex, explanation: correction.explanation }
+    : source === "account" && !hasPlus
+      ? { answerIndex, explanation: null }
+      : undefined;
+  const choicesLocked = pending || (source === "account" && requestAttempt !== null);
+
+  if (!ready || error) return <PracticeFeedback />;
 
   if (retry && (!hasPlus || !previousError)) {
     return (
@@ -52,7 +70,7 @@ export function Quiz({
     );
   }
 
-  if (atLimit && result === null) {
+  if (atLimit && result === null && !pending && !requestAttempt) {
     return (
       <div className="space-y-5">
         <EnemHeading
@@ -85,15 +103,49 @@ export function Quiz({
           className="enem-card space-y-4 p-5 sm:p-7"
           onSubmit={(event) => {
             event.preventDefault();
-            if (selected === null || result !== null || atLimit || !ready) return;
-            const saved = record({
+            if (selected === null || result !== null || pending || !ready) return;
+            const attempt = requestAttempt ?? {
               questionId: question.id,
               selected,
               correct: selected === question.answer,
               at: new Date().toISOString(),
-            });
-            setSaveFailed(!saved);
-            setSubmitted(selected);
+            };
+            setSaveFailed(null);
+            if (source === "account") {
+              setRequestAttempt(attempt);
+              setPending(true);
+            }
+            const failed = (cause?: unknown) => {
+              if (cause instanceof PendingAttemptConflict) {
+                setSelected(cause.selected);
+                setRequestAttempt({
+                  ...attempt,
+                  selected: cause.selected,
+                  correct: cause.selected === question.answer,
+                });
+              }
+              setSaveFailed(
+                source === "account"
+                  ? cause instanceof Error
+                    ? cause.message
+                    : "Não foi possível confirmar o envio. Tente novamente para salvar a mesma resposta."
+                  : "O navegador não conseguiu salvar esta tentativa. Tente novamente.",
+              );
+              setPending(false);
+            };
+            const confirmed = (saved: boolean | PracticeCorrection) => {
+              if (!saved) return failed();
+              if (typeof saved !== "boolean") setCorrection(saved);
+              setSubmitted(attempt.selected);
+              setPending(false);
+            };
+            try {
+              const saved = record(attempt, requestId);
+              if (typeof saved === "boolean") confirmed(saved);
+              else void saved.then(confirmed, failed);
+            } catch (cause) {
+              failed(cause);
+            }
           }}
         >
           <EnemHeading label={origin(question)} title={question.title} />
@@ -116,12 +168,12 @@ export function Quiz({
               <SourceLinks question={question} includeKey={false} />
             </div>
           )}
-          <fieldset className="space-y-2.5" disabled={result !== null}>
+          <fieldset className="space-y-2.5" disabled={result !== null || choicesLocked}>
             <legend className="sr-only">Escolha uma alternativa</legend>
             {question.options.map((option, index) => {
               const chosen = (result ?? selected) === index;
               const style =
-                result !== null && index === question.answer
+                result !== null && index === answerIndex
                   ? "border-[#99dcb9] bg-[#ddf6ea]"
                   : result !== null && chosen
                     ? "border-[#efbeb2] bg-[#ffe9e3]"
@@ -144,10 +196,8 @@ export function Quiz({
                     {String.fromCharCode(65 + index)}
                   </span>
                   <span className="min-w-0 flex-1">{option}</span>
-                  {result !== null && index === question.answer && (
-                    <Chip tone="mint">Gabarito</Chip>
-                  )}
-                  {result !== null && chosen && index !== question.answer && (
+                  {result !== null && index === answerIndex && <Chip tone="mint">Gabarito</Chip>}
+                  {result !== null && chosen && index !== answerIndex && (
                     <Chip tone="rose">Sua resposta</Chip>
                   )}
                 </label>
@@ -155,15 +205,19 @@ export function Quiz({
             })}
           </fieldset>
           {result === null ? (
-            <button type="submit" className="enem-button" disabled={selected === null}>
-              Verificar {retry ? "nova tentativa" : "resposta"} →
+            <button type="submit" className="enem-button" disabled={selected === null || pending}>
+              {pending
+                ? "Salvando resposta…"
+                : saveFailed
+                  ? "Tentar salvar novamente"
+                  : `Verificar ${retry ? "nova tentativa" : "resposta"} →`}
             </button>
           ) : (
             <div role="status" className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold">
-                {result === question.answer
+                {result === answerIndex
                   ? "Você acertou!"
-                  : question.explanation.length
+                  : (correction ? correction.explanation?.length : question.explanation.length)
                     ? "Veja como resolver na explicação."
                     : "Confira a alternativa do gabarito oficial."}
               </span>
@@ -181,12 +235,12 @@ export function Quiz({
           )}
           {saveFailed && (
             <p role="alert" className="text-sm text-[#9c3224]">
-              O navegador não conseguiu salvar esta tentativa.
+              {saveFailed}
             </p>
           )}
         </form>
         {result !== null ? (
-          <Solution question={question} selected={result} />
+          <Solution question={question} selected={result} correction={solution} />
         ) : (
           <aside className="enem-card space-y-3 p-5">
             <p className="enem-kicker">Questão oficial</p>
@@ -205,14 +259,17 @@ export function Quiz({
 }
 
 export function Mission() {
-  const { attempts } = usePractice();
+  const { attempts, source, hasPlus } = usePractice();
+  const mission = missionForDay(attempts, source, hasPlus);
   const [index, setIndex] = useState(0);
-  const current = DAILY_MISSION[index];
+  const current = mission[index];
   if (!current) {
-    const today = attempts.filter((attempt) => todayKey(new Date(attempt.at)) === todayKey());
+    const today = attempts.filter(
+      (attempt) => practiceDay(new Date(attempt.at), source) === practiceDay(new Date(), source),
+    );
     const latest = new Map(today.map((attempt) => [attempt.questionId, attempt]));
     const recorded = [...latest.values()].filter((attempt) =>
-      DAILY_MISSION.some((question) => question.id === attempt.questionId),
+      mission.some((question) => question.id === attempt.questionId),
     );
     const correct = recorded.filter((attempt) => attempt.correct).length;
     return (
@@ -239,7 +296,7 @@ export function Mission() {
     <Quiz
       key={current.id}
       question={current}
-      position={`Questão ${index + 1} de ${DAILY_MISSION.length}`}
+      position={`Questão ${index + 1} de ${mission.length}`}
       onNext={() => setIndex(index + 1)}
     />
   );

@@ -1,3 +1,8 @@
+vi.mock("@/lib/enem.functions", () => ({
+  enemStudySnapshot: "enemSnapshot",
+  enemSubmitAttempt: "enemSubmit",
+  enemStudySolution: "enemSolution",
+}));
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { VoltaProvider, useVolta } from "@/lib/volta-store";

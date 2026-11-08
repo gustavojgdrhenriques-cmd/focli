@@ -37,6 +37,8 @@ jobs:
         run: |
           node -e 'const fs=require("node:fs"); for(const [path,want] of [["node_modules/zod/package.json","4.6.7"],["node_modules/@lovable.dev/mcp-js/package.json","3.3.0"]]) { const got=JSON.parse(fs.readFileSync(path,"utf8")).version; if(got!==want) throw Error(`${path}: expected ${want}, got ${got}`); console.log(`${path}: ${got}`); }'
           git diff --exit-code -- package.json bun.lock
+      - name: Verify generated ENEM catalog
+        run: bun scripts/generate-enem-catalog.ts --check
       - name: TypeScript
         run: node node_modules/typescript/bin/tsc --noEmit
       - name: Build

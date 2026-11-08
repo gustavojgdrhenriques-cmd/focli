@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -7,9 +8,11 @@
 >
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
+
 <!-- LOVABLE:END -->
 
-- App data flows through `src/lib/volta-store.tsx` (signed-in users → Lovable Cloud tables with per-user RLS; guest mode → localStorage); pages never call the database directly, so both modes stay in sync.
+- App data flows through `src/lib/volta-store.tsx` (signed-in users → Supabase tables with per-user RLS; guest mode → localStorage); pages never call the database directly, so both modes stay in sync.
+- ENEM account history uses authenticated server functions through volta-store, append-only RLS-protected attempts and server correction/quota. Plus explanations are build-only source seeded into enem_internal; the public catalog contains only an availability flag. Guests remain browser-local and are never merged into account history automatically.
 - The Volti mascot is a hand-ported SVG component (`src/components/volta/Mascot.tsx`) with stage/color props; keep it as code, not raster images, to match the Figma Make prototype exactly.
 - Payments: Stripe via `src/lib/stripe.server.ts` gateway client; webhook at `src/routes/api/public/payments/webhook.ts` writes `subscriptions`; Premium status read through volta-store (why: keeps sandbox/live filtering in one place).
 - Authentication email uses the managed SDK webhook and six scaffolded templates; shared email-safe styles keep branding consistent without an app-owned queue.
@@ -23,8 +26,8 @@
 - Custom journeys and weekly plans are versioned owner documents; compare-and-swap revisions prevent stale saves, and completion toggles never mint XP.
 - Premium database tests run only against an ephemeral local PostgreSQL database named `focli_premium_test`, bootstrapped from committed migrations; never use hosted connection secrets or seed test identities in shared environments.
 
-
 <!-- FOCLI-AGENT-TEAM:BEGIN -->
+
 ## Equipe de agentes Focli
 
 Os oito perfis estão em `.codex/agents/focli-*.toml`; veja `docs/agents/README.md`

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { usePractice } from "@/components/enem/PracticeContext";
+import { PracticeFeedback, usePractice } from "@/components/enem/PracticeContext";
 import { EnemHeading } from "@/components/enem/ui";
 import { AREAS, QUESTIONS } from "@/lib/enem/catalog";
 import { practiceStreak } from "@/lib/enem/attempts";
@@ -13,11 +13,12 @@ export const Route = createFileRoute("/_volta/progresso-enem")({
 });
 
 function Progress() {
-  const { attempts } = usePractice();
+  const { attempts, source, ready, error } = usePractice();
   const rate = (items: typeof attempts) =>
     items.length
       ? Math.round((100 * items.filter((item) => item.correct).length) / items.length)
       : 0;
+  if (!ready || error) return <PracticeFeedback />;
   return (
     <div className="space-y-5">
       <EnemHeading
@@ -37,7 +38,11 @@ function Progress() {
             value: attempts.length ? rate(attempts) + "%" : "—",
             color: "bg-[#ddf6ea]",
           },
-          { label: "Dias seguidos", value: practiceStreak(attempts), color: "bg-[#fff0d6]" },
+          {
+            label: "Dias seguidos",
+            value: practiceStreak(attempts, new Date(), source),
+            color: "bg-[#fff0d6]",
+          },
         ].map(({ label, value, color }) => (
           <div key={label} className={`rounded-2xl p-4 ${color}`}>
             <p className="font-display text-[26px] font-extrabold">{value}</p>
@@ -48,11 +53,14 @@ function Progress() {
       <section className="enem-card space-y-4 p-5 sm:p-6">
         <h2 className="font-display text-[22px] font-extrabold">Acertos por área</h2>
         <p className="text-sm text-[#625b72]">
-          Percentuais sobre as suas tentativas neste navegador.
+          {source === "account"
+            ? "Percentuais sobre as tentativas salvas na sua conta."
+            : "Percentuais sobre as suas tentativas neste navegador."}
         </p>
         {AREAS.map((area) => {
           const ids = new Set(QUESTIONS.filter((q) => q.area === area).map((q) => q.id));
           const entries = attempts.filter((attempt) => ids.has(attempt.questionId));
+          if (!ready || error) return <PracticeFeedback />;
           return (
             <div
               key={area}

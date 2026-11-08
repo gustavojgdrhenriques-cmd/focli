@@ -1,11 +1,16 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { PracticeProvider } from "@/components/enem/PracticeContext";
+import {
+  PracticeProvider,
+  type PracticeCorrection,
+  type PracticeRemote,
+} from "@/components/enem/PracticeContext";
 import { Quiz } from "@/components/enem/Quiz";
 import { Bank, Notebook } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts } from "@/lib/enem/attempts";
 import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog";
+import { PendingAttemptConflict } from "@/lib/enem/contracts";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
@@ -64,7 +69,7 @@ describe("prática do ENEM", () => {
     selectAnswer(question.options[wrong]);
     fireEvent.click(submit);
 
-    const explanation = screen.getByRole("region", { name: /explicação da questão/i });
+    const explanation = screen.getByRole("region", { name: /gabarito da questão/i });
     expect(within(explanation).getByText("Resposta incorreta")).toBeInTheDocument();
     expect(within(explanation).getByRole("heading", { name: /gabarito b/i })).toBeInTheDocument();
     expect(within(explanation).getByRole("link", { name: /abrir prova oficial/i })).toHaveAttribute(
@@ -107,7 +112,7 @@ describe("prática do ENEM", () => {
     const explain = within(row).getByRole("button", { name: "Ver explicação" });
     expect(explain).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(explain);
-    expect(within(row).getByRole("region", { name: /explicação da questão/i })).toBeInTheDocument();
+    expect(within(row).getByRole("region", { name: /gabarito da questão/i })).toBeInTheDocument();
     expect(within(row).getByRole("link", { name: "Refazer" })).toHaveAttribute(
       "href",
       `/questoes?questao=${question.id}&sessao=revisao`,
@@ -222,9 +227,7 @@ describe("prática do ENEM", () => {
         "Matemática",
       ]),
     );
-    const commentedAreas = new Set(
-      QUESTIONS.filter((q) => q.explanation.length > 0).map((q) => q.area),
-    );
+    const commentedAreas = new Set(QUESTIONS.filter((q) => q.hasExplanation).map((q) => q.area));
     expect(commentedAreas).toEqual(
       new Set(["Matemática", "Linguagens", "Ciências da Natureza", "Ciências Humanas"]),
     );
@@ -254,5 +257,228 @@ describe("prática do ENEM", () => {
     expect(
       screen.getByRole("heading", { name: "A sirene e o radar na aproximação" }),
     ).toBeInTheDocument();
+  });
+
+  it("aguarda a confirmação da conta e repete a mesma resposta após falha sem duplicar o envio", async () => {
+    let resolve: (value: PracticeCorrection) => void = () => {};
+    let reject: (cause: Error) => void = () => {};
+    const record = vi.fn<PracticeRemote["record"]>().mockImplementation(
+      () =>
+        new Promise((yes, no) => {
+          resolve = yes;
+          reject = no;
+        }),
+    );
+    const remote: PracticeRemote = {
+      ready: true,
+      error: null,
+      attempts: [],
+      hasPlus: true,
+      record,
+      reload: vi.fn(),
+      solution: vi.fn<PracticeRemote["solution"]>(),
+    };
+    render(
+      <PracticeProvider owner={owner} hasPlus remote={remote}>
+        <Quiz question={question} />
+      </PracticeProvider>,
+    );
+    selectAnswer(question.options[wrong]);
+    fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
+    expect(screen.getByRole("button", { name: "Salvando resposta…" })).toBeDisabled();
+    for (const radio of screen.getAllByRole("radio")) expect(radio).toBeDisabled();
+    expect(
+      screen.queryByRole("region", { name: /gabarito|explicação da questão/i }),
+    ).not.toBeInTheDocument();
+    await act(async () => reject(new Error("A conexão caiu. Tente salvar novamente.")));
+    expect(screen.getByRole("alert")).toHaveTextContent("A conexão caiu");
+    expect(
+      screen.queryByRole("region", { name: /gabarito|explicação da questão/i }),
+    ).not.toBeInTheDocument();
+    for (const radio of screen.getAllByRole("radio")) expect(radio).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Tentar salvar novamente" }));
+    expect(record).toHaveBeenCalledTimes(2);
+    expect(record.mock.calls[1]).toEqual(record.mock.calls[0]);
+    expect(record.mock.calls[0]?.[1]).toMatch(/^[0-9a-f-]{36}$/);
+    await act(async () =>
+      resolve({ answerIndex: 4, explanation: ["Correção confirmada pelo banco."], correct: false }),
+    );
+    expect(screen.getByRole("heading", { name: /^Gabarito E/ })).toBeInTheDocument();
+    expect(screen.getByText("Correção confirmada pelo banco.")).toBeInTheDocument();
+    expect(readAttempts(window.localStorage, owner)).toEqual([]);
+  });
+
+  it("mantém a resposta anterior da conta Free e reserva a explicação para o Plus", () => {
+    const record = vi.fn<PracticeRemote["record"]>();
+    const remote: PracticeRemote = {
+      ready: true,
+      error: null,
+      hasPlus: false,
+      attempts: [
+        { questionId: question.id, selected: wrong, correct: false, at: "2024-01-01T12:00:00Z" },
+      ],
+      record,
+      reload: vi.fn(),
+      solution: vi.fn<PracticeRemote["solution"]>(),
+    };
+    render(
+      <PracticeProvider owner={owner} hasPlus={false} remote={remote}>
+        <Quiz question={question} />
+      </PracticeProvider>,
+    );
+    expect(screen.getByRole("heading", { name: /gabarito b/i })).toBeInTheDocument();
+    expect(
+      screen.getByText(/Consulte explicações e refaça questões com o Focli Plus/),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: /explicação da questão/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /verificar resposta/i })).not.toBeInTheDocument();
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("mostra a falha de carregamento em vez de apresentar o histórico como vazio", () => {
+    const reload = vi.fn();
+    const remote: PracticeRemote = {
+      ready: false,
+      error: "Não foi possível carregar seu histórico.",
+      hasPlus: true,
+      attempts: [],
+      record: vi.fn<PracticeRemote["record"]>(),
+      reload,
+      solution: vi.fn<PracticeRemote["solution"]>(),
+    };
+    render(
+      <PracticeProvider owner={owner} hasPlus remote={remote}>
+        <Notebook />
+      </PracticeProvider>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível carregar seu histórico");
+    expect(screen.queryByText(/Nenhuma questão errada por enquanto/)).not.toBeInTheDocument();
+    expect(reload).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Tentar carregar novamente" }));
+    expect(reload).toHaveBeenCalledTimes(2);
+  });
+
+  it("conta todas as tentativas do dia da conta Free mesmo após o fim do Plus", () => {
+    const other = QUESTIONS.find((item) => item.id !== question.id)!;
+    const remote: PracticeRemote = {
+      ready: true,
+      error: null,
+      hasPlus: false,
+      attempts: Array.from({ length: 5 }, () => ({
+        questionId: other.id,
+        selected: 0,
+        correct: false,
+        at: new Date().toISOString(),
+      })),
+      record: vi.fn<PracticeRemote["record"]>(),
+      reload: vi.fn(),
+      solution: vi.fn<PracticeRemote["solution"]>(),
+    };
+    render(
+      <PracticeProvider owner={owner} hasPlus={false} remote={remote}>
+        <Quiz question={question} />
+      </PracticeProvider>,
+    );
+    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+  });
+
+  it("carrega a explicação Plus no servidor e permite tentar outra vez após falha", async () => {
+    let resolve: (value: {
+      answerIndex: number;
+      explanation: readonly string[];
+    }) => void = () => {};
+    let reject: (cause: Error) => void = () => {};
+    const solution = vi.fn<PracticeRemote["solution"]>().mockImplementation(
+      () =>
+        new Promise((yes, no) => {
+          resolve = yes;
+          reject = no;
+        }),
+    );
+    const record = vi.fn<PracticeRemote["record"]>();
+    const remote: PracticeRemote = {
+      ready: true,
+      error: null,
+      hasPlus: true,
+      attempts: [
+        { questionId: question.id, selected: wrong, correct: false, at: new Date().toISOString() },
+      ],
+      record,
+      solution,
+      reload: vi.fn(),
+    };
+    render(
+      <PracticeProvider owner={owner} hasPlus remote={remote}>
+        <Notebook />
+      </PracticeProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Ver explicação" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Carregando explicação");
+    expect(
+      screen.queryByRole("region", { name: /explicação da questão/i }),
+    ).not.toBeInTheDocument();
+    await act(async () => reject(new Error("Falha sintética")));
+    expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível carregar a explicação");
+    expect(
+      screen.queryByRole("region", { name: /gabarito|explicação da questão/i }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tentar carregar explicação novamente" }));
+    await act(async () =>
+      resolve({
+        answerIndex: question.answer,
+        explanation: ["Explicação disponível na conta Plus."],
+      }),
+    );
+    expect(screen.getByRole("region", { name: /explicação da questão/i })).toHaveTextContent(
+      "Explicação disponível na conta Plus.",
+    );
+    expect(solution.mock.calls).toEqual([[question.id], [question.id]]);
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("recupera a alternativa pendente após reabrir a questão e confirma a mesma resposta", async () => {
+    const record = vi
+      .fn<PracticeRemote["record"]>()
+      .mockRejectedValueOnce(new PendingAttemptConflict(1))
+      .mockResolvedValue({ answerIndex: 1, explanation: [], correct: true });
+    const remote: PracticeRemote = {
+      ready: true,
+      error: null,
+      hasPlus: true,
+      attempts: [],
+      record,
+      reload: vi.fn(),
+      solution: vi.fn<PracticeRemote["solution"]>(),
+    };
+    render(
+      <PracticeProvider owner={owner} hasPlus remote={remote}>
+        <Quiz question={question} />
+      </PracticeProvider>,
+    );
+    selectAnswer(question.options[0]);
+    fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Confirme a alternativa B");
+    expect(screen.getByRole("radio", { name: new RegExp(question.options[1], "i") })).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: new RegExp(question.options[0], "i") }),
+    ).not.toBeChecked();
+    for (const radio of screen.getAllByRole("radio")) expect(radio).toBeDisabled();
+    expect(
+      screen.queryByRole("region", { name: /gabarito|explicação da questão/i }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tentar salvar novamente" }));
+    expect(await screen.findByText("Você acertou!")).toBeInTheDocument();
+    expect(record).toHaveBeenCalledTimes(2);
+    expect(record.mock.calls[0]?.[0]).toMatchObject({ questionId: question.id, selected: 0 });
+    expect(record.mock.calls[1]?.[0]).toMatchObject({
+      questionId: question.id,
+      selected: 1,
+      correct: true,
+      at: record.mock.calls[0]?.[0].at,
+    });
+    expect(record.mock.calls[1]?.[1]).toBe(record.mock.calls[0]?.[1]);
   });
 });

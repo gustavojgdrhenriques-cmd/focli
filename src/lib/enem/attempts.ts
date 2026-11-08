@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { practiceDay } from "./contracts";
 
 const attemptSchema = z.object({
   questionId: z.string().min(1),
@@ -69,13 +70,17 @@ export function summarizeErrors(attempts: readonly Attempt[]): ErrorRow[] {
 
 const millisecondsPerDay = 86_400_000;
 
-function localDay(date: Date): number {
-  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / millisecondsPerDay;
+function dayNumber(date: Date, source: "account" | "browser"): number {
+  return Date.parse(practiceDay(date, source) + "T00:00:00Z") / millisecondsPerDay;
 }
 
-export function practiceStreak(attempts: readonly Attempt[], now = new Date()): number {
-  const practicedDays = new Set(attempts.map(({ at }) => localDay(new Date(at))));
-  const today = localDay(now);
+export function practiceStreak(
+  attempts: readonly Attempt[],
+  now = new Date(),
+  source: "account" | "browser" = "browser",
+): number {
+  const practicedDays = new Set(attempts.map(({ at }) => dayNumber(new Date(at), source)));
+  const today = dayNumber(now, source);
   if (!Number.isFinite(today)) return 0;
   let day = practicedDays.has(today) ? today : today - 1;
   let streak = 0;

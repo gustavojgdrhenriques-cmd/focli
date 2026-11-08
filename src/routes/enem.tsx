@@ -96,7 +96,7 @@ function EnemLanding() {
               [
                 "02",
                 "Entenda seu raciocínio",
-                "Veja o gabarito depois de responder e a resolução nas questões comentadas.",
+                "Veja o gabarito depois de responder. No Plus, consulte a explicação nas questões comentadas.",
                 "bg-[#ddf6ea]",
               ],
               [
