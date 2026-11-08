@@ -27,7 +27,7 @@ function Plans() {
           <ul className="flex-1 list-disc space-y-2 pl-5 text-sm">
             <li>Missão diária com questões oficiais</li>
             <li>Banco de questões com filtros por matéria e aplicação</li>
-            <li>Gabarito oficial e resolução nas questões comentadas</li>
+            <li>Gabarito oficial após responder</li>
             <li>Progresso por área</li>
           </ul>
           <Link to="/hoje" className="enem-button enem-button-secondary">
