@@ -1,4 +1,4 @@
-import { missionForDay } from "@/lib/enem/mission";
+import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
@@ -29,7 +29,18 @@ const BANK_PAGE_SIZE = 20;
 
 export function Today() {
   const { attempts, source, ready, error, hasPlus } = usePractice();
-  const mission = missionForDay(attempts, source, hasPlus);
+  const progress = dailyMissionProgress(attempts, source, hasPlus);
+  const { mission } = progress;
+  const exhausted = mission.length === 0;
+  const missionAction = exhausted
+    ? "Explorar banco"
+    : progress.finished
+      ? "Ver resumo da missão"
+      : progress.limitReached
+        ? "Ver prática de hoje"
+        : progress.completed > 0
+          ? "Continuar missão →"
+          : "Começar missão →";
   const { state } = useVolta();
   const firstName = state.profile.display_name?.trim().split(/\s+/)[0];
   const streak = practiceStreak(attempts, new Date(), source);
@@ -62,28 +73,65 @@ export function Today() {
       <EnemHeading
         label="Missão diária"
         title={firstName ? `Oi, ${firstName}! Bora praticar?` : "Bora praticar?"}
-        description="A missão de hoje já está pronta."
+        description={
+          exhausted
+            ? "Você já respondeu às questões disponíveis. O banco continua em expansão."
+            : progress.finished
+              ? "Você concluiu a missão de hoje. Confira seu resumo."
+              : progress.limitReached
+                ? "Você atingiu o limite gratuito de respostas de hoje."
+                : progress.completed > 0
+                  ? "Continue de onde parou, com suas respostas já salvas."
+                  : "A missão de hoje já está pronta."
+        }
       />
       <div className="grid items-center gap-[18px] xl:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
         <section className="enem-hero flex items-center gap-5 rounded-[22px] p-6 sm:p-[26px]">
           <div className="min-w-0 flex-1 space-y-2.5">
             <p className="enem-kicker !text-[#d5ff78]">Missão / Questões oficiais</p>
             <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[32px]">
-              Do cálculo à interpretação
+              {exhausted
+                ? "Você explorou o banco disponível"
+                : progress.finished
+                  ? "Missão de hoje concluída!"
+                  : progress.limitReached
+                    ? "Você já praticou hoje"
+                    : "Do cálculo à interpretação"}
             </h2>
             <p className="max-w-lg text-sm leading-relaxed text-[#e2d3f5]">
-              Resolva questões que já caíram nas quatro áreas objetivas do ENEM.
+              {exhausted
+                ? "Consulte as provas oficiais e acompanhe as próximas questões do catálogo."
+                : progress.finished
+                  ? "Mais uma missão no seu histórico. Seus erros também podem virar revisão."
+                  : progress.limitReached
+                    ? "As respostas no banco também contam no limite diário. Volte amanhã ou pratique mais com o Plus."
+                    : "Resolva questões que já caíram nas quatro áreas objetivas do ENEM."}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Chip>{mission.length} questões</Chip>
-              <Chip>≈ 10 minutos</Chip>
+              {!exhausted && <Chip>{mission.length} questões</Chip>}
+              {!exhausted && !progress.finished && !progress.limitReached && (
+                <Chip>≈ 10 minutos</Chip>
+              )}
             </div>
+            {!exhausted && (
+              <div className="max-w-lg space-y-2 py-1">
+                <p className="text-sm text-[#e2d3f5]">
+                  {progress.completed} de {mission.length} questões respondidas na missão
+                </p>
+                <progress
+                  className="enem-mission-progress"
+                  value={progress.completed}
+                  max={mission.length}
+                  aria-label="Progresso da missão diária"
+                />
+              </div>
+            )}
             <Link
               to="/questoes"
-              search={{ sessao: "missao" }}
+              search={exhausted ? {} : { sessao: "missao" }}
               className="enem-button enem-button-lime"
             >
-              Começar missão →
+              {missionAction}
             </Link>
           </div>
           <img

@@ -1,4 +1,4 @@
-import { missionForDay } from "@/lib/enem/mission";
+import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { origin, type Question } from "@/lib/enem/catalog";
@@ -75,11 +75,14 @@ export function Quiz({
       <div className="space-y-5">
         <EnemHeading
           label="Sua prática"
-          title="Missão de hoje concluída"
+          title="Limite de hoje atingido"
           description="Você já respondeu ao limite diário de questões do plano gratuito."
         />
         <Link to="/planos-enem" className="enem-button">
           Conhecer o Plus
+        </Link>
+        <Link to="/hoje" className="enem-button enem-button-secondary">
+          Ver prática de hoje
         </Link>
       </div>
     );
@@ -259,30 +262,86 @@ export function Quiz({
 }
 
 export function Mission() {
-  const { attempts, source, hasPlus } = usePractice();
-  const mission = missionForDay(attempts, source, hasPlus);
-  const [index, setIndex] = useState(0);
-  const current = mission[index];
+  const { attempts, source, hasPlus, ready, error } = usePractice();
+  if (!ready || error) return <PracticeFeedback />;
+  const progress = dailyMissionProgress(attempts, source, hasPlus);
+  return (
+    <MissionSession
+      key={`${progress.day}:${hasPlus}:${progress.mission.map((question) => question.id).join(",")}`}
+      progress={progress}
+      hasPlus={hasPlus}
+    />
+  );
+}
+
+function MissionSession({
+  progress,
+  hasPlus,
+}: {
+  progress: ReturnType<typeof dailyMissionProgress>;
+  hasPlus: boolean;
+}) {
+  const { mission } = progress;
+  // Keep the current correction visible until Continue, even after the history updates.
+  const [currentId, setCurrentId] = useState<string | null>(() =>
+    progress.limitReached ? null : (progress.next?.id ?? null),
+  );
+  const current = mission.find((question) => question.id === currentId);
   if (!current) {
-    const today = attempts.filter(
-      (attempt) => practiceDay(new Date(attempt.at), source) === practiceDay(new Date(), source),
-    );
-    const latest = new Map(today.map((attempt) => [attempt.questionId, attempt]));
-    const recorded = [...latest.values()].filter((attempt) =>
-      mission.some((question) => question.id === attempt.questionId),
-    );
-    const correct = recorded.filter((attempt) => attempt.correct).length;
+    const exhausted = mission.length === 0;
     return (
       <div className="space-y-5">
-        <EnemHeading label="Resumo da missão" title="Mais um passo no seu ENEM." />
+        <EnemHeading
+          label="Resumo da missão"
+          title={
+            exhausted
+              ? "Você explorou o banco disponível"
+              : progress.finished
+                ? "Missão de hoje concluída"
+                : progress.limitReached
+                  ? "Limite de hoje atingido"
+                  : "Sua missão de hoje"
+          }
+        />
         <div className="enem-card space-y-3 p-6">
-          <p>
-            <strong>{recorded.length}</strong> questões respondidas hoje ·{" "}
-            <strong>{correct}</strong> acertos
-          </p>
+          {exhausted ? (
+            <p>
+              Você já respondeu às questões disponíveis. O catálogo está em expansão; consulte as
+              provas oficiais no banco.
+            </p>
+          ) : (
+            <>
+              <p>
+                {progress.completed} de {mission.length} questões da missão respondidas hoje
+              </p>
+              <p className="font-display text-2xl font-extrabold">
+                {progress.correct} {progress.correct === 1 ? "acerto" : "acertos"}
+              </p>
+              <progress
+                className="enem-mission-progress"
+                value={progress.completed}
+                max={mission.length}
+                aria-label="Progresso da missão diária"
+              />
+              {progress.completed > 0 && (
+                <p className="text-sm text-[#625b72]">
+                  O resumo considera a última resposta de hoje em cada questão da missão.
+                </p>
+              )}
+              {progress.limitReached && !progress.finished && (
+                <p className="text-sm text-[#625b72]">
+                  Você atingiu o limite gratuito de hoje. Respostas fora da missão também contam.
+                  Continue amanhã ou conheça o Plus para praticar mais.
+                </p>
+              )}
+            </>
+          )}
           <div className="flex flex-wrap gap-3">
             <Link to="/caderno-de-erros" className="enem-button">
-              Abrir Caderno de Erros
+              {hasPlus ? "Revisar no Caderno de Erros" : "Conhecer o Caderno de Erros Plus"}
+            </Link>
+            <Link to="/questoes" className="enem-button enem-button-secondary">
+              Explorar banco
             </Link>
             <Link to="/hoje" className="enem-button enem-button-secondary">
               Voltar para Hoje
@@ -293,11 +352,24 @@ export function Mission() {
     );
   }
   return (
-    <Quiz
-      key={current.id}
-      question={current}
-      position={`Questão ${index + 1} de ${mission.length}`}
-      onNext={() => setIndex(index + 1)}
-    />
+    <div className="space-y-5">
+      <div className="enem-card space-y-2 px-4 py-3">
+        <p className="text-sm text-[#625b72]">
+          {progress.completed} de {mission.length} questões respondidas na missão
+        </p>
+        <progress
+          className="enem-mission-progress"
+          value={progress.completed}
+          max={mission.length}
+          aria-label="Progresso da missão diária"
+        />
+      </div>
+      <Quiz
+        key={current.id}
+        question={current}
+        position={`Questão ${mission.indexOf(current) + 1} de ${mission.length}`}
+        onNext={() => setCurrentId(progress.limitReached ? null : (progress.next?.id ?? null))}
+      />
+    </div>
   );
 }

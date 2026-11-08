@@ -381,7 +381,7 @@ describe("prática do ENEM", () => {
         <Quiz question={question} />
       </PracticeProvider>,
     );
-    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Limite de hoje atingido" })).toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 
