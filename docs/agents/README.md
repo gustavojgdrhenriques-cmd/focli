@@ -1,6 +1,6 @@
 # Equipe Focli no Codex
 
-Oito perfis Focli e um especialista Firebase ficam em `.codex/agents`.
+Oito perfis Focli e dois especialistas opcionais ficam em `.codex/agents`.
 As fontes dos perfis originais estão em `third_party/agency-agents`.
 
 | Perfil | Quando usar | Entrega |
@@ -14,12 +14,18 @@ As fontes dos perfis originais estão em `third_party/agency-agents`.
 | focli-crescimento | Distribuição orgânica e ativação | Experimento e leitura com limites |
 | focli-qualidade | Revisão independente | Achados, lacunas e parecer para humano |
 | firestore-rules-author | Tarefa explícita de regras do Cloud Firestore | Análise ou protótipo local com casos de permissão e negação |
+| rune-native-ui | Avaliação explícita do Rune ou protótipo isolado de interface nativa | Parecer ou protótipo com evidência visual e de acessibilidade |
 
 O perfil `firestore-rules-author` adapta a persona oficial do Firebase. Consulte
 as [referências e a licença](../../third_party/firebase-agent-skills/NOTICE.md)
 e o [perfil do projeto](../../.codex/agents/firestore-rules-author.toml). Para
 autorização no Supabase do Focli, use `focli-seguranca`. As 30 avaliações
 históricas cobrem os oito perfis `focli-*`.
+
+O [perfil Rune](../../.codex/agents/rune-native-ui.toml) foi criado para o
+Focli. Ele consulta a [revisão fixada do framework](https://github.com/anomalyco/rune/tree/757bcb1d1da1b3f80484f36ef610b83ddbcc6003),
+incluindo o exemplo `hello`, a documentação principal e a licença MIT. Use-o
+quando o pedido mencionar Rune ou uma avaliação de interface nativa com Rune.
 
 Comece pelo [contexto](contexto-focli.md) e pelo [contrato](contrato-de-tarefa.md).
 Workflows: [PR #1](workflows/pr-1.md), [produto](workflows/produto.md) e
