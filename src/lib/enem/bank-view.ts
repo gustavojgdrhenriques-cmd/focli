@@ -14,6 +14,7 @@ const bankViewSchema = z.object({
   filters: questionFiltersSchema,
   day: z.string(),
   status: z.string(),
+  inAppPrompt: z.boolean().default(false),
   page: z.number().int().positive(),
 });
 
@@ -41,6 +42,7 @@ export function createBankView(area?: Area): BankView {
     },
     day: "",
     status: "",
+    inAppPrompt: false,
     page: 1,
   };
 }

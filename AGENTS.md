@@ -52,3 +52,6 @@ Mudanças funcionais no app dependem de autorização posterior específica.
 O especialista opcional `firestore-rules-author` fica em `.codex/agents`.
 Use-o quando o pedido tratar explicitamente de regras do Cloud Firestore.
 As referências oficiais fixadas estão em `third_party/firebase-agent-skills`.
+
+O perfil opcional `rune-native-ui` usa referências fixadas do Rune para
+avaliações e protótipos isolados solicitados explicitamente.

@@ -40,7 +40,16 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   };
   const questions = Route.update(definition);
   const history = createMemoryHistory({
-    initialEntries: ["/questoes?area=Ci%C3%AAncias+da+Natureza"],
+    initialEntries: ["/questoes?area=Matem%C3%A1tica"],
+  });
+  // Simulate a bank view saved by a previous version, before the in-app filter existed.
+  history.replace(history.location.href, {
+    focliEnemBank: {
+      filters: { query: "", area: "Matemática", subject: "", year: "2024", application: "" },
+      day: "2",
+      status: "new",
+      page: 1,
+    },
   });
   const router = createRouter({
     routeTree: root.addChildren([shell.addChildren([questions])]),
@@ -55,22 +64,17 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   const day = screen.getByRole("combobox", { name: "Dia" });
   const status = screen.getByRole("combobox", { name: "Status" });
   const searchbox = screen.getByRole("searchbox", { name: "Buscar questão" });
-  const digital = screen.getByRole("button", { name: "Digital" });
-  expect(area).toHaveValue("Ciências da Natureza");
+  const promptFilter = () => screen.getByRole("checkbox", { name: "Com enunciado no Focli" });
+  expect(area).toHaveValue("Matemática");
+  expect(year).toHaveValue("2024");
+  expect(day).toHaveValue("2");
+  expect(status).toHaveValue("new");
+  expect(promptFilter()).not.toBeChecked();
   await act(async () => {
-    fireEvent.click(digital);
+    fireEvent.click(screen.getByRole("button", { name: "Regular" }));
   });
   await act(async () => {
-    fireEvent.change(year, { target: { value: "2022" } });
-  });
-  await act(async () => {
-    fireEvent.change(day, { target: { value: "2" } });
-  });
-  await act(async () => {
-    fireEvent.change(status, { target: { value: "new" } });
-  });
-  await act(async () => {
-    fireEvent.change(searchbox, { target: { value: "ENEM 2022" } });
+    fireEvent.change(searchbox, { target: { value: "ENEM 2024" } });
   });
 
   fireEvent.click(screen.getByRole("button", { name: /próxima/i }));
@@ -89,12 +93,12 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
 
   const expectRestoredBank = async () => {
     await screen.findByText(/^Página 2 de/);
-    expect(screen.getByRole("combobox", { name: "Área" })).toHaveValue("Ciências da Natureza");
-    expect(screen.getByRole("combobox", { name: "Ano" })).toHaveValue("2022");
+    expect(screen.getByRole("combobox", { name: "Área" })).toHaveValue("Matemática");
+    expect(screen.getByRole("combobox", { name: "Ano" })).toHaveValue("2024");
     expect(screen.getByRole("combobox", { name: "Dia" })).toHaveValue("2");
     expect(screen.getByRole("combobox", { name: "Status" })).toHaveValue("new");
-    expect(screen.getByRole("searchbox", { name: "Buscar questão" })).toHaveValue("ENEM 2022");
-    expect(screen.getByRole("button", { name: "Digital" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("searchbox", { name: "Buscar questão" })).toHaveValue("ENEM 2024");
+    expect(screen.getByRole("button", { name: "Regular" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { name: questionTitle, level: 3 })).toBeInTheDocument();
   };
 
@@ -112,7 +116,21 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   expect(history.length).toBe(2);
   expect(new URLSearchParams(history.location.search).has("questao")).toBe(false);
 
-  fireEvent.change(screen.getByRole("combobox", { name: "Dia" }), { target: { value: "" } });
-  await screen.findByText(/^Página 1 de/);
+  fireEvent.click(promptFilter());
+  const inAppTitle = "Vazão para encher duas piscinas";
+  const inAppQuestion = await screen.findByRole("heading", { name: inAppTitle, level: 3 });
+  expect(screen.queryByText("Enunciado no PDF")).not.toBeInTheDocument();
+  expect(history.location.state.focliEnemBank).toMatchObject({ inAppPrompt: true, page: 1 });
   expect(history.length).toBe(2);
+
+  fireEvent.click(within(inAppQuestion.closest("li")!).getByRole("link", { name: /resolver/i }));
+  await screen.findByRole("heading", { name: inAppTitle, level: 1 });
+  fireEvent.click(screen.getByRole("link", { name: "Voltar ao banco" }));
+  await screen.findByRole("heading", { name: inAppTitle, level: 3 });
+  expect(promptFilter()).toBeChecked();
+  expect(screen.queryByText("Enunciado no PDF")).not.toBeInTheDocument();
+
+  fireEvent.click(promptFilter());
+  await screen.findByText(/^Página 1 de/);
+  expect(screen.getAllByText("Enunciado no PDF").length).toBeGreaterThan(0);
 });

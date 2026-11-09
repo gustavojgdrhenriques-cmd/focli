@@ -220,11 +220,12 @@ export function Bank({
   onViewChange: (next: BankView) => void;
 }) {
   const { attempts, ready, error } = usePractice();
-  const { filters, day, status, page } = view;
+  const { filters, day, status, inAppPrompt, page } = view;
   const latest = new Map(attempts.map((attempt) => [attempt.questionId, attempt]));
   const results = filterQuestions(filters).filter((question) => {
     const attempt = latest.get(question.id);
     return (
+      (!inAppPrompt || Boolean(question.prompt)) &&
       (!day || String(question.day) === day) &&
       (!status || (status === "new" ? !attempt : Boolean(attempt)))
     );
@@ -255,6 +256,19 @@ export function Bank({
           })
         }
         years={YEARS}
+        additionalOptions={
+          <label className="flex min-h-9 w-fit cursor-pointer items-center gap-2 text-sm font-bold">
+            <input
+              type="checkbox"
+              checked={inAppPrompt}
+              onChange={(event) =>
+                onViewChange({ ...view, inAppPrompt: event.target.checked, page: 1 })
+              }
+              className="size-4 accent-[#5222aa]"
+            />
+            Com enunciado no Focli
+          </label>
+        }
       >
         <label className="enem-filter">
           Dia

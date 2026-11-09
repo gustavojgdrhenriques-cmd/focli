@@ -164,11 +164,13 @@ export function FilterBar({
   setFilters,
   years,
   children,
+  additionalOptions,
 }: {
   filters: Filters;
   setFilters: (next: Filters) => void;
   years: readonly number[];
   children?: ReactNode;
+  additionalOptions?: ReactNode;
 }) {
   const subjects =
     filters.area && AREAS.some((area) => area === filters.area)
@@ -251,6 +253,7 @@ export function FilterBar({
         />
         Com resolução comentada
       </label>
+      {additionalOptions}
     </div>
   );
 }
