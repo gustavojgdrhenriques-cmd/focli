@@ -1,6 +1,7 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { AREAS, QUESTIONS, type Area } from "@/lib/enem/catalog";
 import { createBankView, readBankView } from "@/lib/enem/bank-view";
+import { readReviewFilters } from "@/lib/enem/review";
 import { Bank } from "@/components/enem/StudyPages";
 import { Mission, Quiz } from "@/components/enem/Quiz";
 
@@ -30,6 +31,7 @@ function QuestionsPage() {
   const { area, questao, sessao } = Route.useSearch();
   const navigate = Route.useNavigate();
   const storedBank = useLocation({ select: (location) => location.state.focliEnemBank });
+  const storedReview = useLocation({ select: (location) => location.state.focliEnemReview });
   const bankView = readBankView(storedBank);
   if (sessao === "missao") return <Mission />;
   const selected = QUESTIONS.find((question) => question.id === questao);
@@ -41,6 +43,7 @@ function QuestionsPage() {
         question={selected}
         retry={retry}
         bankView={retry ? undefined : bankView}
+        reviewFilters={retry ? readReviewFilters(storedReview) : undefined}
       />
     );
   }

@@ -1,9 +1,11 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
+import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
-import { origin, type Question } from "@/lib/enem/catalog";
+import { origin, type Filters, type Question } from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
+import { nextPendingReview } from "@/lib/enem/review";
 import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
@@ -15,12 +17,14 @@ export function Quiz({
   onNext,
   position,
   bankView,
+  reviewFilters,
 }: {
   question: Question;
   retry?: boolean;
   onNext?: () => void;
   position?: string;
   bankView?: BankView | undefined;
+  reviewFilters?: Filters | undefined;
 }) {
   const { attempts, record, ready, hasPlus, source, error } = usePractice();
   const [selected, setSelected] = useState<number | null>(null);
@@ -67,6 +71,11 @@ export function Quiz({
       Voltar ao banco
     </Link>
   );
+  const notebookReturn = {
+    to: "/caderno-de-erros" as const,
+    state: reviewFilters ? { focliEnemReview: reviewFilters } : {},
+    replace: reviewFilters !== undefined,
+  };
 
   if (retry && (!hasPlus || !previousError)) {
     return (
@@ -77,7 +86,7 @@ export function Quiz({
         ) : (
           <p className="enem-card p-5">Esta questão não está no seu histórico de erros.</p>
         )}
-        <Link to="/caderno-de-erros" className="enem-button enem-button-secondary">
+        <Link {...notebookReturn} className="enem-button enem-button-secondary">
           Voltar ao caderno
         </Link>
       </div>
@@ -110,7 +119,7 @@ export function Quiz({
           {position ?? (retry ? "NOVA TENTATIVA · PLUS" : "PRÁTICA COM QUESTÕES OFICIAIS")}
         </Chip>
         {retry ? (
-          <Link to="/caderno-de-erros" className="enem-button enem-button-secondary">
+          <Link {...notebookReturn} className="enem-button enem-button-secondary">
             Voltar ao caderno
           </Link>
         ) : (
@@ -246,9 +255,17 @@ export function Quiz({
                 </button>
               )}
               {retry && (
-                <Link to="/caderno-de-erros" className="enem-button">
-                  Voltar ao caderno →
-                </Link>
+                <>
+                  {reviewFilters && submitted !== null && (
+                    <ReviewNext questionId={question.id} filters={reviewFilters} />
+                  )}
+                  <Link
+                    {...notebookReturn}
+                    className={reviewFilters ? "enem-button enem-button-secondary" : "enem-button"}
+                  >
+                    Voltar ao caderno →
+                  </Link>
+                </>
               )}
             </div>
           )}
@@ -274,6 +291,24 @@ export function Quiz({
         )}
       </div>
     </div>
+  );
+}
+
+function ReviewNext({ questionId, filters }: { questionId: string; filters: Filters }) {
+  const { attempts } = usePractice();
+  const next = nextPendingReview(summarizeErrors(attempts), filters, questionId);
+  if (!next) return <span className="text-sm font-bold">Você chegou ao fim desta revisão.</span>;
+
+  return (
+    <Link
+      to="/questoes"
+      search={{ questao: next.id, sessao: "revisao" }}
+      state={{ focliEnemReview: filters }}
+      replace
+      className="enem-button"
+    >
+      Próximo erro →
+    </Link>
   );
 }
 

@@ -1,15 +1,17 @@
 import { z } from "zod";
 import type { Area } from "./catalog";
 
+export const questionFiltersSchema = z.object({
+  query: z.string(),
+  area: z.string(),
+  subject: z.string(),
+  year: z.string(),
+  application: z.string(),
+  commented: z.boolean().default(false),
+});
+
 const bankViewSchema = z.object({
-  filters: z.object({
-    query: z.string(),
-    area: z.string(),
-    subject: z.string(),
-    year: z.string(),
-    application: z.string(),
-    commented: z.boolean().default(false),
-  }),
+  filters: questionFiltersSchema,
   day: z.string(),
   status: z.string(),
   page: z.number().int().positive(),
