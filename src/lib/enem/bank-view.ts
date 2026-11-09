@@ -1,0 +1,44 @@
+import { z } from "zod";
+import type { Area } from "./catalog";
+
+const bankViewSchema = z.object({
+  filters: z.object({
+    query: z.string(),
+    area: z.string(),
+    subject: z.string(),
+    year: z.string(),
+    application: z.string(),
+    commented: z.boolean().default(false),
+  }),
+  day: z.string(),
+  status: z.string(),
+  page: z.number().int().positive(),
+});
+
+export type BankView = z.infer<typeof bankViewSchema>;
+
+declare module "@tanstack/react-router" {
+  interface HistoryState {
+    focliEnemBank?: BankView;
+  }
+}
+
+export function readBankView(state: unknown): BankView | undefined {
+  return bankViewSchema.safeParse(state).data;
+}
+
+export function createBankView(area?: Area): BankView {
+  return {
+    filters: {
+      query: "",
+      area: area ?? "",
+      subject: "",
+      year: "",
+      application: "",
+      commented: false,
+    },
+    day: "",
+    status: "",
+    page: 1,
+  };
+}
