@@ -12,6 +12,7 @@ import {
   type Filters,
 } from "@/lib/enem/catalog";
 import { practiceDay } from "@/lib/enem/contracts";
+import { nextPendingReview } from "@/lib/enem/review";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
 import { Chip, EnemHeading, EnemIcon, FilterBar, PlusGate, Solution } from "./ui";
@@ -357,10 +358,10 @@ export function Bank({
   );
 }
 
-export function Notebook() {
+export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefined } = {}) {
   const { attempts, hasPlus, ready, error, source, solution } = usePractice();
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
-  const [status, setStatus] = useState("");
+  const [filters, setFilters] = useState(reviewFilters ?? EMPTY_FILTERS);
+  const [status, setStatus] = useState(reviewFilters ? "pending" : "");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [solutions, setSolutions] = useState<
     Record<
@@ -391,6 +392,7 @@ export function Notebook() {
       matched.has(entry.questionId) &&
       (!status || entry.lastAttempt.correct === (status === "corrected")),
   );
+  const firstPending = ready && !error && hasPlus ? nextPendingReview(rows, filters) : undefined;
 
   return (
     <div className="space-y-5">
@@ -427,7 +429,19 @@ export function Notebook() {
               </select>
             </label>
           </FilterBar>
-          <h2 className="font-display text-[22px] font-extrabold">Seu histórico de erros</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-[22px] font-extrabold">Seu histórico de erros</h2>
+            {firstPending && (
+              <Link
+                to="/questoes"
+                search={{ questao: firstPending.id, sessao: "revisao" }}
+                state={{ focliEnemReview: filters }}
+                className="enem-button"
+              >
+                Revisar pendências →
+              </Link>
+            )}
+          </div>
           {rows.length === 0 && (
             <div className="enem-card space-y-3 p-5">
               <p>
