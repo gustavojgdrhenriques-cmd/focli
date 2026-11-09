@@ -1,6 +1,7 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useId, useState } from "react";
+import type { BankView } from "@/lib/enem/bank-view";
 import { origin, type Question } from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
@@ -13,11 +14,13 @@ export function Quiz({
   retry = false,
   onNext,
   position,
+  bankView,
 }: {
   question: Question;
   retry?: boolean;
   onNext?: () => void;
   position?: string;
+  bankView?: BankView | undefined;
 }) {
   const { attempts, record, ready, hasPlus, source, error } = usePractice();
   const [selected, setSelected] = useState<number | null>(null);
@@ -54,6 +57,17 @@ export function Quiz({
 
   if (!ready || error) return <PracticeFeedback />;
 
+  const backToBank = (
+    <Link
+      to="/questoes"
+      state={bankView ? { focliEnemBank: bankView } : {}}
+      replace={bankView !== undefined}
+      className="enem-button enem-button-secondary"
+    >
+      Voltar ao banco
+    </Link>
+  );
+
   if (retry && (!hasPlus || !previousError)) {
     return (
       <div className="space-y-5">
@@ -84,6 +98,7 @@ export function Quiz({
         <Link to="/hoje" className="enem-button enem-button-secondary">
           Ver prática de hoje
         </Link>
+        {bankView && backToBank}
       </div>
     );
   }
@@ -94,12 +109,13 @@ export function Quiz({
         <Chip>
           {position ?? (retry ? "NOVA TENTATIVA · PLUS" : "PRÁTICA COM QUESTÕES OFICIAIS")}
         </Chip>
-        <Link
-          to={retry ? "/caderno-de-erros" : "/questoes"}
-          className="enem-button enem-button-secondary"
-        >
-          {retry ? "Voltar ao caderno" : "Voltar ao banco"}
-        </Link>
+        {retry ? (
+          <Link to="/caderno-de-erros" className="enem-button enem-button-secondary">
+            Voltar ao caderno
+          </Link>
+        ) : (
+          backToBank
+        )}
       </div>
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2.2fr)_minmax(16rem,1fr)]">
         <form

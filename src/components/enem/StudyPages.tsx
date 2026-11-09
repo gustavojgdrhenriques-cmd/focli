@@ -2,6 +2,7 @@ import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
+import type { BankView } from "@/lib/enem/bank-view";
 import {
   AREAS,
   QUESTIONS,
@@ -210,12 +211,15 @@ export function Today() {
   );
 }
 
-export function Bank({ initialArea }: { initialArea?: string | undefined }) {
+export function Bank({
+  view,
+  onViewChange,
+}: {
+  view: BankView;
+  onViewChange: (next: BankView) => void;
+}) {
   const { attempts, ready, error } = usePractice();
-  const [filters, setFilters] = useState({ ...EMPTY_FILTERS, area: initialArea ?? "" });
-  const [day, setDay] = useState("");
-  const [status, setStatus] = useState("");
-  const [page, setPage] = useState(1);
+  const { filters, day, status, page } = view;
   const latest = new Map(attempts.map((attempt) => [attempt.questionId, attempt]));
   const results = filterQuestions(filters).filter((question) => {
     const attempt = latest.get(question.id);
@@ -242,20 +246,20 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
       />
       <FilterBar
         filters={filters}
-        setFilters={(next) => {
-          setFilters(next);
-          setPage(1);
-        }}
+        setFilters={(next) =>
+          onViewChange({
+            ...view,
+            filters: { ...next, commented: next.commented ?? false },
+            page: 1,
+          })
+        }
         years={YEARS}
       >
         <label className="enem-filter">
           Dia
           <select
             value={day}
-            onChange={(event) => {
-              setDay(event.target.value);
-              setPage(1);
-            }}
+            onChange={(event) => onViewChange({ ...view, day: event.target.value, page: 1 })}
           >
             <option value="">Ambos os dias</option>
             <option value="1">1º dia</option>
@@ -266,10 +270,7 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
           Status
           <select
             value={status}
-            onChange={(event) => {
-              setStatus(event.target.value);
-              setPage(1);
-            }}
+            onChange={(event) => onViewChange({ ...view, status: event.target.value, page: 1 })}
           >
             <option value="">Todas</option>
             <option value="new">Não respondidas</option>
@@ -310,7 +311,12 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
                   <Chip tone="mint">Comentada</Chip>
                 )}
                 <Chip tone="gray">{attempt ? "Respondida" : "Não respondida"}</Chip>
-                <Link to="/questoes" search={{ questao: question.id }} className="enem-button">
+                <Link
+                  to="/questoes"
+                  search={{ questao: question.id }}
+                  state={{ focliEnemBank: { ...view, page: currentPage } }}
+                  className="enem-button"
+                >
                   Resolver →
                 </Link>
               </div>
@@ -327,7 +333,7 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
             type="button"
             className="enem-button enem-button-secondary"
             disabled={currentPage === 1}
-            onClick={() => setPage(currentPage - 1)}
+            onClick={() => onViewChange({ ...view, page: currentPage - 1 })}
           >
             ← Anterior
           </button>
@@ -338,7 +344,7 @@ export function Bank({ initialArea }: { initialArea?: string | undefined }) {
             type="button"
             className="enem-button enem-button-secondary"
             disabled={currentPage === pages}
-            onClick={() => setPage(currentPage + 1)}
+            onClick={() => onViewChange({ ...view, page: currentPage + 1 })}
           >
             Próxima →
           </button>

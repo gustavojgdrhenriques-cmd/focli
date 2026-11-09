@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { AREAS, QUESTIONS, type Area } from "@/lib/enem/catalog";
+import { createBankView, readBankView } from "@/lib/enem/bank-view";
 import { Bank } from "@/components/enem/StudyPages";
 import { Mission, Quiz } from "@/components/enem/Quiz";
 
@@ -27,11 +28,34 @@ export const Route = createFileRoute("/_volta/questoes")({
 
 function QuestionsPage() {
   const { area, questao, sessao } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const storedBank = useLocation({ select: (location) => location.state.focliEnemBank });
+  const bankView = readBankView(storedBank);
   if (sessao === "missao") return <Mission />;
   const selected = QUESTIONS.find((question) => question.id === questao);
   if (selected) {
     const retry = sessao === "revisao";
-    return <Quiz key={selected.id + (retry ? "-retry" : "")} question={selected} retry={retry} />;
+    return (
+      <Quiz
+        key={selected.id + (retry ? "-retry" : "")}
+        question={selected}
+        retry={retry}
+        bankView={retry ? undefined : bankView}
+      />
+    );
   }
-  return <Bank key={area ?? "all"} initialArea={area} />;
+  return (
+    <Bank
+      view={bankView ?? createBankView(area)}
+      onViewChange={(next) => {
+        void navigate({
+          to: "/questoes",
+          search: { area },
+          state: { focliEnemBank: next },
+          replace: true,
+          resetScroll: false,
+        });
+      }}
+    />
+  );
 }

@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   PracticeProvider,
@@ -9,6 +9,7 @@ import {
 import { Quiz } from "@/components/enem/Quiz";
 import { Bank, Notebook } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts } from "@/lib/enem/attempts";
+import { createBankView } from "@/lib/enem/bank-view";
 import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog";
 import { PendingAttemptConflict } from "@/lib/enem/contracts";
 
@@ -46,6 +47,11 @@ function practice(children: ReactNode, hasPlus = false) {
       {children}
     </PracticeProvider>
   );
+}
+
+function BankHarness() {
+  const [view, setView] = useState(() => createBankView());
+  return <Bank view={view} onViewChange={setView} />;
 }
 
 function selectAnswer(option: string) {
@@ -141,7 +147,7 @@ describe("prática do ENEM", () => {
   });
 
   it("filtra o banco por aplicação e mantém itens oficiais compartilhados entre PPL e reaplicação", () => {
-    render(practice(<Bank />));
+    render(practice(<BankHarness />));
 
     for (const application of ["Digital", "PPL", "2ª aplicação"] as const) {
       const filter = screen.getByRole("button", { name: application });
@@ -165,7 +171,7 @@ describe("prática do ENEM", () => {
     }
   });
   it("paginar o banco e filtrar novamente volta para a primeira página", () => {
-    render(practice(<Bank />));
+    render(practice(<BankHarness />));
     expect(screen.getByText(/^Página 1 de/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /próxima/i }));
     expect(screen.getByText(/^Página 2 de/)).toBeInTheDocument();
@@ -241,7 +247,7 @@ describe("prática do ENEM", () => {
     ).toEqual(["Espanhol", "Inglês"]);
     expect(digital.filter((q) => q.day === 1 && q.number === 46)).toHaveLength(1);
 
-    render(practice(<Bank />));
+    render(practice(<BankHarness />));
     fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
     expect(screen.getByText("45 de 642 questões")).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
