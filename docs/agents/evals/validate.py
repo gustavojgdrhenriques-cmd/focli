@@ -25,7 +25,8 @@ def validate(repo, artifacts_only=False, baseline_agents=None):
     # Git may materialize CRLF on Windows while storing LF in the base blob.
     assert current.replace(b'\r\n',b'\n').startswith(original.replace(b'\r\n',b'\n')), 'existing AGENTS.md was rewritten'
     assert current.count(b'FOCLI-AGENT-TEAM:BEGIN') == 1
-    profiles=list((repo/'.codex/agents').glob('*.toml'))
+    # This historical evaluation covers the original Focli profiles.
+    profiles=list((repo/'.codex/agents').glob('focli-*.toml'))
     assert len(profiles)==8
     parsed=[tomllib.loads(p.read_text(encoding='utf-8')) for p in profiles]
     assert {p['name'] for p in parsed}==NAMES

@@ -48,3 +48,7 @@ rascunho. Esta equipe não recebe autorização para merge, deploy, migrações
 hospedadas, operações financeiras, publicação ou contato com estudantes.
 Mudanças funcionais no app dependem de autorização posterior específica.
 <!-- FOCLI-AGENT-TEAM:END -->
+
+O especialista opcional `firestore-rules-author` fica em `.codex/agents`.
+Use-o quando o pedido tratar explicitamente de regras do Cloud Firestore.
+As referências oficiais fixadas estão em `third_party/firebase-agent-skills`.

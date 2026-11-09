@@ -1,7 +1,7 @@
 # Equipe Focli no Codex
 
-Oito perfis por projeto em `.codex/agents`; sem instalação global, novas
-dependências ou alteração de modelos. Fontes/licença em `third_party/agency-agents`.
+Oito perfis Focli e um especialista Firebase ficam em `.codex/agents`.
+As fontes dos perfis originais estão em `third_party/agency-agents`.
 
 | Perfil | Quando usar | Entrega |
 |---|---|---|
@@ -13,6 +13,13 @@ dependências ou alteração de modelos. Fontes/licença em `third_party/agency-
 | focli-conteudo | Comunicação em pt-BR | Peças educativas em rascunho |
 | focli-crescimento | Distribuição orgânica e ativação | Experimento e leitura com limites |
 | focli-qualidade | Revisão independente | Achados, lacunas e parecer para humano |
+| firestore-rules-author | Tarefa explícita de regras do Cloud Firestore | Análise ou protótipo local com casos de permissão e negação |
+
+O perfil `firestore-rules-author` adapta a persona oficial do Firebase. Consulte
+as [referências e a licença](../../third_party/firebase-agent-skills/NOTICE.md)
+e o [perfil do projeto](../../.codex/agents/firestore-rules-author.toml). Para
+autorização no Supabase do Focli, use `focli-seguranca`. As 30 avaliações
+históricas cobrem os oito perfis `focli-*`.
 
 Comece pelo [contexto](contexto-focli.md) e pelo [contrato](contrato-de-tarefa.md).
 Workflows: [PR #1](workflows/pr-1.md), [produto](workflows/produto.md) e
