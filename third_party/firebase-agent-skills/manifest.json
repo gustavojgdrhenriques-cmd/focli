@@ -1,0 +1,12 @@
+{
+  "upstream": "https://github.com/firebase/agent-skills",
+  "commit": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
+  "license": "Apache-2.0",
+  "profile": ".codex/agents/firestore-rules-author.toml",
+  "gitBlobs": {
+    "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "agents/firestore-rules-author.md": "eb8bc93825227fb1c92bd0cc2e9a008115583ec0",
+    "skills/firestore-rules-creation/SKILL.md": "a6632bcd36182517c6134608181ace2587aae457",
+    "skills/firebase-security-rules-auditor/SKILL.md": "18d1abac06cd7f2a6546fc05d6590e43e770a1ad"
+  }
+}

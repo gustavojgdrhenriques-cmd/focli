@@ -1,5 +1,6 @@
 import officialBooklets from "./official-booklets.json";
 import { COMMENTARIES } from "./commentaries";
+import { PROMPTS_2024_MATEMATICA } from "./prompts-2024-matematica";
 import { classifyRegular2024 } from "./taxonomy-2024";
 
 export const AREAS = [
@@ -214,6 +215,8 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
     const suffix = language === "Inglês" ? "-en" : language === "Espanhol" ? "-es" : "";
     const id = booklet.id + "-" + number + suffix;
     const commentary = COMMENTARIES[id];
+    const editorialPrompt =
+      booklet.id === "2024-regular-d2-cd7" ? PROMPTS_2024_MATEMATICA[number] : undefined;
     const classification = classifyRegular2024(booklet.id, number);
     const subject =
       language ??
@@ -232,7 +235,10 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
     }
     return {
       id,
-      title: commentary?.title ?? "Questão " + number + " · " + (language ?? area),
+      title:
+        editorialPrompt?.title ??
+        commentary?.title ??
+        "Questão " + number + " · " + (language ?? area),
       ...(topic ? { topic } : {}),
       area,
       ...(subject ? { subject } : {}),
@@ -241,8 +247,9 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
       day: booklet.day,
       booklet: booklet.booklet,
       number,
+      ...(editorialPrompt ? { prompt: editorialPrompt.prompt } : {}),
       page,
-      options: LETTER_OPTIONS,
+      options: editorialPrompt?.options ?? LETTER_OPTIONS,
       answer,
       explanation: commentary?.explanation ?? [],
       exam: booklet.exam + "#page=" + page,
