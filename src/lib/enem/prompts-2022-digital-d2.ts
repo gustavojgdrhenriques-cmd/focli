@@ -23,7 +23,7 @@ export const PROMPTS_2022_DIGITAL_D2: Readonly<Partial<Record<number, EditorialP
     options: ["1,50 m", "2,25 m", "4,00 m", "4,50 m", "5,00 m"],
   },
   140: {
-    title: "O preço da geladeira no cartão",
+    title: "Desconto sobre o preço normal",
     prompt:
       "Uma geladeira custa R$ 1.000 à vista em dinheiro na promoção. O preço normal é 10% maior que o promocional, e o cartão da loja dá 2% de desconto sobre o preço normal. Uma cliente estimou o valor no cartão aplicando um acréscimo de 8% ao preço promocional. Quanto o preço real no cartão difere da estimativa dela?",
     options: [
@@ -35,13 +35,13 @@ export const PROMPTS_2022_DIGITAL_D2: Readonly<Partial<Record<number, EditorialP
     ],
   },
   142: {
-    title: "Capacidade de caixas-d’água cilíndricas",
+    title: "Comparação de caixas cilíndricas",
     prompt:
       "Uma loja vende cinco caixas-d’água cilíndricas. Em relação ao modelo I, o II tem o dobro da altura e metade da área da base, o III tem o dobro da altura e metade do raio, o IV tem metade da altura e o dobro da área da base, e o V tem metade da altura e o dobro do raio. Qual dos cinco modelos tem a maior capacidade?",
     options: ["Modelo I", "Modelo II", "Modelo III", "Modelo IV", "Modelo V"],
   },
   147: {
-    title: "Quantidade de massa para os docinhos",
+    title: "Porções para doces esféricos",
     prompt:
       "Uma porção da receita rende 50 docinhos esféricos maciços de 2 cm de diâmetro. Uma encomenda pede 150 docinhos esféricos maciços de 4 cm de diâmetro, feitos com a mesma massa. Quantas porções da receita serão necessárias?",
     options: ["2", "3", "6", "12", "24"],

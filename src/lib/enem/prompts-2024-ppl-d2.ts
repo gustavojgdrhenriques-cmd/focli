@@ -5,7 +5,7 @@ type EditorialPrompt = Required<Pick<Question, "title" | "prompt" | "options">>;
 // Editorial summaries from the 2024 PPL and second application, second day, blue booklet 7.
 export const PROMPTS_2024_PPL_D2: Readonly<Partial<Record<number, EditorialPrompt>>> = {
   99: {
-    title: "Abelhas no maracujazeiro",
+    title: "Duas abelhas em busca de pólen",
     prompt:
       "Duas abelhas visitam flores de maracujá em busca de pólen. A mamangava é grande o suficiente para tocar o estigma e transportar pólen até ele. A abelha europeia recolhe pólen, mas seu corpo é pequeno demais para alcançar o estigma a partir do ponto onde pousa. Qual é a relação ecológica entre as duas espécies de abelha?",
     options: ["Predação.", "Mutualismo.", "Competição.", "Inquilinismo.", "Comensalismo."],
