@@ -5,9 +5,9 @@ import { QUESTIONS as source } from "@/lib/enem/catalog-source.server";
 import { practiceDay } from "@/lib/enem/contracts";
 import { missionForDay } from "@/lib/enem/mission";
 
-it("publishes the 642 official questions without Plus explanation content and preserves filters", () => {
-  expect(QUESTIONS).toHaveLength(642);
-  expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(642);
+it("publishes the 3133 official questions without Plus explanation content and preserves filters", () => {
+  expect(QUESTIONS).toHaveLength(3133);
+  expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(3133);
   expect(QUESTIONS.every((q) => q.explanation.length === 0)).toBe(true);
   expect(
     filterQuestions({
@@ -19,8 +19,9 @@ it("publishes the 642 official questions without Plus explanation content and pr
       commented: true,
     }),
   ).toHaveLength(45);
+  const sourceById = new Map(source.map((question) => [question.id, question]));
   for (const question of QUESTIONS) {
-    const original = source.find((q) => q.id === question.id)!;
+    const original = sourceById.get(question.id)!;
     expect(question).toEqual({
       ...original,
       explanation: [],
@@ -30,8 +31,10 @@ it("publishes the 642 official questions without Plus explanation content and pr
 });
 
 it("seeds every public question with exactly the verified source answer and explanation", () => {
-  const sql = readFileSync("drizzle/migrations/0012_enem_catalog.sql", "utf8");
-  const rows = JSON.parse(sql.split("$enem_catalog$")[1]!);
+  const rows = ["0012_enem_catalog", "0013_enem_archive_catalog"].flatMap((migration) => {
+    const sql = readFileSync("drizzle/migrations/" + migration + ".sql", "utf8");
+    return JSON.parse(sql.split("$enem_catalog$")[1]!);
+  });
   expect(rows).toEqual(
     source.map((q) => ({ id: q.id, answer_index: q.answer, explanation: q.explanation })),
   );

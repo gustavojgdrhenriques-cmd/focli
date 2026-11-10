@@ -1,3 +1,4 @@
+import archiveBooklets from "./archive-practice-booklets.json";
 import officialBooklets from "./official-booklets.json";
 import { COMMENTARIES } from "./commentaries";
 import { PROMPTS_2020_REAPLICACAO } from "./prompts-2020-reaplicacao";
@@ -221,7 +222,9 @@ const EDITORIAL_PROMPTS = new Map<string, Readonly<Partial<Record<number, Editor
   ],
 ]);
 
-function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
+function fromBooklet(
+  booklet: (typeof officialBooklets | typeof archiveBooklets)[number],
+): Question[] {
   const prompts = EDITORIAL_PROMPTS.get(booklet.id);
   return booklet.items.map(([number, page, answer, language]) => {
     if (
@@ -289,10 +292,12 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
 }
 
 const commentedIds = new Set(DAILY_MISSION.map((question) => question.id));
-export const QUESTIONS: readonly Question[] = [
+export const BASE_QUESTIONS: readonly Question[] = [
   ...DAILY_MISSION,
   ...officialBooklets.flatMap(fromBooklet).filter((question) => !commentedIds.has(question.id)),
 ];
+export const ARCHIVE_QUESTIONS = archiveBooklets.flatMap(fromBooklet);
+export const QUESTIONS = [...BASE_QUESTIONS, ...ARCHIVE_QUESTIONS];
 export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
 
 export function origin(question: Question) {

@@ -82,6 +82,23 @@ describe.skipIf(!isolatedPgEnabled)(
       await db.end();
     });
 
+    it("grades each 2025 application against its own answer key and excludes annulled items", async () => {
+      const user = await newUser();
+      const national = await submit(user, "2025-regular-d1-cd1-1-en", 3);
+      const regional = await submit(user, "2025-belem-d1-cd1-1-en", 1);
+      const repeat = await submit(user, "2025-reaplicacao-d1-cd1-1-en", 0);
+      expect(
+        [national, regional, repeat].map(({ correct, answerIndex }) => [correct, answerIndex]),
+      ).toEqual([
+        [true, 3],
+        [true, 1],
+        [true, 0],
+      ]);
+      await expect(submit(user, "2025-regular-d2-cd5-115")).rejects.toMatchObject({
+        message: "unknown_question",
+      });
+    });
+
     it("uses an unprivileged NOLOGIN function owner and grants clients only their read API", async () => {
       const role = (
         await db`select rolcanlogin,rolsuper,rolbypassrls,rolcreatedb,rolcreaterole,

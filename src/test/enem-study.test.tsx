@@ -305,14 +305,14 @@ describe("prática do ENEM", () => {
 
     render(practice(<BankHarness />));
     fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(screen.getByText("45 de 642 questões")).toBeInTheDocument();
+    expect(screen.getByText(`45 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });
     expect(
       screen.getByRole("heading", { name: "Desconto sobre o preço normal" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("1 de 642 questões")).toBeInTheDocument();
+    expect(screen.getByText(`1 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "efeito doppler" },
     });
