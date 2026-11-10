@@ -40,6 +40,30 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "A produtividade está associada à ampliação da autonomia.",
     ],
   },
+  51: {
+    title: "Reconhecimento das comunidades quilombolas",
+    prompt:
+      "Comunidades quilombolas de diferentes regiões do Brasil preservam vínculos com territórios de antigos quilombos e um patrimônio cultural próprio. Por muito tempo, receberam pouca atenção do poder público. Com a Constituição de 1988, que tipo de ação estatal passou a abranger essas comunidades e seus territórios?",
+    options: [
+      "Iniciativas de planejamento familiar.",
+      "Projetos de mudança das práticas religiosas.",
+      "Programas de habitação sustentável.",
+      "Políticas de inclusão social.",
+      "Medidas para uniformizar a educação.",
+    ],
+  },
+  53: {
+    title: "Mapas como instrumentos de poder",
+    prompt:
+      "Um pesquisador observa que, ao longo da história, quem encomendava mapas escolhia quais áreas e informações mereciam destaque. A melhoria das técnicas cartográficas atendia principalmente aos interesses dos grupos que exerciam poder. Qual função dos mapas o pesquisador enfatiza?",
+    options: [
+      "Preservar áreas naturais.",
+      "Dar autonomia a grupos marginalizados.",
+      "Valorizar novamente culturas reprimidas.",
+      "Inverter hierarquias existentes.",
+      "Manter o domínio de grupos sobre territórios.",
+    ],
+  },
   55: {
     title: "O Círio de Nazaré como patrimônio",
     prompt:
@@ -52,6 +76,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Classificação de celebrações cristãs oficiais.",
     ],
   },
+  56: {
+    title: "Salões e cafés no Iluminismo",
+    prompt:
+      "Na França iluminista, os salões aproximavam certos escritores da elite. Nos cafés, abertos a quem chegasse da rua, encontravam-se outros participantes da vida literária. Em ambos os espaços se discutiam textos e ideias. Qual efeito esses dois tipos de encontro tiveram?",
+    options: [
+      "Distinguir grupos de pensadores e ampliar a circulação de ideias.",
+      "Apoiar revolucionários e perseguir a nobreza da região.",
+      "Rejeitar poetisas e impedir o acesso das mulheres.",
+      "Censurar cronistas e restringir o financiamento de publicações.",
+      "Integrar artistas e ampliar as atividades comerciais da cidade.",
+    ],
+  },
   58: {
     title: "Educação e reconhecimento das mulheres",
     prompt:
@@ -62,6 +98,90 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Dar maior valor ao papel das mulheres na sociedade.",
       "Distinguir características biológicas.",
       "Garantir que mulheres ocupem cargos públicos.",
+    ],
+  },
+  61: {
+    title: "Ética nas relações com pessoas com deficiência",
+    prompt:
+      "Uma pesquisa discute situações em que uma pessoa com deficiência dispõe de menos poder de decisão do que quem interage com ela. A vulnerabilidade pode aumentar quando se somam outras condições, como a menor autonomia de uma criança. Que orientação ética responde à situação descrita?",
+    options: [
+      "Cuidar das pessoas, protegê-las e reconhecer seu valor.",
+      "Concentrar-se na compreensão, no perdão e na tolerância em relação aos responsáveis.",
+      "Restringir e controlar as instituições envolvidas.",
+      "Priorizar a criação de regras e a punição dos culpados.",
+      "Voltar-se para si mesmo e tratar com indulgência quem age.",
+    ],
+  },
+  65: {
+    title: "Conflitos e debates nos espaços públicos",
+    prompt:
+      "Em uma cidade, praças e outros espaços públicos permitem que grupos com posições diferentes tornem suas demandas visíveis. Os conflitos continuam existindo, mas podem ser discutidos e negociados diante de outras pessoas. Para qual processo essa característica é especialmente importante?",
+    options: [
+      "Praticar atividades de lazer.",
+      "Vigiar a população.",
+      "Eliminar a violência.",
+      "Construir a democracia.",
+      "Diversificar as formas de trabalho.",
+    ],
+  },
+  68: {
+    title: "Diversidade dentro de um movimento social",
+    prompt:
+      "Nos Estados Unidos, o Black Lives Matter questionou a ideia de que a luta antirracista devesse refletir apenas a experiência de homens negros heterossexuais. O movimento chamou a atenção para as experiências de mulheres negras, de pessoas negras LGBTQIA+ e de pessoas negras com deficiência, entre outras. Que reivindicação expressa essa postura?",
+    options: [
+      "Conservar direitos sociais já conquistados.",
+      "Incluir as diferentes experiências presentes no grupo.",
+      "Dar prioridade à preservação de culturas africanas.",
+      "Defender princípios supremacistas.",
+      "Manter os homens como centro do movimento.",
+    ],
+  },
+  71: {
+    title: "Mães da Praça de Maio e a repressão na Argentina",
+    prompt:
+      "Durante a ditadura argentina, mães de pessoas desaparecidas passaram a caminhar em silêncio, com lenços brancos, na Praça de Maio, em Buenos Aires. Ao repetir a manifestação diante da sede do governo, deram repercussão internacional ao que acontecia com seus familiares. Que problema as mães denunciaram?",
+    options: [
+      "A violação de direitos humanos.",
+      "A insegurança entre jovens da periferia.",
+      "A aceitação da violência doméstica como normal.",
+      "O agravamento das desigualdades sociais.",
+      "A relativização de princípios democráticos.",
+    ],
+  },
+  75: {
+    title: "O engajamento de Chiquinha Gonzaga e Castro Alves",
+    prompt:
+      "Chiquinha Gonzaga se destacou como compositora e atuou em campanhas pelo fim da escravidão. Castro Alves escreveu poemas e peças em que a violência contra pessoas escravizadas ganhou destaque. Em que movimento convergiram essas duas atuações culturais?",
+    options: [
+      "Integralismo.",
+      "Realismo literário.",
+      "Abolicionismo.",
+      "Política indigenista.",
+      "Nacionalismo desenvolvimentista.",
+    ],
+  },
+  77: {
+    title: "Barreiras enfrentadas por refugiados",
+    prompt:
+      "Pessoas que atravessam fronteiras à força podem ser admitidas em um país e ainda encontrar barreiras para fazer parte da sociedade que as recebe. A distância entre ser admitido e participar da vida local prolonga a insegurança dessas pessoas. Que tipo de política pública ajuda a superar essa barreira?",
+    options: [
+      "Planejamento familiar.",
+      "Separação territorial.",
+      "Uniformização cultural.",
+      "Diferenciação étnico-racial.",
+      "Integração social e econômica.",
+    ],
+  },
+  79: {
+    title: "Da regra de ouro a um princípio moral",
+    prompt:
+      "Uma orientação de convivência presente em diferentes tradições pede que a pessoa considere como gostaria de ser tratada se estivesse no lugar de quem recebe sua ação. Entre as formulações filosóficas abaixo, qual se aproxima dessa regra?",
+    options: [
+      "Doutrina teleológica.",
+      "Imperativo categórico.",
+      "Pensamento utilitarista.",
+      "Secularização inautêntica.",
+      "Raciocínio baseado nas consequências.",
     ],
   },
 };

@@ -147,7 +147,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-92",
-    "title": "Questão 92 · Ciências da Natureza",
+    "title": "Balanceamento da reação de uma célula a combustível",
     "topic": "Eletroquímica e soma de semirreações",
     "area": "Ciências da Natureza",
     "subject": "Química",
@@ -156,13 +156,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 92,
+    "prompt": "Em uma célula a combustível, o acetato sofre oxidação pela semirreação CH₃COO⁻ + 2 H₂O → 2 CO₂ + 7 H⁺ + 8 e⁻. No outro eletrodo, o oxigênio é reduzido pela semirreação 4 H⁺ + O₂ + 4 e⁻ → 2 H₂O. Qual equação representa a reação global?",
     "page": 2,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "CH₃COO⁻ + O₂ → 2 CO₂ + 3 H⁺.",
+      "CO₂ + O₂ + H⁺ → H₂O + CH₃COO⁻.",
+      "CH₃COO⁻ + H⁺ + 2 O₂ → 2 CO₂ + 2 H₂O.",
+      "CH₃COO⁻ + 6 H₂O → 2 CO₂ + 2 O₂ + 15 H⁺.",
+      "2 CO₂ + 11 H⁺ + O₂ → CH₃COO⁻ + 4 H₂O."
     ],
     "answer": 2,
     "explanation": [],
@@ -172,7 +173,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-93",
-    "title": "Questão 93 · Ciências da Natureza",
+    "title": "O que caracteriza os compostos orgânicos",
     "topic": "Compostos orgânicos",
     "area": "Ciências da Natureza",
     "subject": "Química",
@@ -181,13 +182,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 93,
+    "prompt": "A Química já associou a ideia de composto orgânico a substâncias produzidas por seres vivos. Hoje, a classificação se baseia na composição e na estrutura da substância. Qual característica identifica os compostos orgânicos na concepção atual?",
     "page": 2,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Fazem bem à saúde humana.",
+      "Podem ser decompostos biologicamente.",
+      "São produzidos a partir de dióxido de carbono.",
+      "São produzidos sem agrotóxicos.",
+      "Têm o carbono como elemento principal."
     ],
     "answer": 4,
     "explanation": [],
@@ -242,7 +244,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-96",
-    "title": "Questão 96 · Ciências da Natureza",
+    "title": "Centro de massa e balanceamento de uma roda",
     "topic": "Centro de massa e balanceamento",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -251,14 +253,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 96,
+    "prompt": "Em uma roda que está sendo balanceada, o centro de massa fica deslocado para cima e para a direita do centro geométrico. O mecânico pode prender um pequeno peso na borda em cinco posições: 1, perto do topo; 2, à esquerda e ligeiramente acima do centro; 3, abaixo e à esquerda, na continuação da reta que une os dois centros; 4, perto do ponto mais baixo; 5, acima e à direita. Em qual posição o peso corrige o deslocamento?",
     "page": 3,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["1.", "2.", "3.", "4.", "5."],
     "answer": 2,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=3",
@@ -287,7 +284,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-98",
-    "title": "Questão 98 · Ciências da Natureza",
+    "title": "Nutrição dos embriões e dos filhotes de mamíferos",
     "topic": "Cladogramas e evolução dos vertebrados",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -296,13 +293,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 98,
+    "prompt": "Um cladograma de mamíferos separa primeiro os monotremados, como o ornitorrinco, do ramo que depois se divide em marsupiais e placentários. Os três grupos descendem de um ancestral comum, mas apresentam diferenças na forma de nutrir seus embriões e filhotes. Que mudança evolutiva está associada a essas diferenças?",
     "page": 4,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Aumento do número de filhotes por ninhada.",
+      "Passagem da fecundação externa para a interna.",
+      "Redução das formas de reprodução, que se torna exclusivamente sexuada.",
+      "Mudança do desenvolvimento embrionário da água para a terra.",
+      "Redução da vesícula vitelínica associada ao desenvolvimento da lactação."
     ],
     "answer": 4,
     "explanation": [],
@@ -338,7 +336,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-100",
-    "title": "Questão 100 · Ciências da Natureza",
+    "title": "Formação de imagens em um mirascópio",
     "topic": "Espelhos côncavos e formação de imagens",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -347,13 +345,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 100,
+    "prompt": "Um mirascópio é feito com dois espelhos côncavos voltados um para o outro. O foco de cada espelho coincide com o vértice do outro. O vértice inferior fica 3,8 cm abaixo do plano em que as bordas se encontram, e a abertura central superior fica 3,8 cm acima desse mesmo plano. Coloca-se um objeto junto ao vértice inferior. Depois de se refletirem no espelho de cima e no de baixo, os raios convergem na abertura. Como se classifica a imagem e qual é o deslocamento vertical do objeto até ela?",
     "page": 4,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Real, 5 cm.",
+      "Real, 3,8 cm.",
+      "Real, 7,6 cm.",
+      "Virtual, 7,6 cm.",
+      "Virtual, 3,8 cm."
     ],
     "answer": 2,
     "explanation": [],
@@ -639,7 +638,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-112",
-    "title": "Questão 112 · Ciências da Natureza",
+    "title": "Herança recessiva ligada ao X no daltonismo",
     "topic": "Herança ligada ao X e heredogramas",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -648,13 +647,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 112,
+    "prompt": "Em um casal sem daltonismo, a mulher carrega um alelo recessivo ligado ao cromossomo X que pode causar daltonismo. O homem não tem esse alelo. Cada alternativa traduz um heredograma em uma lista com duas possibilidades para filhas e duas para filhos. Qual lista representa os quatro resultados possíveis do cruzamento?",
     "page": 7,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Uma filha sem o alelo, uma filha daltônica, um filho daltônico e um filho não daltônico.",
+      "Uma filha sem o alelo, uma filha portadora, um filho não daltônico e um filho daltônico.",
+      "Duas filhas portadoras e dois filhos não daltônicos.",
+      "Duas filhas sem o alelo e dois filhos daltônicos.",
+      "Duas filhas daltônicas e dois filhos não daltônicos."
     ],
     "answer": 1,
     "explanation": [],
@@ -812,7 +812,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-119",
-    "title": "Questão 119 · Ciências da Natureza",
+    "title": "Composição de velocidades em uma prova de natação",
     "topic": "Composição vetorial de velocidades",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -821,14 +821,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 119,
+    "prompt": "Quatro boias delimitam um percurso retangular de 800 m por 400 m. A corrente, de 30 m/min, é paralela aos lados de 400 m. O nadador tem velocidade de 50 m/min em relação à água. Nos lados longos, ele inclina sua trajetória na água para que seu deslocamento em relação às boias acompanhe os lados do retângulo. Em quanto tempo, em minutos, ele completa a volta?",
     "page": 10,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["42.", "65.", "72.", "105.", "120."],
     "answer": 1,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=10",
@@ -862,7 +857,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-121",
-    "title": "Questão 121 · Ciências da Natureza",
+    "title": "Força normal e atrito no contato com o chão",
     "topic": "Forças de contato e atrito",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -871,13 +866,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 121,
+    "prompt": "Em uma tirinha, um garoto solta o balanço em movimento e cai. No primeiro contato com o piso horizontal, seu corpo ainda se desloca para baixo e para a esquerda. O piso exerce força normal e atrito. Para onde aponta a soma dessas duas forças exercidas pelo chão?",
     "page": 10,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Na diagonal, para cima e para a direita.",
+      "Na horizontal, para a esquerda.",
+      "Na diagonal, para cima e para a esquerda.",
+      "Na vertical, para cima.",
+      "Na horizontal, para a direita."
     ],
     "answer": 0,
     "explanation": [],
@@ -913,7 +909,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-123",
-    "title": "Questão 123 · Ciências da Natureza",
+    "title": "Função orgânica comum em dois compostos vegetais",
     "topic": "Funções orgânicas",
     "area": "Ciências da Natureza",
     "subject": "Química",
@@ -922,13 +918,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 123,
+    "prompt": "Dois compostos participam da defesa das plantas. O primeiro possui um anel benzênico com dois substituintes, –OH e –C(=O)OH. O segundo possui um anel de cinco carbonos com um grupo C=O no anel, uma cadeia com ligação C=C e outra que termina em –C(=O)OH. Qual função orgânica está presente em ambos?",
     "page": 11,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Ácido carboxílico.",
+      "Cetona.",
+      "Alceno.",
+      "Álcool.",
+      "Fenol."
     ],
     "answer": 0,
     "explanation": [],
@@ -1065,7 +1062,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-130",
-    "title": "Questão 130 · Ciências da Natureza",
+    "title": "Trabalho útil no ciclo de Otto",
     "topic": "Termodinâmica e ciclo de Otto",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -1074,14 +1071,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 130,
+    "prompt": "Considere as etapas de um motor idealizado pelo ciclo de Otto: I, admissão da mistura ar-combustível a pressão constante; II, compressão adiabática; III, entrada de energia pela combustão; IV, expansão adiabática; V, rejeição de calor; VI, saída dos gases. Em qual etapa a energia recebida na combustão é convertida em trabalho útil sobre o pistão?",
     "page": 13,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["II.", "III.", "IV.", "V.", "VI."],
     "answer": 2,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=13",
@@ -9787,7 +9779,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-51",
-    "title": "Questão 51 · Ciências Humanas",
+    "title": "Reconhecimento das comunidades quilombolas",
     "topic": "Quilombos e reconhecimento de direitos",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -9796,13 +9788,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 51,
+    "prompt": "Comunidades quilombolas de diferentes regiões do Brasil preservam vínculos com territórios de antigos quilombos e um patrimônio cultural próprio. Por muito tempo, receberam pouca atenção do poder público. Com a Constituição de 1988, que tipo de ação estatal passou a abranger essas comunidades e seus territórios?",
     "page": 21,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Iniciativas de planejamento familiar.",
+      "Projetos de mudança das práticas religiosas.",
+      "Programas de habitação sustentável.",
+      "Políticas de inclusão social.",
+      "Medidas para uniformizar a educação."
     ],
     "answer": 3,
     "explanation": [],
@@ -9846,13 +9839,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 53,
+    "prompt": "Um pesquisador observa que, ao longo da história, quem encomendava mapas escolhia quais áreas e informações mereciam destaque. A melhoria das técnicas cartográficas atendia principalmente aos interesses dos grupos que exerciam poder. Qual função dos mapas o pesquisador enfatiza?",
     "page": 21,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Preservar áreas naturais.",
+      "Dar autonomia a grupos marginalizados.",
+      "Valorizar novamente culturas reprimidas.",
+      "Inverter hierarquias existentes.",
+      "Manter o domínio de grupos sobre territórios."
     ],
     "answer": 4,
     "explanation": [],
@@ -9922,13 +9916,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 56,
+    "prompt": "Na França iluminista, os salões aproximavam certos escritores da elite. Nos cafés, abertos a quem chegasse da rua, encontravam-se outros participantes da vida literária. Em ambos os espaços se discutiam textos e ideias. Qual efeito esses dois tipos de encontro tiveram?",
     "page": 22,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Distinguir grupos de pensadores e ampliar a circulação de ideias.",
+      "Apoiar revolucionários e perseguir a nobreza da região.",
+      "Rejeitar poetisas e impedir o acesso das mulheres.",
+      "Censurar cronistas e restringir o financiamento de publicações.",
+      "Integrar artistas e ampliar as atividades comerciais da cidade."
     ],
     "answer": 0,
     "explanation": [],
@@ -10039,7 +10034,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-61",
-    "title": "Questão 61 · Ciências Humanas",
+    "title": "Ética nas relações com pessoas com deficiência",
     "topic": "Ética do cuidado e deficiência",
     "area": "Ciências Humanas",
     "subject": "Filosofia",
@@ -10048,13 +10043,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 61,
+    "prompt": "Uma pesquisa discute situações em que uma pessoa com deficiência dispõe de menos poder de decisão do que quem interage com ela. A vulnerabilidade pode aumentar quando se somam outras condições, como a menor autonomia de uma criança. Que orientação ética responde à situação descrita?",
     "page": 23,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Cuidar das pessoas, protegê-las e reconhecer seu valor.",
+      "Concentrar-se na compreensão, no perdão e na tolerância em relação aos responsáveis.",
+      "Restringir e controlar as instituições envolvidas.",
+      "Priorizar a criação de regras e a punição dos culpados.",
+      "Voltar-se para si mesmo e tratar com indulgência quem age."
     ],
     "answer": 0,
     "explanation": [],
@@ -10139,7 +10135,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-65",
-    "title": "Questão 65 · Ciências Humanas",
+    "title": "Conflitos e debates nos espaços públicos",
     "topic": "Espaço público e participação",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -10148,13 +10144,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 65,
+    "prompt": "Em uma cidade, praças e outros espaços públicos permitem que grupos com posições diferentes tornem suas demandas visíveis. Os conflitos continuam existindo, mas podem ser discutidos e negociados diante de outras pessoas. Para qual processo essa característica é especialmente importante?",
     "page": 24,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Praticar atividades de lazer.",
+      "Vigiar a população.",
+      "Eliminar a violência.",
+      "Construir a democracia.",
+      "Diversificar as formas de trabalho."
     ],
     "answer": 3,
     "explanation": [],
@@ -10214,7 +10211,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-68",
-    "title": "Questão 68 · Ciências Humanas",
+    "title": "Diversidade dentro de um movimento social",
     "topic": "Movimentos sociais e interseccionalidade",
     "area": "Ciências Humanas",
     "subject": "Sociologia",
@@ -10223,13 +10220,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 68,
+    "prompt": "Nos Estados Unidos, o Black Lives Matter questionou a ideia de que a luta antirracista devesse refletir apenas a experiência de homens negros heterossexuais. O movimento chamou a atenção para as experiências de mulheres negras, de pessoas negras LGBTQIA+ e de pessoas negras com deficiência, entre outras. Que reivindicação expressa essa postura?",
     "page": 25,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Conservar direitos sociais já conquistados.",
+      "Incluir as diferentes experiências presentes no grupo.",
+      "Dar prioridade à preservação de culturas africanas.",
+      "Defender princípios supremacistas.",
+      "Manter os homens como centro do movimento."
     ],
     "answer": 1,
     "explanation": [],
@@ -10289,7 +10287,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-71",
-    "title": "Questão 71 · Ciências Humanas",
+    "title": "Mães da Praça de Maio e a repressão na Argentina",
     "topic": "Ditadura argentina e direitos humanos",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -10298,13 +10296,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 71,
+    "prompt": "Durante a ditadura argentina, mães de pessoas desaparecidas passaram a caminhar em silêncio, com lenços brancos, na Praça de Maio, em Buenos Aires. Ao repetir a manifestação diante da sede do governo, deram repercussão internacional ao que acontecia com seus familiares. Que problema as mães denunciaram?",
     "page": 26,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "A violação de direitos humanos.",
+      "A insegurança entre jovens da periferia.",
+      "A aceitação da violência doméstica como normal.",
+      "O agravamento das desigualdades sociais.",
+      "A relativização de princípios democráticos."
     ],
     "answer": 0,
     "explanation": [],
@@ -10389,7 +10388,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-75",
-    "title": "Questão 75 · Ciências Humanas",
+    "title": "O engajamento de Chiquinha Gonzaga e Castro Alves",
     "topic": "Abolicionismo e produção cultural",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -10398,13 +10397,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 75,
+    "prompt": "Chiquinha Gonzaga se destacou como compositora e atuou em campanhas pelo fim da escravidão. Castro Alves escreveu poemas e peças em que a violência contra pessoas escravizadas ganhou destaque. Em que movimento convergiram essas duas atuações culturais?",
     "page": 27,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Integralismo.",
+      "Realismo literário.",
+      "Abolicionismo.",
+      "Política indigenista.",
+      "Nacionalismo desenvolvimentista."
     ],
     "answer": 2,
     "explanation": [],
@@ -10439,7 +10439,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-77",
-    "title": "Questão 77 · Ciências Humanas",
+    "title": "Barreiras enfrentadas por refugiados",
     "topic": "Migração forçada e refúgio",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -10448,13 +10448,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 77,
+    "prompt": "Pessoas que atravessam fronteiras à força podem ser admitidas em um país e ainda encontrar barreiras para fazer parte da sociedade que as recebe. A distância entre ser admitido e participar da vida local prolonga a insegurança dessas pessoas. Que tipo de política pública ajuda a superar essa barreira?",
     "page": 28,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Planejamento familiar.",
+      "Separação territorial.",
+      "Uniformização cultural.",
+      "Diferenciação étnico-racial.",
+      "Integração social e econômica."
     ],
     "answer": 4,
     "explanation": [],
@@ -10489,7 +10490,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-79",
-    "title": "Questão 79 · Ciências Humanas",
+    "title": "Da regra de ouro a um princípio moral",
     "topic": "Ética e imperativo categórico",
     "area": "Ciências Humanas",
     "subject": "Filosofia",
@@ -10498,13 +10499,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 79,
+    "prompt": "Uma orientação de convivência presente em diferentes tradições pede que a pessoa considere como gostaria de ser tratada se estivesse no lugar de quem recebe sua ação. Entre as formulações filosóficas abaixo, qual se aproxima dessa regra?",
     "page": 28,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Doutrina teleológica.",
+      "Imperativo categórico.",
+      "Pensamento utilitarista.",
+      "Secularização inautêntica.",
+      "Raciocínio baseado nas consequências."
     ],
     "answer": 1,
     "explanation": [],
