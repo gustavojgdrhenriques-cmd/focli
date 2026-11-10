@@ -1,6 +1,6 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, BookOpen, Check } from "lucide-react";
 import { useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
@@ -13,7 +13,7 @@ import {
   type Filters,
 } from "@/lib/enem/catalog";
 import { practiceDay } from "@/lib/enem/contracts";
-import { nextPendingReview } from "@/lib/enem/review";
+import { nextPendingReview, studyFromPendingErrors } from "@/lib/enem/review";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
 import { Chip, EnemHeading, FilterBar, PlusGate, Solution } from "./ui";
@@ -407,6 +407,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
       (!status || entry.lastAttempt.correct === (status === "corrected")),
   );
   const firstPending = ready && !error && hasPlus ? nextPendingReview(rows, filters) : undefined;
+  const study = firstPending ? studyFromPendingErrors(rows) : undefined;
 
   return (
     <div className="space-y-5">
@@ -433,6 +434,31 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
               </div>
             ))}
           </div>
+          {study && (
+            <aside
+              aria-label="Sugestão de estudo"
+              className="enem-card flex flex-wrap items-start gap-3 p-4 sm:items-center sm:p-5"
+            >
+              <BookOpen size={21} className="mt-1 shrink-0" aria-hidden />
+              <div className="min-w-[10rem] flex-1">
+                <p className="enem-kicker">Sua próxima revisão</p>
+                <h2 className="mt-1 text-lg font-extrabold">
+                  Revise {study.subject ?? study.area}
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Você tem {study.count} questões dessa {study.subject ? "matéria" : "área"} para
+                  revisar nesta seleção.
+                </p>
+              </div>
+              <Link
+                to="/materiais"
+                search={{ area: study.area, materia: study.subject }}
+                className="enem-button enem-button-secondary"
+              >
+                Abrir materiais <ArrowRight size={15} aria-hidden />
+              </Link>
+            </aside>
+          )}
           <FilterBar filters={filters} setFilters={setFilters} years={YEARS}>
             <label className="enem-filter">
               Revisão
@@ -521,29 +547,42 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
                       </Link>
                     </div>
                   </div>
-                  {open &&
-                    (source === "browser" ? (
-                      <Solution question={question} selected={entry.firstError.selected} />
-                    ) : loaded?.status === "ready" ? (
-                      <Solution
-                        question={question}
-                        selected={entry.firstError.selected}
-                        correction={loaded.correction}
-                      />
-                    ) : loaded?.status === "error" ? (
-                      <div className="space-y-3">
-                        <p role="alert">Não foi possível carregar a explicação. Tente novamente.</p>
-                        <button
-                          type="button"
-                          className="enem-button enem-button-secondary"
-                          onClick={() => void loadSolution(question.id)}
-                        >
-                          Tentar carregar explicação novamente
-                        </button>
-                      </div>
-                    ) : (
-                      <p role="status">Carregando explicação…</p>
-                    ))}
+                  {open && (
+                    <div className="space-y-2">
+                      {source === "browser" ? (
+                        <Solution question={question} selected={entry.firstError.selected} />
+                      ) : loaded?.status === "ready" ? (
+                        <Solution
+                          question={question}
+                          selected={entry.firstError.selected}
+                          correction={loaded.correction}
+                        />
+                      ) : loaded?.status === "error" ? (
+                        <div className="space-y-3">
+                          <p role="alert">
+                            Não foi possível carregar a explicação. Tente novamente.
+                          </p>
+                          <button
+                            type="button"
+                            className="enem-button enem-button-secondary"
+                            onClick={() => void loadSolution(question.id)}
+                          >
+                            Tentar carregar explicação novamente
+                          </button>
+                        </div>
+                      ) : (
+                        <p role="status">Carregando explicação…</p>
+                      )}
+                      <Link
+                        to="/materiais"
+                        search={{ area: question.area, materia: question.subject }}
+                        className="enem-link inline-flex min-h-11 items-center gap-2 px-1 text-sm font-bold"
+                      >
+                        {question.subject ? "Estudar esta matéria" : "Estudar esta área"}
+                        <ArrowRight size={15} aria-hidden />
+                      </Link>
+                    </div>
+                  )}
                 </li>
               );
             })}
