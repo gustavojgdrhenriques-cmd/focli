@@ -6,15 +6,26 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  within,
+} from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
+import { QUESTIONS } from "@/lib/enem/catalog";
+import { toggleSavedQuestion, useSavedQuestions } from "@/lib/enem/saved-questions";
 import { Route } from "@/routes/_volta.questoes";
 
 vi.mock("@/lib/volta-store", () => ({
   useVolta: () => ({ state: { profile: {} } }),
 }));
 
+beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
 it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", async () => {
@@ -70,6 +81,7 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   expect(day).toHaveValue("2");
   expect(status).toHaveValue("new");
   expect(promptFilter()).not.toBeChecked();
+  expect(screen.getByRole("checkbox", { name: "Salvas" })).not.toBeChecked();
   await act(async () => {
     fireEvent.click(screen.getByRole("button", { name: "Regular" }));
   });
@@ -137,4 +149,62 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   fireEvent.click(promptFilter());
   await screen.findByText(/^Página 1 de/);
   expect(screen.getAllByText("Enunciado no PDF").length).toBeGreaterThan(0);
+
+  const saveLabel = `Salvar questão: ${inAppTitle}`;
+  fireEvent.click(screen.getByRole("button", { name: saveLabel }));
+  expect(screen.getByRole("button", { name: saveLabel })).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(screen.getByRole("checkbox", { name: "Salvas" }));
+  await screen.findByRole("heading", { name: "Questões salvas" });
+  expect(screen.getAllByRole("link", { name: /resolver/i })).toHaveLength(1);
+
+  fireEvent.click(screen.getByRole("link", { name: `Resolver: ${inAppTitle}` }));
+  await screen.findByRole("heading", { name: inAppTitle, level: 1 });
+  const quizSave = screen.getByRole("button", { name: saveLabel });
+  expect(quizSave).toHaveAttribute("aria-pressed", "true");
+  fireEvent.click(quizSave);
+  expect(quizSave).toHaveAttribute("aria-pressed", "false");
+  fireEvent.click(quizSave);
+  fireEvent.click(screen.getByRole("link", { name: "Voltar ao banco" }));
+  await screen.findByRole("heading", { name: "Questões salvas" });
+  const saved = screen.getByRole("checkbox", { name: "Salvas" });
+  expect(saved).toBeChecked();
+  const rowSave = screen.getByRole("button", { name: saveLabel });
+  rowSave.focus();
+  fireEvent.click(rowSave);
+  expect(screen.getByText("Você ainda não salvou nenhuma questão.")).toBeInTheDocument();
+  expect(saved).toHaveFocus();
+});
+
+it("isola questões salvas por conta e reage à alteração feita em outra aba", () => {
+  const guestQuestion = QUESTIONS[0]!.id;
+  const userQuestion = QUESTIONS[1]!.id;
+  const { result, rerender } = renderHook(useSavedQuestions, { initialProps: "guest" });
+
+  act(() => {
+    expect(toggleSavedQuestion("guest", guestQuestion)).toBe(true);
+  });
+  expect(result.current).toEqual(new Set([guestQuestion]));
+  rerender("user:synthetic-a");
+  expect(result.current.size).toBe(0);
+
+  act(() => {
+    expect(toggleSavedQuestion("user:synthetic-a", userQuestion)).toBe(true);
+  });
+  expect(result.current).toEqual(new Set([userQuestion]));
+  rerender("user:synthetic-b");
+  expect(result.current.size).toBe(0);
+  rerender("unavailable");
+  expect(result.current.size).toBe(0);
+  rerender("guest");
+  expect(result.current).toEqual(new Set([guestQuestion]));
+
+  const guestKey = Object.keys(localStorage).find((key) => key.endsWith(guestQuestion));
+  if (!guestKey) throw new Error("Chave da questão salva ausente");
+  act(() => {
+    localStorage.removeItem(guestKey);
+    window.dispatchEvent(new StorageEvent("storage", { key: guestKey, storageArea: localStorage }));
+  });
+  expect(result.current.size).toBe(0);
+  rerender("user:synthetic-a");
+  expect(result.current).toEqual(new Set([userQuestion]));
 });

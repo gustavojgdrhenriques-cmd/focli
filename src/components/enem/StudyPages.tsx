@@ -1,7 +1,7 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import {
@@ -14,8 +14,10 @@ import {
 } from "@/lib/enem/catalog";
 import { practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview, studyFromPendingErrors } from "@/lib/enem/review";
+import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
+import { SaveQuestionButton } from "./SaveQuestionButton";
 import { Chip, EnemHeading, FilterBar, PlusGate, Solution } from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
@@ -220,13 +222,16 @@ export function Bank({
   view: BankView;
   onViewChange: (next: BankView) => void;
 }) {
-  const { attempts, ready, error } = usePractice();
-  const { filters, day, status, inAppPrompt, page } = view;
+  const { owner, attempts, ready, error } = usePractice();
+  const savedQuestions = useSavedQuestions(owner);
+  const savedFilter = useRef<HTMLInputElement>(null);
+  const { filters, day, status, inAppPrompt, savedOnly, page } = view;
   const latest = new Map(attempts.map((attempt) => [attempt.questionId, attempt]));
   const results = filterQuestions(filters).filter((question) => {
     const attempt = latest.get(question.id);
     return (
       (!inAppPrompt || Boolean(question.prompt)) &&
+      (!savedOnly || savedQuestions.has(question.id)) &&
       (!day || String(question.day) === day) &&
       (!status || (status === "new" ? !attempt : Boolean(attempt)))
     );
@@ -258,17 +263,31 @@ export function Bank({
         }
         years={YEARS}
         additionalOptions={
-          <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
-            <input
-              type="checkbox"
-              checked={inAppPrompt}
-              onChange={(event) =>
-                onViewChange({ ...view, inAppPrompt: event.target.checked, page: 1 })
-              }
-              className="size-4"
-            />
-            Com enunciado no Focli
-          </label>
+          <>
+            <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
+              <input
+                type="checkbox"
+                checked={inAppPrompt}
+                onChange={(event) =>
+                  onViewChange({ ...view, inAppPrompt: event.target.checked, page: 1 })
+                }
+                className="size-4"
+              />
+              Com enunciado no Focli
+            </label>
+            <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
+              <input
+                ref={savedFilter}
+                type="checkbox"
+                checked={savedOnly}
+                onChange={(event) =>
+                  onViewChange({ ...view, savedOnly: event.target.checked, page: 1 })
+                }
+                className="size-4"
+              />
+              Salvas
+            </label>
+          </>
         }
       >
         <label className="enem-filter">
@@ -295,15 +314,38 @@ export function Bank({
         </label>
       </FilterBar>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-[22px] font-extrabold">Questões para praticar</h2>
+        <h2 className="font-display text-[22px] font-extrabold">
+          {savedOnly ? "Questões salvas" : "Questões para praticar"}
+        </h2>
         <p aria-live="polite" className="text-sm text-muted-foreground">
           {results.length} de {QUESTIONS.length} questões
         </p>
       </div>
-      {results.length === 0 && (
-        <p className="enem-card p-5 text-sm">
-          Nenhuma questão corresponde aos filtros. Tente escolher a área em vez da matéria.
+      {savedOnly && (
+        <p className="text-sm text-muted-foreground">
+          Suas questões salvas ficam disponíveis neste navegador.
         </p>
+      )}
+      {results.length === 0 && (
+        <div className="enem-card space-y-3 p-5 text-sm">
+          <p>
+            {savedOnly && savedQuestions.size === 0
+              ? "Você ainda não salvou nenhuma questão."
+              : "Nenhuma questão corresponde aos filtros. Tente escolher a área em vez da matéria."}
+          </p>
+          {savedOnly && (
+            <button
+              type="button"
+              className="enem-button enem-button-secondary"
+              onClick={() => {
+                savedFilter.current?.focus();
+                onViewChange({ ...view, savedOnly: false, page: 1 });
+              }}
+            >
+              Mostrar também as demais questões
+            </button>
+          )}
+        </div>
       )}
       <ul className="divide-y divide-border border-y border-border">
         {visibleResults.map((question) => {
@@ -326,15 +368,25 @@ export function Bank({
                   <Chip>{attempt ? "Respondida" : "Não respondida"}</Chip>
                 </div>
               </div>
-              <Link
-                to="/questoes"
-                search={{ questao: question.id }}
-                state={{ focliEnemBank: { ...view, page: currentPage } }}
-                className="enem-button enem-button-secondary"
-                aria-label={`Resolver: ${question.title}`}
-              >
-                Resolver <ArrowRight size={16} aria-hidden />
-              </Link>
+              <div className="flex flex-wrap items-start gap-2">
+                <Link
+                  to="/questoes"
+                  search={{ questao: question.id }}
+                  state={{ focliEnemBank: { ...view, page: currentPage } }}
+                  className="enem-button enem-button-secondary"
+                  aria-label={`Resolver: ${question.title}`}
+                >
+                  Resolver <ArrowRight size={16} aria-hidden />
+                </Link>
+                <SaveQuestionButton
+                  owner={owner}
+                  question={question}
+                  saved={savedQuestions.has(question.id)}
+                  onRemove={() => {
+                    if (savedOnly) savedFilter.current?.focus();
+                  }}
+                />
+              </div>
             </li>
           );
         })}

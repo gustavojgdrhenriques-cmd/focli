@@ -7,8 +7,10 @@ import type { BankView } from "@/lib/enem/bank-view";
 import { origin, type Filters, type Question } from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
+import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
 import { RelatedPractice } from "./RelatedPractice";
+import { SaveQuestionButton } from "./SaveQuestionButton";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
 const FREE_LIMIT = 5;
@@ -28,7 +30,8 @@ export function Quiz({
   bankView?: BankView | undefined;
   reviewFilters?: Filters | undefined;
 }) {
-  const { attempts, record, ready, hasPlus, source, error } = usePractice();
+  const { owner, attempts, record, ready, hasPlus, source, error } = usePractice();
+  const savedQuestions = useSavedQuestions(owner);
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [correction, setCorrection] = useState<PracticeCorrection | null>(null);
@@ -63,6 +66,9 @@ export function Quiz({
 
   if (!ready || error) return <PracticeFeedback />;
 
+  const saveQuestion = !retry && !onNext && (
+    <SaveQuestionButton owner={owner} question={question} saved={savedQuestions.has(question.id)} />
+  );
   const backToBank = (
     <Link
       to="/questoes"
@@ -110,6 +116,7 @@ export function Quiz({
           Ver prática de hoje
         </Link>
         {bankView && backToBank}
+        {saveQuestion}
       </div>
     );
   }
@@ -125,7 +132,10 @@ export function Quiz({
             Voltar ao caderno
           </Link>
         ) : (
-          backToBank
+          <div className="flex flex-wrap items-start gap-2">
+            {backToBank}
+            {saveQuestion}
+          </div>
         )}
       </div>
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2.2fr)_minmax(16rem,1fr)]">

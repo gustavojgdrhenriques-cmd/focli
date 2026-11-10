@@ -28,6 +28,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Instalar estacionamentos de uso privado.",
     ],
   },
+  48: {
+    title: "O poder de veto no Conselho de Segurança da ONU",
+    prompt:
+      "O Conselho de Segurança da ONU trata de questões ligadas à paz e à segurança internacional. Dos seus quinze integrantes, cinco têm assento permanente e podem impedir a aprovação de uma resolução por meio de veto. O que essa regra revela sobre as relações de poder entre os membros do Conselho?",
+    options: [
+      "Paridade entre as capacidades militares.",
+      "Distribuição desigual de poder político.",
+      "Consenso entre diversos centros de poder.",
+      "Equilíbrio entre as posições estratégicas.",
+      "Exercício conjunto da soberania nacional.",
+    ],
+  },
   49: {
     title: "Autonomia e controle no trabalho industrial",
     prompt:
@@ -64,6 +76,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Manter o domínio de grupos sobre territórios.",
     ],
   },
+  54: {
+    title: "A xilogravura nos folhetos de cordel",
+    prompt:
+      "No início do século XX, os editores de cordel precisavam esperar mais de uma semana para que fotos ou desenhos virassem matrizes de impressão em Recife ou Fortaleza. Para abreviar o processo, passaram a encomendar a artesãos locais matrizes de madeira nas quais eram entalhadas figuras como cangaceiros, princesas e dragões. Em que aspecto dos folhetos essa técnica trouxe uma renovação?",
+    options: [
+      "Na prática de produzir notícias.",
+      "No modo de narrar as histórias.",
+      "Na estrutura industrial da região.",
+      "Na apresentação visual das publicações.",
+      "Nas tradições da cultura erudita.",
+    ],
+  },
   55: {
     title: "O Círio de Nazaré como patrimônio",
     prompt:
@@ -86,6 +110,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Rejeitar poetisas e impedir o acesso das mulheres.",
       "Censurar cronistas e restringir o financiamento de publicações.",
       "Integrar artistas e ampliar as atividades comerciais da cidade.",
+    ],
+  },
+  57: {
+    title: "O conceito de rizoma na filosofia",
+    prompt:
+      "Deleuze e Guattari usam a ideia de rizoma para descrever um arranjo em que pontos de naturezas diferentes podem se conectar. Ao contrário de uma estrutura organizada por níveis, esse arranjo dispensa tanto uma autoridade central quanto caminhos determinados de antemão. Que característica da cultura contemporânea se aproxima desse modelo?",
+    options: [
+      "Permanência de uma estrutura fixa.",
+      "Organização em torno de duas categorias opostas.",
+      "Aplicação uniforme de mecanismos de controle.",
+      "Convergência de opiniões para uma posição única.",
+      "Diversidade de maneiras de estabelecer conexões.",
     ],
   },
   58: {
@@ -112,6 +148,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Voltar-se para si mesmo e tratar com indulgência quem age.",
     ],
   },
+  62: {
+    title: "Preconceito e credibilidade do testemunho",
+    prompt:
+      "Uma pessoa apresenta seu testemunho, mas quem a escuta dá menos crédito ao relato por preconceito ligado ao gênero ou à raça de quem fala. O julgamento recai sobre a identidade da pessoa, e o conteúdo do relato perde espaço. De acordo com a reflexão de Miranda Fricker, que tipo de injustiça se manifesta nessa situação?",
+    options: [
+      "Estética, pois impõe modelos de aparência física.",
+      "Sensorial, pois dá preferência à percepção visual.",
+      "Afetiva, pois impede a manifestação de sentimentos.",
+      "Epistêmica, pois compromete a troca de conhecimentos.",
+      "Econômica, pois mantém diferenças de renda e patrimônio.",
+    ],
+  },
   65: {
     title: "Conflitos e debates nos espaços públicos",
     prompt:
@@ -124,6 +172,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Diversificar as formas de trabalho.",
     ],
   },
+  66: {
+    title: "Bartolomeu de Las Casas na América colonial",
+    prompt:
+      "Em uma narrativa sobre a colonização espanhola da América, Eduardo Galeano retrata duas reações ao bispo Bartolomeu de Las Casas. Para os senhores que dependiam do trabalho indígena nas minas e lavouras, o bispo era culpado por leis que limitavam a exploração dessa mão de obra. Para aqueles que sofriam os abusos, ele era alguém disposto a denunciá-los. Como essas posições opostas caracterizam o bispo?",
+    options: [
+      "Condenado pelos monarcas e admirado pelo clero local.",
+      "Hostilizado pelos colonizadores e respeitado pelos povos indígenas.",
+      "Desprezado pelos habitantes da colônia e celebrado pelas autoridades locais.",
+      "Desacreditado pela metrópole e admirado pelos conquistadores espanhóis.",
+      "Rejeitado pelos grupos excluídos e prestigiado pelos traficantes de pessoas escravizadas.",
+    ],
+  },
   68: {
     title: "Diversidade dentro de um movimento social",
     prompt:
@@ -134,6 +194,18 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Dar prioridade à preservação de culturas africanas.",
       "Defender princípios supremacistas.",
       "Manter os homens como centro do movimento.",
+    ],
+  },
+  70: {
+    title: "O comércio dos regatões na Amazônia",
+    prompt:
+      "No século XIX, comerciantes conhecidos como regatões navegavam pelos rios amazônicos levando utensílios, alimentos e tecidos a diferentes comunidades. Para abastecer as populações ribeirinhas, negociavam com povos indígenas, quilombolas, pequenos produtores e comerciantes locais. Além de fazer circular mercadorias, para que esse comércio contribuiu?",
+    options: [
+      "Para a abertura de caminhos de fuga pela mata.",
+      "Para a oferta de empregos nas áreas de extração de látex.",
+      "Para a difusão de fórmulas de remédios entre os ribeirinhos.",
+      "Para a formação de redes de convivência e intercâmbio no interior do país.",
+      "Para a criação de novos espaços de lazer nos territórios indígenas.",
     ],
   },
   71: {
@@ -182,6 +254,54 @@ export const PROMPTS_2024_HUMANAS: Readonly<Partial<Record<number, EditorialProm
       "Pensamento utilitarista.",
       "Secularização inautêntica.",
       "Raciocínio baseado nas consequências.",
+    ],
+  },
+  80: {
+    title: "A chegada da pílula anticoncepcional ao Brasil",
+    prompt:
+      "A pílula anticoncepcional começou a ser comercializada nos Estados Unidos em 1960 e chegou ao Brasil em meio a discussões sobre o crescimento populacional e à expansão das farmacêuticas multinacionais. Que efeito social está ligado à difusão desse método contraceptivo naquele contexto?",
+    options: [
+      "Perda do papel dos médicos nas decisões ligadas à fecundidade.",
+      "Abandono dos argumentos morais por iniciativa dos meios de comunicação estatais.",
+      "Ampliação das discussões públicas sobre planejamento familiar.",
+      "Concentração da pesquisa científica nas instituições privadas de saúde.",
+      "Endurecimento das normas religiosas sobre a vida doméstica.",
+    ],
+  },
+  82: {
+    title: "O papel da floresta amazônica no ciclo da água",
+    prompt:
+      "Na Amazônia, árvores devolvem à atmosfera grandes volumes de água na forma de vapor. Em setembro de 2021, um monitoramento por satélite registrou a perda de mais de mil quilômetros quadrados de floresta na região. Considerando a contribuição da vegetação para a umidade do ar, qual processo tende a perder intensidade com o desmatamento?",
+    options: [
+      "A circulação regional dos ventos alísios.",
+      "O aquecimento do solo da região.",
+      "O nível médio da temperatura dos oceanos.",
+      "A reflexão da radiação solar pela superfície.",
+      "A formação de chuvas pela subida de ar quente e úmido.",
+    ],
+  },
+  87: {
+    title: "Abalos sísmicos no Chile e no Brasil",
+    prompt:
+      "Três notícias relatam tremores de magnitudes diferentes: 5,9 em Valparaíso, na costa chilena, 4,8 em Atalaia do Norte, no extremo oeste do Amazonas, e 3,0 no interior de São Paulo. O tremor no Amazonas foi associado à atividade da placa de Nazca. A posição das localidades em relação a qual feição geológica ajuda a explicar essa diferença?",
+    options: [
+      "Terrenos planos próximos ao litoral.",
+      "Bacias no interior do continente.",
+      "Limites onde uma placa tectônica mergulha sob outra.",
+      "Áreas de desgaste e remoção de material do relevo.",
+      "Encostas de inclinação acentuada.",
+    ],
+  },
+  89: {
+    title: "O rompimento da barragem de Fundão e o lugar vivido",
+    prompt:
+      "Em 2015, o rompimento da barragem de Fundão atingiu Bento Rodrigues e Paracatu, em Mariana (MG), e outras comunidades ao longo do rio. Ao fugir da lama, famílias deixaram para trás as casas e os lugares em que haviam construído suas trajetórias. Que consequência o relato destaca na relação dessas pessoas com o lugar onde viviam?",
+    options: [
+      "Flexibilização de critérios de proteção ambiental.",
+      "Consolidação de identidades da região.",
+      "Enfraquecimento dos laços afetivos com o lugar.",
+      "Fim das atividades de exploração de recursos.",
+      "Resgate de práticas transmitidas pelos antepassados.",
     ],
   },
 };
