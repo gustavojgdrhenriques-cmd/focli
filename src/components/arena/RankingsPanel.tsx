@@ -23,11 +23,7 @@ export function RankingsPanel({
 
   return (
     <div className="space-y-5">
-      <div
-        role="tablist"
-        aria-label="Escopos de ranking"
-        className="flex gap-2 overflow-x-auto pb-1"
-      >
+      <div role="tablist" aria-label="Escopos de ranking" className="flex flex-wrap gap-2">
         {SCOPES.map((item) => (
           <button
             key={item.id}
@@ -35,19 +31,15 @@ export function RankingsPanel({
             role="tab"
             aria-selected={scope === item.id}
             onClick={() => setScope(item.id)}
-            className={`inline-flex min-h-11 shrink-0 items-center rounded-xl border px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              scope === item.id
-                ? "border-primary/20 bg-primary-soft text-primary"
-                : "border-border bg-card text-muted-foreground hover:bg-primary-softer"
-            }`}
+            className="inline-flex min-h-11 max-w-full items-center rounded-lg border border-input bg-card px-3 py-2 text-sm font-semibold aria-selected:border-primary aria-selected:bg-primary aria-selected:text-primary-foreground"
           >
             {item.label}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-        <section className={`${arenaCard} p-6`}>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <section className={`${arenaCard} p-4 sm:p-6`}>
           <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-primary">
             Ranking semanal
           </p>
@@ -76,19 +68,21 @@ export function RankingsPanel({
                       entry.isCurrentUser ? "bg-primary-softer" : ""
                     }`}
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="w-6 text-center font-display font-bold text-primary">
+                    <span className="flex min-w-0 items-center gap-2 sm:gap-3">
+                      <span className="w-6 shrink-0 text-center font-display font-bold text-primary">
                         {entry.rank}
                       </span>
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary sm:size-9">
                         {entry.user.displayName.charAt(0).toUpperCase()}
                       </span>
-                      {entry.user.displayName}
-                      {entry.isCurrentUser ? (
-                        <span className="text-[0.65rem] font-bold text-primary">você</span>
-                      ) : null}
+                      <span className="min-w-0 break-words">
+                        {entry.user.displayName}
+                        {entry.isCurrentUser && (
+                          <span className="ml-1 text-xs font-bold text-primary">você</span>
+                        )}
+                      </span>
                     </span>
-                    <span className="font-display font-bold">{entry.score}</span>
+                    <span className="shrink-0 font-display font-bold">{entry.score}</span>
                   </li>
                 ))}
               </ol>
@@ -106,11 +100,11 @@ export function RankingsPanel({
           )}
         </section>
 
-        <aside className={`${arenaCard} p-6`}>
+        <aside className={`${arenaCard} p-4 sm:p-6`}>
           <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-primary">
             Seu desempenho
           </p>
-          <h2 className="mt-2 font-display text-xl font-extrabold">{displayName}</h2>
+          <h2 className="mt-2 break-words font-display text-xl font-extrabold">{displayName}</h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             {result?.data?.currentUserRank != null
               ? "Sua colocação vem do ranking oficial, mesmo quando você não está nesta página."
@@ -148,13 +142,16 @@ function Podium({ entries }: { entries: NonNullable<RankingBoard["entries"]> }) 
   const order = [second, first, third] as const;
   const heights = ["h-24", "h-32", "h-20"] as const;
   return (
-    <div className="mt-8 grid grid-cols-3 items-end gap-3 px-2" aria-label="Pódio semanal">
+    <div
+      className="mt-8 grid grid-cols-3 items-end gap-2 sm:gap-3 sm:px-2"
+      aria-label="Pódio semanal"
+    >
       {order.map((entry, index) => (
-        <div key={entry.user.id} className="flex flex-col items-center text-center">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-primary-soft font-display text-sm font-bold text-primary">
+        <div key={entry.user.id} className="flex min-w-0 flex-col items-center text-center">
+          <span className="grid size-9 place-items-center rounded-full bg-primary-soft font-display text-sm font-bold text-primary sm:size-12">
             {entry.user.displayName.charAt(0).toUpperCase()}
           </span>
-          <p className="mt-2 truncate text-xs font-semibold">{entry.user.displayName}</p>
+          <p className="mt-2 max-w-full truncate text-xs font-semibold">{entry.user.displayName}</p>
           <p className="text-[0.65rem] text-muted-foreground">{entry.score} pts</p>
           <div
             className={`mt-3 flex w-full items-start justify-center rounded-t-2xl bg-primary-soft/80 pt-3 font-display text-lg font-extrabold text-primary ${heights[index]}`}

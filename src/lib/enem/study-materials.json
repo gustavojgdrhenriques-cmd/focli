@@ -1,0 +1,236 @@
+{
+  "materials": [
+    {
+      "title": "Porcentagens na prática",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Porcentagem",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/math/pre-algebra/pre-algebra-ratios-rates/e/finding_percents",
+      "format": "Exercícios",
+      "description": "Pratique o cálculo de porcentagens de um valor em questões curtas."
+    },
+    {
+      "title": "Probabilidade: conceitos básicos",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Probabilidade",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/math/statistics-probability/probability-library/basic-theoretical-probability/a/probability-the-basics",
+      "format": "Artigo",
+      "description": "Compare resultados possíveis e favoráveis com exemplos de dados e moedas."
+    },
+    {
+      "title": "Média, mediana e moda",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Estatística",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/math/em-mat-estatistica/x5d13d3b4b5b8c419%3Amedidas-de-tendencia-central/x5d13d3b4b5b8c419%3Amedia-mediana-e-moda/a/mean-median-and-mode-review",
+      "format": "Artigo",
+      "description": "Revise as três medidas e como obtê-las a partir de um conjunto de dados."
+    },
+    {
+      "title": "Função afim: gráficos e raízes",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Função afim",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/math/traducoes-curadoria/x36ace0a257eb33d7%3Afuncoes/x36ace0a257eb33d7%3Alinear-equation/a/mais-sobre-funcao-afim",
+      "format": "Artigo",
+      "description": "Relacione a expressão da função à inclinação da reta e ao ponto em que ela cruza o eixo horizontal."
+    },
+    {
+      "title": "Área e volume do cone",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Geometria espacial",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/math/3-serie-em-mat-pr/x7e93876b8de48992%3A2-trimestre/x7e93876b8de48992%3Asemana-9-cone-area-total-e-volume/a/area-e-volume-de-um-cone",
+      "format": "Artigo",
+      "description": "Revise quando usar altura, raio e geratriz em problemas com cones."
+    },
+    {
+      "title": "Coesão referencial em textos",
+      "area": "Linguagens",
+      "subject": "Português",
+      "topic": "Coesão textual",
+      "provider": "Fundação Cecierj",
+      "url": "https://canal.cecierj.edu.br/012016/6cdca2b3c30beed349e10884142ccf9e.pdf",
+      "format": "PDF",
+      "description": "Use as atividades de leitura para localizar palavras e expressões que retomam ideias ao longo do texto."
+    },
+    {
+      "title": "Modernismo brasileiro",
+      "area": "Linguagens",
+      "subject": "Literatura",
+      "topic": "Modernismo",
+      "provider": "FUNAG",
+      "url": "https://funag.gov.br/biblioteca-nova/produto/1-1282",
+      "format": "Livro digital",
+      "description": "Leia os ensaios e escolha uma atividade sobre o contexto e as propostas do modernismo brasileiro."
+    },
+    {
+      "title": "Tarsila do Amaral: exposição digital",
+      "area": "Linguagens",
+      "subject": "Artes",
+      "topic": "Arte moderna brasileira",
+      "provider": "Acervo dos Palácios de São Paulo",
+      "url": "https://www.acervo.sp.gov.br/Tarsila/Tarsila",
+      "format": "Exposição",
+      "description": "Percorra as fases da artista e compare as escolhas de forma, cor e tema em suas obras."
+    },
+    {
+      "title": "Atividade física na adolescência",
+      "area": "Linguagens",
+      "subject": "Educação Física",
+      "topic": "Cultura corporal e saúde",
+      "provider": "Ministério da Saúde",
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_populacao_brasileira.pdf",
+      "format": "PDF",
+      "description": "Leia as seções sobre adolescentes e Educação Física escolar. Compare atividade física, exercício e comportamento sedentário."
+    },
+    {
+      "title": "Leitura em inglês no nível B1",
+      "area": "Linguagens",
+      "subject": "Inglês",
+      "topic": "Compreensão de texto",
+      "provider": "British Council",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/reading/b1",
+      "format": "Exercícios",
+      "description": "Leia textos em inglês e pratique a identificação do assunto, da finalidade e de informações específicas."
+    },
+    {
+      "title": "Leitura em espanhol no nível A2",
+      "area": "Linguagens",
+      "subject": "Espanhol",
+      "topic": "Compreensão de texto",
+      "provider": "ProfeDeELE",
+      "url": "https://www.profedeele.es/actividad/delea2-cl-m1/",
+      "format": "Exercícios",
+      "description": "Pratique a leitura em espanhol com tarefas interativas de um modelo do exame DELE A2."
+    },
+    {
+      "title": "Forças, atrito e movimento",
+      "area": "Ciências da Natureza",
+      "subject": "Física",
+      "topic": "Leis de Newton",
+      "provider": "PhET · Universidade do Colorado",
+      "url": "https://phet.colorado.edu/pt/simulations/forces-and-motion-basics",
+      "format": "Simulação",
+      "description": "Mude a força aplicada e o atrito para observar como eles afetam o movimento."
+    },
+    {
+      "title": "Balanceamento de equações químicas",
+      "area": "Ciências da Natureza",
+      "subject": "Química",
+      "topic": "Reações químicas",
+      "provider": "PhET · Universidade do Colorado",
+      "url": "https://phet.colorado.edu/pt_BR/simulations/balancing-chemical-equations",
+      "format": "Simulação",
+      "description": "Ajuste os coeficientes e confira se a contagem de átomos coincide nos dois lados da reação."
+    },
+    {
+      "title": "Introdução à estequiometria",
+      "area": "Ciências da Natureza",
+      "subject": "Química",
+      "topic": "Estequiometria",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/science/quimica-ensino-medio/x57f96b935ba57f4b%3Areacao-quimica/x57f96b935ba57f4b%3Abalanceamento-ou-estequiometria/a/stoichiometry",
+      "format": "Artigo",
+      "description": "Use os coeficientes de uma equação balanceada para calcular proporções entre reagentes e produtos."
+    },
+    {
+      "title": "Níveis de organização ecológica",
+      "area": "Ciências da Natureza",
+      "subject": "Biologia",
+      "topic": "Ecologia",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/science/biology/ecology/a/ecological-levels-from-individuals-to-ecosystems",
+      "format": "Artigo",
+      "description": "Compare indivíduo, população, comunidade e ecossistema com os exemplos da leitura."
+    },
+    {
+      "title": "Mendel e suas ervilhas",
+      "area": "Ciências da Natureza",
+      "subject": "Biologia",
+      "topic": "Genética",
+      "provider": "Khan Academy",
+      "url": "https://pt.khanacademy.org/science/biology/classical-genetics/a/mendel-and-his-peas",
+      "format": "Artigo",
+      "description": "Entenda como os cruzamentos de ervilhas ajudaram a explicar a transmissão de características."
+    },
+    {
+      "title": "Legislação abolicionista no Império",
+      "area": "Ciências Humanas",
+      "subject": "História",
+      "topic": "Escravidão e abolição",
+      "provider": "Arquivo Nacional",
+      "url": "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/legislacao-abolicionista-no-imperio",
+      "format": "Artigo",
+      "description": "Organize uma linha do tempo das leis e observe os limites de cada medida no processo de abolição."
+    },
+    {
+      "title": "Envelhecimento populacional no Censo 2022",
+      "area": "Ciências Humanas",
+      "subject": "Geografia",
+      "topic": "Demografia",
+      "provider": "Secretaria de Comunicação Social",
+      "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2023/10/censo-2022-numero-de-idosos-na-populacao-do-pais-cresceu-57-4-em-12-anos",
+      "format": "Artigo",
+      "description": "Compare as faixas etárias de 2010 e 2022 para entender como mudou a composição da população brasileira."
+    },
+    {
+      "title": "O processo de urbanização brasileira",
+      "area": "Ciências Humanas",
+      "subject": "Geografia",
+      "topic": "Urbanização",
+      "provider": "Centro de Mídias do Amazonas",
+      "url": "https://centrodemidias.am.gov.br/aulas/o-processo-de-urbanizacao-brasileira-2",
+      "format": "Videoaula",
+      "description": "Revise a formação das cidades brasileiras e relacione o crescimento urbano às transformações econômicas e sociais."
+    },
+    {
+      "title": "Direitos humanos, sociais e políticos",
+      "area": "Ciências Humanas",
+      "subject": "Filosofia",
+      "topic": "Ética e política",
+      "provider": "Centro de Mídias do Amazonas",
+      "url": "https://centrodemidias.am.gov.br/aulas/viver-em-um-mundo-melhor-a-etica-a-politica-e-a-estetica",
+      "format": "Videoaula",
+      "description": "Use a aula e o material de apoio para distinguir os tipos de direitos apresentados."
+    },
+    {
+      "title": "Estratificação e mobilidade social",
+      "area": "Ciências Humanas",
+      "subject": "Sociologia",
+      "topic": "Desigualdade social",
+      "provider": "Centro de Mídias do Amazonas",
+      "url": "https://centrodemidias.am.gov.br/aulas/estratificacao-mobilidade-e-desigualdade-social/115343",
+      "format": "Videoaula",
+      "description": "Compare estratificação, mobilidade e desigualdade social com os exemplos da aula."
+    }
+  ],
+  "tips": [
+    {
+      "area": "Matemática",
+      "title": "Estime antes de calcular",
+      "description": "Anote a unidade pedida e arredonde os números para prever a ordem de grandeza. Depois faça a conta exata e confira se o resultado cabe na sua estimativa."
+    },
+    {
+      "area": "Linguagens",
+      "title": "Marque a pista que sustenta sua resposta",
+      "description": "Leia o comando e sublinhe uma palavra ou trecho que sustente a alternativa escolhida. Se ela só parece plausível, volte ao texto para conferir."
+    },
+    {
+      "area": "Ciências da Natureza",
+      "title": "Separe o que muda do que fica fixo",
+      "description": "Em um experimento, anote o que foi alterado, o que foi medido e o que ficou constante. Use essas três informações para decidir qual conclusão os dados sustentam."
+    },
+    {
+      "area": "Ciências Humanas",
+      "title": "Situe a fonte antes de interpretar",
+      "description": "Identifique quem produziu a fonte, em que época e com qual finalidade. Depois compare as alternativas com esse contexto e com o que a fonte realmente diz."
+    }
+  ]
+}

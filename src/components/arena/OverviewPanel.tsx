@@ -56,8 +56,8 @@ export function OverviewPanel({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(265px,1fr)]">
-        <section className="relative min-h-[260px] overflow-hidden rounded-[1.75rem] border border-primary/10 bg-primary-soft p-7 sm:p-9">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+        <section className="enem-card relative overflow-hidden p-5 sm:min-h-[260px] sm:p-9">
           <span className="inline-flex rounded-full bg-card px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-primary">
             ✦ Arena Focli
           </span>
@@ -66,7 +66,7 @@ export function OverviewPanel({
             <br />
             <span className="text-primary">quando evoluímos juntos.</span>
           </h2>
-          <p className="relative z-[1] mt-3 max-w-[330px] text-xs leading-5 text-muted-foreground">
+          <p className="relative z-[1] mt-3 max-w-[330px] break-words text-sm leading-relaxed text-muted-foreground">
             Pequenos passos, grandes vitórias. Comece sua próxima sessão com o Volti, {displayName}.
           </p>
           <Link to="/foco" className="btn-primary relative z-[1] mt-5 min-h-11 px-5 py-3 text-xs">
@@ -75,7 +75,7 @@ export function OverviewPanel({
           <Mascot
             stage={2}
             float={false}
-            className="pointer-events-none absolute -bottom-10 -right-12 w-[200px] opacity-70 motion-reduce:opacity-80 sm:right-1 sm:w-[230px]"
+            className="pointer-events-none absolute -bottom-10 right-1 hidden w-[190px] opacity-70 sm:block xl:w-[230px]"
           />
         </section>
 
@@ -113,9 +113,9 @@ export function OverviewPanel({
         <ArenaInfoTile icon={Trophy} label="Posição semanal" value={rankLabel} tone="gold" />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(265px,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
         <section className={arenaCard}>
-          <div className="flex flex-wrap items-start justify-between gap-3 p-6 pb-0">
+          <div className="flex flex-wrap items-start justify-between gap-3 p-4 pb-0 sm:p-6 sm:pb-0">
             <div>
               <h2 className="font-display text-xl font-extrabold tracking-tight">
                 Ranking da semana
@@ -139,13 +139,13 @@ export function OverviewPanel({
                   key={entry.user.id}
                   className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
                       {entry.rank}
                     </span>
-                    {entry.user.displayName}
+                    <span className="min-w-0 break-words">{entry.user.displayName}</span>
                   </span>
-                  <span className="font-display font-bold">{entry.score}</span>
+                  <span className="shrink-0 font-display font-bold">{entry.score}</span>
                 </li>
               ))}
             </ol>
@@ -160,7 +160,7 @@ export function OverviewPanel({
         </section>
 
         <div className="space-y-5">
-          <section className={`${arenaCard} p-6`}>
+          <section className={`${arenaCard} p-4 sm:p-6`}>
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-peach text-peach-foreground">
               <Swords className="h-5 w-5" aria-hidden />
             </span>
@@ -177,7 +177,7 @@ export function OverviewPanel({
             </button>
           </section>
 
-          <section className={`${arenaCard} p-6`}>
+          <section className={`${arenaCard} p-4 sm:p-6`}>
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint text-mint-foreground">
               <Heart className="h-5 w-5" aria-hidden />
             </span>
@@ -194,7 +194,7 @@ export function OverviewPanel({
             </button>
           </section>
 
-          <section className={`${arenaCard} p-6`}>
+          <section className={`${arenaCard} p-4 sm:p-6`}>
             <h2 className="font-display text-base font-extrabold">Constância</h2>
             <p className="mt-2 text-xs text-muted-foreground">
               Grade de presença competitiva — preenchida só com eventos validados.

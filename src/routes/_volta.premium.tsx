@@ -72,21 +72,25 @@ function Premium() {
       <p className="eyebrow">Focli Premium</p>
       <h1 className="mt-4 text-3xl font-bold leading-tight md:text-[2.3rem]">
         Mais possibilidades.
-        <br />O mesmo ritmo: o seu.
+        <br /> O mesmo ritmo: o seu.
       </h1>
       <p className="mt-4 text-sm text-muted-foreground">
         Um espaço extra para o seu foco florescer. Sem cobrança para ser perfeito.
       </p>
-      <div className="mb-12 mt-8 inline-flex rounded-xl border border-border bg-muted p-1">
+      <div className="mx-auto mb-10 mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-xl border border-border bg-muted p-1 sm:mb-12">
         <button
+          type="button"
+          aria-pressed={!annual}
           onClick={() => setAnnual(false)}
-          className={`rounded-lg px-5 py-2 text-[0.75rem] ${!annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}
+          className={`min-h-11 rounded-lg px-3 py-2 text-sm sm:px-5 ${!annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}
         >
           Mensal
         </button>
         <button
+          type="button"
+          aria-pressed={annual}
           onClick={() => setAnnual(true)}
-          className={`rounded-lg px-5 py-2 text-[0.75rem] ${annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}
+          className={`min-h-11 rounded-lg px-3 py-2 text-sm sm:px-5 ${annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}
         >
           Anual{" "}
           <span className="ml-1 rounded bg-mint px-1.5 py-0.5 text-[0.6rem] text-mint-foreground">
@@ -99,7 +103,7 @@ function Premium() {
         <PricingCards annual={annual} inApp onSubscribe={subscribe} isPremium={isPremium} />
       </div>
       {isPremium ? (
-        <button onClick={manage} className="mt-6 text-[0.75rem] text-primary underline">
+        <button onClick={manage} className="mt-6 min-h-11 text-sm text-primary underline">
           Gerenciar assinatura
         </button>
       ) : (

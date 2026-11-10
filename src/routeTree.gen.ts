@@ -25,6 +25,7 @@ import { Route as VoltaFocoRouteImport } from './routes/_volta.foco'
 import { Route as VoltaHojeRouteImport } from './routes/_volta.hoje'
 import { Route as VoltaJornadasRouteImport } from './routes/_volta.jornadas'
 import { Route as VoltaMascoteRouteImport } from './routes/_volta.mascote'
+import { Route as VoltaMateriaisRouteImport } from './routes/_volta.materiais'
 import { Route as VoltaPlanosEnemRouteImport } from './routes/_volta.planos-enem'
 import { Route as VoltaPremiumRouteImport } from './routes/_volta.premium'
 import { Route as VoltaProgressoRouteImport } from './routes/_volta.progresso'
@@ -116,6 +117,11 @@ const VoltaMascoteRoute = VoltaMascoteRouteImport.update({
   path: '/mascote',
   getParentRoute: () => VoltaRoute,
 } as any)
+const VoltaMateriaisRoute = VoltaMateriaisRouteImport.update({
+  id: '/materiais',
+  path: '/materiais',
+  getParentRoute: () => VoltaRoute,
+} as any)
 const VoltaPlanosEnemRoute = VoltaPlanosEnemRouteImport.update({
   id: '/planos-enem',
   path: '/planos-enem',
@@ -184,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
   '/mascote': typeof VoltaMascoteRoute
+  '/materiais': typeof VoltaMateriaisRoute
   '/planos-enem': typeof VoltaPlanosEnemRoute
   '/premium': typeof VoltaPremiumRoute
   '/progresso': typeof VoltaProgressoRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/hoje': typeof VoltaHojeRoute
   '/jornadas': typeof VoltaJornadasRoute
   '/mascote': typeof VoltaMascoteRoute
+  '/materiais': typeof VoltaMateriaisRoute
   '/planos-enem': typeof VoltaPlanosEnemRoute
   '/premium': typeof VoltaPremiumRoute
   '/progresso': typeof VoltaProgressoRoute
@@ -240,6 +248,7 @@ export interface FileRoutesById {
   '/_volta/hoje': typeof VoltaHojeRoute
   '/_volta/jornadas': typeof VoltaJornadasRoute
   '/_volta/mascote': typeof VoltaMascoteRoute
+  '/_volta/materiais': typeof VoltaMateriaisRoute
   '/_volta/planos-enem': typeof VoltaPlanosEnemRoute
   '/_volta/premium': typeof VoltaPremiumRoute
   '/_volta/progresso': typeof VoltaProgressoRoute
@@ -269,6 +278,7 @@ export interface FileRouteTypes {
     | '/hoje'
     | '/jornadas'
     | '/mascote'
+    | '/materiais'
     | '/planos-enem'
     | '/premium'
     | '/progresso'
@@ -296,6 +306,7 @@ export interface FileRouteTypes {
     | '/hoje'
     | '/jornadas'
     | '/mascote'
+    | '/materiais'
     | '/planos-enem'
     | '/premium'
     | '/progresso'
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/_volta/hoje'
     | '/_volta/jornadas'
     | '/_volta/mascote'
+    | '/_volta/materiais'
     | '/_volta/planos-enem'
     | '/_volta/premium'
     | '/_volta/progresso'
@@ -467,6 +479,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoltaMascoteRouteImport
       parentRoute: typeof VoltaRoute
     }
+    '/_volta/materiais': {
+      id: '/_volta/materiais'
+      path: '/materiais'
+      fullPath: '/materiais'
+      preLoaderRoute: typeof VoltaMateriaisRouteImport
+      parentRoute: typeof VoltaRoute
+    }
     '/_volta/planos-enem': {
       id: '/_volta/planos-enem'
       path: '/planos-enem'
@@ -547,6 +566,7 @@ interface VoltaRouteChildren {
   VoltaHojeRoute: typeof VoltaHojeRoute
   VoltaJornadasRoute: typeof VoltaJornadasRoute
   VoltaMascoteRoute: typeof VoltaMascoteRoute
+  VoltaMateriaisRoute: typeof VoltaMateriaisRoute
   VoltaPlanosEnemRoute: typeof VoltaPlanosEnemRoute
   VoltaPremiumRoute: typeof VoltaPremiumRoute
   VoltaProgressoRoute: typeof VoltaProgressoRoute
@@ -562,6 +582,7 @@ const VoltaRouteChildren: VoltaRouteChildren = {
   VoltaHojeRoute: VoltaHojeRoute,
   VoltaJornadasRoute: VoltaJornadasRoute,
   VoltaMascoteRoute: VoltaMascoteRoute,
+  VoltaMateriaisRoute: VoltaMateriaisRoute,
   VoltaPlanosEnemRoute: VoltaPlanosEnemRoute,
   VoltaPremiumRoute: VoltaPremiumRoute,
   VoltaProgressoRoute: VoltaProgressoRoute,

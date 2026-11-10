@@ -12,6 +12,18 @@
   --foreground: var(--enem-ink);
   --card: var(--enem-surface);
   --card-foreground: var(--enem-ink);
+  --popover: var(--enem-surface);
+  --popover-foreground: var(--enem-ink);
+  --secondary: var(--enem-soft);
+  --secondary-foreground: var(--enem-ink);
+  --accent: var(--enem-soft);
+  --accent-foreground: var(--enem-ink);
+  --mint: var(--enem-soft);
+  --mint-foreground: var(--enem-ink);
+  --gold: var(--enem-soft);
+  --gold-foreground: var(--enem-ink);
+  --peach: var(--enem-soft);
+  --peach-foreground: var(--enem-ink);
   --primary: var(--enem-ink);
   --primary-foreground: var(--enem-surface);
   --primary-soft: var(--enem-soft);
@@ -144,6 +156,10 @@
   padding: 0.55rem 0.65rem;
   color: var(--enem-ink);
   font-size: 1rem;
+}
+
+.enem-input-with-icon {
+  padding-inline-start: 2.25rem;
 }
 
 .enem-filter {

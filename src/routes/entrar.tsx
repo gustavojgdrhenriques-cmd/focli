@@ -16,7 +16,7 @@ export const Route = createFileRoute("/entrar")({
       { title: "Entrar — Focli" },
       {
         name: "description",
-        content: "Vamos voltar ao seu caminho? Entre para continuar suas pequenas vitórias.",
+        content: "Entre no Focli para continuar sua preparação para o ENEM.",
       },
       { property: "og:title", content: "Entrar — Focli" },
       { property: "og:description", content: "Continue de onde parou com o Volti." },
@@ -70,8 +70,10 @@ function Entrar() {
 
   return (
     <AuthLayout>
-      <h1 className="text-[2rem] font-bold leading-tight">Vamos voltar ao seu caminho?</h1>
-      <p className="mt-3 text-sm text-muted-foreground">Seu companheiro guardou tudo para você.</p>
+      <h1 className="text-[2rem] font-bold leading-tight">Entre no Focli</h1>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Continue de onde parou e acompanhe seu progresso no ENEM.
+      </p>
       <form onSubmit={submit} className="mt-8 space-y-5">
         <label htmlFor="login-email" className="block text-xs font-medium text-muted-foreground">
           E-mail
@@ -97,7 +99,11 @@ function Entrar() {
             className="field mt-2"
           />
         </label>
-        <button type="button" onClick={forgot} className="text-xs text-primary">
+        <button
+          type="button"
+          onClick={forgot}
+          className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
+        >
           Esqueci minha senha
         </button>
         <button disabled={busy} className="btn-primary w-full py-3.5 text-[0.95rem]">
