@@ -109,6 +109,7 @@ describe("prática do ENEM", () => {
     expect(await screen.findByText("EXCLUSIVO FOCLI PLUS")).toBeInTheDocument();
     expect(screen.queryByText(question.title)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Refazer" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Estudar esta matéria" })).not.toBeInTheDocument();
 
     rerender(practice(<Quiz question={question} retry />));
 
@@ -116,6 +117,43 @@ describe("prática do ENEM", () => {
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /verificar nova tentativa/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("sugere materiais para erros pendentes repetidos e ignora questões já acertadas", async () => {
+    const second = QUESTIONS_BY_ID.get("2022-digital-d2-cd5-136")!;
+    const fixed = QUESTIONS_BY_ID.get("2024-regular-d2-cd7-136")!;
+    writeAttempts(window.localStorage, owner, [
+      { questionId: question.id, selected: wrong, correct: false, at: "2026-11-08T15:00:00Z" },
+      {
+        questionId: second.id,
+        selected: (second.answer + 1) % 5,
+        correct: false,
+        at: "2026-11-08T15:01:00Z",
+      },
+      {
+        questionId: fixed.id,
+        selected: (fixed.answer + 1) % 5,
+        correct: false,
+        at: "2026-11-08T15:02:00Z",
+      },
+      { questionId: fixed.id, selected: fixed.answer, correct: true, at: "2026-11-08T15:03:00Z" },
+    ]);
+    render(practice(<Notebook />, true));
+    const suggestion = await screen.findByRole("complementary", { name: "Sugestão de estudo" });
+    expect(
+      within(suggestion).getByRole("heading", { name: "Revise Matemática" }),
+    ).toBeInTheDocument();
+    expect(within(suggestion).getByText(/2 questões dessa matéria/)).toBeInTheDocument();
+    const library = within(suggestion).getByRole("link", { name: "Abrir materiais" });
+    const studyUrl = new URL(library.getAttribute("href")!, "https://focli.com.br");
+    expect(studyUrl.searchParams.get("materia")).toBe("Matemática");
+
+    fireEvent.change(screen.getByRole("combobox", { name: "Revisão" }), {
+      target: { value: "corrected" },
+    });
+    expect(
+      screen.queryByRole("complementary", { name: "Sugestão de estudo" }),
     ).not.toBeInTheDocument();
   });
 
@@ -132,6 +170,11 @@ describe("prática do ENEM", () => {
     expect(explain).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(explain);
     expect(within(row).getByRole("region", { name: /gabarito da questão/i })).toBeInTheDocument();
+    const material = within(row).getByRole("link", { name: "Estudar esta matéria" });
+    const studyUrl = new URL(material.getAttribute("href")!, "https://focli.com.br");
+    expect(studyUrl.pathname).toBe("/materiais");
+    expect(studyUrl.searchParams.get("area")).toBe("Matemática");
+    expect(studyUrl.searchParams.get("materia")).toBe("Matemática");
     expect(within(row).getByRole("link", { name: "Refazer" })).toHaveAttribute(
       "href",
       `/questoes?questao=${question.id}&sessao=revisao`,

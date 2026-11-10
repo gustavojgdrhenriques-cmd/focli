@@ -1,6 +1,6 @@
 import type { ErrorRow } from "./attempts";
 import { questionFiltersSchema } from "./bank-view";
-import { filterQuestions, QUESTIONS_BY_ID, type Filters } from "./catalog";
+import { filterQuestions, QUESTIONS_BY_ID, type Area, type Filters } from "./catalog";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -38,4 +38,19 @@ export function nextPendingReview(
       return question ? [question] : [];
     });
   return filterQuestions(filters, candidates)[0];
+}
+
+export function studyFromPendingErrors(errors: readonly ErrorRow[]) {
+  const grouped = new Map<string, { area: Area; subject: string | undefined; count: number }>();
+  for (const entry of errors) {
+    if (entry.lastAttempt.correct) continue;
+    const question = QUESTIONS_BY_ID.get(entry.questionId);
+    if (!question) continue;
+    const key = question.area + ":" + (question.subject ?? "");
+    const group = grouped.get(key);
+    if (group) group.count++;
+    else grouped.set(key, { area: question.area, subject: question.subject, count: 1 });
+  }
+  const mostMissed = [...grouped.values()].sort((a, b) => b.count - a.count)[0];
+  return mostMissed && mostMissed.count >= 2 ? mostMissed : undefined;
 }

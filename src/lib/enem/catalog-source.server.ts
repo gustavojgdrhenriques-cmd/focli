@@ -8,6 +8,7 @@ import { PROMPTS_2024_HUMANAS } from "./prompts-2024-humanas";
 import { PROMPTS_2024_LINGUAGENS } from "./prompts-2024-linguagens";
 import { PROMPTS_2024_MATEMATICA } from "./prompts-2024-matematica";
 import { PROMPTS_2024_NATUREZA } from "./prompts-2024-natureza";
+import { PROMPTS_2024_PPL_D1 } from "./prompts-2024-ppl-d1";
 import { PROMPTS_2024_PPL_D2 } from "./prompts-2024-ppl-d2";
 import { PROMPTS_2024_REGULAR_EXTRA } from "./prompts-2024-regular-extra";
 import { classifyRegular2024 } from "./taxonomy-2024";
@@ -204,13 +205,14 @@ const LETTER_OPTIONS: Question["options"] = [
 ];
 
 export type EditorialPrompt = Required<Pick<Question, "title" | "prompt" | "options">> &
-  Pick<Question, "passage">;
+  Pick<Question, "passage" | "subject" | "topic">;
 
 const EDITORIAL_PROMPTS = new Map<string, Readonly<Partial<Record<number, EditorialPrompt>>>>([
   ["2020-reaplicacao-d2-cd7", PROMPTS_2020_REAPLICACAO],
   ["2022-digital-d1-cd1-en", PROMPTS_2022_DIGITAL_ENGLISH],
   ["2022-digital-d1-cd1-es", PROMPTS_2022_DIGITAL_SPANISH],
   ["2022-digital-d2-cd5", PROMPTS_2022_DIGITAL_D2],
+  ["2024-ppl-d1-cd2", PROMPTS_2024_PPL_D1],
   ["2024-ppl-d2-cd7", PROMPTS_2024_PPL_D2],
   ["2024-regular-d1-cd4", { ...PROMPTS_2024_LINGUAGENS, ...PROMPTS_2024_HUMANAS }],
   [
@@ -248,8 +250,9 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
       language ??
       commentary?.subject ??
       classification?.[0] ??
+      editorialPrompt?.subject ??
       (area === "Matemática" ? area : undefined);
-    const topic = commentary?.topic ?? classification?.[1];
+    const topic = commentary?.topic ?? classification?.[1] ?? editorialPrompt?.topic;
     if (
       (subject && !SUBJECTS[area].includes(subject)) ||
       (language && commentary?.subject && commentary.subject !== language)
