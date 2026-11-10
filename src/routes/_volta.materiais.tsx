@@ -1,8 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink, Lightbulb, Search } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Bookmark, ExternalLink, Lightbulb, Search } from "lucide-react";
+import { useRef, useState } from "react";
 import { Chip, EnemHeading } from "@/components/enem/ui";
 import { AREAS, SUBJECTS, type Area } from "@/lib/enem/catalog";
+import {
+  savedMaterialOwner,
+  toggleSavedStudyMaterial,
+  useSavedStudyMaterials,
+} from "@/lib/enem/saved-study-materials";
 import { filterStudyMaterials, STUDY_TIPS } from "@/lib/enem/study-materials";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
@@ -39,9 +44,33 @@ function StudyLibrary() {
   const { area, materia } = Route.useSearch();
   const changeFilters = Route.useNavigate();
   const navigate = useNavigate();
-  const { mode, startGuest } = useVolta();
+  const { mode, session, startGuest } = useVolta();
   const [query, setQuery] = useState("");
-  const materials = filterStudyMaterials({ area, subject: materia, query });
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [notice, setNotice] = useState<{ owner: string; message: string; failed: boolean }>();
+  const savedButton = useRef<HTMLButtonElement>(null);
+  const owner = savedMaterialOwner(mode, session?.user.id);
+  const saved = useSavedStudyMaterials(owner);
+  const visibleNotice = notice?.owner === owner ? notice : undefined;
+  const materials = filterStudyMaterials({ area, subject: materia, query }).filter(
+    (item) => !savedOnly || saved.has(item.url),
+  );
+
+  function toggleSaved(item: (typeof materials)[number]) {
+    if (!owner) return;
+    const next = toggleSavedStudyMaterial(owner, item.url);
+    setNotice({
+      owner,
+      failed: next === null,
+      message:
+        next === null
+          ? "Não foi possível atualizar os salvos neste navegador. Tente novamente."
+          : next
+            ? "Material salvo. " + item.title
+            : "Material removido dos salvos. " + item.title,
+    });
+    if (savedOnly && next === false) savedButton.current?.focus();
+  }
   const tips = area ? STUDY_TIPS.filter((tip) => tip.area === area) : STUDY_TIPS;
 
   function practiceArea() {
@@ -74,6 +103,35 @@ function StudyLibrary() {
             <Lightbulb size={16} aria-hidden /> Ver dicas
           </a>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+        <div role="group" aria-label="Exibição dos materiais" className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="enem-filter-pill"
+            aria-pressed={!savedOnly}
+            onClick={() => setSavedOnly(false)}
+          >
+            Todos
+          </button>
+          <button
+            ref={savedButton}
+            type="button"
+            className="enem-filter-pill inline-flex items-center gap-2"
+            aria-pressed={savedOnly}
+            onClick={() => setSavedOnly(true)}
+          >
+            <Bookmark size={15} aria-hidden /> Salvos <span aria-hidden>({saved.size})</span>
+          </button>
+        </div>
+        <p className="text-xs text-muted-foreground">Os materiais ficam salvos neste navegador.</p>
+        <p
+          role="status"
+          className={visibleNotice?.failed ? "w-full text-sm font-semibold" : "sr-only"}
+        >
+          {visibleNotice?.message}
+        </p>
       </div>
 
       <div className="enem-card grid gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1.5fr_1fr_1fr]">
@@ -137,7 +195,7 @@ function StudyLibrary() {
       <section aria-labelledby="materiais-title" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="materiais-title" className="font-display text-2xl font-extrabold">
-            Explore por assunto
+            {savedOnly ? "Materiais salvos" : "Explore por assunto"}
           </h2>
           <p aria-live="polite" className="text-sm text-muted-foreground">
             {materials.length} {materials.length === 1 ? "material" : "materiais"}
@@ -160,27 +218,50 @@ function StudyLibrary() {
                     {item.description}
                   </p>
                 </div>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="enem-link mt-auto inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold"
-                >
-                  Abrir material <span className="sr-only">{item.title} (nova aba)</span>{" "}
-                  <ExternalLink size={15} aria-hidden />
-                </a>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="enem-link inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold"
+                  >
+                    Abrir material <span className="sr-only">{item.title} (nova aba)</span>
+                    <ExternalLink size={15} aria-hidden />
+                  </a>
+                  <button
+                    type="button"
+                    disabled={!owner}
+                    aria-label={"Salvar " + item.title}
+                    aria-pressed={saved.has(item.url)}
+                    onClick={() => toggleSaved(item)}
+                    className="enem-filter-pill inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Bookmark
+                      size={15}
+                      fill={saved.has(item.url) ? "currentColor" : "none"}
+                      aria-hidden
+                    />
+                    Salvar
+                  </button>
+                </div>
               </li>
             ))}
           </ul>
         ) : (
           <div className="enem-card p-5">
             <p className="text-sm text-muted-foreground">
-              Nenhum material corresponde a esses filtros.
+              {savedOnly && !saved.size
+                ? "Nenhum material salvo ainda. Escolha um recurso e use Salvar para voltar a ele depois."
+                : "Nenhum material corresponde a esses filtros."}
             </p>
             <button
               type="button"
               className="enem-link mt-1 min-h-11 text-sm font-bold"
               onClick={() => {
+                if (savedOnly && !saved.size) {
+                  setSavedOnly(false);
+                  return;
+                }
                 setQuery("");
                 void changeFilters({
                   search: { area: undefined, materia: undefined },
@@ -189,7 +270,7 @@ function StudyLibrary() {
                 });
               }}
             >
-              Limpar filtros
+              {savedOnly && !saved.size ? "Ver todos os materiais" : "Limpar filtros"}
             </button>
           </div>
         )}
