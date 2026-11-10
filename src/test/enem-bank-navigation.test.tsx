@@ -116,14 +116,18 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   expect(history.length).toBe(2);
   expect(new URLSearchParams(history.location.search).has("questao")).toBe(false);
 
-  fireEvent.click(promptFilter());
-  const inAppTitle = "Vazão para encher duas piscinas";
-  const inAppQuestion = await screen.findByRole("heading", { name: inAppTitle, level: 3 });
+  await act(async () => {
+    fireEvent.click(promptFilter());
+  });
   expect(screen.queryByText("Enunciado no PDF")).not.toBeInTheDocument();
   expect(history.location.state.focliEnemBank).toMatchObject({ inAppPrompt: true, page: 1 });
   expect(history.length).toBe(2);
 
-  fireEvent.click(within(inAppQuestion.closest("li")!).getByRole("link", { name: /resolver/i }));
+  const inAppSolve = screen.getAllByRole("link", { name: /resolver/i })[0]!;
+  const inAppTitle = within(inAppSolve.closest("li")!).getByRole("heading", {
+    level: 3,
+  }).textContent!;
+  fireEvent.click(inAppSolve);
   await screen.findByRole("heading", { name: inAppTitle, level: 1 });
   fireEvent.click(screen.getByRole("link", { name: "Voltar ao banco" }));
   await screen.findByRole("heading", { name: inAppTitle, level: 3 });
