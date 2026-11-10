@@ -29,6 +29,12 @@ export const PROMPTS_2024_MATEMATICA: Readonly<Partial<Record<number, EditorialP
       "Loja II, porque vende por menos a peça X, usada em maior quantidade.",
     ],
   },
+  142: {
+    title: "Figuras que dobram a cada etapa",
+    prompt:
+      "Uma criança começa uma mensagem com três figuras na primeira etapa. Em cada etapa seguinte, copia todas as figuras que já estão na mensagem e cola a cópia ao lado, mantendo as originais. Quantas figuras há na mensagem ao terminar a 20ª etapa?",
+    options: ["3 × 2¹⁹", "3 × 2²⁰", "3 × 2²¹", "3 × 2²⁰ − 1", "3 × 2²⁰ − 3"],
+  },
   143: {
     title: "Lucro com ingressos e consumo",
     prompt:
@@ -47,6 +53,12 @@ export const PROMPTS_2024_MATEMATICA: Readonly<Partial<Record<number, EditorialP
       "Um galinheiro retangular será cercado nos quatro lados. A tela para os dois lados de comprimento L custa R$ 20 por metro, e a dos dois lados de comprimento C custa R$ 15 por metro. Com orçamento de até R$ 6.000 para a tela, o fazendeiro quer obter a maior área possível. Quanto mede o lado mais comprido desse retângulo?",
     options: ["85 m", "100 m", "175 m", "200 m", "350 m"],
   },
+  150: {
+    title: "Menor custo para dividir uma sala",
+    prompt:
+      "Uma sala de 3 m por 6 m será dividida por uma fila de colunas cilíndricas que atravessa a largura de 3 m, com os centros alinhados. Cada espaço livre entre duas colunas ou entre uma coluna e a parede pode medir no máximo 15 cm. Todas as colunas virão da mesma loja. As ofertas, com raio e preço por coluna, são: I (5 cm, R$ 60), II (10 cm, R$ 70), III (12 cm, R$ 75), IV (15 cm, R$ 90) e V (20 cm, R$ 120). Qual loja permite montar a divisão com o menor custo total?",
+    options: ["I", "II", "III", "IV", "V"],
+  },
   151: {
     title: "Área em escala na maquete",
     prompt:
@@ -64,6 +76,12 @@ export const PROMPTS_2024_MATEMATICA: Readonly<Partial<Record<number, EditorialP
     prompt:
       "A leitura de seis contratos de serviços digitais leva, respectivamente, 36, 17, 27, 13, 13 e 13 minutos. Qual é a média desses tempos, arredondada para uma casa decimal?",
     options: ["13,0 min", "15,0 min", "19,8 min", "20,0 min", "23,3 min"],
+  },
+  155: {
+    title: "Área coberta por um sensor",
+    prompt:
+      "A área de cobertura de um sensor de presença é um setor circular. Quanto maior essa área, mais caro o sensor. Os modelos têm os seguintes ângulos centrais e raios: I (15°, 20 m), II (30°, 22 m), III (40°, 12 m), IV (60°, 16 m) e V (90°, 10 m). Usando π ≈ 3, qual é o sensor mais barato capaz de cobrir pelo menos 70 m²?",
+    options: ["I", "II", "III", "IV", "V"],
   },
   156: {
     title: "Preço da corrida por aplicativo",
@@ -88,6 +106,24 @@ export const PROMPTS_2024_MATEMATICA: Readonly<Partial<Record<number, EditorialP
     prompt:
       "Uma piscina de 2.500.000 L é preenchida a uma vazão constante de 6.000 L por minuto. Outra piscina, com capacidade de 2.750.000 L, deve ser preenchida em um tempo 20% maior. Qual deve ser a vazão constante da segunda piscina, em litros por minuto?",
     options: ["8.250", "7.920", "6.545", "5.500", "5.280"],
+  },
+  162: {
+    title: "Mês de início do financiamento",
+    prompt:
+      "Um apartamento é pago em 100 parcelas mensais. A primeira vence no mês da compra e tem o mesmo valor inicial em qualquer mês escolhido. Cada parcela seguinte é maior que a anterior por um percentual fixo. Como promoção, a imobiliária paga todas as parcelas que vencem no mês do aniversário do comprador. Uma pessoa que faz aniversário em maio deve iniciar a compra em que mês, entre os listados, para pagar o menor total?",
+    options: ["Fevereiro", "Abril", "Maio", "Junho", "Agosto"],
+  },
+  164: {
+    title: "Distância do hospital aos postos de saúde",
+    prompt:
+      "Três novos postos de saúde estarão no mesmo plano que o hospital. Cada par de postos ficará a 10 km de distância, e os três ficarão à mesma distância do hospital. Em que intervalo está a distância entre o hospital e cada posto?",
+    options: [
+      "Entre 2 e 3 km",
+      "Entre 4 e 5 km",
+      "Entre 5 e 6 km",
+      "Entre 7 e 8 km",
+      "Entre 8 e 9 km",
+    ],
   },
   165: {
     title: "Probabilidade de dois sinais vermelhos",
@@ -118,6 +154,24 @@ export const PROMPTS_2024_MATEMATICA: Readonly<Partial<Record<number, EditorialP
     prompt:
       "As magnitudes M₁ e M₂ de dois terremotos e as energias E₁ e E₂ que eles liberaram obedecem à relação M₂ − M₁ = (2/3) × log₁₀(E₂/E₁). O primeiro terremoto teve magnitude 6,9 e liberou um décimo da energia do segundo. Qual foi a magnitude do segundo, arredondada para uma casa decimal?",
     options: ["5,4", "6,2", "7,6", "8,2", "8,4"],
+  },
+  171: {
+    title: "Maior área para um jardim cercado",
+    prompt:
+      "Um jardineiro vai usar k metros de cerca para contornar todo o jardim. Ele pode fazê-lo na forma de um triângulo equilátero, um quadrado ou um hexágono regular. Qual opção identifica o formato que ocupa a maior área e apresenta a expressão correta dessa área em m²?",
+    options: [
+      "Hexágono regular, com área k²√3/24",
+      "Hexágono regular, com área 3k²√3/2",
+      "Quadrado, com área k²/16",
+      "Triângulo equilátero, com área k²√3/36",
+      "Triângulo equilátero, com área k²√3/4",
+    ],
+  },
+  175: {
+    title: "Volume máximo de uma embalagem cilíndrica",
+    prompt:
+      "Uma folha retangular de alumínio de 10 cm por 20 cm forma toda a superfície lateral de uma embalagem cilíndrica, sem sobreposição. Uma das medidas da folha vira a altura da embalagem e a outra vira o comprimento da circunferência da base. Depois, o cilindro recebe fundo e tampa. Qual é o volume da embalagem de maior capacidade?",
+    options: ["4.000π cm³", "2.000π cm³", "(4.000/π) cm³", "(1.000/π) cm³", "(500/π) cm³"],
   },
   177: {
     title: "Custo de produção de mochilas",

@@ -280,14 +280,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 97,
+    "prompt": "Duas colheres pequenas de sal de cozinha, com massas iguais, forneceram todo o sódio de uma solução de 2 L. A concentração de íons sódio é de 1,4 mg/mL. Considere as massas molares de 58,5 g/mol para o NaCl e de 23 g/mol para o Na. Qual é a massa aproximada de NaCl em uma das colheres?",
     "page": 3,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["0,7 g", "1,8 g", "2,8 g", "3,6 g", "7,0 g"],
     "answer": 3,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=3",
@@ -330,13 +325,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 99,
+    "prompt": "Uma ambulância com a sirene ligada se aproxima de uma pessoa que opera um radar parado. O radar emite ondas de rádio de frequência f₀. Elas se refletem na ambulância e retornam ao detector com frequência fᵣ. Durante a aproximação, como a pessoa ouve a sirene em relação ao som emitido, e como fᵣ se compara a f₀?",
     "page": 4,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Som mais grave, com fᵣ < f₀.",
+      "Som mais agudo, com fᵣ < f₀.",
+      "Som mais agudo, com fᵣ = f₀.",
+      "Som mais agudo, com fᵣ > f₀.",
+      "Som mais grave, com fᵣ > f₀."
     ],
     "answer": 3,
     "explanation": [],
@@ -405,13 +401,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 102,
+    "prompt": "Para manter o sabor doce do milho recém-colhido, uma agricultora deixou as espigas por alguns minutos em água fervente e depois as transferiu para água gelada. Com o tratamento, parte da glicose que normalmente viraria amido permaneceu nos grãos. Qual efeito explica esse resultado?",
     "page": 5,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "O calor desnaturou as enzimas.",
+      "O resfriamento converteu os nutrientes.",
+      "A mudança brusca de temperatura degradou as reservas nutritivas.",
+      "A fervura bloqueou a entrada de oxigênio.",
+      "A variação de temperatura retirou água dos grãos."
     ],
     "answer": 0,
     "explanation": [],
@@ -471,7 +468,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-105",
-    "title": "Questão 105 · Ciências da Natureza",
+    "title": "Onde se acumulam poluentes lipossolúveis",
     "topic": "Bioacumulação em tecido adiposo",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -480,14 +477,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 105,
+    "prompt": "Microplásticos podem se associar a poluentes orgânicos persistentes e apolares, como derivados de pesticidas que se dissolvem em gordura. Em vertebrados, em que tecido essa associação tende a se acumular?",
     "page": 6,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["Ósseo.", "Nervoso.", "Epitelial.", "Adiposo.", "Sanguíneo."],
     "answer": 3,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=6",
@@ -546,7 +538,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-108",
-    "title": "Questão 108 · Ciências da Natureza",
+    "title": "Mudanças nas comunidades agroflorestais",
     "topic": "Sucessão ecológica",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -555,13 +547,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 108,
+    "prompt": "Para recuperar uma pastagem degradada, um sistema agroflorestal começa com árvores nativas e culturas anuais que geram renda. Depois, arbustos e trepadeiras são introduzidos em etapas planejadas. A composição e a estrutura da comunidade vegetal mudam gradualmente, e o ambiente se torna mais diverso. A qual processo natural essa transformação se assemelha?",
     "page": 6,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Rotação de culturas.",
+      "Sucessão ecológica.",
+      "Coevolução entre espécies.",
+      "Adaptação por seleção.",
+      "Convergência adaptativa."
     ],
     "answer": 1,
     "explanation": [],
@@ -571,7 +564,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-109",
-    "title": "Fibras musculares em provas explosivas",
+    "title": "Fibras musculares e desempenho olímpico",
     "topic": "Fisiologia muscular",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -580,13 +573,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 109,
+    "prompt": "Os músculos esqueléticos têm fibras lentas, ou vermelhas, ricas em mitocôndrias e bem irrigadas, e fibras rápidas, ou brancas, com menos mitocôndrias e menor irrigação. Um atleta tem mais fibras brancas do que vermelhas. Em qual prova olímpica essa característica mais o favorece?",
     "page": 6,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Triatlo.",
+      "Salto em altura.",
+      "Marcha atlética.",
+      "Maratona aquática.",
+      "Ciclismo em estrada."
     ],
     "answer": 1,
     "explanation": [],
@@ -1332,7 +1326,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-142",
-    "title": "Questão 142 · Matemática",
+    "title": "Figuras que dobram a cada etapa",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1340,14 +1334,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 142,
+    "prompt": "Uma criança começa uma mensagem com três figuras na primeira etapa. Em cada etapa seguinte, copia todas as figuras que já estão na mensagem e cola a cópia ao lado, mantendo as originais. Quantas figuras há na mensagem ao terminar a 20ª etapa?",
     "page": 18,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["3 × 2¹⁹", "3 × 2²⁰", "3 × 2²¹", "3 × 2²⁰ − 1", "3 × 2²⁰ − 3"],
     "answer": 0,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=18",
@@ -1509,7 +1498,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-150",
-    "title": "Questão 150 · Matemática",
+    "title": "Menor custo para dividir uma sala",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1517,14 +1506,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 150,
+    "prompt": "Uma sala de 3 m por 6 m será dividida por uma fila de colunas cilíndricas que atravessa a largura de 3 m, com os centros alinhados. Cada espaço livre entre duas colunas ou entre uma coluna e a parede pode medir no máximo 15 cm. Todas as colunas virão da mesma loja. As ofertas, com raio e preço por coluna, são: I (5 cm, R$ 60), II (10 cm, R$ 70), III (12 cm, R$ 75), IV (15 cm, R$ 90) e V (20 cm, R$ 120). Qual loja permite montar a divisão com o menor custo total?",
     "page": 20,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["I", "II", "III", "IV", "V"],
     "answer": 2,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=20",
@@ -1614,7 +1598,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-155",
-    "title": "Questão 155 · Matemática",
+    "title": "Área coberta por um sensor",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1622,14 +1606,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 155,
+    "prompt": "A área de cobertura de um sensor de presença é um setor circular. Quanto maior essa área, mais caro o sensor. Os modelos têm os seguintes ângulos centrais e raios: I (15°, 20 m), II (30°, 22 m), III (40°, 12 m), IV (60°, 16 m) e V (90°, 10 m). Usando π ≈ 3, qual é o sensor mais barato capaz de cobrir pelo menos 70 m²?",
     "page": 21,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["I", "II", "III", "IV", "V"],
     "answer": 4,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=21",
@@ -1773,7 +1752,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-162",
-    "title": "Questão 162 · Matemática",
+    "title": "Mês de início do financiamento",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1781,14 +1760,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 162,
+    "prompt": "Um apartamento é pago em 100 parcelas mensais. A primeira vence no mês da compra e tem o mesmo valor inicial em qualquer mês escolhido. Cada parcela seguinte é maior que a anterior por um percentual fixo. Como promoção, a imobiliária paga todas as parcelas que vencem no mês do aniversário do comprador. Uma pessoa que faz aniversário em maio deve iniciar a compra em que mês, entre os listados, para pagar o menor total?",
     "page": 24,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["Fevereiro", "Abril", "Maio", "Junho", "Agosto"],
     "answer": 0,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=24",
@@ -1821,7 +1795,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-164",
-    "title": "Questão 164 · Matemática",
+    "title": "Distância do hospital aos postos de saúde",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1829,13 +1803,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 164,
+    "prompt": "Três novos postos de saúde estarão no mesmo plano que o hospital. Cada par de postos ficará a 10 km de distância, e os três ficarão à mesma distância do hospital. Em que intervalo está a distância entre o hospital e cada posto?",
     "page": 24,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Entre 2 e 3 km",
+      "Entre 4 e 5 km",
+      "Entre 5 e 6 km",
+      "Entre 7 e 8 km",
+      "Entre 8 e 9 km"
     ],
     "answer": 2,
     "explanation": [],
@@ -1975,7 +1950,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-171",
-    "title": "Questão 171 · Matemática",
+    "title": "Maior área para um jardim cercado",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1983,13 +1958,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 171,
+    "prompt": "Um jardineiro vai usar k metros de cerca para contornar todo o jardim. Ele pode fazê-lo na forma de um triângulo equilátero, um quadrado ou um hexágono regular. Qual opção identifica o formato que ocupa a maior área e apresenta a expressão correta dessa área em m²?",
     "page": 28,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Hexágono regular, com área k²√3/24",
+      "Hexágono regular, com área 3k²√3/2",
+      "Quadrado, com área k²/16",
+      "Triângulo equilátero, com área k²√3/36",
+      "Triângulo equilátero, com área k²√3/4"
     ],
     "answer": 0,
     "explanation": [],
@@ -2071,7 +2047,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-175",
-    "title": "Questão 175 · Matemática",
+    "title": "Volume máximo de uma embalagem cilíndrica",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -2079,13 +2055,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 175,
+    "prompt": "Uma folha retangular de alumínio de 10 cm por 20 cm forma toda a superfície lateral de uma embalagem cilíndrica, sem sobreposição. Uma das medidas da folha vira a altura da embalagem e a outra vira o comprimento da circunferência da base. Depois, o cilindro recebe fundo e tampa. Qual é o volume da embalagem de maior capacidade?",
     "page": 30,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "4.000π cm³",
+      "2.000π cm³",
+      "(4.000/π) cm³",
+      "(1.000/π) cm³",
+      "(500/π) cm³"
     ],
     "answer": 3,
     "explanation": [],
@@ -9750,13 +9727,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 46,
+    "prompt": "Em um texto da década de 1920, Ortega y Gasset distingue duas questões: quem tem autoridade para governar e até onde essa autoridade pode ir. Ao falar de democracia, ele se concentra na primeira e afirma que os cidadãos, em conjunto, devem participar das decisões públicas. Que princípio sustenta o poder nesse caso?",
     "page": 20,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Soberania do povo.",
+      "Divisão da sociedade em classes.",
+      "Acumulação de capital.",
+      "Proteção da propriedade.",
+      "Centralização da administração."
     ],
     "answer": 0,
     "explanation": [],
@@ -9766,7 +9744,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-47",
-    "title": "Parques contra o calor e os alagamentos",
+    "title": "Adaptação climática nas cidades",
     "topic": "Adaptação climática urbana",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -9775,13 +9753,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 47,
+    "prompt": "Ondas de calor, alagamentos e inundações têm se intensificado em cidades brasileiras. Um estudo propõe começar a adaptação pelas áreas mais vulneráveis e recorrer a soluções baseadas na natureza para reduzir esses riscos. Que medida atende a essa proposta?",
     "page": 20,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Pintar novas faixas de sinalização.",
+      "Queimar resíduos sólidos em incineradores.",
+      "Criar parques abertos ao público.",
+      "Construir mais edifícios altos nas áreas centrais.",
+      "Instalar estacionamentos de uso privado."
     ],
     "answer": 2,
     "explanation": [],
@@ -9825,13 +9804,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 49,
+    "prompt": "Para Cornelius Castoriadis, uma fábrica deixaria de funcionar rapidamente se seus trabalhadores apenas obedecessem a ordens. A produção depende das decisões e da iniciativa deles, embora o sistema tente restringir essa iniciativa e tratá-los como peças da fábrica. Qual alternativa caracteriza a contradição descrita?",
     "page": 20,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "A tecnologia torna equipamentos obsoletos.",
+      "A gestão se orienta pela administração de conflitos.",
+      "A forma de organizar o trabalho produz alienação.",
+      "A geração de riqueza deixa como resultado a igualdade de tratamento.",
+      "A produtividade está associada à ampliação da autonomia."
     ],
     "answer": 2,
     "explanation": [],
@@ -9975,13 +9955,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 55,
+    "prompt": "Realizado todos os anos em Belém, o Círio de Nazaré reúne práticas de devoção católica. Ladainhas e novenas marcaram seus primeiros anos, e a primeira procissão ocorreu em 1793. Ao longo de mais de dois séculos, a celebração incorporou diferentes práticas. Qual instrumento fundamenta o reconhecimento da festa como patrimônio?",
     "page": 22,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Criação de políticas públicas municipais.",
+      "Registro de uma prática cultural como bem imaterial.",
+      "Tombamento de sítios arqueológicos privados.",
+      "Proteção de elementos sagrados ligados à região.",
+      "Classificação de celebrações cristãs oficiais."
     ],
     "answer": 1,
     "explanation": [],
@@ -10050,13 +10031,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 58,
+    "prompt": "No século XVIII, Mary Wollstonecraft criticou livros escritos por homens que ensinavam mulheres a conquistar admiração pela aparência e pela capacidade de agradar. Para ela, a educação deveria cultivar o entendimento, e as mulheres deveriam exigir respeito por suas capacidades e virtudes. Que reivindicação aparece nesse argumento?",
     "page": 23,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Retomar a participação feminina na política.",
+      "Igualar a remuneração de mulheres e homens.",
+      "Dar maior valor ao papel das mulheres na sociedade.",
+      "Distinguir características biológicas.",
+      "Garantir que mulheres ocupem cargos públicos."
     ],
     "answer": 2,
     "explanation": [],
