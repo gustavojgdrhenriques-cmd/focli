@@ -252,6 +252,13 @@ export function Bank({
         title="Banco de questões"
         description="Filtre as provas do ENEM por matéria, edição e aplicação."
       />
+      <Link
+        to="/materiais"
+        hash="provas-e-gabaritos"
+        className="enem-link inline-flex min-h-11 items-center gap-2 text-sm font-bold"
+      >
+        <BookOpen size={16} aria-hidden /> Provas e gabaritos completos
+      </Link>
       <FilterBar
         filters={filters}
         setFilters={(next) =>
