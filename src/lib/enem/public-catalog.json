@@ -206,14 +206,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 94,
+    "prompt": "A nimesulida é pouco solúvel em água. Uma base de Brønsted-Lowry, que recebe H⁺, pode convertê-la em uma espécie carregada e mais solúvel. A molécula contém os grupos sulfonamida (–SO₂–NH–), metila (–CH₃), fenila (–C₆H₅), nitro (–NO₂) e éter (–O–). Qual grupo cede o próton à base?",
     "page": 3,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["Sulfonamida.", "Metila.", "Fenila.", "Nitro.", "Éter."],
     "answer": 0,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=3",
@@ -719,7 +714,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-115",
-    "title": "Questão 115 · Ciências da Natureza",
+    "title": "Forma e movimento de uma ameba",
     "topic": "Citoesqueleto e movimento celular",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -728,13 +723,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 115,
+    "prompt": "Em um experimento com amebas, o grupo de controle manteve a forma habitual e continuou se movendo. Após o tratamento, as células do outro grupo perderam a capacidade de mudar de forma e se deslocar normalmente. Qual componente celular explica os dois efeitos?",
     "page": 9,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Vacúolos.",
+      "Mitocôndrias.",
+      "Microfilamentos.",
+      "Material genético.",
+      "Membrana plasmática."
     ],
     "answer": 2,
     "explanation": [],
@@ -770,7 +766,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-117",
-    "title": "Questão 117 · Ciências da Natureza",
+    "title": "A função do canto de uma perereca",
     "topic": "Comportamento reprodutivo dos anfíbios",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -779,13 +775,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 117,
+    "prompt": "Uma pequena perereca de origem caribenha se estabeleceu em jardins de São Paulo. À noite, os moradores ouvem um chamado agudo e repetitivo emitido por esses animais. Qual é a função desse chamado no comportamento da espécie?",
     "page": 9,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Indicar que os animais estão fora de seu ambiente original.",
+      "Avisar sobre a presença de poluentes na cidade.",
+      "Sinalizar que há indivíduos demais na população.",
+      "Atrair insetos dos quais os animais se alimentam.",
+      "Atrair fêmeas para o acasalamento."
     ],
     "answer": 4,
     "explanation": [],
@@ -804,14 +801,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 118,
+    "prompt": "A hidroxiapatita compõe o esmalte dos dentes. Em equilíbrio na boca, o mineral sólido pode reagir com H⁺ e formar íons dissolvidos e água, ou voltar a se depositar. Cinco cremes dentais apresentam estes valores de pH: I, 9,5; II, 11,0; III, 7,7; IV, 6,9; V, 7,3. No modelo descrito, qual produto mais favorece a perda do mineral?",
     "page": 9,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["I", "II", "III", "IV", "V"],
     "answer": 3,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=9",
@@ -895,7 +887,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-122",
-    "title": "Questão 122 · Ciências da Natureza",
+    "title": "Por que usar uma geladeira dentro de um iglu?",
     "topic": "Mudanças de fase e temperatura",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -904,13 +896,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 122,
+    "prompt": "Uma tirinha apresenta a ideia de usar uma geladeira para fazer gelo dentro de um iglu. Embora as paredes sejam feitas de neve ou gelo, a água deixada em um recipiente no interior do abrigo não congela nas condições mostradas. Qual explicação física justifica o uso da geladeira?",
     "page": 11,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "O interior está acima da temperatura de solidificação da água.",
+      "A umidade do abrigo dificulta a mudança de fase da água.",
+      "O ar isolante do abrigo dificulta a perda de calor da água.",
+      "A temperatura uniforme do abrigo impede correntes de convecção.",
+      "A baixa pressão do ar impede a solidificação da água."
     ],
     "answer": 0,
     "explanation": [],
@@ -1046,7 +1039,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-128",
-    "title": "Questão 128 · Ciências da Natureza",
+    "title": "Eletricidade a partir da chuva e do grafeno",
     "topic": "Condução elétrica no grafeno",
     "area": "Ciências da Natureza",
     "subject": "Física",
@@ -1055,13 +1048,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 128,
+    "prompt": "Um dispositivo experimental recobre uma célula solar com uma camada de grafeno. Gotas de chuva têm íons dissolvidos e, quando tocam a superfície, elétrons podem se deslocar ao longo dessa camada. Como a interação entre a gota e o grafeno pode contribuir para gerar eletricidade?",
     "page": 13,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Os cátions da água são oxidados pelo grafeno.",
+      "O grafeno impede que a água se difunda através da placa.",
+      "O grafeno reduz a energia de ativação no pseudocapacitor.",
+      "O grafeno e os íons se combinam em um compósito não metálico.",
+      "A interação dos elétrons com os cátions gera uma diferença de potencial."
     ],
     "answer": 4,
     "explanation": [],
@@ -1166,7 +1160,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-134",
-    "title": "Questão 134 · Ciências da Natureza",
+    "title": "Retirada de mercúrio por meio de plantas",
     "topic": "Fitorremediação e ecotoxicologia",
     "area": "Ciências da Natureza",
     "subject": "Biologia",
@@ -1175,13 +1169,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 134,
+    "prompt": "Na fitorremediação, plantas ajudam a tratar solos contaminados. Uma área contém mercúrio e o objetivo é retirar o metal da área e impedir que entre na cadeia alimentar. Qual método atende às duas condições?",
     "page": 15,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Fitoestabilização: deixar o mercúrio retido na região das raízes.",
+      "Fitovolatilização: transformar o mercúrio em uma forma que passe para o ar.",
+      "Fitodegradação: degradar o mercúrio com enzimas das raízes.",
+      "Fitoestimulação: estimular microrganismos das raízes a imobilizar o metal.",
+      "Fitoextração: acumular o metal nas plantas e retirar do local a biomassa contaminada."
     ],
     "answer": 4,
     "explanation": [],
@@ -1361,7 +1356,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-144",
-    "title": "Questão 144 · Matemática",
+    "title": "Rotação de um trapézio retângulo",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1369,13 +1364,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 144,
+    "prompt": "Uma professora recorta um trapézio retângulo com duas bases paralelas de comprimentos positivos e diferentes. Ela prende o lado perpendicular às duas bases em uma vareta e gira o trapézio uma volta completa em torno dela. Qual sólido é gerado?",
     "page": 18,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Cone.",
+      "Cilindro.",
+      "Pirâmide.",
+      "Tronco de cone.",
+      "Tronco de pirâmide."
     ],
     "answer": 3,
     "explanation": [],
@@ -1423,7 +1419,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-147",
-    "title": "Questão 147 · Matemática",
+    "title": "Três formas de representar o mesmo número",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1431,13 +1427,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 147,
+    "prompt": "O visor de uma máquina de matemática mostra seis valores: I, a raiz quadrada de 4; II, o número misto 4 + 1/2; III, 10/45; IV, 18/4; V, 4,5; VI, 4/5. Quais três posições representam a mesma quantidade?",
     "page": 19,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "I, II e IV.",
+      "II, IV e V.",
+      "II, III e V.",
+      "III, V e VI.",
+      "III, IV e VI."
     ],
     "answer": 1,
     "explanation": [],
@@ -1447,7 +1444,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-148",
-    "title": "Questão 148 · Matemática",
+    "title": "O modelo de resfriamento de uma caneca",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1455,13 +1452,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 148,
+    "prompt": "Uma caneca com água quente esfria segundo o modelo T(t) = a + 80 × b^t, em que T é a temperatura em graus Celsius e t é o tempo em minutos. No gráfico do experimento, a temperatura é 100 °C em t = 0 e 60 °C em t = 10. Quais são os valores das constantes a e b?",
     "page": 19,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "a = 20 e b = log(0,5).",
+      "a = 100 e b = 0,5.",
+      "a = 20 e b = (0,5)^(1/10).",
+      "a = 20 e b = 40^(1/10)/80.",
+      "a = 20 e b = 40."
     ],
     "answer": 2,
     "explanation": [],
@@ -1677,7 +1675,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-159",
-    "title": "Questão 159 · Matemática",
+    "title": "A unidade de fluxo em uma membrana",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -1685,13 +1683,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 159,
+    "prompt": "Uma tubulação leva água a uma caixa por uma membrana filtrante. O fluxo através da membrana é diretamente proporcional à vazão, medida em mililitros por segundo, e inversamente proporcional à área, medida em centímetros quadrados. Qual unidade expressa esse fluxo?",
     "page": 22,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "mL × s × cm²",
+      "(mL/s) × cm²",
+      "mL/(cm² × s)",
+      "(cm² × s)/mL",
+      "cm²/(mL × s)"
     ],
     "answer": 2,
     "explanation": [],
@@ -2059,7 +2058,7 @@
   },
   {
     "id": "2024-regular-d2-cd7-176",
-    "title": "Questão 176 · Matemática",
+    "title": "Estimativa de receita por uma reta de tendência",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["Regular"],
@@ -2067,14 +2066,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 176,
+    "prompt": "Uma indústria registrou sua receita anual e traçou uma reta de tendência no gráfico. Lendo a reta, e não os pontos de receita observada, obtêm-se cerca de 4 milhões de reais em 2014 e 6 milhões em 2020. Se a mesma tendência for prolongada, qual é a receita estimada para 2026, em milhões de reais?",
     "page": 30,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["7", "8", "9", "10", "11"],
     "answer": 1,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD7.pdf#page=30",
