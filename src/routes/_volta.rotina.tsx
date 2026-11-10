@@ -84,7 +84,7 @@ function Hoje() {
       />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_308px]">
-        <section className="relative grid items-center gap-4 overflow-hidden rounded-3xl border border-primary/15 bg-primary-soft/70 p-7 sm:grid-cols-[1fr_230px] md:p-8">
+        <section className="relative grid items-center gap-4 overflow-hidden rounded-3xl border border-primary/15 bg-primary-soft/70 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,230px)] sm:p-7 md:p-8">
           <div>
             <p className="eyebrow flex items-center gap-2 !text-[0.6rem] !text-muted-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
@@ -109,7 +109,7 @@ function Hoje() {
             <span className="absolute left-1/2 top-0 z-[1] -translate-x-1/2 -rotate-3 rounded-lg bg-card px-3 py-1.5 text-[0.62rem] text-muted-foreground shadow-sm">
               Eu acredito em você!
             </span>
-            <div className="mx-auto mt-6 aspect-square w-[200px] rounded-full bg-primary-softer/60 p-2">
+            <div className="mx-auto mt-6 aspect-square w-full max-w-[200px] rounded-full bg-primary-softer/60 p-2">
               <Mascot stage={stage} color={state.profile.mascot_color} />
             </div>
             <p className="mt-1 text-[0.7rem]">
@@ -240,11 +240,11 @@ function Hoje() {
               <p className="text-[0.65rem] text-subtle">missões concluídas</p>
             </div>
           </div>
-          <div className="mt-5 flex justify-between">
+          <div className="mt-5 grid grid-cols-7 justify-items-center gap-1">
             {week.days.map((d, i) => (
               <span
                 key={d}
-                className={`grid h-8 w-8 place-items-center rounded-full text-[0.65rem] ${week.active.has(d) ? "bg-primary text-primary-foreground" : d === todayKey() ? "border border-primary text-primary" : "bg-muted text-subtle"}`}
+                className={`grid aspect-square w-full max-w-8 place-items-center rounded-full text-xs ${week.active.has(d) ? "bg-primary text-primary-foreground" : d === todayKey() ? "border border-primary text-primary" : "bg-muted text-subtle"}`}
               >
                 {WEEK[i]}
               </span>
@@ -280,15 +280,22 @@ function Hoje() {
       <WeeklyPlanning />
       {victory && (
         <div
-          className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-5 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid items-start justify-items-center overflow-y-auto bg-foreground/30 p-4 backdrop-blur-sm sm:items-center sm:p-5"
           onClick={() => setVictory(false)}
         >
-          <div className="card-soft w-full max-w-md p-7" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="card-soft w-full max-w-md p-5 sm:p-7"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-start justify-between">
               <span className={`grid h-12 w-12 place-items-center rounded-xl ${toneClass.peach}`}>
                 <Pencil className="h-5 w-5" />
               </span>
-              <button onClick={() => setVictory(false)} aria-label="Fechar">
+              <button
+                onClick={() => setVictory(false)}
+                aria-label="Fechar"
+                className="grid size-11 place-items-center rounded-md"
+              >
                 <X className="h-5 w-5 text-subtle" />
               </button>
             </div>

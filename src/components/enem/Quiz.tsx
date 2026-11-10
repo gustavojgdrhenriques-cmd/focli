@@ -8,6 +8,7 @@ import { origin, type Filters, type Question } from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
+import { RelatedPractice } from "./RelatedPractice";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
 const FREE_LIMIT = 5;
@@ -313,6 +314,7 @@ export function Quiz({
           </aside>
         )}
       </div>
+      {!onNext && <RelatedPractice question={question} bankView={bankView} />}
     </div>
   );
 }

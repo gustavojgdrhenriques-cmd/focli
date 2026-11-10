@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
+import studyCss from "../components/enem/study.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { VoltaProvider } from "@/lib/volta-store";
 
@@ -20,16 +21,16 @@ function NotFoundComponent() {
     <main
       id="conteudo-principal"
       tabIndex={-1}
-      className="flex min-h-screen items-center justify-center bg-background px-4"
+      className="enem-shell grid min-h-dvh place-items-center p-4 sm:p-6"
     >
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
+      <div className="enem-card w-full max-w-md p-6 text-center sm:p-8">
+        <p className="enem-kicker">Erro 404</p>
+        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">Página não encontrada</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Esse caminho não existe. Mas sempre dá para voltar.
         </p>
         <div className="mt-6">
-          <Link to="/" className="btn-primary px-5 py-2.5 text-sm">
+          <Link to="/" className="enem-button w-full sm:w-auto">
             Voltar ao início
           </Link>
         </div>
@@ -49,26 +50,24 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <main
       id="conteudo-principal"
       tabIndex={-1}
-      className="flex min-h-screen items-center justify-center bg-background px-4"
+      className="enem-shell grid min-h-dvh place-items-center p-4 sm:p-6"
     >
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Esta página não carregou
-        </h1>
+      <div className="enem-card w-full max-w-md p-6 text-center sm:p-8">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Esta página não carregou</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Algo deu errado do nosso lado. Tente de novo.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="btn-primary px-5 py-2.5 text-sm"
+            className="enem-button w-full sm:w-auto"
           >
             Tentar de novo
           </button>
-          <a href="/" className="btn-outline px-5 py-2.5 text-sm">
+          <a href="/" className="enem-button enem-button-secondary">
             Início
           </a>
         </div>
@@ -90,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: studyCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

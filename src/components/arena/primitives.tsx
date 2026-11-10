@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-export const arenaCard =
-  "rounded-[1.4rem] border border-border bg-card shadow-[0_14px_40px_-32px_rgba(85,64,139,.35)]";
+export const arenaCard = "enem-card";
 
 export function ArenaEmptyState({
   icon: Icon,
@@ -55,8 +54,8 @@ export function ArenaInfoTile({
       <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${colors[tone]}`}>
         <Icon className="h-5 w-5" aria-hidden />
       </div>
-      <div>
-        <p className="text-[0.7rem] text-muted-foreground">{label}</p>
+      <div className="min-w-0 break-words">
+        <p className="text-xs text-muted-foreground">{label}</p>
         <p className="font-display text-lg font-extrabold">{value}</p>
       </div>
     </div>
@@ -130,7 +129,7 @@ export function StatusBadge({
     mint: "bg-mint text-mint-foreground",
     gold: "bg-gold text-gold-foreground",
     peach: "bg-peach text-peach-foreground",
-    rose: "bg-[color-mix(in_oklch,var(--primary-soft)_70%,oklch(0.94_0.04_350))] text-[oklch(0.48_0.12_350)]",
+    rose: "border border-dashed border-input bg-muted text-foreground",
   };
   return (
     <span className={`inline-flex rounded-full px-3 py-1.5 text-[0.65rem] font-bold ${map[tone]}`}>

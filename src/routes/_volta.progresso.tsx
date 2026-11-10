@@ -72,26 +72,26 @@ function Progresso() {
         title="Olha o quanto você já caminhou."
         sub="Não é sobre fazer mais. É sobre reconhecer cada avanço."
         right={
-          <div className="inline-flex rounded-xl border border-border bg-muted p-1">
+          <div className="flex w-fit max-w-full flex-wrap gap-1 rounded-xl border border-border bg-muted p-1">
             {(["semana", "tudo"] as const).map((p) => (
-              <button key={p} onClick={() => setPeriod(p)} className={`rounded-lg px-4 py-2 text-[0.72rem] ${period === p ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>{p === "semana" ? "Esta semana" : "Todo o período"}</button>
+              <button key={p} onClick={() => setPeriod(p)} className={`min-h-11 rounded-lg px-3 py-2 text-sm ${period === p ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>{p === "semana" ? "Esta semana" : "Todo o período"}</button>
             ))}
           </div>
         }
       />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[[data.minutes, "minutos de foco"], [data.missions, "missões concluídas"], [data.sessions, "sessões de foco"], [data.xp, "XP conquistados"]].map(([v, l]) => (
-          <div key={l as string} className="card-soft p-5"><p className="font-display text-3xl font-bold">{v}</p><p className="mt-1 text-[0.7rem] text-subtle">{l}</p></div>
+          <div key={l as string} className="card-soft min-w-0 p-3 sm:p-5"><p className="break-words font-display text-2xl font-bold sm:text-3xl">{v}</p><p className="mt-1 text-[0.7rem] text-subtle">{l}</p></div>
         ))}
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <section className="card-soft p-6">
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <section className="card-soft min-w-0 p-4 sm:p-6">
           <h2 className="font-bold">Seu ritmo de foco</h2>
           <p className="text-[0.7rem] text-subtle">Minutos de foco nesta semana</p>
-          <div className="mt-6 flex h-44 items-end justify-between gap-3">
+          <div className="mt-6 grid h-44 grid-cols-7 items-end gap-1 sm:gap-3">
             {data.perDay.map((m, i) => (
-              <div key={i} className="flex flex-1 flex-col items-center gap-2">
+              <div key={i} className="flex min-w-0 flex-col items-center gap-2">
                 <span className="text-[0.6rem] text-subtle">{m || ""}</span>
                 <div className="w-full max-w-9 rounded-t-lg bg-primary/80" style={{ height: `${(m / max) * 130 + 4}px`, opacity: m ? 1 : 0.15 }} />
                 <span className="text-[0.62rem] text-subtle">{DAYS[i]}</span>
@@ -100,7 +100,7 @@ function Progresso() {
           </div>
           {data.perDay.every((m) => !m) && <p className="mt-4 text-center text-[0.7rem] text-subtle">Sua próxima sessão vai dar vida a este gráfico.</p>}
         </section>
-        <section className="card-soft p-6">
+        <section className="card-soft min-w-0 p-4 sm:p-6">
           <h2 className="font-bold">Cada dia conta</h2>
           <p className="text-[0.7rem] capitalize text-subtle">{monthLabel}</p>
           <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-[0.62rem]">

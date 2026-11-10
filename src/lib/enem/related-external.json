@@ -1,0 +1,210 @@
+[
+  {
+    "id": "fgv-ibge-recenseador-2022-q12",
+    "title": "Descontos e porcentagens",
+    "area": "Matemática",
+    "subject": "Matemática",
+    "topic": "Porcentagem",
+    "keywords": ["porcentagem", "percentual", "desconto", "preço", "reajuste", "proporção"],
+    "provider": "FGV Conhecimento · IBGE",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/recenseador_-_caderno_tipo_01_-_internet_0.pdf#page=3",
+    "description": "Questão 12 da seleção pública para recenseador. Calcule a taxa de desconto a partir do preço inicial e do preço pago."
+  },
+  {
+    "id": "fgv-ibge-recenseador-2022-q02",
+    "title": "Inferência a partir de uma fala",
+    "area": "Linguagens",
+    "subject": "Português",
+    "topic": "Interpretação de texto",
+    "keywords": [
+      "interpretação",
+      "inferência",
+      "implícito",
+      "humor",
+      "linguagem",
+      "leitura",
+      "sentido",
+      "argumento"
+    ],
+    "provider": "FGV Conhecimento · IBGE",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/recenseador_-_caderno_tipo_01_-_internet_0.pdf#page=2",
+    "description": "Questão 2 da seleção pública para recenseador. Interprete o que uma fala bem-humorada deixa implícito."
+  },
+  {
+    "id": "fgv-see-mg-2023-biologia-q41",
+    "title": "Ciclos de vida de plantas",
+    "area": "Ciências da Natureza",
+    "subject": "Biologia",
+    "topic": "Botânica",
+    "keywords": [
+      "botânica",
+      "vegetais",
+      "planta",
+      "plantas",
+      "briófitas",
+      "musgos",
+      "esporófito",
+      "gametófito",
+      "ciclo de vida",
+      "reprodução"
+    ],
+    "provider": "FGV Conhecimento · SEE/MG",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-professor-de-educacao-basica-peb-biologia-e-cienciascns102-tipo-1.pdf#page=8",
+    "description": "Questão 41 da prova de Biologia e Ciências. Compare as fases do ciclo reprodutivo em diferentes grupos vegetais."
+  },
+  {
+    "id": "fgv-see-mg-2023-fisica-q39",
+    "title": "Formação de imagem em espelho côncavo",
+    "area": "Ciências da Natureza",
+    "subject": "Física",
+    "topic": "Óptica",
+    "keywords": [
+      "óptica",
+      "óptica geométrica",
+      "espelho",
+      "espelhos",
+      "distância focal",
+      "imagem",
+      "foco",
+      "luz"
+    ],
+    "provider": "FGV Conhecimento · SEE/MG",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns106-professor-de-educacao-basica-peb-fisicacns106-tipo-1.pdf#page=7",
+    "description": "Questão 39 da prova de Física. Relacione a posição de uma fonte e sua imagem para obter a distância focal."
+  },
+  {
+    "id": "fgv-see-mg-2023-geografia-q50",
+    "title": "Projeções cartográficas",
+    "area": "Ciências Humanas",
+    "subject": "Geografia",
+    "topic": "Cartografia",
+    "keywords": [
+      "cartografia",
+      "projeção",
+      "projeções",
+      "mapa",
+      "mapas",
+      "escala",
+      "representação",
+      "território"
+    ],
+    "provider": "FGV Conhecimento · SEE/MG",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns107-professor-de-educacao-basica-peb-geografiacns107-tipo-1.pdf#page=10",
+    "description": "Questão 50 da prova de Geografia. Diferencie o que as projeções equivalentes, azimutais e conformes preservam."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q04",
+    "title": "Conectores em um texto em inglês",
+    "area": "Linguagens",
+    "subject": "Inglês",
+    "topic": "Leitura em inglês",
+    "keywords": [
+      "inglês",
+      "english",
+      "leitura",
+      "interpretação",
+      "conectivo",
+      "conectores",
+      "vocabulário",
+      "sentido",
+      "inferência",
+      "yet",
+      "downsides"
+    ],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=5",
+    "description": "Questão 4 da lista Revisão Final Fuvest 2026. Identifique o papel de um conector na leitura em inglês; a lista traz resolução."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q20",
+    "title": "Reflexão interna total",
+    "area": "Ciências da Natureza",
+    "subject": "Física",
+    "topic": "Óptica",
+    "keywords": [
+      "óptica",
+      "reflexão",
+      "reflexão interna",
+      "refração",
+      "luz",
+      "índice de refração",
+      "ângulo limite",
+      "ondas"
+    ],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=16",
+    "description": "Questão 20 da lista Revisão Final Fuvest 2026. Aplique refração e reflexão interna ao funcionamento de uma tela sensível ao toque."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q76",
+    "title": "Mapa e saneamento na Baía da Guanabara",
+    "area": "Ciências Humanas",
+    "subject": "Geografia",
+    "topic": "Cartografia e saneamento",
+    "keywords": [
+      "cartografia",
+      "mapa",
+      "escala",
+      "saneamento",
+      "poluição",
+      "hidrografia",
+      "bacia hidrográfica",
+      "drenagem",
+      "inundação",
+      "urbano"
+    ],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=46",
+    "description": "Questão 76 do Simulado Aberto ENEM. Leia o cartograma da baía na página 46 e continue na página 47 para avaliar uma medida de saneamento."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q77",
+    "title": "O debate entre mente e corpo",
+    "area": "Ciências Humanas",
+    "subject": "Filosofia",
+    "topic": "Dualismo entre corpo e alma",
+    "keywords": [
+      "filosofia",
+      "dualismo",
+      "corpo",
+      "alma",
+      "mente",
+      "cérebro",
+      "descartes",
+      "materialismo"
+    ],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=47",
+    "description": "Questão 77 do Simulado Aberto ENEM. Compare posições filosóficas sobre a relação entre a mente e o corpo."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia2-q144",
+    "title": "Função afim e leitura de porcentagens no gráfico",
+    "area": "Matemática",
+    "subject": "Matemática",
+    "topic": "Função afim e porcentagem",
+    "keywords": [
+      "porcentagem",
+      "percentual",
+      "gráfico",
+      "função afim",
+      "linear",
+      "interpolação",
+      "taxa",
+      "proporção"
+    ],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-2dia-04052025-Azul.pdf#page=22",
+    "description": "Questão 144 do Simulado Aberto ENEM. Leia porcentagens em um gráfico e estime um valor intermediário supondo variação linear."
+  }
+]

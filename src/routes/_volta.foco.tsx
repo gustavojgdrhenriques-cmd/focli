@@ -371,18 +371,18 @@ function Foco() {
   return (
     <>
       <PageHead eyebrow="Um momento só seu" title="Respire. Uma coisa de cada vez." sub="O mundo pode esperar alguns minutinhos." />
-      <section className="card-soft mx-auto max-w-[740px] px-6 pb-10 pt-6 text-center">
+      <section className="card-soft mx-auto max-w-[740px] px-4 py-6 text-center sm:px-6 sm:pb-10">
         <Mascot stage={stageOf(xp)} color={state.profile.mascot_color} className="w-32 md:-mb-6 md:mr-auto" />
         <input aria-label="Tarefa para esta sessão de foco" value={task} onChange={(e) => setTask(e.target.value)} maxLength={60} placeholder="Uma pequena tarefa importante"
-          className="mx-auto block w-full max-w-sm border-b border-dashed border-input bg-transparent pb-3 text-center font-display text-lg text-muted-foreground outline-none placeholder:text-muted-foreground focus:border-primary" />
-        <div className="mx-auto mt-5 inline-flex rounded-xl border border-border bg-muted p-1">
+          className="mx-auto block min-h-11 w-full max-w-sm border-b border-dashed border-input bg-transparent py-2 text-center font-display text-base sm:text-lg text-muted-foreground outline-none placeholder:text-muted-foreground focus:border-primary" />
+        <div className="mx-auto mt-5 grid w-full max-w-sm grid-cols-2 gap-1 rounded-xl border border-border bg-muted p-1 sm:grid-cols-4">
           {OPTIONS.map((o) => (
-            <button key={o} onClick={() => pick(o)} disabled={running || busy || attempt?.status === "paused"}
-              className={`rounded-lg px-4 py-2 text-[0.72rem] md:px-5 ${minutes === o ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>{o} min</button>
+            <button key={o} onClick={() => pick(o)} aria-pressed={minutes === o} disabled={running || busy || attempt?.status === "paused"}
+              className={`min-h-11 rounded-lg px-2 py-2 text-sm ${minutes === o ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}>{o} min</button>
           ))}
         </div>
-        <div className="relative mx-auto mt-8 h-[256px] w-[256px]">
-          <svg viewBox="0 0 256 256" className="absolute inset-0 -rotate-90">
+        <div className="relative mx-auto mt-8 aspect-square w-full max-w-64">
+          <svg viewBox="0 0 256 256" className="absolute inset-0 size-full -rotate-90">
             <circle cx="128" cy="128" r={R} fill="none" stroke="var(--color-primary-soft)" strokeWidth="6" />
             <circle cx="128" cy="128" r={R} fill="none" stroke="var(--color-primary)" strokeWidth="6" strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * pct} className="transition-[stroke-dashoffset] duration-300 motion-reduce:transition-none" />
           </svg>
@@ -391,11 +391,11 @@ function Foco() {
             <p className="text-[0.55rem] uppercase tracking-[0.2em] text-subtle">{running ? "Você está indo bem" : "Seu tempo, seu ritmo"}</p>
           </div>
         </div>
-        <div className="mt-8 flex items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {running ? (
             <button onClick={pause} disabled={busy} className="btn-primary px-7 py-3.5 text-sm disabled:opacity-60"><Pause className="h-4 w-4" /> Pausar</button>
           ) : (
-            <button onClick={start} disabled={busy} className="btn-primary px-10 py-3.5 text-sm disabled:opacity-60"><Play className="h-4 w-4" /> {attempt?.status === "paused" || locallyStarted.current || left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
+            <button onClick={start} disabled={busy} className="btn-primary min-h-11 px-5 py-3.5 text-sm sm:px-10 disabled:opacity-60"><Play className="h-4 w-4" /> {attempt?.status === "paused" || locallyStarted.current || left < minutes * 60 ? "Continuar" : "Iniciar foco"}</button>
           )}
           {(left < minutes * 60 || localOnly) && (
             <button
@@ -443,19 +443,19 @@ function Foco() {
             <p className="text-[0.75rem] font-semibold">Terminou antes?</p>
             <p className="text-[0.65rem] text-subtle">Registre a sessão como concluída agora.</p>
           </div>
-          <button onClick={() => void finish()} disabled={busy} className="btn-outline px-4 py-2 text-[0.72rem] disabled:opacity-60">Concluir sessão</button>
+          <button onClick={() => void finish()} disabled={busy} className="btn-outline min-h-11 px-4 py-2 text-sm disabled:opacity-60">Concluir sessão</button>
         </div>
       </section>
 
       {celebrate !== null && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-5 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 grid items-start justify-items-center overflow-y-auto bg-foreground/30 p-4 backdrop-blur-sm sm:items-center sm:p-5">
           <div
             ref={celebrationDialog}
             role="dialog"
             aria-modal="true"
             aria-labelledby="focus-celebration-title"
             onKeyDown={handleCelebrationKeyDown}
-            className="card-soft w-full max-w-sm p-8 text-center"
+            className="card-soft w-full max-w-sm p-5 text-center sm:p-8"
           >
             <Mascot stage={stageOf(xp)} color={state.profile.mascot_color} className="mx-auto w-40" />
             <p className="eyebrow mt-2">Uma pequena vitória</p>
@@ -466,7 +466,7 @@ function Foco() {
             <span className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gold px-3 py-1.5 text-sm font-bold text-gold-foreground"><Sparkle className="h-4 w-4" /> +{celebrate} XP</span>
             <div className="mt-7 grid gap-3">
               <Link to="/hoje" className="btn-primary py-3 text-sm">Voltar para Hoje</Link>
-              <button onClick={() => setCelebrate(null)} className="text-xs text-muted-foreground">Fazer outra sessão</button>
+              <button onClick={() => setCelebrate(null)} className="min-h-11 text-sm text-muted-foreground">Fazer outra sessão</button>
             </div>
           </div>
         </div>

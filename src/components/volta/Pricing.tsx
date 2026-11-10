@@ -9,7 +9,7 @@ const premium = ["Tudo do plano gratuito"];
 
 function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: string; title: string; sub: string; price: string; per?: string; items: string[]; cta: ReactNode; highlight?: boolean }) {
   return (
-    <div className={`relative flex flex-col rounded-3xl border p-8 ${highlight ? "border-primary/60 bg-primary-softer shadow-[var(--shadow-card)]" : "border-border bg-card"}`}>
+    <div className={`relative flex min-w-0 flex-col rounded-3xl border p-5 sm:p-8 ${highlight ? "border-primary/60 bg-primary-softer shadow-[var(--shadow-card)]" : "border-border bg-card"}`}>
       {highlight && (
         <span className="absolute -top-3 right-1/2 translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-wider text-primary-foreground md:right-[25%] md:translate-x-0">
           <Sparkle className="h-3 w-3" /> Mais espaço para florescer
@@ -18,14 +18,14 @@ function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: str
       <p className="eyebrow">{tag}</p>
       <h3 className="mt-4 text-2xl font-bold">{title}</h3>
       <p className="mt-2 text-sm text-muted-foreground">{sub}</p>
-      <p className="mt-8 flex items-end gap-2">
-        <span className="font-display text-4xl font-bold tracking-tight">{price}</span>
+      <p className="mt-8 flex flex-wrap items-end gap-x-2 gap-y-1">
+        <span className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{price}</span>
         {per && <span className="pb-1 text-sm text-muted-foreground">{per}</span>}
       </p>
       <hr className="my-7" />
       <ul className="space-y-3 text-sm text-muted-foreground">
         {items.map((i) => (
-          <li key={i} className="flex items-center gap-3"><Check className="h-4 w-4 text-subtle" />{i}</li>
+          <li key={i} className="flex items-center gap-3"><Check className="size-4 shrink-0 text-subtle" />{i}</li>
         ))}
       </ul>
       <div className="mt-8">{cta}</div>
@@ -35,7 +35,7 @@ function Plan({ tag, title, sub, price, per, items, cta, highlight }: { tag: str
 
 export function PricingCards({ annual = false, inApp = false, onSubscribe, isPremium = false }: { annual?: boolean; inApp?: boolean; onSubscribe?: () => void; isPremium?: boolean }) {
   return (
-    <div className="mx-auto grid max-w-[800px] gap-6 md:grid-cols-2">
+    <div className="mx-auto grid max-w-[800px] gap-6 lg:grid-cols-2">
       <Plan
         tag="Gratuito" title="Seu primeiro passo" sub={inApp ? "O essencial para começar. E continuar." : "O essencial para uma rotina mais leve."} price="Grátis" items={free}
         cta={<Link to={inApp ? "/hoje" : "/cadastro"} className="btn-outline w-full py-3 text-sm">{inApp ? "Continuar no gratuito" : "Começar gratuitamente"} <ArrowRight className="h-4 w-4" /></Link>}

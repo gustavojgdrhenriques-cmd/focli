@@ -84,6 +84,9 @@ export function EnemLanding() {
             <a className="inline-flex min-h-11 items-center hover:underline" href="#questoes">
               Questões
             </a>
+            <Link to="/materiais" className="inline-flex min-h-11 items-center hover:underline">
+              Materiais
+            </Link>
             <a className="inline-flex min-h-11 items-center hover:underline" href="#planos">
               Planos
             </a>

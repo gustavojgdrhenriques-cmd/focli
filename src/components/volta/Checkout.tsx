@@ -36,12 +36,12 @@ export function CheckoutModal({
     return r.clientSecret;
   }, [create, priceId]);
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-foreground/40 p-4">
-      <div className="relative w-full max-w-[560px] rounded-3xl bg-card p-4 pt-12">
+    <div className="fixed inset-0 z-50 grid items-start justify-items-center overflow-y-auto bg-foreground/40 p-2 sm:items-center sm:p-4">
+      <div className="relative min-w-0 w-full max-w-[560px] rounded-3xl bg-card p-2 pt-14 sm:p-4 sm:pt-14">
         <button
           onClick={onClose}
           aria-label="Fechar"
-          className="absolute right-4 top-4 text-muted-foreground"
+          className="absolute right-2 top-2 grid size-11 place-items-center rounded-lg text-muted-foreground hover:bg-muted sm:right-3"
         >
           <X className="h-5 w-5" />
         </button>

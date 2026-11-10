@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/volta/Logo";
+import { EnemBrand } from "@/components/enem/ui";
 import { Mascot } from "@/components/volta/Mascot";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
@@ -42,19 +41,25 @@ export const Route = createFileRoute("/guia-timer-de-estudo")({
 function StudyTimerGuide() {
   const { mode, startGuest } = useVolta();
   return (
-    <div className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6">
-        <Logo size="sm" />
-        <Button asChild variant="ghost"><Link to="/"><ArrowLeft /> Início</Link></Button>
+    <div className="enem-shell min-h-dvh">
+      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
+        <Link to="/" aria-label="Página inicial do Focli" className="inline-flex min-h-11 items-center">
+          <EnemBrand />
+        </Link>
+        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
+          <ArrowLeft size={16} aria-hidden /> Início
+        </Link>
       </header>
-      <main id="conteudo-principal" tabIndex={-1} className="mx-auto max-w-3xl px-5 pb-16">
-        <article className="space-y-10 text-base leading-7 text-muted-foreground">
+      <main id="conteudo-principal" tabIndex={-1} className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
+        <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
           <header className="border-b border-border pb-8 pt-4">
             <div className="flex items-center justify-between gap-4">
-              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Clock className="h-4 w-4" /> Guia de estudo · Focli</p>
-              <Mascot className="w-20 shrink-0" />
+              <p className="enem-kicker flex items-center gap-2">
+                <Clock className="size-4 shrink-0" aria-hidden /> Guia de estudo · Focli
+              </p>
+              <Mascot float={false} className="hidden w-20 shrink-0 sm:block" />
             </div>
-            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-normal text-foreground md:text-4xl">Como usar um timer de estudo em sessões curtas</h1>
+            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">Como usar um timer de estudo em sessões curtas</h1>
             <p className="mt-5">Você não precisa estudar a matéria toda em uma sessão. Escolha um passo concreto, reserve um tempo e, ao terminar, confira o que conseguiu fazer.</p>
             <p className="mt-3">O timer gratuito do Focli oferece 5, 15, 25 e 45 minutos. A duração delimita a sessão; não garante aprendizagem nem uma tarefa concluída.</p>
           </header>
@@ -110,12 +115,22 @@ function StudyTimerGuide() {
           <section aria-labelledby="experimentar" className="border-t border-border pt-8">
             <h2 id="experimentar" className="text-2xl font-bold tracking-normal text-foreground">Seu primeiro recorte pode caber em 5 minutos</h2>
             <p className="mb-5 mt-4">Escolha uma página, uma questão ou uma dúvida. Comece por esse passo e decida o próximo depois.</p>
-            {mode === "loading" ? <Button disabled size="lg">Carregando…</Button> : (
-              <Button asChild size="lg" className="h-auto min-h-10 whitespace-normal py-3">
-                <Link to="/foco" search={{ min: 5 }} onClick={() => { if (mode === "none") startGuest(); }}>
-                  {mode === "user" || mode === "guest" ? "Abrir timer de 5 minutos" : "Experimentar sem cadastro"}<ArrowRight />
-                </Link>
-              </Button>
+            {mode === "loading" ? (
+              <button type="button" disabled className="enem-button w-full sm:w-auto">
+                Carregando…
+              </button>
+            ) : (
+              <Link
+                to="/foco"
+                search={{ min: 5 }}
+                onClick={() => {
+                  if (mode === "none") startGuest();
+                }}
+                className="enem-button w-full sm:w-auto"
+              >
+                {mode === "user" || mode === "guest" ? "Abrir timer de 5 minutos" : "Experimentar sem cadastro"}
+                <ArrowRight size={16} className="shrink-0" aria-hidden />
+              </Link>
             )}
           </section>
         </article>
