@@ -1,5 +1,8 @@
 import officialBooklets from "./official-booklets.json";
 import { COMMENTARIES } from "./commentaries";
+import { PROMPTS_2020_REAPLICACAO } from "./prompts-2020-reaplicacao";
+import { PROMPTS_2022_DIGITAL_ENGLISH } from "./prompts-2022-digital-english";
+import { PROMPTS_2022_DIGITAL_SPANISH } from "./prompts-2022-digital-spanish";
 import { PROMPTS_2022_DIGITAL_D2 } from "./prompts-2022-digital-d2";
 import { PROMPTS_2024_HUMANAS } from "./prompts-2024-humanas";
 import { PROMPTS_2024_LINGUAGENS } from "./prompts-2024-linguagens";
@@ -39,6 +42,7 @@ export interface Question {
   day: 1 | 2;
   booklet: string;
   number: number;
+  passage?: string;
   prompt?: string;
   page?: number;
   note?: string;
@@ -198,7 +202,13 @@ const LETTER_OPTIONS: Question["options"] = [
   "Alternativa E",
 ];
 
-const EDITORIAL_PROMPTS = new Map([
+export type EditorialPrompt = Required<Pick<Question, "title" | "prompt" | "options">> &
+  Pick<Question, "passage">;
+
+const EDITORIAL_PROMPTS = new Map<string, Readonly<Partial<Record<number, EditorialPrompt>>>>([
+  ["2020-reaplicacao-d2-cd7", PROMPTS_2020_REAPLICACAO],
+  ["2022-digital-d1-cd1-en", PROMPTS_2022_DIGITAL_ENGLISH],
+  ["2022-digital-d1-cd1-es", PROMPTS_2022_DIGITAL_SPANISH],
   ["2022-digital-d2-cd5", PROMPTS_2022_DIGITAL_D2],
   ["2024-ppl-d2-cd7", PROMPTS_2024_PPL_D2],
   ["2024-regular-d1-cd4", { ...PROMPTS_2024_LINGUAGENS, ...PROMPTS_2024_HUMANAS }],
@@ -259,6 +269,7 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
       day: booklet.day,
       booklet: booklet.booklet,
       number,
+      ...(editorialPrompt?.passage ? { passage: editorialPrompt.passage } : {}),
       ...(editorialPrompt ? { prompt: editorialPrompt.prompt } : {}),
       page,
       options: editorialPrompt?.options ?? LETTER_OPTIONS,
@@ -307,6 +318,7 @@ const searchIndex = new Map(
         question.area,
         question.subject,
         question.topic,
+        question.passage,
         question.prompt,
         origin(question),
       ].join(" "),

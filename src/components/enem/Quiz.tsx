@@ -183,6 +183,20 @@ export function Quiz({
               <p className="text-xs text-muted-foreground">
                 Enunciado resumido · Consulte a prova para ler o original.
               </p>
+              {question.passage && (
+                <p
+                  lang={
+                    question.subject === "Inglês"
+                      ? "en"
+                      : question.subject === "Espanhol"
+                        ? "es"
+                        : undefined
+                  }
+                  className="max-w-[65ch] border-l-2 border-[var(--enem-line)] pl-4 leading-relaxed"
+                >
+                  {question.passage}
+                </p>
+              )}
               <p className="max-w-[65ch] leading-relaxed">{question.prompt}</p>
               {question.note && <p className="rounded-xl bg-muted p-3 text-sm">{question.note}</p>}
             </>

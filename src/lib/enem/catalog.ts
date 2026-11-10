@@ -29,6 +29,7 @@ export interface Question {
   day: 1 | 2;
   booklet: string;
   number: number;
+  passage?: string;
   prompt?: string;
   page?: number;
   note?: string;
@@ -85,6 +86,7 @@ const searchIndex = new Map(
         question.area,
         question.subject,
         question.topic,
+        question.passage,
         question.prompt,
         origin(question),
       ].join(" "),

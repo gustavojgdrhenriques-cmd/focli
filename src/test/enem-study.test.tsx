@@ -87,6 +87,19 @@ describe("prática do ENEM", () => {
     ]);
   });
 
+  it.each([
+    ["2022-digital-d1-cd1-en-1-en", "en"],
+    ["2022-digital-d1-cd1-es-1-es", "es"],
+  ])("marca a língua do texto adaptado na questão %s", (id, language) => {
+    const question = QUESTIONS_BY_ID.get(id);
+    if (!question?.passage || !question.prompt) throw new Error("Questão adaptada ausente");
+    render(practice(<Quiz question={question} />));
+
+    expect(screen.getByText(question.passage)).toHaveAttribute("lang", language);
+    expect(screen.getByText(question.prompt)).not.toHaveAttribute("lang");
+    expect(screen.getAllByRole("radio")).toHaveLength(5);
+  });
+
   it("não revela o Caderno nem permite abrir uma revisão diretamente no plano gratuito", async () => {
     writeAttempts(window.localStorage, owner, [
       { questionId: question.id, selected: wrong, correct: false, at: new Date().toISOString() },
