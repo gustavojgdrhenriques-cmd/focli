@@ -1,8 +1,11 @@
 import officialBooklets from "./official-booklets.json";
 import { COMMENTARIES } from "./commentaries";
+import { PROMPTS_2022_DIGITAL_D2 } from "./prompts-2022-digital-d2";
 import { PROMPTS_2024_HUMANAS } from "./prompts-2024-humanas";
+import { PROMPTS_2024_LINGUAGENS } from "./prompts-2024-linguagens";
 import { PROMPTS_2024_MATEMATICA } from "./prompts-2024-matematica";
 import { PROMPTS_2024_NATUREZA } from "./prompts-2024-natureza";
+import { PROMPTS_2024_PPL_D2 } from "./prompts-2024-ppl-d2";
 import { classifyRegular2024 } from "./taxonomy-2024";
 
 export const AREAS = [
@@ -195,7 +198,15 @@ const LETTER_OPTIONS: Question["options"] = [
   "Alternativa E",
 ];
 
+const EDITORIAL_PROMPTS = new Map([
+  ["2022-digital-d2-cd5", PROMPTS_2022_DIGITAL_D2],
+  ["2024-ppl-d2-cd7", PROMPTS_2024_PPL_D2],
+  ["2024-regular-d1-cd4", { ...PROMPTS_2024_LINGUAGENS, ...PROMPTS_2024_HUMANAS }],
+  ["2024-regular-d2-cd7", { ...PROMPTS_2024_NATUREZA, ...PROMPTS_2024_MATEMATICA }],
+]);
+
 function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
+  const prompts = EDITORIAL_PROMPTS.get(booklet.id);
   return booklet.items.map(([number, page, answer, language]) => {
     if (
       typeof number !== "number" ||
@@ -217,12 +228,7 @@ function fromBooklet(booklet: (typeof officialBooklets)[number]): Question[] {
     const suffix = language === "Inglês" ? "-en" : language === "Espanhol" ? "-es" : "";
     const id = booklet.id + "-" + number + suffix;
     const commentary = COMMENTARIES[id];
-    const editorialPrompt =
-      booklet.id === "2024-regular-d2-cd7"
-        ? (PROMPTS_2024_NATUREZA[number] ?? PROMPTS_2024_MATEMATICA[number])
-        : booklet.id === "2024-regular-d1-cd4"
-          ? PROMPTS_2024_HUMANAS[number]
-          : undefined;
+    const editorialPrompt = prompts?.[number];
     const classification = classifyRegular2024(booklet.id, number);
     const subject =
       language ??
