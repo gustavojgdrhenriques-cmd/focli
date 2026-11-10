@@ -21,6 +21,7 @@ export type PracticeRemote = {
 };
 
 type Practice = {
+  owner: string;
   ready: boolean;
   hasPlus: boolean;
   attempts: Attempt[];
@@ -84,8 +85,9 @@ export function PracticeProvider({
   }
 
   const value: Practice = remote
-    ? { ...remote, source: "account" }
+    ? { ...remote, owner, source: "account" }
     : {
+        owner,
         ready,
         hasPlus,
         attempts,

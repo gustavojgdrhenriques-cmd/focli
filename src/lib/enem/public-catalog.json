@@ -7673,7 +7673,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-148",
-    "title": "Questão 148 · Matemática",
+    "title": "Compra de refrigerante pelo menor custo",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -7681,14 +7681,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 148,
+    "prompt": "Uma pessoa pretendia comprar dois fardos de refrigerante, cada um com seis garrafas de 0,6 L. Como os fardos estavam em falta, ela vai comprar garrafas avulsas de um único tamanho e precisa levar pelo menos o volume que havia planejado. As embalagens disponíveis custam R$ 1,99 (1 L), R$ 2,19 (1,5 L), R$ 2,89 (2 L), R$ 3,69 (2,5 L) e R$ 4,39 (3 L). Que tamanho de garrafa resulta no menor gasto total?",
     "page": 18,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["1,0 L", "1,5 L", "2,0 L", "2,5 L", "3,0 L"],
     "answer": 1,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD7.pdf#page=18",
@@ -7740,7 +7735,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-151",
-    "title": "Questão 151 · Matemática",
+    "title": "Comparação de preços para uma compra de tintas",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -7748,14 +7743,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 151,
+    "prompt": "Para uma pintura, serão comprados três galões da tinta T1, um da T2 e dois da T3. Todos devem sair da mesma loja. Na ordem T1, T2 e T3, os preços por galão em reais são: loja 1 (82, 134 e 202), loja 2 (80, 122 e 214), loja 3 (85, 115 e 209), loja 4 (88, 132 e 199) e loja 5 (90, 116 e 202). Qual loja oferece o menor preço médio por galão para essa compra?",
     "page": 20,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["Loja 1.", "Loja 2.", "Loja 3.", "Loja 4.", "Loja 5."],
     "answer": 0,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD7.pdf#page=20",
@@ -7783,7 +7773,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-153",
-    "title": "Questão 153 · Matemática",
+    "title": "Custo por litro de produtos diluídos",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -7791,13 +7781,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 153,
+    "prompt": "Um consumidor vai comprar um litro de concentrado de cada produto. Para escolher a marca, ele compara o preço de compra com o volume que o concentrado rende depois de diluído. Para o sabão líquido, a marca A custa R$ 6,00 e rende 3 L, enquanto a B custa R$ 5,10 e rende 2,5 L. Para o alvejante, A custa R$ 4,50 e rende 12 L, e B custa R$ 3,00 e rende 9 L. Para o amaciante, A custa R$ 4,50 e rende 7 L, e B custa R$ 5,00 e rende 6 L. Para o detergente, A custa R$ 1,60 e rende 3 L, e B custa R$ 2,20 e rende 4 L. Quais marcas têm o menor custo por litro diluído, na ordem sabão, alvejante, amaciante e detergente?",
     "page": 20,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "A, A, A, B",
+      "A, B, A, A",
+      "B, B, B, A",
+      "B, B, B, B",
+      "B, B, A, A"
     ],
     "answer": 1,
     "explanation": [],
@@ -7831,7 +7822,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-155",
-    "title": "Questão 155 · Matemática",
+    "title": "Conversão de centímetros por minuto",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -7839,13 +7830,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 155,
+    "prompt": "A velocidade registrada de uma lesma é de 16,5 centímetros por minuto. Para comparar esse valor com velocidades dadas em metros por segundo, é preciso multiplicá-lo por um fator de conversão. Qual é esse fator?",
     "page": 21,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "10⁻² × 60⁻²",
+      "10⁻² × 60⁻¹",
+      "10⁻² × 60",
+      "10⁻³ × 60⁻¹",
+      "10⁻³ × 60"
     ],
     "answer": 1,
     "explanation": [],
@@ -7999,7 +7991,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-162",
-    "title": "Questão 162 · Matemática",
+    "title": "Mediana das vendas mensais",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -8007,14 +7999,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 162,
+    "prompt": "Uma concessionária registrou, de janeiro a dezembro, as seguintes quantidades mensais de automóveis vendidos: 25, 20, 30, 35, 40, 50, 45, 35, 60, 55, 70 e 65. Qual é a mediana dessas quantidades?",
     "page": 25,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["40,0", "42,5", "45,0", "47,5", "50,0"],
     "answer": 1,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD7.pdf#page=25",
@@ -8095,7 +8082,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-166",
-    "title": "Questão 166 · Matemática",
+    "title": "Reajuste no orçamento de um curso",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -8103,14 +8090,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 166,
+    "prompt": "Um curso acontece todo fim de semana em três cidades. No ano anterior, o custo por fim de semana com alimentação e hospedagem foi, respectivamente, de R$ 1.400 e R$ 1.800 na cidade A, R$ 800 e R$ 2.000 na cidade B, e R$ 1.500 e R$ 3.500 na cidade C. Para o próximo ano, somente três valores mudam: hospedagem em A sobe 15%, alimentação em B sobe 20% e alimentação em C sobe 5%. De quanto será, aproximadamente, o aumento percentual do gasto total por fim de semana?",
     "page": 27,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["4,6%", "13,3%", "21,8%", "23,9%", "38,6%"],
     "answer": 0,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD7.pdf#page=27",
@@ -8143,7 +8125,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-168",
-    "title": "Questão 168 · Matemática",
+    "title": "Tempo transcorrido entre dois gols",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -8151,13 +8133,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 168,
+    "prompt": "Em uma partida de futebol, cada tempo regulamentar dura 45 minutos, com intervalo de 15 minutos. O cronômetro do segundo tempo recomeça em 45 minutos, sem incluir o intervalo nem os acréscimos do primeiro tempo. Um gol ocorreu quando o relógio marcava 17 minutos e 45 segundos, e o outro, aos 54 minutos e 32 segundos. Houve dois minutos de acréscimo ao primeiro tempo. Quanto tempo de fato passou entre os dois gols?",
     "page": 27,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "54 minutos e 47 segundos.",
+      "53 minutos e 47 segundos.",
+      "51 minutos e 47 segundos.",
+      "38 minutos e 47 segundos.",
+      "36 minutos e 47 segundos."
     ],
     "answer": 1,
     "explanation": [],
@@ -8234,7 +8217,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-172",
-    "title": "Questão 172 · Matemática",
+    "title": "Percurso por ruas em forma de hexágono",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -8242,14 +8225,9 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 172,
+    "prompt": "Em Contagem, seis trechos de rua formam um hexágono regular. Em um mapa de escala 1:20.000, um dos lados mede 5 cm. Quantos quilômetros uma pessoa percorre ao dar uma volta completa por essas ruas?",
     "page": 28,
-    "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
-    ],
+    "options": ["1 km", "4 km", "6 km", "20 km", "24 km"],
     "answer": 2,
     "explanation": [],
     "exam": "https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_reaplicacao_PPL_D2_CD7.pdf#page=28",
@@ -8378,7 +8356,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-178",
-    "title": "Questão 178 · Matemática",
+    "title": "Comparação de preços em unidades diferentes",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -8386,13 +8364,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 178,
+    "prompt": "Um produtor rural precisa comprar pelo menos 1 L de um produto, usando embalagens de uma única indústria. A indústria I vende frascos de 250 mL a R$ 23,00. A II vende frascos de 8 onças fluidas (fl oz) a R$ 18,50. A III vende frascos de 1 L a R$ 93,00. Use a equivalência 1 L = 33,81 fl oz. Que compra atende à quantidade exigida pelo menor preço?",
     "page": 30,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Quatro embalagens da indústria I.",
+      "Cinco embalagens da indústria I.",
+      "Quatro embalagens da indústria II.",
+      "Cinco embalagens da indústria II.",
+      "Uma embalagem da indústria III."
     ],
     "answer": 0,
     "explanation": [],
@@ -8402,7 +8381,7 @@
   },
   {
     "id": "2020-reaplicacao-d2-cd7-179",
-    "title": "Questão 179 · Matemática",
+    "title": "Arrecadação de um restaurante por quilo",
     "area": "Matemática",
     "subject": "Matemática",
     "applications": ["PPL", "2ª aplicação"],
@@ -8410,13 +8389,14 @@
     "day": 2,
     "booklet": "Caderno 7 azul",
     "number": 179,
+    "prompt": "Um restaurante cobra um preço por quilo de comida e um valor fixo de couvert artístico por cliente. Em uma hora, 30 clientes consumiram juntos 10 kg. Um deles pagou R$ 50,00 por uma refeição de 500 g, e outro pagou R$ 34,00 por 300 g. Os dois pagamentos incluem o couvert. Qual foi a arrecadação total do restaurante nessa hora?",
     "page": 30,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "R$ 800,00",
+      "R$ 810,00",
+      "R$ 820,00",
+      "R$ 1.100,00",
+      "R$ 2.700,00"
     ],
     "answer": 3,
     "explanation": [],
@@ -9724,7 +9704,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-48",
-    "title": "Questão 48 · Ciências Humanas",
+    "title": "O poder de veto no Conselho de Segurança da ONU",
     "topic": "Geopolítica e Conselho de Segurança da ONU",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -9733,13 +9713,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 48,
+    "prompt": "O Conselho de Segurança da ONU trata de questões ligadas à paz e à segurança internacional. Dos seus quinze integrantes, cinco têm assento permanente e podem impedir a aprovação de uma resolução por meio de veto. O que essa regra revela sobre as relações de poder entre os membros do Conselho?",
     "page": 20,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Paridade entre as capacidades militares.",
+      "Distribuição desigual de poder político.",
+      "Consenso entre diversos centros de poder.",
+      "Equilíbrio entre as posições estratégicas.",
+      "Exercício conjunto da soberania nacional."
     ],
     "answer": 1,
     "explanation": [],
@@ -9877,7 +9858,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-54",
-    "title": "Questão 54 · Ciências Humanas",
+    "title": "A xilogravura nos folhetos de cordel",
     "topic": "Cordel e cultura popular brasileira",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -9886,13 +9867,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 54,
+    "prompt": "No início do século XX, os editores de cordel precisavam esperar mais de uma semana para que fotos ou desenhos virassem matrizes de impressão em Recife ou Fortaleza. Para abreviar o processo, passaram a encomendar a artesãos locais matrizes de madeira nas quais eram entalhadas figuras como cangaceiros, princesas e dragões. Em que aspecto dos folhetos essa técnica trouxe uma renovação?",
     "page": 22,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Na prática de produzir notícias.",
+      "No modo de narrar as histórias.",
+      "Na estrutura industrial da região.",
+      "Na apresentação visual das publicações.",
+      "Nas tradições da cultura erudita."
     ],
     "answer": 3,
     "explanation": [],
@@ -9954,7 +9936,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-57",
-    "title": "Questão 57 · Ciências Humanas",
+    "title": "O conceito de rizoma na filosofia",
     "topic": "Rizoma e conexões em rede",
     "area": "Ciências Humanas",
     "subject": "Filosofia",
@@ -9963,13 +9945,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 57,
+    "prompt": "Deleuze e Guattari usam a ideia de rizoma para descrever um arranjo em que pontos de naturezas diferentes podem se conectar. Ao contrário de uma estrutura organizada por níveis, esse arranjo dispensa tanto uma autoridade central quanto caminhos determinados de antemão. Que característica da cultura contemporânea se aproxima desse modelo?",
     "page": 22,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Permanência de uma estrutura fixa.",
+      "Organização em torno de duas categorias opostas.",
+      "Aplicação uniforme de mecanismos de controle.",
+      "Convergência de opiniões para uma posição única.",
+      "Diversidade de maneiras de estabelecer conexões."
     ],
     "answer": 4,
     "explanation": [],
@@ -10081,7 +10064,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-62",
-    "title": "Questão 62 · Ciências Humanas",
+    "title": "Preconceito e credibilidade do testemunho",
     "topic": "Injustiça epistêmica",
     "area": "Ciências Humanas",
     "subject": "Filosofia",
@@ -10090,13 +10073,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 62,
+    "prompt": "Uma pessoa apresenta seu testemunho, mas quem a escuta dá menos crédito ao relato por preconceito ligado ao gênero ou à raça de quem fala. O julgamento recai sobre a identidade da pessoa, e o conteúdo do relato perde espaço. De acordo com a reflexão de Miranda Fricker, que tipo de injustiça se manifesta nessa situação?",
     "page": 24,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Estética, pois impõe modelos de aparência física.",
+      "Sensorial, pois dá preferência à percepção visual.",
+      "Afetiva, pois impede a manifestação de sentimentos.",
+      "Epistêmica, pois compromete a troca de conhecimentos.",
+      "Econômica, pois mantém diferenças de renda e patrimônio."
     ],
     "answer": 3,
     "explanation": [],
@@ -10182,7 +10166,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-66",
-    "title": "Questão 66 · Ciências Humanas",
+    "title": "Bartolomeu de Las Casas na América colonial",
     "topic": "Colonização espanhola e povos indígenas",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -10191,13 +10175,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 66,
+    "prompt": "Em uma narrativa sobre a colonização espanhola da América, Eduardo Galeano retrata duas reações ao bispo Bartolomeu de Las Casas. Para os senhores que dependiam do trabalho indígena nas minas e lavouras, o bispo era culpado por leis que limitavam a exploração dessa mão de obra. Para aqueles que sofriam os abusos, ele era alguém disposto a denunciá-los. Como essas posições opostas caracterizam o bispo?",
     "page": 25,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Condenado pelos monarcas e admirado pelo clero local.",
+      "Hostilizado pelos colonizadores e respeitado pelos povos indígenas.",
+      "Desprezado pelos habitantes da colônia e celebrado pelas autoridades locais.",
+      "Desacreditado pela metrópole e admirado pelos conquistadores espanhóis.",
+      "Rejeitado pelos grupos excluídos e prestigiado pelos traficantes de pessoas escravizadas."
     ],
     "answer": 1,
     "explanation": [],
@@ -10283,7 +10268,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-70",
-    "title": "Questão 70 · Ciências Humanas",
+    "title": "O comércio dos regatões na Amazônia",
     "topic": "Comércio na Amazônia do século XIX",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -10292,13 +10277,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 70,
+    "prompt": "No século XIX, comerciantes conhecidos como regatões navegavam pelos rios amazônicos levando utensílios, alimentos e tecidos a diferentes comunidades. Para abastecer as populações ribeirinhas, negociavam com povos indígenas, quilombolas, pequenos produtores e comerciantes locais. Além de fazer circular mercadorias, para que esse comércio contribuiu?",
     "page": 26,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Para a abertura de caminhos de fuga pela mata.",
+      "Para a oferta de empregos nas áreas de extração de látex.",
+      "Para a difusão de fórmulas de remédios entre os ribeirinhos.",
+      "Para a formação de redes de convivência e intercâmbio no interior do país.",
+      "Para a criação de novos espaços de lazer nos territórios indígenas."
     ],
     "answer": 3,
     "explanation": [],
@@ -10537,7 +10523,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-80",
-    "title": "Questão 80 · Ciências Humanas",
+    "title": "A chegada da pílula anticoncepcional ao Brasil",
     "topic": "Contracepção e autonomia feminina",
     "area": "Ciências Humanas",
     "subject": "História",
@@ -10546,13 +10532,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 80,
+    "prompt": "A pílula anticoncepcional começou a ser comercializada nos Estados Unidos em 1960 e chegou ao Brasil em meio a discussões sobre o crescimento populacional e à expansão das farmacêuticas multinacionais. Que efeito social está ligado à difusão desse método contraceptivo naquele contexto?",
     "page": 29,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Perda do papel dos médicos nas decisões ligadas à fecundidade.",
+      "Abandono dos argumentos morais por iniciativa dos meios de comunicação estatais.",
+      "Ampliação das discussões públicas sobre planejamento familiar.",
+      "Concentração da pesquisa científica nas instituições privadas de saúde.",
+      "Endurecimento das normas religiosas sobre a vida doméstica."
     ],
     "answer": 2,
     "explanation": [],
@@ -10587,7 +10574,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-82",
-    "title": "Questão 82 · Ciências Humanas",
+    "title": "O papel da floresta amazônica no ciclo da água",
     "topic": "Vegetação e umidade atmosférica",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -10596,13 +10583,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 82,
+    "prompt": "Na Amazônia, árvores devolvem à atmosfera grandes volumes de água na forma de vapor. Em setembro de 2021, um monitoramento por satélite registrou a perda de mais de mil quilômetros quadrados de floresta na região. Considerando a contribuição da vegetação para a umidade do ar, qual processo tende a perder intensidade com o desmatamento?",
     "page": 29,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "A circulação regional dos ventos alísios.",
+      "O aquecimento do solo da região.",
+      "O nível médio da temperatura dos oceanos.",
+      "A reflexão da radiação solar pela superfície.",
+      "A formação de chuvas pela subida de ar quente e úmido."
     ],
     "answer": 4,
     "explanation": [],
@@ -10712,7 +10700,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-87",
-    "title": "Questão 87 · Ciências Humanas",
+    "title": "Abalos sísmicos no Chile e no Brasil",
     "topic": "Tectônica de placas e sismos",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -10721,13 +10709,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 87,
+    "prompt": "Três notícias relatam tremores de magnitudes diferentes: 5,9 em Valparaíso, na costa chilena, 4,8 em Atalaia do Norte, no extremo oeste do Amazonas, e 3,0 no interior de São Paulo. O tremor no Amazonas foi associado à atividade da placa de Nazca. A posição das localidades em relação a qual feição geológica ajuda a explicar essa diferença?",
     "page": 31,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Terrenos planos próximos ao litoral.",
+      "Bacias no interior do continente.",
+      "Limites onde uma placa tectônica mergulha sob outra.",
+      "Áreas de desgaste e remoção de material do relevo.",
+      "Encostas de inclinação acentuada."
     ],
     "answer": 2,
     "explanation": [],
@@ -10762,7 +10751,7 @@
   },
   {
     "id": "2024-regular-d1-cd4-89",
-    "title": "Questão 89 · Ciências Humanas",
+    "title": "O rompimento da barragem de Fundão e o lugar vivido",
     "topic": "Desastre ambiental e perda do lugar",
     "area": "Ciências Humanas",
     "subject": "Geografia",
@@ -10771,13 +10760,14 @@
     "day": 1,
     "booklet": "Caderno 4 verde",
     "number": 89,
+    "prompt": "Em 2015, o rompimento da barragem de Fundão atingiu Bento Rodrigues e Paracatu, em Mariana (MG), e outras comunidades ao longo do rio. Ao fugir da lama, famílias deixaram para trás as casas e os lugares em que haviam construído suas trajetórias. Que consequência o relato destaca na relação dessas pessoas com o lugar onde viviam?",
     "page": 31,
     "options": [
-      "Alternativa A",
-      "Alternativa B",
-      "Alternativa C",
-      "Alternativa D",
-      "Alternativa E"
+      "Flexibilização de critérios de proteção ambiental.",
+      "Consolidação de identidades da região.",
+      "Enfraquecimento dos laços afetivos com o lugar.",
+      "Fim das atividades de exploração de recursos.",
+      "Resgate de práticas transmitidas pelos antepassados."
     ],
     "answer": 2,
     "explanation": [],
