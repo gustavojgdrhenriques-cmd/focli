@@ -1,0 +1,14 @@
+{
+  "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+  "revision": "d9e99b0792a5e93b78ea9bea62a68167e36ddd9e",
+  "type": "external-model-reference",
+  "license": "Kimi K3.1 Pro License (custom)",
+  "status": "pinned reference and original evaluation adapter only",
+  "runtimeInstalled": false,
+  "weightsDownloaded": false,
+  "inferenceExecuted": false,
+  "nativeTeamModelAvailable": false,
+  "providerModelIdFromCard": "kimi-k3.1-pro",
+  "references": ["README.md", "LICENSE", "file tree", "commit history"],
+  "requiredForActivation": ["authenticated provider or provisioned inference server", "deployment and license review", "explicit cost limit", "synthetic evaluation"]
+}

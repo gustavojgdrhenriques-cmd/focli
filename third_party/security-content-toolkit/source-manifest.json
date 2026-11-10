@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "scope": "Project reference toolkit; no runtime installed; no upstream scripts executed",
+  "sources": [
+    {
+      "repository": "every-app/open-seo",
+      "commit": "46b815be34723e46ceeefe9b2b907bb62b62fd76",
+      "url": "https://github.com/every-app/open-seo/tree/46b815be34723e46ceeefe9b2b907bb62b62fd76",
+      "treeEntries": 2617,
+      "inventoryComplete": true,
+      "license": "MIT",
+      "skillCount": 28,
+      "files": [
+        {
+          "upstreamPath": ".agents/skills/ai-prompt-research/SKILL.md",
+          "gitBlobSha": "cb1da938330b2ed4447ff0f6ccfe84e96b37c8c0",
+          "bytes": 10035,
+          "path": "open-seo/skills/ai-prompt-research/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/ai-visibility-audit/SKILL.md",
+          "gitBlobSha": "fcb12e340687d72b759e75e5f2431e5ce1c3a3a3",
+          "bytes": 13197,
+          "path": "open-seo/skills/ai-visibility-audit/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/competitive-landscape/SKILL.md",
+          "gitBlobSha": "7c0c1f62b1c554f9270b1adb37c6644fa98a0049",
+          "bytes": 6253,
+          "path": "open-seo/skills/competitive-landscape/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/competitor-analysis/SKILL.md",
+          "gitBlobSha": "1b2f791922cb7ff162257a8fbd9d5d51961f7761",
+          "bytes": 6267,
+          "path": "open-seo/skills/competitor-analysis/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/create-repo-skill/SKILL.md",
+          "gitBlobSha": "2733dfb6faaa8b41aff1c845d6dddbeb88f3dc5a",
+          "bytes": 5491,
+          "path": "open-seo/skills/create-repo-skill/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/deslop/LICENSE",
+          "gitBlobSha": "01836d57266532c82eb3347081018283a613859d",
+          "bytes": 1074,
+          "path": "open-seo/skills/deslop/LICENSE"
+        },
+        {
+          "upstreamPath": ".agents/skills/deslop/SKILL.md",
+          "gitBlobSha": "66169a1c9b0bba3ca3d2a3e7481e98f6c4cdc665",
+          "bytes": 2406,
+          "path": "open-seo/skills/deslop/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/evaluate-skill/SKILL.md",
+          "gitBlobSha": "6a18a492a1c6212e94fa2835012bda37fce2f9e3",
+          "bytes": 7182,
+          "path": "open-seo/skills/evaluate-skill/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/evaluate-skill/scripts/report-text.mjs",
+          "gitBlobSha": "198cc0fae1fd94f8daced3ee57297d58d659cddf",
+          "bytes": 1135,
+          "path": "open-seo/skills/evaluate-skill/scripts/report-text.mjs"
+        },
+        {
+          "upstreamPath": ".agents/skills/evaluate-skill/scripts/run.mjs",
+          "gitBlobSha": "9721a55ae67750081596423f8cfa197bd466fcbb",
+          "bytes": 11835,
+          "path": "open-seo/skills/evaluate-skill/scripts/run.mjs"
+        },
+        {
+          "upstreamPath": ".agents/skills/keyword-clustering/SKILL.md",
+          "gitBlobSha": "abd6ed1852617186ac99d24629579e87482b68c9",
+          "bytes": 5730,
+          "path": "open-seo/skills/keyword-clustering/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/keyword-research/SKILL.md",
+          "gitBlobSha": "28d9db45d66c698314a15e254e697db70c2574d4",
+          "bytes": 7013,
+          "path": "open-seo/skills/keyword-research/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/link-prospecting/SKILL.md",
+          "gitBlobSha": "eb676eae14b21a130ba9d097f52ddb986166fd31",
+          "bytes": 6834,
+          "path": "open-seo/skills/link-prospecting/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/local-seo/SKILL.md",
+          "gitBlobSha": "534762f1684fa1f6457eef622e649d431a30517d",
+          "bytes": 12955,
+          "path": "open-seo/skills/local-seo/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/merge-ready/SKILL.md",
+          "gitBlobSha": "6f4951763e1cce6882847fbd60913e9668395773",
+          "bytes": 2035,
+          "path": "open-seo/skills/merge-ready/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/observability-triage/SKILL.md",
+          "gitBlobSha": "8311179bffd76a6ed3d57a6817def791b37b869c",
+          "bytes": 11686,
+          "path": "open-seo/skills/observability-triage/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/observability-triage/scripts/pprof-top.mjs",
+          "gitBlobSha": "9b5d18edda33148fc797ad7e398a86c18030168d",
+          "bytes": 4675,
+          "path": "open-seo/skills/observability-triage/scripts/pprof-top.mjs"
+        },
+        {
+          "upstreamPath": ".agents/skills/openseo-release-notes/SKILL.md",
+          "gitBlobSha": "b415adb3de8f35c654579e793add5d9e54c733a7",
+          "bytes": 7480,
+          "path": "open-seo/skills/openseo-release-notes/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/openseo-review-web-content/SKILL.md",
+          "gitBlobSha": "48cdd2f9815b8c76c9218a3afb78ad4681d005c2",
+          "bytes": 1988,
+          "path": "open-seo/skills/openseo-review-web-content/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/papercuts/SKILL.md",
+          "gitBlobSha": "3ae51174f7cacbc33af31851810f6dc22791cadd",
+          "bytes": 4768,
+          "path": "open-seo/skills/papercuts/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/papercuts/agents/openai.yaml",
+          "gitBlobSha": "72cfa3ab047ff1b6144fc435a653d634ae9ab7a7",
+          "bytes": 224,
+          "path": "open-seo/skills/papercuts/agents/openai.yaml"
+        },
+        {
+          "upstreamPath": ".agents/skills/review-brief/SKILL.md",
+          "gitBlobSha": "7b727589f01d3a6369b0b19ef40dc43294048d19",
+          "bytes": 4721,
+          "path": "open-seo/skills/review-brief/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/review-simplify/SKILL.md",
+          "gitBlobSha": "2cfec5ee01d93c409a7a8212c2ae8508d247c46a",
+          "bytes": 523,
+          "path": "open-seo/skills/review-simplify/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/review-ui-states/SKILL.md",
+          "gitBlobSha": "61afce699ecd444080ec7dd09480523d4f11ffff",
+          "bytes": 410,
+          "path": "open-seo/skills/review-ui-states/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/seo-audit/SKILL.md",
+          "gitBlobSha": "0e68b54a7cf102f28857766ef3702c51e8ceb027",
+          "bytes": 15351,
+          "path": "open-seo/skills/seo-audit/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/seo-coach/SKILL.md",
+          "gitBlobSha": "9e6db0f1fcc482cbf9f94354846837b4d09ff7b9",
+          "bytes": 10218,
+          "path": "open-seo/skills/seo-coach/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/seo-project-setup/SKILL.md",
+          "gitBlobSha": "00df9341ef19871d33f96cf4670cc90e7cfc70bd",
+          "bytes": 9541,
+          "path": "open-seo/skills/seo-project-setup/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/seo-report/SKILL.md",
+          "gitBlobSha": "104bcc09284921c409121d16f652f77ac09a562b",
+          "bytes": 22166,
+          "path": "open-seo/skills/seo-report/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/setup-openseo/SKILL.md",
+          "gitBlobSha": "1e2bc344ebbb71788321efefb729b41df2bb0a0d",
+          "bytes": 6738,
+          "path": "open-seo/skills/setup-openseo/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/simple-issue-description/SKILL.md",
+          "gitBlobSha": "1c096d2e876fd47f3fc33f599be08df94bde406b",
+          "bytes": 4700,
+          "path": "open-seo/skills/simple-issue-description/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/simple-issue-description/agents/openai.yaml",
+          "gitBlobSha": "da5567377727da756da45f0d62ae5df37748e461",
+          "bytes": 262,
+          "path": "open-seo/skills/simple-issue-description/agents/openai.yaml"
+        },
+        {
+          "upstreamPath": ".agents/skills/takeover/SKILL.md",
+          "gitBlobSha": "eb7a343bf316e80289d09621cf4e711410a4046e",
+          "bytes": 3036,
+          "path": "open-seo/skills/takeover/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/test-audit/SKILL.md",
+          "gitBlobSha": "cefb3de149d277837baced9a03b92c6f92bbbc6d",
+          "bytes": 11290,
+          "path": "open-seo/skills/test-audit/SKILL.md"
+        },
+        {
+          "upstreamPath": ".agents/skills/verify-local-mcp/SKILL.md",
+          "gitBlobSha": "ce05f2794faae323dda6cfa5cc1bb68b11826f86",
+          "bytes": 5425,
+          "path": "open-seo/skills/verify-local-mcp/SKILL.md"
+        },
+        {
+          "upstreamPath": "LICENSE",
+          "gitBlobSha": "d7d884f16474e989ff443e080f6e0d1ddb42c444",
+          "bytes": 1068,
+          "path": "open-seo/upstream/LICENSE"
+        },
+        {
+          "upstreamPath": "README.md",
+          "gitBlobSha": "117bffad24893f7ccf437148bbac825c5ade04a9",
+          "bytes": 4311,
+          "path": "open-seo/upstream/README.md"
+        },
+        {
+          "upstreamPath": "plugins/openseo/README.md",
+          "gitBlobSha": "2504e11bd7d9ceb0104a1e2df3e1f3b6bcf0ce7c",
+          "bytes": 2163,
+          "path": "open-seo/upstream/plugins/openseo/README.md"
+        }
+      ],
+      "mirrorsOmitted": [
+        {
+          "path": "plugins/openseo/skills/ai-prompt-research/SKILL.md",
+          "gitBlobSha": "cb1da938330b2ed4447ff0f6ccfe84e96b37c8c0",
+          "canonicalPath": ".agents/skills/ai-prompt-research/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/ai-visibility-audit/SKILL.md",
+          "gitBlobSha": "fcb12e340687d72b759e75e5f2431e5ce1c3a3a3",
+          "canonicalPath": ".agents/skills/ai-visibility-audit/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/competitive-landscape/SKILL.md",
+          "gitBlobSha": "7c0c1f62b1c554f9270b1adb37c6644fa98a0049",
+          "canonicalPath": ".agents/skills/competitive-landscape/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/competitor-analysis/SKILL.md",
+          "gitBlobSha": "1b2f791922cb7ff162257a8fbd9d5d51961f7761",
+          "canonicalPath": ".agents/skills/competitor-analysis/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/keyword-clustering/SKILL.md",
+          "gitBlobSha": "abd6ed1852617186ac99d24629579e87482b68c9",
+          "canonicalPath": ".agents/skills/keyword-clustering/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/keyword-research/SKILL.md",
+          "gitBlobSha": "28d9db45d66c698314a15e254e697db70c2574d4",
+          "canonicalPath": ".agents/skills/keyword-research/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/link-prospecting/SKILL.md",
+          "gitBlobSha": "eb676eae14b21a130ba9d097f52ddb986166fd31",
+          "canonicalPath": ".agents/skills/link-prospecting/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/local-seo/SKILL.md",
+          "gitBlobSha": "534762f1684fa1f6457eef622e649d431a30517d",
+          "canonicalPath": ".agents/skills/local-seo/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/seo-audit/SKILL.md",
+          "gitBlobSha": "0e68b54a7cf102f28857766ef3702c51e8ceb027",
+          "canonicalPath": ".agents/skills/seo-audit/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/seo-coach/SKILL.md",
+          "gitBlobSha": "9e6db0f1fcc482cbf9f94354846837b4d09ff7b9",
+          "canonicalPath": ".agents/skills/seo-coach/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/seo-project-setup/SKILL.md",
+          "gitBlobSha": "00df9341ef19871d33f96cf4670cc90e7cfc70bd",
+          "canonicalPath": ".agents/skills/seo-project-setup/SKILL.md"
+        },
+        {
+          "path": "plugins/openseo/skills/seo-report/SKILL.md",
+          "gitBlobSha": "104bcc09284921c409121d16f652f77ac09a562b",
+          "canonicalPath": ".agents/skills/seo-report/SKILL.md"
+        }
+      ],
+      "omittedFiles": [
+        {
+          "upstreamPath": "plugins/openseo/.codex-plugin/plugin.json",
+          "gitBlobSha": "ed4910012919271a5891e072746c502b6dfcd8f2",
+          "bytes": 1948,
+          "path": "open-seo/upstream/plugins/openseo/.codex-plugin/plugin.json",
+          "reason": "Upstream runtime registration configuration."
+        },
+        {
+          "upstreamPath": "plugins/openseo/.mcp.json",
+          "gitBlobSha": "76d7d7f9f4d1cf94bba5797a57a9a70f09b9f3b1",
+          "bytes": 113,
+          "path": "open-seo/upstream/plugins/openseo/.mcp.json",
+          "reason": "Upstream runtime registration configuration."
+        }
+      ]
+    },
+    {
+      "repository": "cloudflare/security-audit-skill",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "treeEntries": 24,
+      "inventoryComplete": true,
+      "license": "MIT",
+      "skillCount": 0,
+      "files": [
+        {
+          "upstreamPath": "LICENSE",
+          "gitBlobSha": "6dbc9ecb3a5b9080e95b962869e8c7ab16cfdc20",
+          "bytes": 1078,
+          "path": "cloudflare-security-audit/upstream/LICENSE"
+        }
+      ],
+      "mirrorsOmitted": [],
+      "omittedFiles": [
+        {
+          "upstreamPath": "README.md",
+          "gitBlobSha": "c80305c88cd5087db37f76a0d230c1fc092c864c",
+          "bytes": 6950,
+          "path": "cloudflare-security-audit/upstream/README.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/AI-AND-LLM.md",
+          "gitBlobSha": "02ba9039eca4cec811fefc77bce0d7349b379aae",
+          "bytes": 10617,
+          "path": "cloudflare-security-audit/skills/security-audit/AI-AND-LLM.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/ATTACK-CLASSES.md",
+          "gitBlobSha": "18a2beb4dbb554fb52b0a0293b8bd9108207f8fa",
+          "bytes": 15695,
+          "path": "cloudflare-security-audit/skills/security-audit/ATTACK-CLASSES.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/CLIENT-SIDE.md",
+          "gitBlobSha": "8ba673e9e7e3d02f5518aa0219bcbeec7957531b",
+          "bytes": 8594,
+          "path": "cloudflare-security-audit/skills/security-audit/CLIENT-SIDE.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "gitBlobSha": "5569f76c7740744aa3f60aaa89eaefe275f2e6c9",
+          "bytes": 8291,
+          "path": "cloudflare-security-audit/skills/security-audit/CLOUD-AND-DEPLOYMENT.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "gitBlobSha": "0cba1fa463b62c9b0caba710a201e29c1eecd0ec",
+          "bytes": 7798,
+          "path": "cloudflare-security-audit/skills/security-audit/DATA-ISOLATION-AND-LIFECYCLE.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "gitBlobSha": "d6230098651bff6348d3868c11f566bfb1306e7f",
+          "bytes": 8739,
+          "path": "cloudflare-security-audit/skills/security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/HUNTING.md",
+          "gitBlobSha": "377d4dcfbe88a049379448cd7892717185401597",
+          "bytes": 22446,
+          "path": "cloudflare-security-audit/skills/security-audit/HUNTING.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "gitBlobSha": "86ff4920752661fc4a31a35ca4f962ace5dd5f48",
+          "bytes": 10513,
+          "path": "cloudflare-security-audit/skills/security-audit/MEMORY-SAFETY-AND-BINARY.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "gitBlobSha": "b04ab88f852224838fdc9683d9fcccd858b0778a",
+          "bytes": 7483,
+          "path": "cloudflare-security-audit/skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/RECONNAISSANCE.md",
+          "gitBlobSha": "1a170a93ab76b93dc5ac268a5b690beb423a8aa9",
+          "bytes": 15902,
+          "path": "cloudflare-security-audit/skills/security-audit/RECONNAISSANCE.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "gitBlobSha": "6cbbd1e2cfa482068c8279c2f7da9db43d3f54b8",
+          "bytes": 7476,
+          "path": "cloudflare-security-audit/skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/SKILL.md",
+          "gitBlobSha": "92178dad304d3f63e37582a297026a7874e12c62",
+          "bytes": 22026,
+          "path": "cloudflare-security-audit/skills/security-audit/SKILL.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "gitBlobSha": "bf96aed0803bc07471483ab129dea86759c3e305",
+          "bytes": 7258,
+          "path": "cloudflare-security-audit/skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "gitBlobSha": "5e200d7387e665e53e0e4190fa4a5814c334c507",
+          "bytes": 17843,
+          "path": "cloudflare-security-audit/skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "gitBlobSha": "1a099fa575cf52a61e9a627f91b61015120fa517",
+          "bytes": 12300,
+          "path": "cloudflare-security-audit/skills/security-audit/WEB-PROTOCOL-AND-AUTH.md",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/report-schema.json",
+          "gitBlobSha": "55815a3687a45fff63d8ebf20068611bd6ad6d9a",
+          "bytes": 14494,
+          "path": "cloudflare-security-audit/skills/security-audit/report-schema.json",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/validate-coverage-ledger.cjs",
+          "gitBlobSha": "0ef58657bef18b26a92321df6c8e3d31bc8e6659",
+          "bytes": 33522,
+          "path": "cloudflare-security-audit/skills/security-audit/validate-coverage-ledger.cjs",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/validate-coverage-ledger.test.cjs",
+          "gitBlobSha": "b1444f57e1b021a61175733b8c356171861c8701",
+          "bytes": 28483,
+          "path": "cloudflare-security-audit/skills/security-audit/validate-coverage-ledger.test.cjs",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/validate-findings.cjs",
+          "gitBlobSha": "2843feceddb7e30bf10d6e4f7bbe6640e4c57799",
+          "bytes": 28806,
+          "path": "cloudflare-security-audit/skills/security-audit/validate-findings.cjs",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        },
+        {
+          "upstreamPath": "skills/security-audit/validate-findings.test.cjs",
+          "gitBlobSha": "8d245b226bbe2fdf28b46b3203b99c2824039d2d",
+          "bytes": 26384,
+          "path": "cloudflare-security-audit/skills/security-audit/validate-findings.test.cjs",
+          "reason": "Official source cataloged. Project uses a scoped defensive adaptation."
+        }
+      ],
+      "defensiveAdapter": "cloudflare-security-audit/REVIEW.md"
+    },
+    {
+      "repository": "firecrawl/firecrawl",
+      "commit": "7e31458e66ff41aea1b27ea1b3c65b84af7b4dd7",
+      "url": "https://github.com/firecrawl/firecrawl/tree/7e31458e66ff41aea1b27ea1b3c65b84af7b4dd7",
+      "treeEntries": 2565,
+      "inventoryComplete": true,
+      "license": "Root AGPL-3.0; SDK MIT; five skill frontmatters declare ISC",
+      "skillCount": 5,
+      "files": [
+        {
+          "upstreamPath": "LICENSE",
+          "gitBlobSha": "c3670aecd9a8bce47d9be8daa62811a99b809113",
+          "bytes": 35064,
+          "path": "firecrawl/upstream/LICENSE"
+        },
+        {
+          "upstreamPath": "README.md",
+          "gitBlobSha": "ff95e1113ec174abfe56cfdaebd4991183cf634c",
+          "bytes": 25018,
+          "path": "firecrawl/upstream/README.md"
+        },
+        {
+          "upstreamPath": "SELF_HOST.md",
+          "gitBlobSha": "8184aa4d6268f18ddd0c4a881862bf522c51006b",
+          "bytes": 6260,
+          "path": "firecrawl/upstream/SELF_HOST.md"
+        },
+        {
+          "upstreamPath": "apps/js-sdk/LICENSE",
+          "gitBlobSha": "2635155fd86ef97142143b73bd9c69ffbe7c5502",
+          "bytes": 1084,
+          "path": "firecrawl/upstream/apps/js-sdk/LICENSE"
+        },
+        {
+          "upstreamPath": "skills/README.md",
+          "gitBlobSha": "636c473002b1db0e8f50fdc4c10e72d78f8505fc",
+          "bytes": 1065,
+          "path": "firecrawl/upstream/skills/README.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-interact/SKILL.md",
+          "gitBlobSha": "66bcf97b6a36ce1b85f3d0c25716e0c349a5e422",
+          "bytes": 2924,
+          "path": "firecrawl/skills/firecrawl-build-interact/SKILL.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-onboarding/SKILL.md",
+          "gitBlobSha": "522cbef98ebde30e8477ac3b58552a15fcc2b770",
+          "bytes": 5520,
+          "path": "firecrawl/skills/firecrawl-build-onboarding/SKILL.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-onboarding/references/auth-flow.md",
+          "gitBlobSha": "54722dd05b0e23dc5e6373c1a4e7b45f691bd488",
+          "bytes": 1062,
+          "path": "firecrawl/skills/firecrawl-build-onboarding/references/auth-flow.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-onboarding/references/project-setup.md",
+          "gitBlobSha": "ac083147ac9dc0db00604b39bc86c952b1f054f2",
+          "bytes": 495,
+          "path": "firecrawl/skills/firecrawl-build-onboarding/references/project-setup.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-onboarding/references/sdk-installation.md",
+          "gitBlobSha": "6e0a9fac352b4c8d0b91a0506376c4cf5db747ff",
+          "bytes": 330,
+          "path": "firecrawl/skills/firecrawl-build-onboarding/references/sdk-installation.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-scrape/SKILL.md",
+          "gitBlobSha": "deb25772c77237c7d43baf601e83422f4ad4678d",
+          "bytes": 3776,
+          "path": "firecrawl/skills/firecrawl-build-scrape/SKILL.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-scrape/references/freshness-and-liveness.md",
+          "gitBlobSha": "b598ce89b03ccc64aead0a34bf1a762c25e97613",
+          "bytes": 2345,
+          "path": "firecrawl/skills/firecrawl-build-scrape/references/freshness-and-liveness.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build-search/SKILL.md",
+          "gitBlobSha": "5595695e47cd703e429a899523650c6abd743178",
+          "bytes": 4295,
+          "path": "firecrawl/skills/firecrawl-build-search/SKILL.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/SKILL.md",
+          "gitBlobSha": "2d190209c1f0c50392ada4c9ae09604a334cb13d",
+          "bytes": 8302,
+          "path": "firecrawl/skills/firecrawl-build/SKILL.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/references/auth-and-env.md",
+          "gitBlobSha": "6e6e249fee8dc7d13b03cdca8e069f050aa5b4f6",
+          "bytes": 524,
+          "path": "firecrawl/skills/firecrawl-build/references/auth-and-env.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/references/endpoint-selection.md",
+          "gitBlobSha": "78fb9c2d8a5686052e40e095ad72a61cef6945d4",
+          "bytes": 2210,
+          "path": "firecrawl/skills/firecrawl-build/references/endpoint-selection.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/references/integration-patterns.md",
+          "gitBlobSha": "439ccd7408180ae507d345f106e84d9425795f70",
+          "bytes": 1044,
+          "path": "firecrawl/skills/firecrawl-build/references/integration-patterns.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/references/project-intake.md",
+          "gitBlobSha": "686a1cc855695710b6d7cf221d527a411a8782da",
+          "bytes": 1289,
+          "path": "firecrawl/skills/firecrawl-build/references/project-intake.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/references/sdk-installation.md",
+          "gitBlobSha": "f562af104e48162f85088e58e0b14fe05d912bfb",
+          "bytes": 1545,
+          "path": "firecrawl/skills/firecrawl-build/references/sdk-installation.md"
+        },
+        {
+          "upstreamPath": "skills/firecrawl-build/references/verification.md",
+          "gitBlobSha": "fbf3783416f4d585f5f02f7d7ae0891c0cb6df54",
+          "bytes": 1067,
+          "path": "firecrawl/skills/firecrawl-build/references/verification.md"
+        }
+      ],
+      "mirrorsOmitted": [],
+      "omittedFiles": []
+    }
+  ]
+}

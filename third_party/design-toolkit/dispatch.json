@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "autoExecute": false,
+  "appliesUserScopeFirst": true,
+  "entries": [
+    {
+      "name": "scroll-craft",
+      "repository": "nateherkai/scroll-craft",
+      "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+      "path": "nateherkai--scroll-craft/plugins/nateherk-design/skills/scroll-craft/SKILL.md",
+      "scope": "web-landing",
+      "application": "Apply journey, semantic content, spacing and visual verification. Minimalist request takes priority over cinematic scroll devices."
+    },
+    {
+      "name": "banner-design",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/banner-design/SKILL.md",
+      "scope": "optional-marketing-assets",
+      "application": "Available for explicit banner tasks. No banner generation requested."
+    },
+    {
+      "name": "brand",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/brand/SKILL.md",
+      "scope": "current-redesign",
+      "application": "Apply consistent monochrome palette, Portuguese voice and hierarchy."
+    },
+    {
+      "name": "design-system",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/design-system/SKILL.md",
+      "scope": "current-redesign",
+      "application": "Apply primitive/semantic/component tokens and documented states."
+    },
+    {
+      "name": "design",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/design/SKILL.md",
+      "scope": "design-dispatch",
+      "application": "Route relevant design tasks only. Logos/CIP/slides/icons remain optional."
+    },
+    {
+      "name": "slides",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/slides/SKILL.md",
+      "scope": "optional-presentations",
+      "application": "Available for explicit presentation tasks, no slide output required here."
+    },
+    {
+      "name": "ui-styling",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/ui-styling/SKILL.md",
+      "scope": "current-redesign",
+      "application": "Apply accessible existing React/Tailwind/Radix controls and responsive spacing, preserving Focli stack."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "scope": "current-redesign",
+      "application": "Apply accessibility, typography, layout and navigation guidance. Upstream search generator not executed yet."
+    },
+    {
+      "name": "animate-expo",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/animate-expo/SKILL.md",
+      "scope": "optional-native",
+      "application": "React Native/Expo only. Does not apply to current web app."
+    },
+    {
+      "name": "animate",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/animate/SKILL.md",
+      "scope": "optional-web-motion",
+      "application": "Only if an interaction needs new meaningful motion."
+    },
+    {
+      "name": "animation-performance",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/animation-performance/SKILL.md",
+      "scope": "current-redesign-review",
+      "application": "Review explicit properties and frame costs. No claim of real-device profiling."
+    },
+    {
+      "name": "animation-vocabulary",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/animation-vocabulary/SKILL.md",
+      "scope": "optional-glossary",
+      "application": "Terminology reference."
+    },
+    {
+      "name": "apple-design",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/apple-design/SKILL.md",
+      "scope": "optional-interaction-design",
+      "application": "Restraint and spatial consistency can inform design, no Apple-specific stack change."
+    },
+    {
+      "name": "ask-sonner",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/ask-sonner/SKILL.md",
+      "scope": "conditional-existing-toasts",
+      "application": "Read if existing Sonner toasts are changed."
+    },
+    {
+      "name": "break-ui",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/break-ui/SKILL.md",
+      "scope": "current-redesign-review",
+      "application": "Synthetic long text, empty lists, large counts, small screens. No real student data."
+    },
+    {
+      "name": "choreograph",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/choreograph/SKILL.md",
+      "scope": "optional-web-motion",
+      "application": "Only for deliberate multi-element motion, not routine question navigation."
+    },
+    {
+      "name": "emil-design-eng",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/emil-design-eng/SKILL.md",
+      "scope": "current-redesign",
+      "application": "Apply consistency and purpose-based interaction feedback."
+    },
+    {
+      "name": "find-animation-opportunities",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/find-animation-opportunities/SKILL.md",
+      "scope": "optional-read-only-audit",
+      "application": "Proposals only, no automatic motion additions."
+    },
+    {
+      "name": "gestures",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/gestures/SKILL.md",
+      "scope": "optional-web-gestures",
+      "application": "Use only if a gesture is needed and provide keyboard/button alternative."
+    },
+    {
+      "name": "improve-animations",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/improve-animations/SKILL.md",
+      "scope": "optional-read-only-audit",
+      "application": "Read-only prioritized motion plan."
+    },
+    {
+      "name": "mobile-native",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/mobile-native/SKILL.md",
+      "scope": "current-redesign-review",
+      "application": "Mobile target sizing, safe-area clearance, input zoom and hover gating."
+    },
+    {
+      "name": "pick-ui-library",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/pick-ui-library/SKILL.md",
+      "scope": "optional-explicit-tool-choice",
+      "application": "Does not authorize replacing existing libraries or installing dependencies."
+    },
+    {
+      "name": "prototype",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/prototype/SKILL.md",
+      "scope": "optional-design-alternatives",
+      "application": "Multiple variants only when needed, current brief selects minimalist monochrome."
+    },
+    {
+      "name": "remove-animations",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/remove-animations/SKILL.md",
+      "scope": "current-redesign-review",
+      "application": "Prefer removing repeated decorative movement while preserving visibility/focus lifecycle."
+    },
+    {
+      "name": "review-animations",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/review-animations/SKILL.md",
+      "scope": "current-redesign-review",
+      "application": "Inspect reduced-motion, exact properties and responsive feedback."
+    },
+    {
+      "name": "write-swift",
+      "repository": "emilkowalski/skills",
+      "commit": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "path": "emilkowalski--skills/skills/write-swift/SKILL.md",
+      "scope": "optional-native",
+      "application": "Swift-only guidance, not applicable to current React/TanStack app."
+    },
+    {
+      "name": "design-review",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "path": "nextlevelbuilder--ui-ux-pro-max-skill/stack/.claude/agents/design-review.md",
+      "scope": "current-redesign-review",
+      "application": "Use observed live browser interaction, responsive screenshots, focus/contrast and robustness evidence. Claude tool/model declarations do not reconfigure Codex."
+    }
+  ]
+}

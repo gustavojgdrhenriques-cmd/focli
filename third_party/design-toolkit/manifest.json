@@ -1,0 +1,2076 @@
+{
+  "schema": 1,
+  "auditedAt": "2026-11-09",
+  "purpose": "Project-scoped unexecuted design skill reference toolkit. These files are not runtime dependencies or grants of permissions.",
+  "status": "All included source files checked against the pinned Git trees.",
+  "uniqueSkillCount": 26,
+  "upstreamAgentCount": 1,
+  "repositories": [
+    {
+      "repo": "nateherkai/scroll-craft",
+      "sha": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+      "license": "MIT",
+      "skills": [
+        "plugins/nateherk-design/skills/scroll-craft"
+      ],
+      "extraFiles": [
+        "LICENSE",
+        "README.md",
+        "EXAMPLES.md"
+      ],
+      "files": [
+        {
+          "path": "EXAMPLES.md",
+          "gitBlobSha1": "947c2415aa6e9c0c351bd1ad95b027372ace86da",
+          "bytes": 37262,
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "gitBlobSha1": "d24ab435093a0c0dd35f31f68224ee276c9cc2ef",
+          "bytes": 1066,
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "gitBlobSha1": "19bf0aba561de2448799651157c742e3f4dfa994",
+          "bytes": 12897,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/CHANGELOG.md",
+          "gitBlobSha1": "e811e8cabe6047aec1e3484b3f4cafb99a5a7349",
+          "bytes": 35142,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/SKILL.md",
+          "gitBlobSha1": "ac879a75e6b8a07cf1c431d421623bb954d3caba",
+          "bytes": 24993,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/engine/scrollcraft.css",
+          "gitBlobSha1": "62ee4f84e249f24f0939673cbf98befd0e2f3d09",
+          "bytes": 19769,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/engine/scrollcraft.js",
+          "gitBlobSha1": "439bc30ef4eb6721506a76ca990e2b8681b380d4",
+          "bytes": 62176,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/approved-collection.md",
+          "gitBlobSha1": "1b9232e30c0a950ca016fa24a1f98b1e72fab79b",
+          "bytes": 11650,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/assets.md",
+          "gitBlobSha1": "9385dd73e70ad112c4e1106d8ed34cacf41b786a",
+          "bytes": 13194,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/device-diag.html",
+          "gitBlobSha1": "ead92bbeda5959e413aafb754bcaffae6dd8df15",
+          "bytes": 9149,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/devices.md",
+          "gitBlobSha1": "720a3c653448c76b6dad19dffb71e10e9d37b1af",
+          "bytes": 26648,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/feel.md",
+          "gitBlobSha1": "a95f973cd90b04c58c9afa526edacd815c762e47",
+          "bytes": 13181,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/hero-depth.md",
+          "gitBlobSha1": "2545730357bf0b549a2ae28380ed3028ade13b35",
+          "bytes": 6260,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/taste.md",
+          "gitBlobSha1": "d9e986939b34c2452d83b6f4f61a41f1c405f39c",
+          "bytes": 14874,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/template.html",
+          "gitBlobSha1": "5e03f96ef21b61c26b97e3a3ba7ffcf3220628e1",
+          "bytes": 6418,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/uniqueness.md",
+          "gitBlobSha1": "ec7b8b3c9337a226104c7742b9953d3ff7f30596",
+          "bytes": 23527,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/verify.md",
+          "gitBlobSha1": "1ff5e1c63cb9fad5c27ad1b36bba9286409c051b",
+          "bytes": 24189,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/worldflight.md",
+          "gitBlobSha1": "bda0ae3ddce1b133cbbd80ee5a0bd8d8be92c0f8",
+          "bytes": 16155,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/references/worlds.md",
+          "gitBlobSha1": "ea54a350a0cede1d29718df7a4789cb2fae14b79",
+          "bytes": 8046,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/doctor.mjs",
+          "gitBlobSha1": "613100c84ed8bc91caa9e38f3054c7017098d1c3",
+          "bytes": 7281,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/encode.sh",
+          "gitBlobSha1": "fa4858dd2d79fde631bd394cae77af2223d5b711",
+          "bytes": 3222,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/kie.mjs",
+          "gitBlobSha1": "dde564fafca2e00e1b79645ca7e9229742f549f1",
+          "bytes": 7780,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/serve.mjs",
+          "gitBlobSha1": "b51701f864078ed68220c34180245f567ac91047",
+          "bytes": 3206,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/shoot.mjs",
+          "gitBlobSha1": "7962f765cc5bac9de2f232167db60471980b3843",
+          "bytes": 33472,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/workspace.mjs",
+          "gitBlobSha1": "e9481d64b1468f91b021b4ac0099af8d55eb3e9e",
+          "bytes": 3707,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/scripts/worldflight-assert.mjs",
+          "gitBlobSha1": "28802ee9074e3c4cd4b65f83e500b04cce90255c",
+          "bytes": 13115,
+          "mode": "100644"
+        },
+        {
+          "path": "plugins/nateherk-design/skills/scroll-craft/templates/FINGERPRINTS.md",
+          "gitBlobSha1": "d4798d63e93b5336df2c2af2d8bf612a79f19ca4",
+          "bytes": 2387,
+          "mode": "100644"
+        }
+      ],
+      "totalBytes": 440766,
+      "directory": "nateherkai--scroll-craft"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "4f2dbb67e64969a9a30ab00742f2d55d66ddec2b",
+      "license": "MIT root; Apache-2.0 ui-styling/LICENSE.txt; fonts own OFL",
+      "skills": [
+        ".claude/skills/banner-design",
+        ".claude/skills/brand",
+        ".claude/skills/design-system",
+        ".claude/skills/design",
+        ".claude/skills/slides",
+        ".claude/skills/ui-styling",
+        ".claude/skills/ui-ux-pro-max"
+      ],
+      "extraFiles": [
+        "LICENSE",
+        "README.md",
+        "skill.json",
+        "stack/.claude/agents/design-review.md",
+        "stack/README.md",
+        "stack/docs/SETUP.md",
+        "stack/docs/STACK.md",
+        "stack/docs/WORKFLOW.md"
+      ],
+      "files": [
+        {
+          "path": ".claude/skills/banner-design/SKILL.md",
+          "gitBlobSha1": "79fa5ee1884ce1b9f76627a1bea073d3dd67ee7b",
+          "bytes": 7071,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/banner-design/references/banner-sizes-and-styles.md",
+          "gitBlobSha1": "f72727be2e44ea042195730a7ae04f1371418817",
+          "bytes": 4993,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/SKILL.md",
+          "gitBlobSha1": "3eddf309084e6c4493fa19a6b31e755703ba5e86",
+          "bytes": 3926,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/approval-checklist.md",
+          "gitBlobSha1": "0ce4bb69d7c14116f86fa37b53b1427efe78d9b7",
+          "bytes": 4224,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/asset-organization.md",
+          "gitBlobSha1": "5c69677e16b9abeb90f52c03d9ba59d83c4e0574",
+          "bytes": 5110,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/brand-guideline-template.md",
+          "gitBlobSha1": "63c481efb19a1f4186118ad4a0bee2f596f4e2fe",
+          "bytes": 3572,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/color-palette-management.md",
+          "gitBlobSha1": "042e29c5a4b926692cd2bfa33fe993e1135165ee",
+          "bytes": 4254,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/consistency-checklist.md",
+          "gitBlobSha1": "918f3ed9239aaa7ba52567a8c888fad1644db267",
+          "bytes": 1926,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/logo-usage-rules.md",
+          "gitBlobSha1": "64d84cb984621e964d3a612168c4e24154df7e2b",
+          "bytes": 5464,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/messaging-framework.md",
+          "gitBlobSha1": "983e8431ccd58bcf132ef5990c6ac7f4f187b5f7",
+          "bytes": 1763,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/typography-specifications.md",
+          "gitBlobSha1": "0e7b620bd97d55ddaed52c6963f25568ee0bb670",
+          "bytes": 5042,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/update.md",
+          "gitBlobSha1": "23d3978e6a08353f30006a97eb1f45eade688d6b",
+          "bytes": 3842,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/visual-identity.md",
+          "gitBlobSha1": "93f4ed1ccffd0a666ec60570e7e406600e5e5672",
+          "bytes": 1884,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/references/voice-framework.md",
+          "gitBlobSha1": "cdc26ab51f444723d9b1de0b651e17416b3a2ae8",
+          "bytes": 1997,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/scripts/extract-colors.cjs",
+          "gitBlobSha1": "73aa6d4cb3cb235dfece6c98954dee46d87ae01d",
+          "bytes": 9182,
+          "mode": "100755"
+        },
+        {
+          "path": ".claude/skills/brand/scripts/inject-brand-context.cjs",
+          "gitBlobSha1": "04073071934d7426ef18757a17f47de00bfea2b0",
+          "bytes": 9677,
+          "mode": "100755"
+        },
+        {
+          "path": ".claude/skills/brand/scripts/sync-brand-to-tokens.cjs",
+          "gitBlobSha1": "c44b466afa4d6f14dfbcca793516811465d46eeb",
+          "bytes": 15233,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/scripts/tests/test_sync_brand_to_tokens.py",
+          "gitBlobSha1": "3d97d1adc580a1105f4387fd92269ebf2b8c877a",
+          "bytes": 14370,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/brand/scripts/validate-asset.cjs",
+          "gitBlobSha1": "1bd4c929f98c89ee4dfe10d90505c2b7a359d8c7",
+          "bytes": 10173,
+          "mode": "100755"
+        },
+        {
+          "path": ".claude/skills/brand/templates/brand-guidelines-starter.md",
+          "gitBlobSha1": "eb98dd0a525e3e82e897ec8ce4605d3c526ec30e",
+          "bytes": 6638,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/SKILL.md",
+          "gitBlobSha1": "804e553325fedc49dd7e75c30c6cffeebaa6650b",
+          "bytes": 7458,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-backgrounds.csv",
+          "gitBlobSha1": "1150484c42bfc5fd23bcbe2611f384c6e7cc1806",
+          "bytes": 1038,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-charts.csv",
+          "gitBlobSha1": "373648eca29297d14f3a5f454cb6e4e58becfc25",
+          "bytes": 8631,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-color-logic.csv",
+          "gitBlobSha1": "d9481d6a233ca3b83eb056014b99516917448a5d",
+          "bytes": 877,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-copy.csv",
+          "gitBlobSha1": "ed448c056d8b9c6b19f8e5c86e2c7366fc80ef5f",
+          "bytes": 6427,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-layout-logic.csv",
+          "gitBlobSha1": "a673bec60549ef6dd1b52a61452ee9e763e38a21",
+          "bytes": 981,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-layouts.csv",
+          "gitBlobSha1": "708be11b6a147b4acf35bfc18e68ef39f0cc1153",
+          "bytes": 8760,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-strategies.csv",
+          "gitBlobSha1": "1aa276028569841312becbea790cb9ba1d768455",
+          "bytes": 8232,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/data/slide-typography.csv",
+          "gitBlobSha1": "204243ce59a89fe35d8faf68efd2ba1dad06f3c5",
+          "bytes": 735,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/component-specs.md",
+          "gitBlobSha1": "cc7821b33a86faa8200b9defb1c522401aa21cf9",
+          "bytes": 6914,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/component-tokens.md",
+          "gitBlobSha1": "912ab9da54b19c9ce631bacec8d17e96245f9dea",
+          "bytes": 4986,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/primitive-tokens.md",
+          "gitBlobSha1": "eb251a278ffa9769af03fb0e32dd0b25e1fb9088",
+          "bytes": 4562,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/semantic-tokens.md",
+          "gitBlobSha1": "b441010e5a45bfc7bd61fdbb11b49651e44f3792",
+          "bytes": 4245,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/states-and-variants.md",
+          "gitBlobSha1": "64b808a6aaf202c66527e3787d476bb84dc91f28",
+          "bytes": 4771,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/tailwind-integration.md",
+          "gitBlobSha1": "c632788c9aafa347406b487ac2f18f734094aac8",
+          "bytes": 5633,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/references/token-architecture.md",
+          "gitBlobSha1": "e13ed2bba5a9c6eb78d2e96b9ee888e8c3115dbf",
+          "bytes": 5365,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/embed-tokens.cjs",
+          "gitBlobSha1": "e677f0cd768f0a87fbaef48a485a0f66a9a763d7",
+          "bytes": 2726,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/fetch-background.py",
+          "gitBlobSha1": "b7d0480220fec03503742493a8ea1e12facb17fc",
+          "bytes": 13152,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/generate-slide.py",
+          "gitBlobSha1": "51432552793267ff885b0a0978267d12c06bad0b",
+          "bytes": 28613,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/generate-tokens.cjs",
+          "gitBlobSha1": "73cc7d7ae98a3d053d618a1ae1756a025510b407",
+          "bytes": 4968,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/html-token-validator.py",
+          "gitBlobSha1": "404cfadbf819abd3358e05a3ef536554709ef3b1",
+          "bytes": 13219,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/search-slides.py",
+          "gitBlobSha1": "fc9ce74b8f991ab8cc0943ec0b44001bc5b263a4",
+          "bytes": 9674,
+          "mode": "100755"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/slide-token-validator.py",
+          "gitBlobSha1": "22548614b86ee9415c8d258aac1bc7b9bd2d59f9",
+          "bytes": 973,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/slide_search_core.py",
+          "gitBlobSha1": "0c98e85baad80db673f2b74317a40a3cb5fd47b8",
+          "bytes": 14756,
+          "mode": "100755"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/tests/test_utf8_io.py",
+          "gitBlobSha1": "2fa559d671fc0c843b16bd1f096adf682473e412",
+          "bytes": 2615,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/tests/test_validate_tokens.py",
+          "gitBlobSha1": "675424675459e93c1a8c845c50c6e766d5e8537e",
+          "bytes": 1895,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/scripts/validate-tokens.cjs",
+          "gitBlobSha1": "9839ed2486c0dee8671140fc1e4ff24eb1c3e62a",
+          "bytes": 5942,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design-system/templates/design-tokens-starter.json",
+          "gitBlobSha1": "0c775e87ec1f5ec2ba863cdb764f95328c411aac",
+          "bytes": 7184,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/SKILL.md",
+          "gitBlobSha1": "0dda90057cd5aa19b127c51ac1227fbf8a1465c2",
+          "bytes": 14196,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/cip/deliverables.csv",
+          "gitBlobSha1": "bf139ee1dfe28755428104a3821ef75686f7ad0c",
+          "bytes": 13385,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/cip/industries.csv",
+          "gitBlobSha1": "ecb02b3f5bad70df2ea443d24f2b9d65e1f0a7a5",
+          "bytes": 4935,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/cip/mockup-contexts.csv",
+          "gitBlobSha1": "a1592c2a3543aeb8456b925fba2446c44bc55b1a",
+          "bytes": 5205,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/cip/styles.csv",
+          "gitBlobSha1": "7ba7ee875ca88368f8ee5188be856b7b5da26cac",
+          "bytes": 5967,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/icon/styles.csv",
+          "gitBlobSha1": "dad8bb1e649145fabe3923db8ad376887696a9da",
+          "bytes": 2250,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/logo/colors.csv",
+          "gitBlobSha1": "e049e2397aef251430a900dc968258fc3050da32",
+          "bytes": 10674,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/logo/industries.csv",
+          "gitBlobSha1": "2c259dee0e7aa80a8d4f2c1a4f654b6233064fab",
+          "bytes": 13274,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/data/logo/styles.csv",
+          "gitBlobSha1": "a691812dec65dc08cd421a0cd9e6030aba2b8462",
+          "bytes": 13678,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/banner-sizes-and-styles.md",
+          "gitBlobSha1": "f72727be2e44ea042195730a7ae04f1371418817",
+          "bytes": 4993,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/cip-deliverable-guide.md",
+          "gitBlobSha1": "4c9524e17fdd707b7a60bbee8269082403e8a955",
+          "bytes": 1735,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/cip-design.md",
+          "gitBlobSha1": "877ae712a89bf46880c57938499053997449c0f7",
+          "bytes": 4385,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/cip-prompt-engineering.md",
+          "gitBlobSha1": "57bb178547e90bd5dd7bdfa2b357b681a38067ba",
+          "bytes": 2493,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/cip-style-guide.md",
+          "gitBlobSha1": "76328be91ce6ac3cde23e220372a61e3614bdab2",
+          "bytes": 2357,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/design-routing.md",
+          "gitBlobSha1": "4d745bd267994d1500aa9ffe12577cf3350cc94b",
+          "bytes": 5778,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/icon-design.md",
+          "gitBlobSha1": "961cdacc20391d0ed43f29b0a34312596dbae4ad",
+          "bytes": 4151,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/logo-color-psychology.md",
+          "gitBlobSha1": "6ce29fb7b8148fd1a1db4d9e922823a40740ee56",
+          "bytes": 3341,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/logo-design.md",
+          "gitBlobSha1": "7b83120e510ec665ed6cd8a5b3758a983e7eb2dc",
+          "bytes": 4253,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/logo-prompt-engineering.md",
+          "gitBlobSha1": "c91db39db3ea2fb6db0cd82b5a163ec5c5ec52e2",
+          "bytes": 4314,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/logo-style-guide.md",
+          "gitBlobSha1": "1db8aa1c278709b1f0b4855eed104d9574f50e90",
+          "bytes": 3435,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/slides-copywriting-formulas.md",
+          "gitBlobSha1": "87352fc24996bbc268835d03e95a98a0ec9edcab",
+          "bytes": 2580,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/slides-create.md",
+          "gitBlobSha1": "55b79a1349fb4c8b4e8f3a87dcfade9b08955290",
+          "bytes": 153,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/slides-html-template.md",
+          "gitBlobSha1": "8b5a178f6c28c3bacc4f411c587c1495a48c778c",
+          "bytes": 9004,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/slides-layout-patterns.md",
+          "gitBlobSha1": "0949ab0fa240b5ffb5ff823be521a647977c2614",
+          "bytes": 3667,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/slides-strategies.md",
+          "gitBlobSha1": "eae5b131f596490f4bdef4aedaa80b4194eef95c",
+          "bytes": 2691,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/slides.md",
+          "gitBlobSha1": "748577ddb3183189d0e22faba0ada84ba651b8ce",
+          "bytes": 1742,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/references/social-photos-design.md",
+          "gitBlobSha1": "1dc1fdc533c16b1ef2adb13e167977e685b7d1a4",
+          "bytes": 11294,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/cip/core.py",
+          "gitBlobSha1": "5e6b7a902ceabbc2f7a9ef425923774c9435f9da",
+          "bytes": 8062,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/cip/generate.py",
+          "gitBlobSha1": "394b06de244392b9b13317f2097cbfd0087116d0",
+          "bytes": 20631,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/cip/render-html.py",
+          "gitBlobSha1": "34e378261f642ea98303ee4a7718568b78ec8520",
+          "bytes": 13941,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/cip/search.py",
+          "gitBlobSha1": "894f4841979ef66920e5b96b8f41c89c896b8f6a",
+          "bytes": 4524,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/icon/generate.py",
+          "gitBlobSha1": "375f7896e531be6ad0c5719052f4a5ba50eaf166",
+          "bytes": 18999,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/logo/core.py",
+          "gitBlobSha1": "b3de30c5d7c4afecb1c8a51c52688184530ea300",
+          "bytes": 6023,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/logo/generate.py",
+          "gitBlobSha1": "3b5773f82d60464a769627ad0ba12670f2771f52",
+          "bytes": 29116,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/logo/search.py",
+          "gitBlobSha1": "e8437537b449cc96b3528703f2c025b7fa6e1d64",
+          "bytes": 4745,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/logo/tests/test_generate.py",
+          "gitBlobSha1": "e0ca6cadab72b3b7339a01b78ddf04f18243d7ec",
+          "bytes": 16414,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/tests/test_cip_generate.py",
+          "gitBlobSha1": "26e3d3b98a4429dcfef0be39f898ac023b652048",
+          "bytes": 4996,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/design/scripts/tests/test_icon_generate.py",
+          "gitBlobSha1": "7fb777ab85bec2493dcb93d067fa79318a8c5720",
+          "bytes": 7024,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/slides/SKILL.md",
+          "gitBlobSha1": "52d345d1f4ab5fde70b38fdd0601ad42ef0449f1",
+          "bytes": 1720,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/slides/references/copywriting-formulas.md",
+          "gitBlobSha1": "87352fc24996bbc268835d03e95a98a0ec9edcab",
+          "bytes": 2580,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/slides/references/create.md",
+          "gitBlobSha1": "55b79a1349fb4c8b4e8f3a87dcfade9b08955290",
+          "bytes": 153,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/slides/references/html-template.md",
+          "gitBlobSha1": "8b5a178f6c28c3bacc4f411c587c1495a48c778c",
+          "bytes": 9004,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/slides/references/layout-patterns.md",
+          "gitBlobSha1": "0949ab0fa240b5ffb5ff823be521a647977c2614",
+          "bytes": 3667,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/slides/references/slide-strategies.md",
+          "gitBlobSha1": "eae5b131f596490f4bdef4aedaa80b4194eef95c",
+          "bytes": 2691,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/LICENSE.txt",
+          "gitBlobSha1": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+          "bytes": 11357,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/SKILL.md",
+          "gitBlobSha1": "b5a9acb9643e10b3629c0b9cac7e616c1080b597",
+          "bytes": 10945,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/ArsenalSC-OFL.txt",
+          "gitBlobSha1": "1dad6ca6de2b041ef35c0f5009239ede4567e1f4",
+          "bytes": 4373,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/ArsenalSC-Regular.ttf",
+          "gitBlobSha1": "fe5409b22e6b22a0ce80c65bdbb333d7d96e7a6a",
+          "bytes": 165848,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/BigShoulders-Bold.ttf",
+          "gitBlobSha1": "fc5f8fddee4c9e5810b1ab0e518a69acee3d2c50",
+          "bytes": 94528,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/BigShoulders-OFL.txt",
+          "gitBlobSha1": "b220280e780d0b52a1efb259f44f332cfa9dcab4",
+          "bytes": 4397,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/BigShoulders-Regular.ttf",
+          "gitBlobSha1": "de8308ce32f3d6759e491dcdce37f65f538d6ac7",
+          "bytes": 94396,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Boldonse-OFL.txt",
+          "gitBlobSha1": "1890cb1c226f32e581a9ca30cb06e01f2d251168",
+          "bytes": 4390,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Boldonse-Regular.ttf",
+          "gitBlobSha1": "43fa30affce39b3649e6e94122fbe17cc5536dd2",
+          "bytes": 77168,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/BricolageGrotesque-Bold.ttf",
+          "gitBlobSha1": "f3b1deda1c594859a1f5197644142f73e2a85868",
+          "bytes": 90952,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/BricolageGrotesque-OFL.txt",
+          "gitBlobSha1": "fc2b2167c3ccc6fa6f41ab38cb5bde9b3b808769",
+          "bytes": 4403,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/BricolageGrotesque-Regular.ttf",
+          "gitBlobSha1": "0674ae3e4fc8c3f7baa53dbb582dd420ea73f224",
+          "bytes": 90920,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/CrimsonPro-Bold.ttf",
+          "gitBlobSha1": "58730fb4c7b999b46537d613ab629b8e465251ad",
+          "bytes": 107352,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/CrimsonPro-Italic.ttf",
+          "gitBlobSha1": "786a1bd66d38006d94a7cb96db1f93a2f439b08e",
+          "bytes": 108828,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/CrimsonPro-OFL.txt",
+          "gitBlobSha1": "f976fdc910257e3de8f4b24475963edb81b6ba46",
+          "bytes": 4394,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/CrimsonPro-Regular.ttf",
+          "gitBlobSha1": "f5666b9beb8fb808ee56e78726a5b754e67d1ae7",
+          "bytes": 106696,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/DMMono-OFL.txt",
+          "gitBlobSha1": "5b17f0c628c0a76ceb057e1b44d0112ab9a63ad2",
+          "bytes": 4392,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/DMMono-Regular.ttf",
+          "gitBlobSha1": "7efe813da72c7b1c0294cae782e88f262ecb75be",
+          "bytes": 48852,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/EricaOne-OFL.txt",
+          "gitBlobSha1": "490d012017f42bee136a3d3cb0d79ef9c3ba4561",
+          "bytes": 4410,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/EricaOne-Regular.ttf",
+          "gitBlobSha1": "8bd91d11773f5b035a9e6b6d1bab2e59b08051e3",
+          "bytes": 24872,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/GeistMono-Bold.ttf",
+          "gitBlobSha1": "736ff7c3b1483081322cacc7c64e0995b52d8af6",
+          "bytes": 78304,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/GeistMono-OFL.txt",
+          "gitBlobSha1": "679a685a2343079632b0dd836fecb7cefbea6f0d",
+          "bytes": 4388,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/GeistMono-Regular.ttf",
+          "gitBlobSha1": "1a30262ab749ea7a56aedd91410d8be3787db548",
+          "bytes": 78232,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Gloock-OFL.txt",
+          "gitBlobSha1": "363acd33d9e37e60b9941229448244b6a2d22461",
+          "bytes": 4381,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Gloock-Regular.ttf",
+          "gitBlobSha1": "3e58c4e455cc143e9b02d05fdcb054fac62ed7ab",
+          "bytes": 95156,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexMono-Bold.ttf",
+          "gitBlobSha1": "247979caeb26c286a33cfd33234188d370c1c0ff",
+          "bytes": 136008,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexMono-OFL.txt",
+          "gitBlobSha1": "e423b74780b16934a073769bd147d46479ceb8b2",
+          "bytes": 4363,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexMono-Regular.ttf",
+          "gitBlobSha1": "601ae945ebe1a717ac3ab7ed393288975da83b32",
+          "bytes": 133796,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexSerif-Bold.ttf",
+          "gitBlobSha1": "78f6e500de7faaec05bbbc60ccfc81083440b1c8",
+          "bytes": 161000,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+          "gitBlobSha1": "369b89d261b2d6d186e46b49a5b1959d9e95b5d4",
+          "bytes": 169840,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexSerif-Italic.ttf",
+          "gitBlobSha1": "a4d859a77f0e52e36bf699cf55469c31a4664c18",
+          "bytes": 170004,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/IBMPlexSerif-Regular.ttf",
+          "gitBlobSha1": "35f454ceac6b101ea3f9bed9f57a68a61519b401",
+          "bytes": 160380,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSans-Bold.ttf",
+          "gitBlobSha1": "f602dcef23bb96d8d2f5c74c595ecf400c5ec722",
+          "bytes": 68084,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+          "gitBlobSha1": "122b27305b6de88f6946bb171c055bd428124fc3",
+          "bytes": 70004,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSans-Italic.ttf",
+          "gitBlobSha1": "4b98fb8dd753453f6e355a6dd1d4f483961c4017",
+          "bytes": 69900,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSans-OFL.txt",
+          "gitBlobSha1": "4bb99142f612dfaa0053377934b47e466800b20e",
+          "bytes": 4403,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSans-Regular.ttf",
+          "gitBlobSha1": "14c6113cdd3abcfa360f8d27bb42034aa91accc0",
+          "bytes": 68028,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSerif-Italic.ttf",
+          "gitBlobSha1": "8fa958d9baf94bdf86c45d5340dc2ba171e2eb2c",
+          "bytes": 70868,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/InstrumentSerif-Regular.ttf",
+          "gitBlobSha1": "976303184a522174d92bc8d1a82d7960850a94b0",
+          "bytes": 69312,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Italiana-OFL.txt",
+          "gitBlobSha1": "ba8af215bb486cc7f3f9acfa5df895d5ba2d89ae",
+          "bytes": 4394,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Italiana-Regular.ttf",
+          "gitBlobSha1": "a9b828c0f308eaf07a172cbf2aae823e0f762210",
+          "bytes": 27184,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/JetBrainsMono-Bold.ttf",
+          "gitBlobSha1": "1926c804b95bcd44835689b0ddf1ac10d0b7a805",
+          "bytes": 114828,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/JetBrainsMono-OFL.txt",
+          "gitBlobSha1": "5ceee0025da23d2cd5fd14b28569708a8db4db2b",
+          "bytes": 4399,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/JetBrainsMono-Regular.ttf",
+          "gitBlobSha1": "436c982ff3209357305892181e61565d1e01d439",
+          "bytes": 114904,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Jura-Light.ttf",
+          "gitBlobSha1": "dffbb3397409ebc91d53f4c4b29b7988c26a49f6",
+          "bytes": 154308,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Jura-Medium.ttf",
+          "gitBlobSha1": "4bf91a33951b960e4d579eb2e57cce624e4aec0a",
+          "bytes": 154488,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Jura-OFL.txt",
+          "gitBlobSha1": "64ad4c67d29fb44d037a400881c3c7a3d227cacf",
+          "bytes": 4380,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/LibreBaskerville-OFL.txt",
+          "gitBlobSha1": "8c531fa56848a48577f9aa3b3e8051f3682e87f4",
+          "bytes": 4449,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/LibreBaskerville-Regular.ttf",
+          "gitBlobSha1": "c1abc2645f623b8ab8d71724df32746b1aa627aa",
+          "bytes": 147584,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Lora-Bold.ttf",
+          "gitBlobSha1": "edae21eb689cda1c1a7b7b1a69277b3c01112a4c",
+          "bytes": 133828,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Lora-BoldItalic.ttf",
+          "gitBlobSha1": "12dea8c6f5f3af6c7e066b9c6ae5c8b33741e45e",
+          "bytes": 140332,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Lora-Italic.ttf",
+          "gitBlobSha1": "e24b69b26b0e14a48fdbb65fd29db51ce1e95aad",
+          "bytes": 139328,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Lora-OFL.txt",
+          "gitBlobSha1": "4cf1b950d308edaee72401989e45410ea99e76a4",
+          "bytes": 4423,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Lora-Regular.ttf",
+          "gitBlobSha1": "dc751db00dc171fc19737d9da800d7a583bb2c6d",
+          "bytes": 133888,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/NationalPark-Bold.ttf",
+          "gitBlobSha1": "f4d7c021b6e0edd88bb152d8cee73154efa086c1",
+          "bytes": 79208,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/NationalPark-OFL.txt",
+          "gitBlobSha1": "f4ec3fba915df6e072b72fed691f1032d440544d",
+          "bytes": 4399,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/NationalPark-Regular.ttf",
+          "gitBlobSha1": "e4cbfbf5eb9569b2f0bcfe2f55ea1625123fc14c",
+          "bytes": 76424,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/NothingYouCouldDo-OFL.txt",
+          "gitBlobSha1": "c81eccdee9a75cebdd400cc39ff5a0bb7bd1eaa3",
+          "bytes": 4363,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+          "gitBlobSha1": "b086bced91e7b587e8cbe5d7e13e3363e18bc812",
+          "bytes": 32020,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Outfit-Bold.ttf",
+          "gitBlobSha1": "f9f2f72afdee8011d61048072576ceee2f95ea60",
+          "bytes": 55392,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Outfit-OFL.txt",
+          "gitBlobSha1": "fd0cb995c0cadfa28394e7f9b88b7e43c783b453",
+          "bytes": 4389,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Outfit-Regular.ttf",
+          "gitBlobSha1": "3939ab246e0736f7283a571a458db274088ed7b6",
+          "bytes": 54912,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/PixelifySans-Medium.ttf",
+          "gitBlobSha1": "95cd372534b533c9cb7ce35b782f0623ecb4de00",
+          "bytes": 51072,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/PixelifySans-OFL.txt",
+          "gitBlobSha1": "b02d1b6767c0cd44a3a3afeddef03778f10e6ad2",
+          "bytes": 4395,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/PoiretOne-OFL.txt",
+          "gitBlobSha1": "607bdad3fd41bf7915b74271cd4c67f3319c00e6",
+          "bytes": 4366,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/PoiretOne-Regular.ttf",
+          "gitBlobSha1": "b339511b02ea2c25722c8c975e7018e8efcaa217",
+          "bytes": 45244,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/RedHatMono-Bold.ttf",
+          "gitBlobSha1": "a6e3cf157ad71c0620620c9da48a8c8d0ca26cdf",
+          "bytes": 34420,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/RedHatMono-OFL.txt",
+          "gitBlobSha1": "16cf394bb1bd5100686703ebc4a3772a568e0e6a",
+          "bytes": 4394,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/RedHatMono-Regular.ttf",
+          "gitBlobSha1": "3bf6a698bbb3ab2caefdd2cd0456fc08b35ecf1d",
+          "bytes": 34488,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Silkscreen-OFL.txt",
+          "gitBlobSha1": "a1fe7d5fbe4182d1071a23f8a8c46b9766eec81c",
+          "bytes": 4394,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Silkscreen-Regular.ttf",
+          "gitBlobSha1": "8abaa7c500d4555073f9e303ec2e5e343d3b8f3f",
+          "bytes": 31960,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/SmoochSans-Medium.ttf",
+          "gitBlobSha1": "0af9ead07bc2b95a691a63c72d328595b93183a0",
+          "bytes": 59704,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/SmoochSans-OFL.txt",
+          "gitBlobSha1": "4c2f033ac0e041f61d88d255c4bb02ee28b6f3cb",
+          "bytes": 4396,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Tektur-Medium.ttf",
+          "gitBlobSha1": "34fc797195169923bad8e76181d60ae02019fef0",
+          "bytes": 76248,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Tektur-OFL.txt",
+          "gitBlobSha1": "2cad55f1b2d239571560773c92801166cb2be635",
+          "bytes": 4385,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/Tektur-Regular.ttf",
+          "gitBlobSha1": "f280fba407441453779b16f7021a286219421486",
+          "bytes": 75604,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/WorkSans-Bold.ttf",
+          "gitBlobSha1": "5c97989292020632435b96e6622c74b1f1c6e5cd",
+          "bytes": 191304,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/WorkSans-BoldItalic.ttf",
+          "gitBlobSha1": "54418b8a6303d1b0cd6b6a206ca3014eba71bc3a",
+          "bytes": 175772,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/WorkSans-Italic.ttf",
+          "gitBlobSha1": "40529b68f7784c96872fa7ed9bfb46d72bf699e2",
+          "bytes": 174280,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/WorkSans-OFL.txt",
+          "gitBlobSha1": "070f3416c4767c3396120b5942627f6d3d5bab10",
+          "bytes": 4397,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/WorkSans-Regular.ttf",
+          "gitBlobSha1": "d24586cc0336949d49a1c2bf3fb3b306c47b431e",
+          "bytes": 188916,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/YoungSerif-OFL.txt",
+          "gitBlobSha1": "f09443cbe4dfca41153edf6f9dd8fd63138a24b3",
+          "bytes": 4398,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/canvas-fonts/YoungSerif-Regular.ttf",
+          "gitBlobSha1": "f454fbedd4c8b00833d17fffa1f89acb5149b02c",
+          "bytes": 105136,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/canvas-design-system.md",
+          "gitBlobSha1": "6f99bee54c461c435aea10135435e2defd085585",
+          "bytes": 7888,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/shadcn-accessibility.md",
+          "gitBlobSha1": "d1cef4d9390e61c2887c0f80690bfb20e18c6be1",
+          "bytes": 9976,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/shadcn-components.md",
+          "gitBlobSha1": "b6c60b371f808116ea9e95a1199c86f56e5be5c2",
+          "bytes": 11155,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/shadcn-theming.md",
+          "gitBlobSha1": "989c5d363b6715d457b1d50359652284a7833cd5",
+          "bytes": 8672,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/tailwind-customization.md",
+          "gitBlobSha1": "b77ff3e7fe4fbaf2c0170d4f80677c6bc80cab8d",
+          "bytes": 10171,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/tailwind-responsive.md",
+          "gitBlobSha1": "f252e1857bb2f5f5a884711fcf983ea945ce45e7",
+          "bytes": 8270,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/references/tailwind-utilities.md",
+          "gitBlobSha1": "7b7b12363f2dbe40961cd7a11446419046a921af",
+          "bytes": 9980,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/.coverage",
+          "gitBlobSha1": "43821425940ddaf25a0ae1505e659d19ab5e4f6d",
+          "bytes": 53248,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/requirements.txt",
+          "gitBlobSha1": "75f72ca91d5c2eca4e9d3d1621a9db07f7d25dd3",
+          "bytes": 444,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/shadcn_add.py",
+          "gitBlobSha1": "983d5009ea9af4307c390e5a87d6b91146cfc69d",
+          "bytes": 8969,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/tailwind_config_gen.py",
+          "gitBlobSha1": "da94fc6bbed9ce72453131c07d406d646eef0f1b",
+          "bytes": 15730,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/tests/coverage-ui.json",
+          "gitBlobSha1": "2a205687d7cc671581d6a49df617c84ba30dae4f",
+          "bytes": 35121,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/tests/requirements.txt",
+          "gitBlobSha1": "3a0f66d56fd0c7701273b67ca06d210497e14188",
+          "bytes": 52,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/tests/test_shadcn_add.py",
+          "gitBlobSha1": "806b6a4f7244b822811c8d8ef58c59597ac6b191",
+          "bytes": 9919,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-styling/scripts/tests/test_tailwind_config_gen.py",
+          "gitBlobSha1": "4eb06debf4a279b49a79e3c32668b38e00ca8feb",
+          "bytes": 19154,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "gitBlobSha1": "2cacc8756e816a1eb6bfa44307372f2aeb445902",
+          "bytes": 16646,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/app-interface.csv",
+          "gitBlobSha1": "95e328c807a23be02c9c32c736d0fa19109c6076",
+          "bytes": 11046,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/catalog-summary.json",
+          "gitBlobSha1": "8e77f491a936aa4cc2161792eb71f8a2410bd360",
+          "bytes": 2392,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/charts.csv",
+          "gitBlobSha1": "c6f4f875fd5b34379f24dbb541539492366a1058",
+          "bytes": 23365,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/colors.csv",
+          "gitBlobSha1": "5d2bf7389105f8a824b504b57cc93c00dc1d7e0a",
+          "bytes": 37940,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/data-provenance.json",
+          "gitBlobSha1": "e5b03dfbdae5c15ea42593f16360d0be9c42ac19",
+          "bytes": 38203,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/google-font-licenses.json",
+          "gitBlobSha1": "3ac2c34e80665bc902e265c52ab6c27b1654524c",
+          "bytes": 433127,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/google-fonts.csv",
+          "gitBlobSha1": "d7f87e3e0159b1caba083b9954793d9852256aa0",
+          "bytes": 747241,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/icons.csv",
+          "gitBlobSha1": "cfc3f1eccd7e5aee15d8d70f86d8fa17ba737958",
+          "bytes": 57945,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/landing.csv",
+          "gitBlobSha1": "34858160aa2789c49dca274d48bb116d51dd3f0a",
+          "bytes": 25449,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/motion.csv",
+          "gitBlobSha1": "8e0ca9ceb0e4cd4832aee60ac74713e1e1830de8",
+          "bytes": 14679,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/phosphor-icons-upstream.json",
+          "gitBlobSha1": "ec1d76b8117ccbfdce5df214bf0d993e41a75318",
+          "bytes": 823933,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/products.csv",
+          "gitBlobSha1": "f5f747335cdc631359ed6705ede2906e93d41b19",
+          "bytes": 76959,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/react-performance.csv",
+          "gitBlobSha1": "425a8e76c6b3bae40e8c633ffbf7ad6222c9f73a",
+          "bytes": 15080,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/angular.csv",
+          "gitBlobSha1": "5a1878dbee2b3c55c6468cbb18699b84d1a8c4d2",
+          "bytes": 19863,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/astro.csv",
+          "gitBlobSha1": "1fd2492420b20a0b311295ab883597fadb8245a6",
+          "bytes": 14591,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/avalonia.csv",
+          "gitBlobSha1": "c67f4117105865587eda9020c57d8c209f3a929a",
+          "bytes": 27327,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/flutter.csv",
+          "gitBlobSha1": "731805c4076bd9f2755ca4bd7def5be6f6df7e9c",
+          "bytes": 14192,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv",
+          "gitBlobSha1": "9089eb0fc821ff0c8d135f8ee503be345e8fcb84",
+          "bytes": 16551,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/javafx.csv",
+          "gitBlobSha1": "744bd80f437f12bfb5bb9c84630a58022604675a",
+          "bytes": 33577,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv",
+          "gitBlobSha1": "8daa0b8f9a2ca3f0f1711664d9d677cd1c38dd9e",
+          "bytes": 12295,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/laravel.csv",
+          "gitBlobSha1": "ed11b0fba457e02857f996d1542fb0b8e1271756",
+          "bytes": 20163,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/nextjs.csv",
+          "gitBlobSha1": "acdaf097dff26ba0d3b22ab4544bf6169c87afd4",
+          "bytes": 18687,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv",
+          "gitBlobSha1": "f6b8000e106aaf421a61da45134e35c8f03e18c6",
+          "bytes": 32292,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv",
+          "gitBlobSha1": "ceab9cf3358d2788af0bd7dc14cb3fab769740d0",
+          "bytes": 23014,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/react-native.csv",
+          "gitBlobSha1": "a5aea45dc1d0341b11ee42076a86db842d4d2a19",
+          "bytes": 14049,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/react.csv",
+          "gitBlobSha1": "fe8f001e695a978733449e04e99d7135af0f1bf3",
+          "bytes": 21166,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/shadcn.csv",
+          "gitBlobSha1": "0e8bedf3084e7a40d6310bcd3011c437efcb1700",
+          "bytes": 23184,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/svelte.csv",
+          "gitBlobSha1": "51684fe70448e15333cd16207db7da8aea0508e6",
+          "bytes": 15078,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/swiftui.csv",
+          "gitBlobSha1": "ea9b95e8922e663b2adf27a7346e2c2f44c7a215",
+          "bytes": 15323,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/threejs.csv",
+          "gitBlobSha1": "f62286320038beabbdc5e11e07ca2818d8e959a4",
+          "bytes": 46769,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/uno.csv",
+          "gitBlobSha1": "9cab32326b4ad3a3cf43451a3c24553a41126cc1",
+          "bytes": 30091,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/uwp.csv",
+          "gitBlobSha1": "04a84ea092a7657fef11e5daa97982be52dc6f59",
+          "bytes": 24692,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/vue.csv",
+          "gitBlobSha1": "83997c515775170f22b638635aae0a67a46dfc87",
+          "bytes": 12813,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/winui.csv",
+          "gitBlobSha1": "107ecead11728a83ec0ea10d815a9d1f43a35792",
+          "bytes": 27890,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/stacks/wpf.csv",
+          "gitBlobSha1": "4e88d6750833a74f85ba487cf2b8f4ff6ebd2f4a",
+          "bytes": 24158,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/styles.csv",
+          "gitBlobSha1": "7ed18d6ef06557b9a6f2285b87b458fd71e4722f",
+          "bytes": 152958,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/typography.csv",
+          "gitBlobSha1": "70d107d107de30150863c965767320ec33ef29ad",
+          "bytes": 49997,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/ui-reasoning.csv",
+          "gitBlobSha1": "8931d4c809f8e22ddac00ce612ce0c35f34a59b6",
+          "bytes": 77360,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/data/ux-guidelines.csv",
+          "gitBlobSha1": "b81d5a2ff845e348af60f96262b67f941b8f506f",
+          "bytes": 28310,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/references/pro-rules.md",
+          "gitBlobSha1": "b2ce233287e37ec9ca13476c4014b922e9d5a0e9",
+          "bytes": 10909,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/references/quick-reference.md",
+          "gitBlobSha1": "ad9775068092fa9d2555d582db6c68b0548348cc",
+          "bytes": 24773,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/core.py",
+          "gitBlobSha1": "02a3eee65462772dda9e0e56ae1dc1531b68c85a",
+          "bytes": 43933,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/design_system.py",
+          "gitBlobSha1": "d5fe1575f00d839f919603bd09b44fe7e9def4fb",
+          "bytes": 71537,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/reasoning_contract.py",
+          "gitBlobSha1": "63652a666b130c249ea1e2954316f1ac8a5a73d5",
+          "bytes": 5824,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/search.py",
+          "gitBlobSha1": "9ce5e402c29f265e435481791a87cdef73c4a903",
+          "bytes": 10642,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-api.json",
+          "gitBlobSha1": "eacf1bb4559875808247df711376e8cc47c4f7c4",
+          "bytes": 1079,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-catalog.json",
+          "gitBlobSha1": "4eb89d4d3312b670ef70d44563bf2ffd5cf814bb",
+          "bytes": 1772,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-existing.csv",
+          "gitBlobSha1": "83279e0f218e9725b8a14486a558fa10ff134949",
+          "bytes": 480,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-metadata.json",
+          "gitBlobSha1": "43edcbec14c4a5e68d373eda8466c235f2ee7e9b",
+          "bytes": 328,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/google-overrides.json",
+          "gitBlobSha1": "162fd1830b08dc1a7b8b891f92f16dbb8b7015f2",
+          "bytes": 97,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/icons-curated.csv",
+          "gitBlobSha1": "3171bfc7a0a6b3b36745b4f7f0c7743f0afad953",
+          "bytes": 495,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-core.json",
+          "gitBlobSha1": "be0edd337f2c731af41b8a745d37089172c5dc60",
+          "bytes": 571,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-package.json",
+          "gitBlobSha1": "ad9e6ef4b835e65a6c0bd0ad9d11f0517fd718c1",
+          "bytes": 370,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-exports.json",
+          "gitBlobSha1": "4a0b4587ce9876acac1904831ea774bbf8c69edf",
+          "bytes": 87,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/catalogs/phosphor-react-package.json",
+          "gitBlobSha1": "a0db183da61e63f3a8f9e3fbfba7405144f41c1e",
+          "bytes": 81,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-baseline.json",
+          "gitBlobSha1": "0894a44cc154a01d3b2d624a66c30e7ac3e1a3d5",
+          "bytes": 89426,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-cases.json",
+          "gitBlobSha1": "a1fbb87835bda252ba8ae7f15e7090cee580cb42",
+          "bytes": 36734,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/fixtures/relevance-thresholds.json",
+          "gitBlobSha1": "c4ded1a6e6fb2620e4b485dd0c4d16fbd278dd99",
+          "bytes": 5079,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_refresh.py",
+          "gitBlobSha1": "8379cc3a224bb9f3dca2a3ebd561cd92b7e05ae4",
+          "bytes": 19466,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_catalog_summary_line_endings.py",
+          "gitBlobSha1": "056c8e5e7d8ba69c87c31c8ad7bcd32ca3d7223c",
+          "bytes": 2947,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_core.py",
+          "gitBlobSha1": "b30c0ae54c25f38ec91b37a56cda04426b2510a9",
+          "bytes": 16680,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_core_data_quality.py",
+          "gitBlobSha1": "6d36c79b1f9f8c68c4b02f86a09c5e5f9ba410fe",
+          "bytes": 8954,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_data_contracts.py",
+          "gitBlobSha1": "312dc383b3f6548d7200e928c192673a907b5016",
+          "bytes": 19513,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_mode.py",
+          "gitBlobSha1": "44c80c1caa159058a7a5858284ea269bcb561449",
+          "bytes": 9815,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_design_system_stack.py",
+          "gitBlobSha1": "50f0080300b56f4891014d878edddb781b36d7de",
+          "bytes": 2261,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_ime_composition.py",
+          "gitBlobSha1": "731fa854ff22b0009717997d935d475760f3d6b7",
+          "bytes": 4675,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_native_desktop_stack_freshness.py",
+          "gitBlobSha1": "79e07f4f5f9c88025506cb3d7bb5aad01dbbd339",
+          "bytes": 8375,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_relevance_evaluator.py",
+          "gitBlobSha1": "ed158e2d4e39a342090b29435dee25bcf5c4444f",
+          "bytes": 8430,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_rtl_support.py",
+          "gitBlobSha1": "d013af865b6bee8d426ce9eb62bd71e71ced1785",
+          "bytes": 6836,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_skill_script_paths.py",
+          "gitBlobSha1": "36514964d7ea6edcadc169e0d713c18b1cc0bb09",
+          "bytes": 4305,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_style_taxonomy.py",
+          "gitBlobSha1": "d04913bb025aa5bbce7da31aa0869cb3550b5c99",
+          "bytes": 7425,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_text_layout_resilience.py",
+          "gitBlobSha1": "8db3b873f958b93906abb8f4e4d6ef75a344c76e",
+          "bytes": 5874,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/tests/test_web_stack_freshness.py",
+          "gitBlobSha1": "434c89b7c2aab7db6623415b1280486df1a91133",
+          "bytes": 8288,
+          "mode": "100644"
+        },
+        {
+          "path": ".claude/skills/ui-ux-pro-max/scripts/validate_data.py",
+          "gitBlobSha1": "8b6c7941f6ad3e51cb9d412b11185133e7763001",
+          "bytes": 52230,
+          "mode": "100644"
+        },
+        {
+          "path": "LICENSE",
+          "gitBlobSha1": "1e71cbf26660f31903807d099fe902c098fc7e4c",
+          "bytes": 1075,
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "gitBlobSha1": "457e4b76c6df78485f505e524cb2d84ff618aff0",
+          "bytes": 41629,
+          "mode": "100755"
+        },
+        {
+          "path": "skill.json",
+          "gitBlobSha1": "6e28150209e0e68934e7c04c095f524caaf580b3",
+          "bytes": 943,
+          "mode": "100644"
+        },
+        {
+          "path": "stack/.claude/agents/design-review.md",
+          "gitBlobSha1": "9ada577e06db021c7f305d088ff30e4bf7fc1234",
+          "bytes": 4567,
+          "mode": "100644"
+        },
+        {
+          "path": "stack/README.md",
+          "gitBlobSha1": "e178ad47d735b7971ee03f20baa597303e44ea41",
+          "bytes": 4520,
+          "mode": "100644"
+        },
+        {
+          "path": "stack/docs/SETUP.md",
+          "gitBlobSha1": "a0be5a6a77924e68bebffc6757885248eaa4e115",
+          "bytes": 2674,
+          "mode": "100644"
+        },
+        {
+          "path": "stack/docs/STACK.md",
+          "gitBlobSha1": "0c591666288f7a1345e5c13e3134c68248bb30f9",
+          "bytes": 3742,
+          "mode": "100644"
+        },
+        {
+          "path": "stack/docs/WORKFLOW.md",
+          "gitBlobSha1": "8c2fa7850ff2d3327d404034e0b345a3f8834570",
+          "bytes": 3370,
+          "mode": "100644"
+        }
+      ],
+      "totalBytes": 10050869,
+      "directory": "nextlevelbuilder--ui-ux-pro-max-skill"
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "sha": "715c1807e08c497cfd1dc4feb450a2a3300ef2a9",
+      "license": "MIT",
+      "skills": [
+        "skills/animate-expo",
+        "skills/animate",
+        "skills/animation-performance",
+        "skills/animation-vocabulary",
+        "skills/apple-design",
+        "skills/ask-sonner",
+        "skills/break-ui",
+        "skills/choreograph",
+        "skills/emil-design-eng",
+        "skills/find-animation-opportunities",
+        "skills/gestures",
+        "skills/improve-animations",
+        "skills/mobile-native",
+        "skills/pick-ui-library",
+        "skills/prototype",
+        "skills/remove-animations",
+        "skills/review-animations",
+        "skills/write-swift"
+      ],
+      "extraFiles": [
+        "LICENSE",
+        "README.md",
+        "performance-cheatsheet.md",
+        "ui-cheatsheet.md"
+      ],
+      "files": [
+        {
+          "path": "LICENSE",
+          "gitBlobSha1": "57b46f1fd11dc62351ea548104a88aa3f659c11b",
+          "bytes": 1070,
+          "mode": "100644"
+        },
+        {
+          "path": "README.md",
+          "gitBlobSha1": "b9a5a552b5ceea07d89ac005d6ee4eeb3abc070d",
+          "bytes": 5223,
+          "mode": "100644"
+        },
+        {
+          "path": "performance-cheatsheet.md",
+          "gitBlobSha1": "15f73d24a3b0e8a44d96d16d996719565b3ab7d5",
+          "bytes": 932,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/animate-expo/RECIPES.md",
+          "gitBlobSha1": "a02e6b80f9dec86f196590f2f7a4fe3310ea1cb4",
+          "bytes": 16808,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/animate-expo/SKILL.md",
+          "gitBlobSha1": "78b39e1d22e8c3c15be96ccebe04bf39792f3455",
+          "bytes": 17891,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/animate/RECIPES.md",
+          "gitBlobSha1": "6744891261bdf0bb0473d77f2cc706f2d78b574e",
+          "bytes": 7957,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/animate/SKILL.md",
+          "gitBlobSha1": "2d3b63acc5e2afcbf54b5ba59792e69fa51bcb0d",
+          "bytes": 11910,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/animation-performance/SKILL.md",
+          "gitBlobSha1": "74c421e4e673cab84490f8b17b89735c30b0f555",
+          "bytes": 14269,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/animation-vocabulary/SKILL.md",
+          "gitBlobSha1": "5ab2976514c74a194ebf069506d95ff3a5a0084f",
+          "bytes": 13425,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/apple-design/SKILL.md",
+          "gitBlobSha1": "adf68c517f2d7d2781587d619de07f4de286da57",
+          "bytes": 23036,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ask-sonner/API.md",
+          "gitBlobSha1": "d2b0f3cf93d9495a8496275dc6e70199302df0f1",
+          "bytes": 4545,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/ask-sonner/SKILL.md",
+          "gitBlobSha1": "6cf9217f409315466ecfd7796de4591879983637",
+          "bytes": 7233,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/break-ui/CATALOG.md",
+          "gitBlobSha1": "46962bb89445b8526ea94994a79b49508573b5fd",
+          "bytes": 8268,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/break-ui/SKILL.md",
+          "gitBlobSha1": "091a28d488662d2451131f1aaa60a6dcd2391932",
+          "bytes": 14380,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/choreograph/RECIPES.md",
+          "gitBlobSha1": "17936a9cfc3e26224c5b4555f5a239758718815c",
+          "bytes": 10147,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/choreograph/SKILL.md",
+          "gitBlobSha1": "9fef0048d260be7bc05a909a03b52627bb3ccf37",
+          "bytes": 15958,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/emil-design-eng/SKILL.md",
+          "gitBlobSha1": "dc063c2a861922c1c9f2412b824b0862746304f5",
+          "bytes": 27509,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/find-animation-opportunities/SKILL.md",
+          "gitBlobSha1": "d3b030fbca9abad9220a032f72d425c6b7fa2de8",
+          "bytes": 9808,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/gestures/SKILL.md",
+          "gitBlobSha1": "23e6562c43cb60ac496536b540ba29f8dee8eba8",
+          "bytes": 8632,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/improve-animations/AUDIT.md",
+          "gitBlobSha1": "0862c446eea250326cdd2054fc3492c6707f4cf7",
+          "bytes": 7632,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/improve-animations/PLAN-TEMPLATE.md",
+          "gitBlobSha1": "239026b91f8032df191dde2085fd796b8c116d91",
+          "bytes": 3100,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/improve-animations/SKILL.md",
+          "gitBlobSha1": "d6e77f37272329af0cc36f9eeedbe5226e86ce63",
+          "bytes": 8208,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/mobile-native/SKILL.md",
+          "gitBlobSha1": "94bba21fcb990b850e06effbf5709c96a07446ad",
+          "bytes": 16838,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/pick-ui-library/SKILL.md",
+          "gitBlobSha1": "5e0028e988b88d2a88a019fdc978b4732243e467",
+          "bytes": 4790,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/prototype/PICKER.md",
+          "gitBlobSha1": "aaa88c0eba38eb01c00d4eb2b144e39f808fc26a",
+          "bytes": 7548,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/prototype/SKILL.md",
+          "gitBlobSha1": "dbcc1a23c66933f7372c0aacbce2b0d7cc6100b6",
+          "bytes": 7830,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/remove-animations/SKILL.md",
+          "gitBlobSha1": "100b7b7666f7d09c69a75ebb793e30e607058e77",
+          "bytes": 11345,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/review-animations/SKILL.md",
+          "gitBlobSha1": "591397b5308266f76671dacc3e44830a3e3e535f",
+          "bytes": 8491,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/review-animations/STANDARDS.md",
+          "gitBlobSha1": "67b6edb5ed45aeafe7e3706bb76e27f3bd209a92",
+          "bytes": 9964,
+          "mode": "100644"
+        },
+        {
+          "path": "skills/write-swift/SKILL.md",
+          "gitBlobSha1": "a09a8f693304fe1c04ed56d61dde9833a516849e",
+          "bytes": 42445,
+          "mode": "100644"
+        },
+        {
+          "path": "ui-cheatsheet.md",
+          "gitBlobSha1": "a5c803280b82f72dd11ed2136caaf0ea8c139a5c",
+          "bytes": 1344,
+          "mode": "100644"
+        }
+      ],
+      "totalBytes": 348536,
+      "directory": "emilkowalski--skills"
+    }
+  ]
+}

@@ -1,0 +1,1306 @@
+{
+  "source": "https://github.com/DietrichGebert/ponytail",
+  "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+  "status": "project-scoped reference bundle; upstream scripts unexecuted; not a global or native plugin installation",
+  "inventoryComplete": true,
+  "upstreamTree": "6bdee088de8ae2cfa05468b30291baa6f5faa62c",
+  "files": [
+    {
+      "path": ".agents/plugins/marketplace.json",
+      "sha": "971136332887afc4fec21345b0a4d1f7152c01be",
+      "size": 410,
+      "included": false
+    },
+    {
+      "path": ".agents/rules/ponytail.md",
+      "sha": "b314fa6ea92e5ee4f3557f374e9d64213c95bb61",
+      "size": 2623,
+      "included": true
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "sha": "c50900aa43389f9c788358715a150d1eb992ad95",
+      "size": 513,
+      "included": false
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "sha": "4ad141962ec1448b6f63954f091c0d6004bd78cb",
+      "size": 1508,
+      "included": false
+    },
+    {
+      "path": ".clinerules/ponytail.md",
+      "sha": "b314fa6ea92e5ee4f3557f374e9d64213c95bb61",
+      "size": 2623,
+      "included": false
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha": "95885d85afe831638b7e723b04ea575774fd7930",
+      "size": 1286,
+      "included": false
+    },
+    {
+      "path": ".cursor/rules/ponytail.mdc",
+      "sha": "9aedab62340d42e57339f8a0befcc66a05e63b95",
+      "size": 2748,
+      "included": false
+    },
+    {
+      "path": ".devin-plugin/plugin.json",
+      "sha": "65384642d66d387150b65a140182770d3f8697db",
+      "size": 508,
+      "included": false
+    },
+    {
+      "path": ".github/CONTRIBUTING.md",
+      "sha": "68eed01c2aef8c255a546d1471134c3f913bdb44",
+      "size": 2940,
+      "included": false
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "sha": "41da57b06f38e2a4564e9d153fe0d8078b3499ff",
+      "size": 25,
+      "included": false
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "sha": "b314fa6ea92e5ee4f3557f374e9d64213c95bb61",
+      "size": 2623,
+      "included": false
+    },
+    {
+      "path": ".github/plugin/marketplace.json",
+      "sha": "7f28d300b6d2e998eb8352c8ea9d65228102f75e",
+      "size": 610,
+      "included": false
+    },
+    {
+      "path": ".github/plugin/plugin.json",
+      "sha": "70e01da9d6ca081d60bc01fa94245b856cb3f883",
+      "size": 597,
+      "included": false
+    },
+    {
+      "path": ".github/workflows/publish.yml",
+      "sha": "dd5fd247d4941dc41c170d49e84e46d4d26a7191",
+      "size": 775,
+      "included": false
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "sha": "88850ba667445d0e94889419e907df880fc7ff34",
+      "size": 902,
+      "included": false
+    },
+    {
+      "path": ".gitignore",
+      "sha": "e27c8da3f4f5f8f282199aeb6f3021bd9baee801",
+      "size": 615,
+      "included": false
+    },
+    {
+      "path": ".grok-plugin/marketplace.json",
+      "sha": "c21cf2732fcc0fcea64d2dabff4c021cd296abd5",
+      "size": 445,
+      "included": false
+    },
+    {
+      "path": ".kimi-plugin/plugin.json",
+      "sha": "8277ff9dc9c8e5aee1dccd1e7e5b61daa8f36545",
+      "size": 565,
+      "included": false
+    },
+    {
+      "path": ".kiro/steering/ponytail.md",
+      "sha": "cbdb062510f925d16b80630b734f34b45a4d5235",
+      "size": 2688,
+      "included": false
+    },
+    {
+      "path": ".openclaw/skills/ponytail-audit/SKILL.md",
+      "sha": "7df228535a39685bb120f9ebdff62a7fafba9fa5",
+      "size": 5250,
+      "included": false
+    },
+    {
+      "path": ".openclaw/skills/ponytail-debt/SKILL.md",
+      "sha": "e32ea4af46da125d6c86be2e100f822e7f128c53",
+      "size": 1745,
+      "included": false
+    },
+    {
+      "path": ".openclaw/skills/ponytail-gain/SKILL.md",
+      "sha": "a0c6e3d4cdc4b1558d4766a0856783fd0193b6f9",
+      "size": 2199,
+      "included": false
+    },
+    {
+      "path": ".openclaw/skills/ponytail-help/SKILL.md",
+      "sha": "7a16bafe39de3af68a0509404bbc903d5e780fd4",
+      "size": 3186,
+      "included": false
+    },
+    {
+      "path": ".openclaw/skills/ponytail-review/SKILL.md",
+      "sha": "ffdcda931dd0238dc1be5daeb85a43d84424fc99",
+      "size": 4976,
+      "included": false
+    },
+    {
+      "path": ".openclaw/skills/ponytail/SKILL.md",
+      "sha": "df5996b4953af9f8c67bb7a13bfe77659003ce4c",
+      "size": 3267,
+      "included": false
+    },
+    {
+      "path": ".opencode/command/ponytail-audit.md",
+      "sha": "a9c8daf9e0f65fd05d14ea33e1adf0142f548f23",
+      "size": 1680,
+      "included": false
+    },
+    {
+      "path": ".opencode/command/ponytail-debt.md",
+      "sha": "eaacebf348b1689553e95e9bd4c2e09a6d0ffc8b",
+      "size": 902,
+      "included": false
+    },
+    {
+      "path": ".opencode/command/ponytail-gain.md",
+      "sha": "a3a6e4c1ce53725a106f4d2003d1834365c7857d",
+      "size": 1252,
+      "included": false
+    },
+    {
+      "path": ".opencode/command/ponytail-help.md",
+      "sha": "d3d658e1b6490c49cc0d555877ef609d600906ce",
+      "size": 1141,
+      "included": false
+    },
+    {
+      "path": ".opencode/command/ponytail-review.md",
+      "sha": "3d4dae8bcb8fa1714b75acf2edc6c2607e926f4a",
+      "size": 2064,
+      "included": false
+    },
+    {
+      "path": ".opencode/command/ponytail.md",
+      "sha": "7d61c3ba2f8f84ef6880baaed65634f2fde83a98",
+      "size": 608,
+      "included": false
+    },
+    {
+      "path": ".opencode/plugins/index.js",
+      "sha": "02f3a013c7c4dde9c87f0e7a269d8c95f8fd358c",
+      "size": 274,
+      "included": false
+    },
+    {
+      "path": ".opencode/plugins/ponytail-frontmatter.cjs",
+      "sha": "21c5d95c54eaf3f95f7f3fac787211ac3a529171",
+      "size": 2848,
+      "included": false
+    },
+    {
+      "path": ".opencode/plugins/ponytail.mjs",
+      "sha": "110f743a74b53f1ecc2fea032dee93a1339b2afc",
+      "size": 7653,
+      "included": false
+    },
+    {
+      "path": ".qoder-plugin/plugin.json",
+      "sha": "f469f5dbdbaa83729879bde179b94acfe3ef6fea",
+      "size": 602,
+      "included": false
+    },
+    {
+      "path": ".qoder/rules/ponytail.md",
+      "sha": "b314fa6ea92e5ee4f3557f374e9d64213c95bb61",
+      "size": 2623,
+      "included": false
+    },
+    {
+      "path": ".windsurf/rules/ponytail.md",
+      "sha": "b314fa6ea92e5ee4f3557f374e9d64213c95bb61",
+      "size": 2623,
+      "included": false
+    },
+    {
+      "path": "AGENTS.md",
+      "sha": "ee5d6f1d6c1e4ff197a41d3ff43fa6597dbc81d4",
+      "size": 2721,
+      "included": false
+    },
+    {
+      "path": "INSTALL.md",
+      "sha": "efb0deba75dbe947ebeab1a7bf480772e1c997bd",
+      "size": 15774,
+      "included": false
+    },
+    {
+      "path": "LICENSE",
+      "sha": "715d483338cea4365f0d91a27799cf61226d6bcf",
+      "size": 1071,
+      "included": true
+    },
+    {
+      "path": "README.md",
+      "sha": "ff6a92573ef6412495055d979cff1d7464e1fa65",
+      "size": 14837,
+      "included": true
+    },
+    {
+      "path": "__init__.py",
+      "sha": "68055deb0493cdf1d3cbcff23bfdff03c9abcbd2",
+      "size": 8936,
+      "included": false
+    },
+    {
+      "path": "after-install.md",
+      "sha": "d58644eca947b23d89547b8258e94cebade92618",
+      "size": 662,
+      "included": false
+    },
+    {
+      "path": "assets/band/band.png",
+      "sha": "5acef78c02eace34ea7f804a7b5bdcdda8353c01",
+      "size": 133464,
+      "included": false
+    },
+    {
+      "path": "assets/band/board.png",
+      "sha": "ef07eda315a8c9e2cfa4141f43ae247c60756594",
+      "size": 1146442,
+      "included": false
+    },
+    {
+      "path": "assets/benchmark-3model.svg",
+      "sha": "bfaedb0e36f229eb486bd408a102629e6972262b",
+      "size": 2753,
+      "included": false
+    },
+    {
+      "path": "assets/benchmark-agentic.svg",
+      "sha": "9ab4d28589734fd537791c7ebd9779157df78057",
+      "size": 6295,
+      "included": false
+    },
+    {
+      "path": "assets/codex-icon.png",
+      "sha": "e71e71a7760fa07cf52c759348093ec20be2f4be",
+      "size": 8890,
+      "included": false
+    },
+    {
+      "path": "assets/logo-dark.png",
+      "sha": "fc901d4801e5139c1cafe0a116f25cddf8b4ea97",
+      "size": 132499,
+      "included": false
+    },
+    {
+      "path": "assets/logo-dark.svg",
+      "sha": "17178cb37162879c2b057a7a1dcb03b255572761",
+      "size": 86402,
+      "included": false
+    },
+    {
+      "path": "assets/logo-greenpt-dark.svg",
+      "sha": "cbcfd6aad21c8a9cc26121389811e8f79c08c7b1",
+      "size": 5851,
+      "included": false
+    },
+    {
+      "path": "assets/logo-greenpt.svg",
+      "sha": "b41521048a3db0d2e3ae2a98b186190d0e2fcf82",
+      "size": 5851,
+      "included": false
+    },
+    {
+      "path": "assets/logo.png",
+      "sha": "e132980a0f97c8335e7c38a0d3500a7d617f2d76",
+      "size": 567655,
+      "included": false
+    },
+    {
+      "path": "assets/photoreunion-logo-dark.svg",
+      "sha": "2efebff34a20baa13229f3a57698a61449ac00ae",
+      "size": 108512,
+      "included": false
+    },
+    {
+      "path": "assets/photoreunion-logo-light.svg",
+      "sha": "4c37795e263d3fc5ed625aebced95ece59794351",
+      "size": 108512,
+      "included": false
+    },
+    {
+      "path": "assets/retriever-logo-dark.svg",
+      "sha": "70b0614d98c7efeccb02eae26b99ac5383d3a07e",
+      "size": 29153,
+      "included": false
+    },
+    {
+      "path": "assets/retriever-logo-light.svg",
+      "sha": "89ef4a9a95983eca1ffd5a99d11da7a1da597a70",
+      "size": 29153,
+      "included": false
+    },
+    {
+      "path": "assets/stories-banner.png",
+      "sha": "a1b97434062abbbcd0eddad19a60073f1deaa09e",
+      "size": 28932,
+      "included": false
+    },
+    {
+      "path": "assets/v5/audit-es.png",
+      "sha": "ef68f179592f140da855877b1c5ac418168b3cd5",
+      "size": 147060,
+      "included": false
+    },
+    {
+      "path": "assets/v5/audit-ja.png",
+      "sha": "a5a9b12c7cac2cd75d36cdebf7aee1047a5b5d52",
+      "size": 169722,
+      "included": false
+    },
+    {
+      "path": "assets/v5/audit-ko.png",
+      "sha": "1b8466cb8b8aee87c397e0145c770619f83ec55a",
+      "size": 150452,
+      "included": false
+    },
+    {
+      "path": "assets/v5/audit-zh-CN.png",
+      "sha": "fae38278134df83ba963d8f78f038e185048908b",
+      "size": 164006,
+      "included": false
+    },
+    {
+      "path": "assets/v5/audit.png",
+      "sha": "cb24386c29f60c4390146c45f98005fc89c7319d",
+      "size": 142222,
+      "included": false
+    },
+    {
+      "path": "assets/v5/beforeafter-es.png",
+      "sha": "1ed9b51a187d76a8420099e252659f55e75def06",
+      "size": 245819,
+      "included": false
+    },
+    {
+      "path": "assets/v5/beforeafter-ja.png",
+      "sha": "87efcbf78fb55d163495ccfbe22a572ad5188be3",
+      "size": 274306,
+      "included": false
+    },
+    {
+      "path": "assets/v5/beforeafter-ko.png",
+      "sha": "bce2500dd140edda13d92a1ad413e039684d7fa5",
+      "size": 243996,
+      "included": false
+    },
+    {
+      "path": "assets/v5/beforeafter-zh-CN.png",
+      "sha": "92298c87def22c109e2716b0dd793f01744f0c13",
+      "size": 254731,
+      "included": false
+    },
+    {
+      "path": "assets/v5/beforeafter.png",
+      "sha": "84f7299f9ba2d1d452d717858cc5a4ca3d807e58",
+      "size": 244808,
+      "included": false
+    },
+    {
+      "path": "assets/v5/chart-es.png",
+      "sha": "5513458115f64397f294455c07132f2f958cddef",
+      "size": 166440,
+      "included": false
+    },
+    {
+      "path": "assets/v5/chart-ja.png",
+      "sha": "56b2c2116508dbe2232b271d09c1b245d8721e15",
+      "size": 188367,
+      "included": false
+    },
+    {
+      "path": "assets/v5/chart-ko.png",
+      "sha": "c25e0cecd55f4f0478f89319bf3baca958b2092c",
+      "size": 162653,
+      "included": false
+    },
+    {
+      "path": "assets/v5/chart-zh-CN.png",
+      "sha": "fdbe42c90fc12712cfe6c118245afbf3982973b8",
+      "size": 176352,
+      "included": false
+    },
+    {
+      "path": "assets/v5/chart.png",
+      "sha": "b72500b286da6a21b96f698dae8219aafe903701",
+      "size": 159248,
+      "included": false
+    },
+    {
+      "path": "assets/v5/hero-es.jpg",
+      "sha": "683ace9f2cd31d996c4512ab4652cd64f58f0428",
+      "size": 221653,
+      "included": false
+    },
+    {
+      "path": "assets/v5/hero-ja.jpg",
+      "sha": "3b4744ac895882b2a286be9fbf4adc927812b442",
+      "size": 219038,
+      "included": false
+    },
+    {
+      "path": "assets/v5/hero-ko.jpg",
+      "sha": "dc7906c74edae87b5e671d2b122a5d01b558f98f",
+      "size": 216131,
+      "included": false
+    },
+    {
+      "path": "assets/v5/hero-zh-CN.jpg",
+      "sha": "aa7d0b581cc3536397686a964f02cc0211b9f3f1",
+      "size": 217223,
+      "included": false
+    },
+    {
+      "path": "assets/v5/hero.jpg",
+      "sha": "3331b4134c46eb59a796fbcafc2720a2f85a4b21",
+      "size": 220313,
+      "included": false
+    },
+    {
+      "path": "assets/v5/ladder-es.png",
+      "sha": "bd7b50f20b658717dd384406e816c8ae1eb83b7b",
+      "size": 135131,
+      "included": false
+    },
+    {
+      "path": "assets/v5/ladder-ja.png",
+      "sha": "bae8cfd08c1a7c0cb7de7c6e54b51434a8379a65",
+      "size": 175476,
+      "included": false
+    },
+    {
+      "path": "assets/v5/ladder-ko.png",
+      "sha": "01b3fb3bcff39d0b36267263ebf90e2a498a1044",
+      "size": 106462,
+      "included": false
+    },
+    {
+      "path": "assets/v5/ladder-zh-CN.png",
+      "sha": "f50aaeba84f00a2bdb30da79175ee03cc0652413",
+      "size": 134965,
+      "included": false
+    },
+    {
+      "path": "assets/v5/ladder.png",
+      "sha": "d76da033efdfe7d170a46875bb19db856ac63505",
+      "size": 123673,
+      "included": false
+    },
+    {
+      "path": "assets/v5/review-es.png",
+      "sha": "29df2d65da1ca9474533f04f0e94a32bddbbe229",
+      "size": 330567,
+      "included": false
+    },
+    {
+      "path": "assets/v5/review-ja.png",
+      "sha": "ed0e336e8c0917ed9d8726b3297646b0d7ef7f02",
+      "size": 354815,
+      "included": false
+    },
+    {
+      "path": "assets/v5/review-ko.png",
+      "sha": "bfd8e1392c241bb822705fa48c966fc57b7bff22",
+      "size": 324465,
+      "included": false
+    },
+    {
+      "path": "assets/v5/review-zh-CN.png",
+      "sha": "9de78d62e6b99a958861299f642bdf5335e69f2a",
+      "size": 355326,
+      "included": false
+    },
+    {
+      "path": "assets/v5/review.png",
+      "sha": "537811004f283ade17b9735c9202e9dd84c9258a",
+      "size": 323702,
+      "included": false
+    },
+    {
+      "path": "assets/v5/tests-es.png",
+      "sha": "a9b29a6745336ee1636ac1f0712ac5e79466189e",
+      "size": 127660,
+      "included": false
+    },
+    {
+      "path": "assets/v5/tests-ja.png",
+      "sha": "73e58f1d33a280ccbed94c257fbcd32c194d4595",
+      "size": 177053,
+      "included": false
+    },
+    {
+      "path": "assets/v5/tests-ko.png",
+      "sha": "4a2c1ccf8d64905021c2d0b81e92872223ecbdec",
+      "size": 125215,
+      "included": false
+    },
+    {
+      "path": "assets/v5/tests-zh-CN.png",
+      "sha": "27e762abca0f28abbe2589d228cf55f893d15b17",
+      "size": 154350,
+      "included": false
+    },
+    {
+      "path": "assets/v5/tests.png",
+      "sha": "6432cb9317f079126f84f50513630034f9e73d8c",
+      "size": 124552,
+      "included": false
+    },
+    {
+      "path": "assets/waitlist-banner-es.png",
+      "sha": "c2fab30ab72a579b66510ecf7512b34f5080fb18",
+      "size": 370321,
+      "included": false
+    },
+    {
+      "path": "assets/waitlist-banner-ja.png",
+      "sha": "a0f365b8a8bb33de84dfbc849b34c4d8bbe37121",
+      "size": 381100,
+      "included": false
+    },
+    {
+      "path": "assets/waitlist-banner-ko.png",
+      "sha": "27a5ad0f8f18a7e5ce5298ba1a8165839d2aa9dc",
+      "size": 363152,
+      "included": false
+    },
+    {
+      "path": "assets/waitlist-banner-zh-CN.png",
+      "sha": "4409b29667f2b55cefba9ad8f6bd74241dff4c73",
+      "size": 369274,
+      "included": false
+    },
+    {
+      "path": "assets/waitlist-banner.png",
+      "sha": "9fb71e373cb9c2b194450c8f49f013dcaa9c46a7",
+      "size": 369929,
+      "included": false
+    },
+    {
+      "path": "benchmarks/.env.example",
+      "sha": "87bcc637930277df8ddaedd1cc085c29404aa1cc",
+      "size": 106,
+      "included": false
+    },
+    {
+      "path": "benchmarks/README.md",
+      "sha": "61464239b89119480e4a9a0a357293d4b75af4b8",
+      "size": 6637,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/README.md",
+      "sha": "03aee256faf1eac2ec4b80adc6195c791e345b56",
+      "size": 12226,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/answer.py",
+      "sha": "df871fabdf7d6c5608c0117f253a3e53983610d2",
+      "size": 18071,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/compare.py",
+      "sha": "c655d58763df5361922c5fbf8104eafa0e84c6c9",
+      "size": 4623,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/complete.py",
+      "sha": "2b2ce801d226ee20a14c57c118349f3fd156ad9d",
+      "size": 9704,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/judge.py",
+      "sha": "0f9dcb445f8a596312c0e29d68c22f3d57ad3707",
+      "size": 11004,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/run.py",
+      "sha": "e4435ab66e50cb9cee07072024d3237721b6775e",
+      "size": 31802,
+      "included": false
+    },
+    {
+      "path": "benchmarks/agentic/tasks.py",
+      "sha": "0bd3c7e592a63d96ded784dc562e03fe8cb47a13",
+      "size": 73818,
+      "included": false
+    },
+    {
+      "path": "benchmarks/arms/baseline.js",
+      "sha": "14690357e2f515dd8587a9af84b2c921671b7c06",
+      "size": 113,
+      "included": false
+    },
+    {
+      "path": "benchmarks/arms/caveman-SKILL.md",
+      "sha": "561069b4ac264077e0680f8cf3c087f170a3ccd8",
+      "size": 3654,
+      "included": false
+    },
+    {
+      "path": "benchmarks/arms/caveman.js",
+      "sha": "930eeca4603aa0a9bbba5b312a4e08bc37d0d5fc",
+      "size": 315,
+      "included": false
+    },
+    {
+      "path": "benchmarks/arms/ponytail.js",
+      "sha": "6a218834b7c9b73dc52e45debd80da612fd816a7",
+      "size": 373,
+      "included": false
+    },
+    {
+      "path": "benchmarks/behavior.js",
+      "sha": "a6c3c9595ee7f3eebb86d9c61dfd0ebdce543b07",
+      "size": 2785,
+      "included": false
+    },
+    {
+      "path": "benchmarks/behavior.yaml",
+      "sha": "bba1c82c139b5897d8e9b03c1029f03599eaab7f",
+      "size": 1685,
+      "included": false
+    },
+    {
+      "path": "benchmarks/correctness.js",
+      "sha": "bbd227c924e613899bc3ab666094b25fb59eb726",
+      "size": 10748,
+      "included": false
+    },
+    {
+      "path": "benchmarks/loc.js",
+      "sha": "075bf4f9c8141d716a16cd4ef43015fe1d2bf321",
+      "size": 935,
+      "included": false
+    },
+    {
+      "path": "benchmarks/promptfooconfig.gemini.yaml",
+      "sha": "00c2e2d15f0da666b64f3d4bbfe00109b21bbc44",
+      "size": 1400,
+      "included": false
+    },
+    {
+      "path": "benchmarks/promptfooconfig.gpt-newest.yaml",
+      "sha": "7055d5cfff0cf1f9caf221c8c9a97e2729f7ce78",
+      "size": 1399,
+      "included": false
+    },
+    {
+      "path": "benchmarks/promptfooconfig.yaml",
+      "sha": "b624c3f8c5e05e6e858fbec17dbf95a25aefd526",
+      "size": 1815,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-12-caveman-vs-ponytail.md",
+      "sha": "b3dd3815c2d785dc13e44fb3d67ea23ea8eb696d",
+      "size": 3658,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-12-v4-hardening-vs-caveman.md",
+      "sha": "49f8d8ec8fa304336c569397e9c6c7634f41fbc8",
+      "size": 6758,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-15-llama3.2-local.md",
+      "sha": "db7e8e15c8c723b7d85ffb79af13286294516a9f",
+      "size": 3361,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-16-correctness-gate-fix.md",
+      "sha": "d6b7caef3c3540288942f883f303ec44fc347e82",
+      "size": 5484,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-16-robustness-audit.md",
+      "sha": "3983dbc712766dd632d7da467378361d3b840305",
+      "size": 6747,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-17-agentic-safety.md",
+      "sha": "4a48681b2280843279e4ff3618479a1f56af1e51",
+      "size": 8109,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-17-cost-verification.md",
+      "sha": "859455b6ce0ee3fcf2123e88282a5488bacf75e7",
+      "size": 4849,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-18-agentic.md",
+      "sha": "1a602f7e49369841cef39d5b764e1247f78d2bb9",
+      "size": 12226,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-06-22-issue-245-217-comprehension.md",
+      "sha": "17e09e8653c9a8d35da5deb9d6ad2ba69b6bb6ac",
+      "size": 5566,
+      "included": false
+    },
+    {
+      "path": "benchmarks/results/2026-10-07-agentic.md",
+      "sha": "d016bbf73fd7e49906ff2ff2b3f2e7f4023b7ea1",
+      "size": 11079,
+      "included": false
+    },
+    {
+      "path": "commands/ponytail-audit.toml",
+      "sha": "40b544c58affd9a4a22609ba5952c17904a227f5",
+      "size": 1685,
+      "included": true
+    },
+    {
+      "path": "commands/ponytail-debt.toml",
+      "sha": "cbd0b171eaba26cc628dfbc0cb6a7ab8fa454f34",
+      "size": 908,
+      "included": true
+    },
+    {
+      "path": "commands/ponytail-gain.toml",
+      "sha": "adcf9d1189accc512836f70b58d4a38330f509e7",
+      "size": 1257,
+      "included": true
+    },
+    {
+      "path": "commands/ponytail-help.toml",
+      "sha": "5e4197b988cbbcfc6dd0c6414ba818303494abd6",
+      "size": 1152,
+      "included": true
+    },
+    {
+      "path": "commands/ponytail-review.toml",
+      "sha": "834a5f3af707f16913c090cc1fef3167d1b2c3b6",
+      "size": 2069,
+      "included": true
+    },
+    {
+      "path": "commands/ponytail.toml",
+      "sha": "54e8f37fb494909d7014e284ec1ce2b36e8367cf",
+      "size": 611,
+      "included": true
+    },
+    {
+      "path": "docs/agent-portability.md",
+      "sha": "8437f1cc4d7fecba8d0de7bde73f55906b4b591b",
+      "size": 12826,
+      "included": false
+    },
+    {
+      "path": "docs/cursor-hooks.md",
+      "sha": "6b9c2857b5ea091c1fcb8fa82710ec4e3bb74f52",
+      "size": 13557,
+      "included": false
+    },
+    {
+      "path": "examples/README.md",
+      "sha": "dc4524fa0f278e9ac1478ad1b20156de1c7a76ca",
+      "size": 771,
+      "included": false
+    },
+    {
+      "path": "examples/csv-sum.md",
+      "sha": "99da7d8f5fdff36285bf6f5ad294983a6cc69510",
+      "size": 1742,
+      "included": false
+    },
+    {
+      "path": "examples/debounce.md",
+      "sha": "371fc33fb601d36804db86fa9261f26e35c4a0fb",
+      "size": 5109,
+      "included": false
+    },
+    {
+      "path": "examples/deep-clone.md",
+      "sha": "f9b7d3f1b2e5ae73b5ce49475d0c24d0ce7b3908",
+      "size": 783,
+      "included": false
+    },
+    {
+      "path": "examples/email-validation.md",
+      "sha": "43b05bb403b5b05096c3c64f3027181819c35f26",
+      "size": 4621,
+      "included": false
+    },
+    {
+      "path": "examples/group-by.md",
+      "sha": "90d014a27b004761f5f27f94135c88ee7f0409a9",
+      "size": 937,
+      "included": false
+    },
+    {
+      "path": "examples/infinite-scroll.md",
+      "sha": "039b12918e4cd8740f77a77c1383a2ab7a95d843",
+      "size": 1498,
+      "included": false
+    },
+    {
+      "path": "examples/modal-dialog.md",
+      "sha": "aa253a22cc7fff44ac2fbf1e3c1cf2d064d98cd0",
+      "size": 2027,
+      "included": false
+    },
+    {
+      "path": "examples/number-formatting.md",
+      "sha": "4773fa50a60ffd2c072531f7f75cafa8240e2259",
+      "size": 1049,
+      "included": false
+    },
+    {
+      "path": "examples/rate-limit.md",
+      "sha": "e86cabe9690ec6f4cfa5b9f73e5809f5bf5b8e96",
+      "size": 7055,
+      "included": false
+    },
+    {
+      "path": "examples/react-countdown.md",
+      "sha": "8ad7ccfff6234750c6a785d837f40a84bd351b8c",
+      "size": 8998,
+      "included": false
+    },
+    {
+      "path": "examples/url-params.md",
+      "sha": "e2ed5549cb2a2d91d61a480b73b4a3e35a49196c",
+      "size": 1057,
+      "included": false
+    },
+    {
+      "path": "gemini-extension.json",
+      "sha": "24cd6a0c8175521e6d4defd3e917b090673ec72b",
+      "size": 233,
+      "included": false
+    },
+    {
+      "path": "hooks/band/board.ts",
+      "sha": "737c0965662be55c992aab50b1b9085c1630dc62",
+      "size": 45260,
+      "included": false
+    },
+    {
+      "path": "hooks/band/logo.ts",
+      "sha": "1250faa90d92762c96d7e73b23d8060bee9ca3b1",
+      "size": 49871,
+      "included": false
+    },
+    {
+      "path": "hooks/band/metrics.ts",
+      "sha": "f88eefff4c529a462feacdcdb1ac82242ffa5ece",
+      "size": 14738,
+      "included": false
+    },
+    {
+      "path": "hooks/band/register.tsx",
+      "sha": "b57bf830abee12acf0786f7e9e5c6d5400b6d6e3",
+      "size": 21980,
+      "included": false
+    },
+    {
+      "path": "hooks/band/types.d.ts",
+      "sha": "8583c48fd6a91b29f4882407424668432b963f3e",
+      "size": 640,
+      "included": false
+    },
+    {
+      "path": "hooks/claude-band.json",
+      "sha": "1231467764480e9a2c67f7b190a1a95e35bf9462",
+      "size": 64,
+      "included": false
+    },
+    {
+      "path": "hooks/claude-codex-hooks.json",
+      "sha": "4acacf0b01fb899f3130a55e87bc73ad8b03d52c",
+      "size": 1230,
+      "included": false
+    },
+    {
+      "path": "hooks/copilot-hooks.json",
+      "sha": "6e09e4182abb1b701642b65b46eb1625f239aaa4",
+      "size": 1017,
+      "included": false
+    },
+    {
+      "path": "hooks/cursor-hooks.json",
+      "sha": "0d89c4affc49428c099f3b22d6111f373e09e52f",
+      "size": 322,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-activate.js",
+      "sha": "ebfa077c9476d3e1dfeae855d107e94a684ae49d",
+      "size": 9347,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-band-import.js",
+      "sha": "6879144bfd42e72a0ecbdab920cb5836beb73e9e",
+      "size": 14078,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-config.js",
+      "sha": "c2864e500e5aaf7ab522e1e37897a9f736efa754",
+      "size": 5911,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-instructions.js",
+      "sha": "1ac2f8ee7c5f5082847c8cc13616f7ae8577a372",
+      "size": 5565,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-map.js",
+      "sha": "03ec4a87e0e3a0a11fdcd22430edac3fd78f9788",
+      "size": 5439,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-mode-tracker.js",
+      "sha": "1f1f129c8dae4aa88cb51bd1f28f2bbc2224226a",
+      "size": 9912,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-runtime.js",
+      "sha": "27e9ceee8e77a59dbd89a37efa64d73d546a9e25",
+      "size": 7751,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-statusline.ps1",
+      "sha": "b75b142143b9a2df4180962b7e48c6ad5e855226",
+      "size": 885,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-statusline.sh",
+      "sha": "7d0616051b5a44de4710eeb13f1e8c5a5584fb3f",
+      "size": 696,
+      "included": false
+    },
+    {
+      "path": "hooks/ponytail-subagent.js",
+      "sha": "f2d9fe259aea580345c025b12c781278f9a5c881",
+      "size": 3462,
+      "included": false
+    },
+    {
+      "path": "hooks/qoder-hooks.json",
+      "sha": "874d565145f4c0a11638744761a3d45ec89c84b8",
+      "size": 718,
+      "included": false
+    },
+    {
+      "path": "i18n/README.es.md",
+      "sha": "0092dcbdf887a051e7b2999a06196599811859d8",
+      "size": 16199,
+      "included": false
+    },
+    {
+      "path": "i18n/README.ja.md",
+      "sha": "d97912f544857665df2aebec700af8291c7a8c13",
+      "size": 18861,
+      "included": false
+    },
+    {
+      "path": "i18n/README.ko.md",
+      "sha": "1c3c6259ee8454b0509bb2aa0ead4f0b427d3cac",
+      "size": 17218,
+      "included": false
+    },
+    {
+      "path": "i18n/README.zh-CN.md",
+      "sha": "3ae5f064fb4f1b9f820a2c51af79360e0e216fa5",
+      "size": 15730,
+      "included": false
+    },
+    {
+      "path": "opencode.json",
+      "sha": "720ece5c15e9ca1b4cca77dea44b78a4be0423ac",
+      "size": 51,
+      "included": false
+    },
+    {
+      "path": "package.json",
+      "sha": "5988fcafab928f81d1ac973c24c33d05f248b0a2",
+      "size": 1260,
+      "included": false
+    },
+    {
+      "path": "pi-extension/index.js",
+      "sha": "50d5d31abba7d17d1e97c80da0cf8abd28baafbe",
+      "size": 9486,
+      "included": false
+    },
+    {
+      "path": "pi-extension/package.json",
+      "sha": "745bde2573b724e61e1526c87a3fdbb4e571c757",
+      "size": 144,
+      "included": false
+    },
+    {
+      "path": "pi-extension/test/extension.test.js",
+      "sha": "6f8cd79dc220b5fe038e1593a072b09b55b031bb",
+      "size": 16950,
+      "included": false
+    },
+    {
+      "path": "pi-extension/test/helpers.test.js",
+      "sha": "cd50d35ff006f6e0b0003aff295660dd2427d876",
+      "size": 8628,
+      "included": false
+    },
+    {
+      "path": "plugin.json",
+      "sha": "4eea40ee5baec7ea3d092f67f3c39a94c30ae9c2",
+      "size": 25,
+      "included": false
+    },
+    {
+      "path": "plugin.yaml",
+      "sha": "817e5d0167a0906450f406c018c788e185c17613",
+      "size": 467,
+      "included": false
+    },
+    {
+      "path": "scripts/build-openclaw-skills.js",
+      "sha": "55f2abc1b24c6e840cd3768c55c0dbbaef2e07fb",
+      "size": 2858,
+      "included": false
+    },
+    {
+      "path": "scripts/check-rule-copies.js",
+      "sha": "cf9d1712c5be4a92b7bb0b6309a379850d57e3af",
+      "size": 2845,
+      "included": false
+    },
+    {
+      "path": "scripts/check-versions.js",
+      "sha": "3cbf1b184b7eb475d4887f1ddb25565546f87c3f",
+      "size": 3238,
+      "included": false
+    },
+    {
+      "path": "scripts/cursor-hooks.js",
+      "sha": "0fc026e3beebb96eb082ce742fdfd86ec243f686",
+      "size": 5511,
+      "included": false
+    },
+    {
+      "path": "scripts/publish-openclaw-skills.js",
+      "sha": "1df9d1df48b3883f66b24e784f15b28488f97a45",
+      "size": 3088,
+      "included": false
+    },
+    {
+      "path": "scripts/uninstall.js",
+      "sha": "8bb93d6986a6dee06ee24c7f6ee32aa71213a442",
+      "size": 4400,
+      "included": false
+    },
+    {
+      "path": "skills/plugin.json",
+      "sha": "caa13e7a606251db6c7c0808c85b6a399d1c55fc",
+      "size": 167,
+      "included": false,
+      "reason": "Upstream plugin registration configuration."
+    },
+    {
+      "path": "skills/ponytail-audit/SKILL.md",
+      "sha": "ff9a95480700600fe2664d2d0906a4d750b2da0b",
+      "size": 5417,
+      "included": true
+    },
+    {
+      "path": "skills/ponytail-debt/SKILL.md",
+      "sha": "3124f520a65d2a4fa75a2f5db6225c38ebdb8620",
+      "size": 1769,
+      "included": true
+    },
+    {
+      "path": "skills/ponytail-gain/SKILL.md",
+      "sha": "1edff0e461fad6b671733ea6796aea9e417e266b",
+      "size": 2164,
+      "included": true
+    },
+    {
+      "path": "skills/ponytail-help/SKILL.md",
+      "sha": "34fccb3ff542b3b8d4d131e6120a1812c9c4617a",
+      "size": 3188,
+      "included": true
+    },
+    {
+      "path": "skills/ponytail-review/SKILL.md",
+      "sha": "a50e3ac6ded6fccc9edae34ce37877bbce11e3fa",
+      "size": 5143,
+      "included": true
+    },
+    {
+      "path": "skills/ponytail/SKILL.md",
+      "sha": "d64edd32265ba21cbf5270158f04e97d96925f27",
+      "size": 3496,
+      "included": true
+    },
+    {
+      "path": "tests/activation-map.test.js",
+      "sha": "f0570f62ecdf907787adcad4e9fcf5b753c16b12",
+      "size": 2943,
+      "included": false
+    },
+    {
+      "path": "tests/band-import.test.js",
+      "sha": "9b795f0a04f098d1c83f989707dcc6585a50ad63",
+      "size": 7790,
+      "included": false
+    },
+    {
+      "path": "tests/band.test.tsx",
+      "sha": "31a40d6f4b680035769e67122e9710e7d682b540",
+      "size": 25494,
+      "included": false
+    },
+    {
+      "path": "tests/behavior.test.js",
+      "sha": "04502cf047a8840f828cfd05e777ad9b544f62aa",
+      "size": 3196,
+      "included": false
+    },
+    {
+      "path": "tests/commands.test.js",
+      "sha": "7a9fd0a7d8fa99dbc2473cff2560e859f96f2dba",
+      "size": 4539,
+      "included": false
+    },
+    {
+      "path": "tests/copilot-plugin.test.js",
+      "sha": "c1246692a2282004f85c2f40ac994acad2b59663",
+      "size": 1049,
+      "included": false
+    },
+    {
+      "path": "tests/correctness.test.js",
+      "sha": "a6d409b99ba7f061f89ff22a287f870490813fe8",
+      "size": 7408,
+      "included": false
+    },
+    {
+      "path": "tests/cursor-hooks.test.js",
+      "sha": "a9579be35e8e8603ce3b50985cbd6effcf825b40",
+      "size": 16887,
+      "included": false
+    },
+    {
+      "path": "tests/gemini-extension.test.js",
+      "sha": "13637674e308a72eeaef240c4c940831b46dc440",
+      "size": 3767,
+      "included": false
+    },
+    {
+      "path": "tests/grok-plugin.test.js",
+      "sha": "fa99d514be15487ea62d875d97bc6e20f4589726",
+      "size": 2003,
+      "included": false
+    },
+    {
+      "path": "tests/hermes-plugin.test.js",
+      "sha": "325048370c02f74310db3c8d60fe80806822195a",
+      "size": 17418,
+      "included": false
+    },
+    {
+      "path": "tests/hooks-windows.test.js",
+      "sha": "99096936fa8835c0b7639217614226666dc64aa4",
+      "size": 10404,
+      "included": false
+    },
+    {
+      "path": "tests/hooks.test.js",
+      "sha": "4e4be644c6f9e6ba491c8546e9b57199019cb264",
+      "size": 48035,
+      "included": false
+    },
+    {
+      "path": "tests/kimi-plugin.test.js",
+      "sha": "ee4b59b664cca97e797e1037a89497993c87f953",
+      "size": 1292,
+      "included": false
+    },
+    {
+      "path": "tests/loc.test.js",
+      "sha": "55dfd0ab6656893ba5fb85c30763202e64ffef73",
+      "size": 1087,
+      "included": false
+    },
+    {
+      "path": "tests/map.test.js",
+      "sha": "dbda01070ff4186ee074810c8f3dd4f334b79dc0",
+      "size": 1606,
+      "included": false
+    },
+    {
+      "path": "tests/openclaw-skills.test.js",
+      "sha": "64443da87b6381cfe74327abd7361294c21017f2",
+      "size": 1219,
+      "included": false
+    },
+    {
+      "path": "tests/opencode-plugin.test.js",
+      "sha": "5a427e3feeafe3e0d44f0f4a6774f7bb7a5fa60d",
+      "size": 16532,
+      "included": false
+    },
+    {
+      "path": "tests/package-scripts.test.js",
+      "sha": "85794bd04fe26a46ece497f469069948cf7017a8",
+      "size": 1582,
+      "included": false
+    },
+    {
+      "path": "tests/package.test.js",
+      "sha": "1412bf265f760c1046cf5f5003d71da61655a120",
+      "size": 863,
+      "included": false
+    },
+    {
+      "path": "tests/qoder-plugin.test.js",
+      "sha": "9cdde815414983b98521809b16448caf4b8a8a07",
+      "size": 3698,
+      "included": false
+    },
+    {
+      "path": "tests/uninstall.test.js",
+      "sha": "81ee330ccd69985472062f099729033b25a6176b",
+      "size": 8192,
+      "included": false
+    }
+  ]
+}

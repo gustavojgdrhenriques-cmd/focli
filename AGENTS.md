@@ -55,3 +55,8 @@ As referências oficiais fixadas estão em `third_party/firebase-agent-skills`.
 
 O perfil opcional `rune-native-ui` usa referências fixadas do Rune para
 avaliações e protótipos isolados solicitados explicitamente.
+
+Nas telas do ENEM e de entrada, use os tokens monocromáticos de
+`src/components/enem/study.css`. Preserve Volti em SVG nas ferramentas de foco.
+O [catálogo da equipe](docs/agents/toolkit.md) lista as referências de design,
+conteúdo, segurança e avaliação. Consulte apenas as entradas pertinentes.
