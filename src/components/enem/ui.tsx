@@ -1,23 +1,15 @@
 import { Link } from "@tanstack/react-router";
+import { Check, NotebookPen, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { APPLICATIONS, AREAS, SUBJECTS, type Filters, type Question } from "@/lib/enem/catalog";
 
 export function EnemBrand() {
   return (
-    <span className="inline-flex items-center gap-2 font-display text-[30px] font-extrabold leading-none tracking-tight">
-      <span
-        className="grid size-[38px] place-items-center rounded-[11px] bg-[#5222aa] text-[22px] text-white"
-        aria-hidden
-      >
-        ✦
-      </span>
+    <span className="inline-flex items-baseline gap-0.5 font-display text-[30px] font-extrabold leading-none tracking-[-0.075em]">
       focli
+      <span className="size-[0.24em] rounded-full bg-current" aria-hidden />
     </span>
   );
-}
-
-export function EnemIcon({ name, size = 18 }: { name: string; size?: number }) {
-  return <img src={`/enem/${name}.svg`} width={size} height={size} alt="" className="shrink-0" />;
 }
 
 export function EnemHeading({
@@ -30,35 +22,19 @@ export function EnemHeading({
   description?: string;
 }) {
   return (
-    <header className="space-y-1.5">
+    <header className="max-w-3xl space-y-2.5">
       <p className="enem-kicker">{label}</p>
-      <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-[40px]">
+      <h1 className="font-display text-3xl font-extrabold leading-[1.12] tracking-[-0.045em] sm:text-[42px]">
         {title}
       </h1>
-      {description && <p className="text-[15px] text-[#625b72]">{description}</p>}
+      {description && <p className="leading-relaxed text-muted-foreground">{description}</p>}
     </header>
   );
 }
 
-export function Chip({
-  children,
-  tone = "purple",
-}: {
-  children: ReactNode;
-  tone?: "purple" | "gray" | "mint" | "rose" | "lime" | "orange";
-}) {
-  const tones = {
-    purple: "bg-[#ede4ff] text-[#5222aa]",
-    gray: "bg-[#f0edf4] text-[#211a30]",
-    mint: "bg-[#ddf6ea] text-[#156244]",
-    rose: "bg-[#ffe9e3] text-[#9c3224]",
-    lime: "bg-[#effbdd] text-[#156244]",
-    orange: "bg-[#fff0d6] text-[#815018]",
-  };
+export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span
-      className={`inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-bold ${tones[tone]}`}
-    >
+    <span className="enem-chip inline-flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold">
       {children}
     </span>
   );
@@ -105,7 +81,8 @@ export function Solution({
       className="enem-card space-y-3 p-5 sm:p-6"
       aria-label={explanation?.length ? "Explicação da questão" : "Gabarito da questão"}
     >
-      <Chip tone={selected === answerIndex ? "mint" : "rose"}>
+      <Chip>
+        {selected === answerIndex ? <Check size={14} aria-hidden /> : <X size={14} aria-hidden />}
         {selected === answerIndex ? "Resposta correta" : "Resposta incorreta"}
       </Chip>
       <h2 className="font-display text-xl font-extrabold">
@@ -113,17 +90,17 @@ export function Solution({
         {question.prompt && " · " + question.options[answerIndex]}
       </h2>
       {explanation?.length ? (
-        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#625b72]">
+        <ol className="list-decimal space-y-2 pl-5 leading-relaxed text-muted-foreground">
           {explanation.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
       ) : explanation === null ? (
-        <p className="text-sm text-[#625b72]">
+        <p className="text-sm text-muted-foreground">
           Consulte explicações e refaça questões com o Focli Plus.
         </p>
       ) : (
-        <p className="text-sm text-[#625b72]">
+        <p className="text-sm text-muted-foreground">
           Correção pelo gabarito oficial. A resolução comentada desta questão ainda não está
           disponível.
         </p>
@@ -135,26 +112,20 @@ export function Solution({
 
 export function PlusGate() {
   return (
-    <section className="enem-hero flex flex-wrap items-center gap-6 rounded-[22px] p-6 sm:p-8">
-      <div className="min-w-0 flex-1 space-y-3">
-        <Chip tone="lime">EXCLUSIVO FOCLI PLUS</Chip>
+    <section className="enem-hero flex flex-wrap items-start gap-6 rounded-xl p-6 sm:p-8">
+      <NotebookPen size={28} className="shrink-0" aria-hidden />
+      <div className="min-w-0 flex-1 space-y-4">
+        <p className="enem-kicker">EXCLUSIVO FOCLI PLUS</p>
         <h2 className="font-display text-2xl font-extrabold sm:text-[31px]">
           Seu histórico, pronto para revisar.
         </h2>
-        <p className="max-w-xl text-sm leading-relaxed text-[#e2d3f5] sm:text-base">
-          Volte às explicações, refaça as questões e veja o que aprendeu em cada nova tentativa.
+        <p className="max-w-xl leading-relaxed text-[color:var(--enem-inverse-muted)]">
+          Consulte os comentários disponíveis, refaça as questões e acompanhe cada tentativa.
         </p>
-        <Link to="/planos-enem" className="enem-button enem-button-lime">
+        <Link to="/planos-enem" className="enem-button enem-button-inverse">
           Ver planos →
         </Link>
       </div>
-      <img
-        src="/enem/study-orbit.svg"
-        width="156"
-        height="156"
-        alt=""
-        className="hidden shrink-0 sm:block"
-      />
     </section>
   );
 }
@@ -178,8 +149,8 @@ export function FilterBar({
       : Object.values(SUBJECTS).flat();
 
   return (
-    <div className="enem-card space-y-4 p-4">
-      <label className="grid gap-1.5 text-xs font-bold text-[#625b72]">
+    <div className="enem-card space-y-4 p-4 sm:p-6">
+      <label className="grid gap-1.5 text-sm font-bold text-muted-foreground">
         Buscar questão
         <input
           type="search"
@@ -189,7 +160,7 @@ export function FilterBar({
           placeholder="Buscar por assunto, questão ou palavra do enunciado"
         />
       </label>
-      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+      <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
         <label className="enem-filter">
           Área
           <select
@@ -244,16 +215,18 @@ export function FilterBar({
           ))}
         </div>
       </fieldset>
-      <label className="flex min-h-9 w-fit cursor-pointer items-center gap-2 text-sm font-bold">
-        <input
-          type="checkbox"
-          checked={filters.commented ?? false}
-          onChange={(event) => setFilters({ ...filters, commented: event.target.checked })}
-          className="size-4 accent-[#5222aa]"
-        />
-        Com resolução comentada
-      </label>
-      {additionalOptions}
+      <div className="flex flex-wrap gap-x-6 border-t pt-2">
+        <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
+          <input
+            type="checkbox"
+            checked={filters.commented ?? false}
+            onChange={(event) => setFilters({ ...filters, commented: event.target.checked })}
+            className="size-4"
+          />
+          Com resolução comentada
+        </label>
+        {additionalOptions}
+      </div>
     </div>
   );
 }

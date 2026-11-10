@@ -1,33 +1,25 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Check, ChevronDown, NotebookPen, Sparkles } from "lucide-react";
-import { Chip, EnemBrand } from "@/components/enem/ui";
+import { ArrowRight, Check, ChevronDown } from "lucide-react";
+import { EnemBrand } from "@/components/enem/ui";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
 
 const areas = [
-  {
-    name: "Matemática",
-    subjects: "Números, formas e raciocínio",
-    color: "bg-[#ede4ff]",
-    symbol: "÷",
-  },
+  { name: "Matemática", subjects: "Números, formas e raciocínio", symbol: "÷" },
   {
     name: "Linguagens",
-    subjects: "Português, literatura e muito mais",
-    color: "bg-[#ffe9e3]",
+    subjects: "Português, literatura e idiomas",
     symbol: "Aa",
   },
   {
     name: "Ciências da Natureza",
     subjects: "Biologia, física e química",
-    color: "bg-[#ddf6ea]",
     symbol: "↗",
   },
   {
     name: "Ciências Humanas",
     subjects: "História, geografia, filosofia e sociologia",
-    color: "bg-[#fff0d6]",
     symbol: "◎",
   },
 ];
@@ -36,24 +28,32 @@ const steps = [
   {
     number: "01",
     title: "Comece com uma missão",
-    copy: "Um bloco curto de questões oficiais para encaixar o ENEM no seu dia.",
-    color: "bg-[#ede4ff]",
-    Icon: BookOpen,
+    copy: "Pratique com um bloco curto de questões oficiais do ENEM.",
   },
   {
     number: "02",
-    title: "Aprenda com a resposta",
+    title: "Entenda a resposta",
     copy: "Confira o gabarito depois de responder e acompanhe seu progresso por área.",
-    color: "bg-[#ddf6ea]",
-    Icon: Check,
   },
   {
     number: "03",
-    title: "Volte ao que precisa revisar",
-    copy: "No Plus, reúna seus erros, consulte os comentários disponíveis e tente de novo.",
-    color: "bg-[#fff0d6]",
-    Icon: NotebookPen,
+    title: "Revise seus erros",
+    copy: "No Plus, consulte os comentários disponíveis e tente de novo no Caderno de Erros.",
   },
+];
+
+const freeFeatures = [
+  "Até 5 respostas por dia",
+  "Questões oficiais com filtros",
+  "Gabarito após responder",
+  "Progresso por área",
+];
+
+const plusFeatures = [
+  "Tudo do Gratuito",
+  "Prática ilimitada no banco disponível",
+  "Caderno de Erros da sua conta",
+  "Comentários disponíveis e novas tentativas",
 ];
 
 export function EnemLanding() {
@@ -69,204 +69,130 @@ export function EnemLanding() {
 
   return (
     <div className="enem-shell min-h-screen">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-5 sm:py-7">
-          <Link to="/" aria-label="Focli, página inicial" className="rounded-lg">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
+        <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-[var(--enem-line)] py-3.5 sm:py-5">
+          <Link to="/" aria-label="Focli, página inicial" className="rounded-md">
             <EnemBrand />
           </Link>
           <nav
             aria-label="Seções da página"
-            className="order-3 flex w-full justify-center gap-5 border-t border-[#e4e0eb] pt-4 text-sm font-semibold text-[#625b72] md:order-none md:w-auto md:border-0 md:pt-0 lg:gap-7"
+            className="order-3 flex w-full flex-wrap items-center gap-x-5 text-sm text-[var(--enem-muted)] md:order-none md:w-auto md:gap-x-7"
           >
-            <a className="hover:text-[#5222aa]" href="#como-funciona">
+            <a className="inline-flex min-h-11 items-center hover:underline" href="#como-funciona">
               Como funciona
             </a>
-            <a className="hover:text-[#5222aa]" href="#questoes">
+            <a className="inline-flex min-h-11 items-center hover:underline" href="#questoes">
               Questões
             </a>
-            <a className="hover:text-[#5222aa]" href="#planos">
+            <a className="inline-flex min-h-11 items-center hover:underline" href="#planos">
               Planos
             </a>
           </nav>
-          <div className="flex items-center gap-3">
-            {inside ? (
-              <Link to="/hoje" className="enem-button">
-                Ir para Hoje <ArrowRight size={16} aria-hidden />
-              </Link>
-            ) : (
-              <>
-                <Link
-                  to="/entrar"
-                  className="inline-flex min-h-11 items-center rounded-lg px-1 text-sm font-bold text-[#5222aa]"
-                >
-                  Entrar
-                </Link>
-                <Link to="/cadastro" className="enem-button">
-                  Começar grátis
-                </Link>
-              </>
-            )}
-          </div>
+          <Link
+            to={inside ? "/hoje" : "/entrar"}
+            className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold"
+          >
+            {inside ? "Ir para Hoje" : "Entrar"} <ArrowRight size={16} aria-hidden />
+          </Link>
         </header>
 
         <main id="conteudo-principal" tabIndex={-1}>
           <section
-            className="enem-hero enem-home-hero relative isolate grid gap-10 overflow-hidden rounded-[28px] px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-12 lg:p-14"
             aria-labelledby="enem-home-title"
+            className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-14 lg:py-24"
           >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-32 -top-40 -z-10 size-[550px] rounded-full border border-white/10"
-            />
-            <div className="space-y-6">
-              <Chip tone="lime">UM POUCO DE ENEM TODO DIA</Chip>
+            <div className="min-w-0">
+              <p className="enem-kicker">Um pouco de ENEM todo dia</p>
               <h1
                 id="enem-home-title"
-                className="max-w-2xl font-display text-[2.7rem] font-extrabold leading-[1.06] tracking-[-0.045em] sm:text-6xl lg:text-[4.3rem]"
+                className="mt-4 max-w-2xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance"
               >
-                Seu próximo <br />
-                acerto começa <br />
-                <span className="text-[#d5ff78]">com uma questão.</span>
+                Seu próximo acerto começa{" "}
+                <em className="font-serif font-normal">com uma questão.</em>
               </h1>
-              <p className="max-w-lg text-base leading-7 text-[#e2d3f5] sm:text-lg">
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--enem-muted)] sm:mt-6 sm:text-lg">
                 Pratique com questões que já caíram no ENEM. Crie uma rotina, acompanhe o que
-                aprendeu e volte aos seus erros com o Focli Plus.
+                aprendeu e revise seus erros com o Focli Plus.
               </p>
-              <div className="flex flex-wrap gap-3">
-                {inside ? (
-                  <Link to="/hoje" className="enem-button enem-button-lime">
-                    Continuar estudando <ArrowRight size={17} aria-hidden />
-                  </Link>
-                ) : (
-                  <Link to="/cadastro" className="enem-button enem-button-lime">
-                    Começar grátis <ArrowRight size={17} aria-hidden />
-                  </Link>
-                )}
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link to={inside ? "/hoje" : "/cadastro"} className="enem-button">
+                  {inside ? "Continuar estudando" : "Começar grátis"}
+                  <ArrowRight size={17} aria-hidden />
+                </Link>
                 <button
                   type="button"
                   disabled={mode === "loading"}
                   onClick={() => openStudy("/questoes")}
-                  className="enem-button enem-button-secondary"
+                  className="enem-link inline-flex min-h-11 items-center rounded-sm text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Explorar questões
                 </button>
               </div>
-              <p className="flex items-center gap-2 text-xs text-[#e2d3f5]">
-                <Check size={15} aria-hidden /> Gratuito para começar · Explore sem cadastro
+              <p className="mt-3 text-xs text-[var(--enem-muted)]">
+                Explore o banco sem criar uma conta.
               </p>
             </div>
-            <div className="relative mx-auto w-full max-w-[420px] lg:py-5">
-              <img
-                src="/enem/study-orbit.svg"
-                width="156"
-                height="156"
-                alt=""
-                className="absolute -right-7 -top-9 hidden size-28 rotate-12 sm:block"
-              />
-              <div className="relative rounded-[22px] border border-white/20 bg-[#f7f6f2] p-5 text-[#211a30] shadow-[0_22px_70px_#13082745] sm:p-7">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="enem-kicker">UMA QUESTÃO POR VEZ</p>
-                  <BookOpen size={20} className="text-[#5222aa]" aria-hidden />
-                </div>
-                <div className="my-5 flex items-center gap-1.5" aria-hidden>
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <span
-                      key={n}
-                      className={`h-2 flex-1 rounded-full ${n === 1 ? "bg-[#5222aa]" : "bg-[#e6e1ee]"}`}
-                    />
-                  ))}
-                </div>
-                <Chip tone="purple">ENEM · Matemática</Chip>
-                <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight">
-                  Pequenos passos. <br />
-                  Mais repertório para a prova.
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-[#625b72]">
-                  Uma missão curta para praticar hoje. Um histórico para entender sua evolução.
-                </p>
-                <div className="mt-6 grid gap-2">
-                  <div className="flex items-center gap-3 rounded-xl border border-[#e4e0eb] bg-white p-3 text-sm font-semibold">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#ede4ff] text-[#5222aa]">
-                      1
-                    </span>{" "}
-                    Pratique com a prova oficial
-                  </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-[#d3e7dd] bg-[#ddf6ea] p-3 text-sm font-semibold text-[#156244]">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/70">
-                      <Check size={18} aria-hidden />
-                    </span>{" "}
-                    Confira e continue aprendendo
-                  </div>
-                </div>
-                <p className="mt-4 text-xs text-[#625b72]">Ilustração da sua rotina de estudo</p>
-              </div>
-            </div>
-          </section>
 
-          <section
-            className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e4e0eb] py-7"
-            aria-label="Aplicações do ENEM disponíveis"
-          >
-            <p className="enem-kicker">DIRETO DAS PROVAS DO INEP</p>
-            <div className="flex flex-wrap gap-2">
-              {["Regular", "Digital", "PPL", "2ª aplicação"].map((name) => (
-                <Chip tone="gray" key={name}>
-                  {name}
-                </Chip>
-              ))}
-            </div>
-          </section>
-
-          <section
-            id="como-funciona"
-            aria-labelledby="how-title"
-            className="scroll-mt-6 py-14 sm:py-20"
-          >
-            <div className="mb-7 max-w-2xl space-y-3">
-              <p className="enem-kicker">UMA ROTINA QUE CABE NO SEU DIA</p>
+            <section
+              id="como-funciona"
+              aria-labelledby="how-title"
+              className="enem-card min-w-0 scroll-mt-6 p-5 sm:p-7"
+            >
+              <p className="enem-kicker">Sua rotina de estudo</p>
               <h2
                 id="how-title"
-                className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl"
+                className="mt-3 text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
               >
-                Pratique. Entenda. Volte melhor.
+                Pratique. Entenda. Tente de novo.
               </h2>
-              <p className="text-base leading-7 text-[#625b72]">
-                Você não precisa estudar tudo hoje. Só precisa encontrar a próxima questão.
-              </p>
-            </div>
-            <div className="grid gap-4 md:grid-cols-3">
-              {steps.map(({ number, title, copy, color, Icon }) => (
-                <article key={number} className="enem-card p-6">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`grid size-12 place-items-center rounded-xl text-[#5222aa] ${color}`}
-                    >
-                      <Icon size={23} aria-hidden />
+              <ol className="mt-6 divide-y divide-[var(--enem-line)] border-t border-[var(--enem-line)]">
+                {steps.map(({ number, title, copy }) => (
+                  <li key={number} className="flex items-start gap-4 py-4 last:pb-0">
+                    <span className="enem-kicker mt-0.5" aria-hidden>
+                      {number}
                     </span>
-                    <span className="text-sm font-bold text-[#625b72]">{number}</span>
-                  </div>
-                  <h3 className="mt-6 font-display text-xl font-extrabold">{title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-[#625b72]">{copy}</p>
-                </article>
+                    <div>
+                      <h3 className="font-semibold">{title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--enem-muted)]">
+                        {copy}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </section>
+
+          <section
+            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-[var(--enem-line)] py-5 sm:py-6"
+            aria-label="Aplicações do ENEM disponíveis"
+          >
+            <p className="enem-kicker">Direto das provas do Inep</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--enem-muted)] sm:gap-x-7">
+              {["Regular", "Digital", "PPL", "2ª aplicação"].map((name) => (
+                <li key={name}>{name}</li>
               ))}
-            </div>
+            </ul>
           </section>
 
           <section
             id="questoes"
             aria-labelledby="bank-title"
-            className="scroll-mt-6 pb-14 sm:pb-20"
+            className="scroll-mt-6 py-14 sm:py-20"
           >
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
-              <div className="max-w-2xl space-y-3">
-                <p className="enem-kicker">AS QUATRO ÁREAS DO ENEM</p>
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div className="max-w-2xl">
+                <p className="enem-kicker">As quatro áreas do ENEM</p>
                 <h2
                   id="bank-title"
-                  className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl"
+                  className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
                 >
-                  A matéria muda. <br />
-                  Seu jeito de praticar continua.
+                  Escolha o que praticar.
                 </h2>
+                <p className="mt-3 max-w-xl leading-relaxed text-[var(--enem-muted)]">
+                  Mais de 600 questões, com links para a prova e o gabarito do Inep. Alguns
+                  enunciados ficam no PDF oficial e parte do banco tem resolução comentada.
+                </p>
               </div>
               <button
                 type="button"
@@ -277,67 +203,40 @@ export function EnemLanding() {
                 Ver banco de questões <ArrowRight size={16} aria-hidden />
               </button>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {areas.map((area) => (
-                <article
-                  key={area.name}
-                  className={`rounded-[18px] border border-black/5 p-5 ${area.color}`}
-                >
-                  <span
-                    className="mb-6 block font-display text-3xl font-extrabold text-[#5222aa]"
-                    aria-hidden
-                  >
-                    {area.symbol}
+            <div className="mt-8 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {areas.map(({ name, subjects, symbol }) => (
+                <article key={name} className="border-t border-[var(--enem-line)] pt-5">
+                  <span className="block font-serif text-3xl leading-none" aria-hidden>
+                    {symbol}
                   </span>
-                  <h3 className="font-display text-lg font-extrabold">{area.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#625b72]">{area.subjects}</p>
+                  <h3 className="mt-4 text-lg font-semibold">{name}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--enem-muted)]">
+                    {subjects}
+                  </p>
                 </article>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap items-start gap-4 rounded-[18px] border border-[#e4e0eb] bg-white p-5 sm:p-6">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ede4ff] text-[#5222aa]">
-                <BookOpen size={20} aria-hidden />
-              </span>
-              <div className="min-w-0 flex-1 space-y-2">
-                <h3 className="font-display font-extrabold">
-                  Mais de 600 questões. Um banco em expansão.
-                </h3>
-                <p className="text-sm leading-6 text-[#625b72]">
-                  Filtre por matéria, edição, dia e aplicação. As questões têm links para a prova e
-                  o gabarito do Inep. Parte dos enunciados é consultada no PDF oficial, e os
-                  comentários estão disponíveis em parte do catálogo.
-                </p>
-              </div>
-            </div>
           </section>
 
-          <section id="planos" aria-labelledby="plans-title" className="scroll-mt-6 pb-14 sm:pb-20">
-            <div className="mb-7 max-w-2xl space-y-3">
-              <p className="enem-kicker">COMECE DE GRAÇA. REVISE COM MAIS PROFUNDIDADE.</p>
-              <h2
-                id="plans-title"
-                className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl"
-              >
-                Seu próximo acerto <br />
-                também pode nascer de um erro.
-              </h2>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
+          <section
+            id="planos"
+            aria-labelledby="plans-title"
+            className="scroll-mt-6 border-t border-[var(--enem-line)] py-14 sm:py-20"
+          >
+            <p className="enem-kicker">Gratuito e Plus</p>
+            <h2 id="plans-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Pratique no seu ritmo.
+            </h2>
+            <div className="mt-7 grid gap-4 md:grid-cols-2">
               <article className="enem-card flex flex-col p-6 sm:p-8">
-                <Chip tone="gray">PARA CRIAR O HÁBITO</Chip>
-                <h3 className="mt-5 font-display text-3xl font-extrabold">Gratuito</h3>
-                <p className="mt-3 text-sm leading-6 text-[#625b72]">
-                  O seu começo no ENEM, uma missão por dia.
+                <h3 className="text-2xl font-semibold">Gratuito</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
+                  Uma missão curta por dia para criar sua rotina.
                 </p>
-                <ul className="my-7 flex-1 space-y-3 text-sm">
-                  {[
-                    "Até 5 respostas por dia",
-                    "Questões oficiais com filtros",
-                    "Gabarito após responder",
-                    "Progresso por área",
-                  ].map((item) => (
+                <ul className="my-6 flex-1 space-y-2.5 text-sm">
+                  {freeFeatures.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <Check size={17} className="mt-0.5 shrink-0 text-[#5222aa]" aria-hidden />
+                      <Check size={17} className="mt-0.5 shrink-0" aria-hidden />
                       {item}
                     </li>
                   ))}
@@ -346,26 +245,20 @@ export function EnemLanding() {
                   type="button"
                   disabled={mode === "loading"}
                   onClick={() => openStudy("/hoje")}
-                  className="enem-button enem-button-secondary w-full"
+                  className="enem-button enem-button-secondary"
                 >
                   Praticar grátis <ArrowRight size={16} aria-hidden />
                 </button>
               </article>
-              <article className="enem-hero enem-home-hero flex flex-col rounded-[18px] p-6 sm:p-8">
-                <Chip tone="lime">PARA PRATICAR E REVISAR MAIS</Chip>
-                <h3 className="mt-5 font-display text-3xl font-extrabold">Focli Plus</h3>
-                <p className="mt-3 text-sm leading-6 text-[#e2d3f5]">
-                  Mais tentativas. Um lugar para tudo o que você errou.
+              <article className="enem-hero flex flex-col rounded-xl p-6 sm:p-8">
+                <h3 className="text-2xl font-semibold">Focli Plus</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--enem-inverse-muted)]">
+                  Mais tentativas e um lugar para revisar suas dificuldades.
                 </p>
-                <ul className="my-7 flex-1 space-y-3 text-sm">
-                  {[
-                    "Tudo do Gratuito",
-                    "Prática ilimitada no banco disponível",
-                    "Caderno de Erros da sua conta",
-                    "Comentários disponíveis e novas tentativas",
-                  ].map((item) => (
+                <ul className="my-6 flex-1 space-y-2.5 text-sm">
+                  {plusFeatures.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <Check size={17} className="mt-0.5 shrink-0 text-[#d5ff78]" aria-hidden />
+                      <Check size={17} className="mt-0.5 shrink-0" aria-hidden />
                       {item}
                     </li>
                   ))}
@@ -374,12 +267,12 @@ export function EnemLanding() {
                   type="button"
                   disabled={mode === "loading"}
                   onClick={() => openStudy("/planos-enem")}
-                  className="enem-button enem-button-lime w-full"
+                  className="enem-button enem-button-inverse"
                 >
-                  Conhecer o Plus <Sparkles size={16} aria-hidden />
+                  Conhecer o Plus <ArrowRight size={16} aria-hidden />
                 </button>
-                <p className="mt-3 text-xs leading-5 text-[#e2d3f5]">
-                  O Plus usa sua assinatura ativa do Focli. Confira os detalhes antes de assinar.
+                <p className="mt-3 text-xs leading-relaxed text-[var(--enem-inverse-muted)]">
+                  O Plus usa sua assinatura ativa do Focli.
                 </p>
               </article>
             </div>
@@ -387,67 +280,41 @@ export function EnemLanding() {
 
           <section
             aria-labelledby="faq-title"
-            className="grid gap-7 border-t border-[#e4e0eb] py-14 lg:grid-cols-[0.7fr_1fr] lg:gap-14 sm:py-20"
+            className="grid gap-6 border-t border-[var(--enem-line)] py-14 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14"
           >
-            <div className="space-y-3">
-              <p className="enem-kicker">ANTES DA PRIMEIRA QUESTÃO</p>
-              <h2
-                id="faq-title"
-                className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl"
-              >
-                Pode perguntar.
+            <div>
+              <p className="enem-kicker">Antes da primeira questão</p>
+              <h2 id="faq-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Perguntas frequentes.
               </h2>
-              <p className="text-sm leading-6 text-[#625b72]">
-                Entenda o que você pode fazer hoje e como seu progresso fica salvo.
-              </p>
             </div>
-            <div className="space-y-3">
+            <div className="divide-y divide-[var(--enem-line)] border-y border-[var(--enem-line)]">
               {HOME_FAQ.map(([question, answer]) => (
-                <details key={question} className="enem-card group">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-[18px] p-5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7b55a9] [&::-webkit-details-marker]:hidden">
+                <details key={question} className="group">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
                     {question}
-                    <ChevronDown
-                      size={18}
-                      className="shrink-0 text-[#5222aa] transition-transform group-open:rotate-180"
-                      aria-hidden
-                    />
+                    <ChevronDown size={18} className="shrink-0 group-open:rotate-180" aria-hidden />
                   </summary>
-                  <p className="px-5 pb-5 text-sm leading-6 text-[#625b72]">{answer}</p>
+                  <p className="max-w-prose pb-4 text-sm leading-relaxed text-[var(--enem-muted)]">
+                    {answer}
+                  </p>
                 </details>
               ))}
             </div>
           </section>
-
-          <section className="mb-14 flex flex-wrap items-center justify-between gap-6 rounded-[22px] bg-[#ddf6ea] p-6 sm:p-9">
-            <div className="max-w-xl space-y-2">
-              <p className="enem-kicker">SUA ROTINA COMEÇA AQUI</p>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-                Uma questão hoje. <br />
-                Um passo a mais para o ENEM.
-              </h2>
-            </div>
-            <button
-              type="button"
-              disabled={mode === "loading"}
-              onClick={() => openStudy("/questoes")}
-              className="enem-button"
-            >
-              Encontrar minha próxima questão <ArrowRight size={17} aria-hidden />
-            </button>
-          </section>
         </main>
 
-        <footer className="flex flex-wrap items-center justify-between gap-5 border-t border-[#e4e0eb] py-7 text-xs text-[#625b72]">
-          <div>
-            <p className="font-display text-lg font-extrabold text-[#211a30]">focli</p>
-            <p className="mt-1">Um pouco de ENEM todo dia. © 2026 Focli</p>
-          </div>
-          <nav aria-label="Mais sobre o Focli" className="flex flex-wrap gap-x-5 gap-y-3">
-            <Link className="underline underline-offset-4" to="/guia-timer-de-estudo">
+        <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--enem-line)] py-7 text-xs text-[var(--enem-muted)]">
+          <p>© 2026 Focli · Um pouco de ENEM todo dia.</p>
+          <nav aria-label="Mais sobre o Focli" className="flex flex-wrap gap-x-5">
+            <Link
+              className="enem-link inline-flex min-h-11 items-center"
+              to="/guia-timer-de-estudo"
+            >
               Guia do timer de estudo
             </Link>
             <a
-              className="underline underline-offset-4"
+              className="enem-link inline-flex min-h-11 items-center"
               href="https://www.instagram.com/usefocli_/"
               target="_blank"
               rel="noopener noreferrer"

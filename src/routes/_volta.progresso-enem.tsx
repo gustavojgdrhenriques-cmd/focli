@@ -31,28 +31,25 @@ function Progress() {
           {
             label: "Questões respondidas",
             value: new Set(attempts.map((item) => item.questionId)).size,
-            color: "bg-[#ede4ff]",
           },
           {
             label: "Taxa de acertos",
             value: attempts.length ? rate(attempts) + "%" : "—",
-            color: "bg-[#ddf6ea]",
           },
           {
             label: "Dias seguidos",
             value: practiceStreak(attempts, new Date(), source),
-            color: "bg-[#fff0d6]",
           },
-        ].map(({ label, value, color }) => (
-          <div key={label} className={`rounded-2xl p-4 ${color}`}>
+        ].map(({ label, value }) => (
+          <div key={label} className="enem-card p-5">
             <p className="font-display text-[26px] font-extrabold">{value}</p>
-            <p className="text-sm text-[#625b72]">{label}</p>
+            <p className="text-sm text-muted-foreground">{label}</p>
           </div>
         ))}
       </div>
       <section className="enem-card space-y-4 p-5 sm:p-6">
         <h2 className="font-display text-[22px] font-extrabold">Acertos por área</h2>
-        <p className="text-sm text-[#625b72]">
+        <p className="text-sm text-muted-foreground">
           {source === "account"
             ? "Percentuais sobre as tentativas salvas na sua conta."
             : "Percentuais sobre as suas tentativas neste navegador."}
@@ -72,7 +69,7 @@ function Progress() {
               <progress
                 value={rate(entries)}
                 max={100}
-                className="h-2.5 w-full accent-[#5222aa]"
+                className="enem-mission-progress"
                 aria-label={area}
               />
               <span className="text-sm font-bold">

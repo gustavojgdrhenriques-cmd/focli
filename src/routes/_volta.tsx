@@ -14,11 +14,11 @@ import {
   Swords,
   User,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo, Sparkle } from "@/components/volta/Logo";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
-import { EnemBrand, EnemIcon } from "@/components/enem/ui";
+import { EnemBrand } from "@/components/enem/ui";
 import "@/components/enem/study.css";
 
 export const Route = createFileRoute("/_volta")({
@@ -55,13 +55,6 @@ const ENEM_PATHS = new Set([
   "/progresso-enem",
   "/planos-enem",
 ]);
-const ENEM_ICONS: Record<string, string> = {
-  "/hoje": "home",
-  "/questoes": "bank",
-  "/caderno-de-erros": "notebook",
-  "/progresso-enem": "progress",
-  "/arena": "arena",
-};
 const MOBILE_MORE_PATHS = new Set([
   "/arena",
   "/progresso-enem",
@@ -73,6 +66,7 @@ const MOBILE_MORE_PATHS = new Set([
 ]);
 const MOBILE_PRIMARY = NAV.filter((item) => MOBILE_PRIMARY_PATHS.has(item.to));
 const MOBILE_MORE = NAV.filter((item) => MOBILE_MORE_PATHS.has(item.to));
+const ENEM_DESKTOP = NAV.filter((item) => DESKTOP_PATHS.has(item.to));
 
 const TITLES: Record<string, string> = {
   "/hoje": "Hoje",
@@ -104,6 +98,7 @@ function AppShell() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
+  const moreButton = useRef<HTMLButtonElement>(null);
   const privatePage = NAV.some(({ to }) => to === pathname);
   const enem = ENEM_PATHS.has(pathname);
   const owner =
@@ -125,7 +120,7 @@ function AppShell() {
         <main
           id="conteudo-principal"
           tabIndex={-1}
-          className="grid min-h-screen place-items-center bg-background p-6"
+          className={`grid min-h-screen place-items-center bg-background p-6 ${enem ? "enem-shell" : ""}`}
         >
           <div role="alert" className="card-soft max-w-md p-6 text-center">
             <p className="text-sm text-muted-foreground">{dataError}</p>
@@ -144,7 +139,7 @@ function AppShell() {
       <main
         id="conteudo-principal"
         tabIndex={-1}
-        className="grid min-h-screen place-items-center bg-background"
+        className={`grid min-h-screen place-items-center bg-background ${enem ? "enem-shell" : ""}`}
       >
         <div className="flex flex-col items-center gap-3">
           <span
@@ -169,57 +164,60 @@ function AppShell() {
       <aside
         className={
           enem
-            ? "sticky top-0 hidden h-screen w-56 shrink-0 flex-col overflow-y-auto border-r border-[#e4e0eb] bg-white px-4 py-[26px] md:flex"
+            ? "sticky top-0 hidden h-dvh w-[232px] shrink-0 flex-col overflow-y-auto border-r border-(--enem-line) bg-(--enem-surface) px-6 py-9 md:flex"
             : "sticky top-0 hidden h-screen w-[222px] shrink-0 flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar px-5 py-9 md:flex"
         }
       >
-        <div className="px-3">{enem ? <EnemBrand /> : <Logo />}</div>
+        {enem ? (
+          <Link
+            to="/"
+            aria-label="Página inicial do Focli"
+            className="inline-flex min-h-11 w-fit items-center"
+          >
+            <EnemBrand />
+          </Link>
+        ) : (
+          <div className="px-3">
+            <Logo />
+          </div>
+        )}
         <p
           className={
             enem
-              ? "enem-kicker mt-6 px-2 !text-[#625b72]"
+              ? "enem-kicker mt-10 text-(--enem-muted)"
               : "mt-12 px-3 text-[0.58rem] font-semibold uppercase tracking-[0.2em] text-subtle"
           }
         >
-          {enem ? "Estudar para o ENEM" : "Um passo de cada vez"}
+          {enem ? "Seu espaço de estudo" : "Um passo de cada vez"}
         </p>
-        <nav className="mt-4 space-y-2" aria-label="Navegação principal">
-          {(enem ? NAV.filter((item) => DESKTOP_PATHS.has(item.to)) : NAV).map(
-            ({ to, label, icon: Icon }) => (
-              <Link
-                key={to}
-                to={to}
-                className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[0.82rem] text-sidebar-foreground hover:bg-primary-softer"
-                activeProps={{
-                  className: "bg-sidebar-accent font-semibold !text-sidebar-accent-foreground",
-                  "aria-current": "page",
-                }}
-              >
-                {enem && ENEM_ICONS[to] ? (
-                  <EnemIcon name={ENEM_ICONS[to]} />
-                ) : (
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.6} />
-                )}{" "}
-                {label}
-                {to === "/jornadas" && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-mint-foreground/50" />
-                )}
-              </Link>
-            ),
-          )}
-        </nav>
-        {enem ? (
-          <div className="mt-8 space-y-1.5 rounded-[13px] bg-[#effbdd] p-3">
-            <p className="enem-kicker !text-[#156244]">Focli Plus</p>
-            <p className="text-sm font-bold">Revise o que errou</p>
+        <nav
+          className={enem ? "mt-3 space-y-1" : "mt-4 space-y-2"}
+          aria-label="Navegação principal"
+        >
+          {(enem ? ENEM_DESKTOP : NAV).map(({ to, label, icon: Icon }) => (
             <Link
-              to={hasPlus ? "/caderno-de-erros" : "/planos-enem"}
-              className="text-xs font-bold text-[#156244]"
+              key={to}
+              to={to}
+              className={
+                enem
+                  ? "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm text-(--enem-muted) hover:bg-(--enem-soft)"
+                  : "flex items-center gap-3 rounded-xl px-3.5 py-3 text-[0.82rem] text-sidebar-foreground hover:bg-primary-softer"
+              }
+              activeProps={{
+                className: enem
+                  ? "bg-(--enem-soft) font-semibold !text-(--enem-ink)"
+                  : "bg-sidebar-accent font-semibold !text-sidebar-accent-foreground",
+                "aria-current": "page",
+              }}
             >
-              {hasPlus ? "Abrir caderno →" : "Conhecer o Plus →"}
+              <Icon className="size-[18px] shrink-0" strokeWidth={1.6} aria-hidden /> {label}
+              {to === "/jornadas" && (
+                <span className="ml-auto h-1.5 w-1.5 rounded-full bg-mint-foreground/50" />
+              )}
             </Link>
-          </div>
-        ) : (
+          ))}
+        </nav>
+        {!enem && (
           <div className="mt-auto rounded-2xl border border-border bg-primary-softer p-4">
             <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-soft text-primary">
               <Sparkle className="h-4 w-4" />
@@ -237,28 +235,60 @@ function AppShell() {
           </div>
         )}
         {enem && (
-          <details className="mt-4 rounded-lg px-2 py-1 text-xs text-[#625b72]">
-            <summary className="cursor-pointer font-semibold">Ferramentas de foco</summary>
-            <div className="mt-2 grid gap-1">
-              <Link to="/rotina" className="rounded-md px-2 py-1.5 hover:bg-[#ede4ff]">
+          <details className="my-4 shrink-0 rounded-lg text-xs text-(--enem-muted)">
+            <summary className="cursor-pointer rounded-lg px-2 py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2">
+              Ferramentas de foco
+            </summary>
+            <div className="grid gap-1">
+              <Link
+                to="/rotina"
+                className="flex min-h-11 items-center rounded-md px-2 hover:bg-(--enem-soft)"
+              >
                 Rotina de foco
               </Link>
-              <Link to="/foco" className="rounded-md px-2 py-1.5 hover:bg-[#ede4ff]">
+              <Link
+                to="/foco"
+                className="flex min-h-11 items-center rounded-md px-2 hover:bg-(--enem-soft)"
+              >
                 Cronômetro
               </Link>
-              <Link to="/progresso" className="rounded-md px-2 py-1.5 hover:bg-[#ede4ff]">
+              <Link
+                to="/progresso"
+                className="flex min-h-11 items-center rounded-md px-2 hover:bg-(--enem-soft)"
+              >
                 Progresso de foco
               </Link>
-              <Link to="/jornadas" className="rounded-md px-2 py-1.5 hover:bg-[#ede4ff]">
+              <Link
+                to="/jornadas"
+                className="flex min-h-11 items-center rounded-md px-2 hover:bg-(--enem-soft)"
+              >
                 Jornadas
               </Link>
-              <Link to="/mascote" className="rounded-md px-2 py-1.5 hover:bg-[#ede4ff]">
+              <Link
+                to="/mascote"
+                className="flex min-h-11 items-center rounded-md px-2 hover:bg-(--enem-soft)"
+              >
                 Volti
               </Link>
             </div>
           </details>
         )}
-        <div className="mt-5 flex items-center gap-3 border-t border-border pt-5">
+        {enem && (
+          <div className="mt-auto shrink-0 border-t border-(--enem-line) pt-5">
+            <p className="text-sm font-bold">Aprenda com cada erro.</p>
+            <p className="mt-1 text-xs leading-relaxed text-(--enem-muted)">
+              Caderno de Erros, comentários e novas tentativas no Focli Plus.
+            </p>
+            <Link
+              to={hasPlus ? "/caderno-de-erros" : "/planos-enem"}
+              className="inline-flex min-h-11 items-center text-xs font-semibold underline underline-offset-4"
+              activeProps={{ "aria-current": "page" }}
+            >
+              {hasPlus ? "Abrir caderno →" : "Conhecer o Plus →"}
+            </Link>
+          </div>
+        )}
+        <div className="mt-5 flex shrink-0 items-center gap-3 border-t border-border pt-5">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft font-display font-bold text-primary">
             {initial}
           </span>
@@ -301,26 +331,42 @@ function AppShell() {
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1 pb-24 md:pb-0">
+      <div className="min-w-0 flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
         <header
           className={
             enem
-              ? "sticky top-0 z-10 flex h-[72px] items-center justify-between gap-3 border-b border-[#e4e0eb] bg-white px-5 md:hidden"
+              ? "sticky top-0 z-10 flex min-h-[68px] items-center justify-between gap-2 border-b border-(--enem-line) bg-(--enem-surface) px-5 md:hidden"
               : "sticky top-0 z-10 flex h-[75px] items-center justify-between border-b border-border bg-card/90 px-5 backdrop-blur md:px-10"
           }
         >
-          <div className="md:hidden">{enem ? <EnemBrand /> : <Logo size="sm" />}</div>
+          {enem ? (
+            <Link
+              to="/"
+              aria-label="Página inicial do Focli"
+              className="inline-flex min-h-11 shrink-0 items-center"
+            >
+              <EnemBrand />
+            </Link>
+          ) : (
+            <div className="md:hidden">
+              <Logo size="sm" />
+            </div>
+          )}
           <p className="hidden text-[0.7rem] text-subtle md:block">
             Seu cantinho de foco <span className="mx-3">/</span>{" "}
             <span className="text-foreground">{TITLES[pathname] ?? ""}</span>
           </p>
-          <div className="flex items-center gap-4">
+          <div className={enem ? "flex min-w-0 items-center gap-2" : "flex items-center gap-4"}>
             {mode === "guest" && (
               <Link
                 to="/cadastro"
-                className="inline-flex max-w-[11.5rem] items-center gap-2 truncate rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[0.65rem] text-muted-foreground hover:text-primary sm:max-w-none"
+                className={
+                  enem
+                    ? "inline-flex min-h-11 items-center rounded-md px-2 text-xs font-semibold text-(--enem-ink) underline underline-offset-4"
+                    : "inline-flex max-w-[11.5rem] items-center gap-2 truncate rounded-lg border border-border bg-muted px-2.5 py-1.5 text-[0.65rem] text-muted-foreground hover:text-primary sm:max-w-none"
+                }
               >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/50" />
+                {!enem && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/50" />}
                 <span className="sm:hidden">Salvar progresso</span>
                 <span className="hidden sm:inline">Modo visitante · salvar progresso</span>
               </Link>
@@ -333,9 +379,9 @@ function AppShell() {
             <Link
               to="/mascote"
               aria-label="Meu mascote"
-              className="grid h-11 w-11 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-bold text-primary"
             >
-              {enem ? <EnemIcon name="profile" size={19} /> : initial}
+              {enem ? <Cat size={19} strokeWidth={1.6} aria-hidden /> : initial}
             </Link>
           </div>
         </header>
@@ -344,7 +390,7 @@ function AppShell() {
           tabIndex={-1}
           className={
             enem
-              ? "mx-auto max-w-[1216px] px-5 py-6 md:px-[42px] md:py-[37px]"
+              ? "mx-auto max-w-[1320px] px-5 py-7 md:px-8 md:py-10 lg:px-12 xl:px-16"
               : "mx-auto max-w-[1060px] px-5 py-8 md:px-10 md:py-10"
           }
         >
@@ -375,59 +421,72 @@ function AppShell() {
 
       <nav
         aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className={
+          enem
+            ? "fixed inset-x-0 bottom-0 z-20 border-t border-(--enem-line) bg-(--enem-surface) pb-[env(safe-area-inset-bottom)] md:hidden"
+            : "fixed inset-x-0 bottom-0 z-20 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        }
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && moreOpen) {
+            setMoreOpen(false);
+            moreButton.current?.focus();
+          }
+        }}
       >
-        {moreOpen && (
-          <div
-            className="absolute inset-x-0 bottom-full border-t border-border bg-card p-3 shadow-[0_-12px_40px_-28px_rgba(85,64,139,.45)]"
-            role="menu"
-            aria-label="Mais páginas"
-          >
-            <div className="grid grid-cols-2 gap-2">
-              {MOBILE_MORE.map(({ to, label, icon: Icon }) => (
-                <Link
-                  key={to}
-                  to={to}
-                  role="menuitem"
-                  onClick={() => setMoreOpen(false)}
-                  className="flex min-h-11 items-center gap-2 rounded-xl border border-border px-3 text-xs font-semibold text-foreground hover:bg-primary-softer"
-                  activeProps={{ className: "border-primary/20 bg-primary-soft text-primary" }}
-                >
-                  <Icon className="h-4 w-4" strokeWidth={1.6} /> {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-        <div className="grid grid-cols-5 px-0.5">
+        <div className={enem ? "grid grid-cols-5 gap-1 px-2 py-1.5" : "grid grid-cols-5 px-0.5"}>
           {MOBILE_PRIMARY.map(({ to, short, icon: Icon }) => (
             <Link
               key={to}
               to={to}
               onClick={() => setMoreOpen(false)}
-              className="flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground"
-              activeProps={{ className: "!text-primary font-semibold", "aria-current": "page" }}
+              className={`flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] text-muted-foreground ${enem ? "rounded-lg" : ""}`}
+              activeProps={{
+                className: enem
+                  ? "bg-(--enem-soft) font-bold !text-(--enem-ink)"
+                  : "!text-primary font-semibold",
+                "aria-current": "page",
+              }}
             >
-              {enem && ENEM_ICONS[to] ? (
-                <EnemIcon name={ENEM_ICONS[to]} size={20} />
-              ) : (
-                <Icon className="h-5 w-5" strokeWidth={1.6} />
-              )}{" "}
-              {short}
+              <Icon className="size-5" strokeWidth={1.6} aria-hidden /> {short}
             </Link>
           ))}
           <button
+            ref={moreButton}
             type="button"
             aria-expanded={moreOpen}
-            aria-controls={undefined}
+            aria-controls="mobile-more-pages"
             onClick={() => setMoreOpen((open) => !open)}
             className={`flex min-h-12 flex-col items-center justify-center gap-1 py-2.5 text-[0.62rem] ${
               moreOpen || moreActive ? "font-semibold text-primary" : "text-muted-foreground"
-            }`}
+            } ${enem ? "rounded-lg aria-expanded:bg-(--enem-soft)" : ""}`}
           >
             <MoreHorizontal className="h-5 w-5" strokeWidth={1.6} aria-hidden />
             Mais
           </button>
+        </div>
+        <div
+          id="mobile-more-pages"
+          hidden={!moreOpen}
+          className={`absolute inset-x-0 bottom-full max-h-[60dvh] overflow-y-auto border-t border-border bg-card p-3 ${
+            enem ? "" : "shadow-[0_-12px_40px_-28px_rgba(85,64,139,.45)]"
+          }`}
+        >
+          <div className="grid grid-cols-2 gap-2">
+            {MOBILE_MORE.map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                onClick={() => setMoreOpen(false)}
+                className={`flex min-h-11 items-center gap-2 border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-primary-softer ${enem ? "rounded-lg" : "rounded-xl"}`}
+                activeProps={{
+                  className: "border-primary/20 bg-primary-soft text-primary",
+                  "aria-current": "page",
+                }}
+              >
+                <Icon className="size-4 shrink-0" strokeWidth={1.6} aria-hidden /> {label}
+              </Link>
+            ))}
+          </div>
         </div>
       </nav>
     </div>

@@ -1,5 +1,6 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
+import { Check, X } from "lucide-react";
 import { useId, useState } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
@@ -128,7 +129,7 @@ export function Quiz({
       </div>
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2.2fr)_minmax(16rem,1fr)]">
         <form
-          className="enem-card space-y-4 p-5 sm:p-7"
+          className="enem-card min-w-0 space-y-5 p-5 sm:p-8"
           onSubmit={(event) => {
             event.preventDefault();
             if (selected === null || result !== null || pending || !ready) return;
@@ -179,16 +180,14 @@ export function Quiz({
           <EnemHeading label={origin(question)} title={question.title} />
           {question.prompt ? (
             <>
-              <p className="text-xs text-[#625b72]">
+              <p className="text-xs text-muted-foreground">
                 Enunciado resumido · Consulte a prova para ler o original.
               </p>
-              <p className="leading-relaxed">{question.prompt}</p>
-              {question.note && (
-                <p className="rounded-xl bg-[#f0edf4] p-3 text-sm">{question.note}</p>
-              )}
+              <p className="max-w-[65ch] leading-relaxed">{question.prompt}</p>
+              {question.note && <p className="rounded-xl bg-muted p-3 text-sm">{question.note}</p>}
             </>
           ) : (
-            <div className="space-y-2.5 rounded-xl bg-[#f0edf4] p-4">
+            <div className="space-y-2.5 rounded-xl bg-muted p-4">
               <p className="text-sm leading-relaxed">
                 Leia a questão {question.number} na página {question.page} do caderno oficial.
                 Depois, volte e marque a letra escolhida.
@@ -200,33 +199,40 @@ export function Quiz({
             <legend className="sr-only">Escolha uma alternativa</legend>
             {question.options.map((option, index) => {
               const chosen = (result ?? selected) === index;
-              const style =
+              const state =
                 result !== null && index === answerIndex
-                  ? "border-[#99dcb9] bg-[#ddf6ea]"
+                  ? "correct"
                   : result !== null && chosen
-                    ? "border-[#efbeb2] bg-[#ffe9e3]"
+                    ? "incorrect"
                     : chosen
-                      ? "border-[#5222aa] bg-[#ede4ff]"
-                      : "border-[#e4e0eb] bg-white";
+                      ? "selected"
+                      : "default";
               return (
                 <label
                   key={option}
-                  className={`flex min-h-12 flex-wrap items-center gap-3 rounded-xl border px-3 py-2 text-sm ${style}`}
+                  data-state={state}
+                  className="enem-option flex min-h-12 flex-wrap items-center gap-2.5 px-3 py-2.5 has-[input:enabled]:cursor-pointer"
                 >
                   <input
                     type="radio"
                     name={name}
                     checked={chosen}
                     onChange={() => setSelected(index)}
-                    className="accent-[#5222aa]"
+                    className="size-4 shrink-0"
                   />
-                  <span className="rounded-md bg-[#f0edf4] px-2 py-1 font-bold">
+                  <span className="rounded-md bg-muted px-2 py-1 text-sm font-bold">
                     {String.fromCharCode(65 + index)}
                   </span>
                   <span className="min-w-0 flex-1">{option}</span>
-                  {result !== null && index === answerIndex && <Chip tone="mint">Gabarito</Chip>}
-                  {result !== null && chosen && index !== answerIndex && (
-                    <Chip tone="rose">Sua resposta</Chip>
+                  {state === "correct" && (
+                    <Chip>
+                      <Check size={14} aria-hidden /> Gabarito
+                    </Chip>
+                  )}
+                  {state === "incorrect" && (
+                    <Chip>
+                      <X size={14} aria-hidden /> Sua resposta
+                    </Chip>
                   )}
                 </label>
               );
@@ -270,7 +276,10 @@ export function Quiz({
             </div>
           )}
           {saveFailed && (
-            <p role="alert" className="text-sm text-[#9c3224]">
+            <p
+              role="alert"
+              className="border-l-2 border-foreground bg-muted py-2 pl-3 text-sm font-medium"
+            >
               {saveFailed}
             </p>
           )}
@@ -281,7 +290,7 @@ export function Quiz({
           <aside className="enem-card space-y-3 p-5">
             <p className="enem-kicker">Questão oficial</p>
             <h2 className="font-display text-xl font-extrabold">Sobre esta questão</h2>
-            <p className="text-sm text-[#625b72]">
+            <p className="text-sm text-muted-foreground">
               {question.subject && question.subject !== question.area
                 ? question.area + " · " + question.subject
                 : question.area}
@@ -375,12 +384,12 @@ function MissionSession({
                 aria-label="Progresso da missão diária"
               />
               {progress.completed > 0 && (
-                <p className="text-sm text-[#625b72]">
+                <p className="text-sm text-muted-foreground">
                   O resumo considera a última resposta de hoje em cada questão da missão.
                 </p>
               )}
               {progress.limitReached && !progress.finished && (
-                <p className="text-sm text-[#625b72]">
+                <p className="text-sm text-muted-foreground">
                   Você atingiu o limite gratuito de hoje. Respostas fora da missão também contam.
                   Continue amanhã ou conheça o Plus para praticar mais.
                 </p>
@@ -405,7 +414,7 @@ function MissionSession({
   return (
     <div className="space-y-5">
       <div className="enem-card space-y-2 px-4 py-3">
-        <p className="text-sm text-[#625b72]">
+        <p className="text-sm text-muted-foreground">
           {progress.completed} de {mission.length} questões respondidas na missão
         </p>
         <progress

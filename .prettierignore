@@ -6,3 +6,6 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+third_party/design-toolkit/**
+third_party/model-toolkit/**
+third_party/security-content-toolkit/**

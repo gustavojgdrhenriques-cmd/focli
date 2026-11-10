@@ -54,3 +54,6 @@ evidência de atividade. O coordenador consolida e o responsável humano decide.
 Atualizações: fixar commit de origem, revisar diff/fontes, atualizar manifesto,
 executar avaliações e abrir nova branch/PR em rascunho. Não sobrescrever perfis
 curados com instalador upstream nem copiar catálogo inteiro.
+
+O [catálogo de referências da equipe](toolkit.md) reúne as nove fontes
+adicionais e indica como escolher uma referência para cada tarefa.

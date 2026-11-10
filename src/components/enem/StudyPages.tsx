@@ -1,5 +1,6 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
+import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
@@ -15,18 +16,17 @@ import { practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
-import { Chip, EnemHeading, EnemIcon, FilterBar, PlusGate, Solution } from "./ui";
+import { Chip, EnemHeading, FilterBar, PlusGate, Solution } from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
 const YEARS = [...new Set(QUESTIONS.map((question) => question.year))].sort((a, b) => b - a);
-const AREA_ICONS = ["math", "languages", "nature", "humanities"];
+const AREA_SYMBOLS = ["÷", "Aa", "↗", "◎"];
 const AREA_DETAILS = [
   "Porcentagem e funções",
   "Interpretação e idiomas",
   "Biologia, Física e Química",
   "História, sociedade e geografia",
 ];
-const AREA_TONES = ["purple", "orange", "mint", "rose"] as const;
 const BANK_PAGE_SIZE = 20;
 
 export function Today() {
@@ -41,8 +41,8 @@ export function Today() {
       : progress.limitReached
         ? "Ver prática de hoje"
         : progress.completed > 0
-          ? "Continuar missão →"
-          : "Começar missão →";
+          ? "Continuar missão"
+          : "Começar missão";
   const { state } = useVolta();
   const firstName = state.profile.display_name?.trim().split(/\s+/)[0];
   const streak = practiceStreak(attempts, new Date(), source);
@@ -57,6 +57,7 @@ export function Today() {
     return {
       label,
       key: practiceDay(date, "browser"),
+      date: date.getDate(),
       practiced: active.has(practiceDay(date, "browser")),
     };
   });
@@ -65,32 +66,31 @@ export function Today() {
   if (!ready || error) return <PracticeFeedback />;
 
   return (
-    <div className="space-y-[22px]">
-      <div className="flex items-center justify-between gap-3">
-        <p className="enem-kicker">Seu estudo / Hoje</p>
-        <Chip tone="orange">
-          ⚡ {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
+    <div className="space-y-8 sm:space-y-10">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <EnemHeading
+          label="Missão diária"
+          title={firstName ? `Oi, ${firstName}! Bora praticar?` : "Seu próximo acerto começa aqui."}
+          description={
+            exhausted
+              ? "Você já respondeu às questões disponíveis. O banco continua em expansão."
+              : progress.finished
+                ? "Você concluiu a missão de hoje. Confira seu resumo."
+                : progress.limitReached
+                  ? "Você atingiu o limite gratuito de respostas de hoje."
+                  : progress.completed > 0
+                    ? "Continue de onde parou. Uma questão por vez."
+                    : "A missão de hoje já está pronta."
+          }
+        />
+        <Chip>
+          {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
         </Chip>
       </div>
-      <EnemHeading
-        label="Missão diária"
-        title={firstName ? `Oi, ${firstName}! Bora praticar?` : "Bora praticar?"}
-        description={
-          exhausted
-            ? "Você já respondeu às questões disponíveis. O banco continua em expansão."
-            : progress.finished
-              ? "Você concluiu a missão de hoje. Confira seu resumo."
-              : progress.limitReached
-                ? "Você atingiu o limite gratuito de respostas de hoje."
-                : progress.completed > 0
-                  ? "Continue de onde parou, com suas respostas já salvas."
-                  : "A missão de hoje já está pronta."
-        }
-      />
-      <div className="grid items-center gap-[18px] xl:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]">
-        <section className="enem-hero flex items-center gap-5 rounded-[22px] p-6 sm:p-[26px]">
-          <div className="min-w-0 flex-1 space-y-2.5">
-            <p className="enem-kicker !text-[#d5ff78]">Missão / Questões oficiais</p>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.75fr)_minmax(15rem,1fr)]">
+        <section className="enem-hero rounded-xl p-6 sm:p-8">
+          <div className="space-y-4">
+            <p className="enem-kicker">Sua missão de hoje</p>
             <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[32px]">
               {exhausted
                 ? "Você explorou o banco disponível"
@@ -98,9 +98,9 @@ export function Today() {
                   ? "Missão de hoje concluída!"
                   : progress.limitReached
                     ? "Você já praticou hoje"
-                    : "Do cálculo à interpretação"}
+                    : "Do cálculo à interpretação."}
             </h2>
-            <p className="max-w-lg text-sm leading-relaxed text-[#e2d3f5]">
+            <p className="max-w-lg leading-relaxed text-[color:var(--enem-inverse-muted)]">
               {exhausted
                 ? "Consulte as provas oficiais e acompanhe as próximas questões do catálogo."
                 : progress.finished
@@ -117,7 +117,7 @@ export function Today() {
             </div>
             {!exhausted && (
               <div className="max-w-lg space-y-2 py-1">
-                <p className="text-sm text-[#e2d3f5]">
+                <p className="text-sm text-[color:var(--enem-inverse-muted)]">
                   {progress.completed} de {mission.length} questões respondidas na missão
                 </p>
                 <progress
@@ -131,78 +131,79 @@ export function Today() {
             <Link
               to="/questoes"
               search={exhausted ? {} : { sessao: "missao" }}
-              className="enem-button enem-button-lime"
+              className="enem-button enem-button-inverse w-full sm:w-fit"
             >
-              {missionAction}
+              {missionAction} <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
-          <img
-            src="/enem/study-orbit.svg"
-            width="156"
-            height="156"
-            alt=""
-            className="hidden shrink-0 sm:block"
-          />
         </section>
-        <section className="enem-card space-y-2.5 p-5">
-          <p className="enem-kicker">Sua semana</p>
-          <h2 className="font-display text-[25px] font-extrabold">
-            {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
-          </h2>
-          <p className="text-sm text-[#625b72]">Praticar um pouco já conta.</p>
-          <ol aria-label="Dias de prática na semana" className="grid grid-cols-7 gap-1.5">
+        <section className="enem-card space-y-4 p-6 sm:p-8">
+          <p className="enem-kicker">Constância, sem pressa</p>
+          <h2 className="font-display text-[26px] font-extrabold">Sua semana.</h2>
+          <p className="text-sm text-muted-foreground">Cada dia de prática conta.</p>
+          <ol aria-label="Dias de prática na semana" className="grid grid-cols-7 gap-1.5 py-2">
             {week.map((day) => (
               <li
                 key={day.key}
                 aria-label={day.key + (day.practiced ? " · praticou" : " · não praticou")}
-                className={`grid h-[42px] place-items-center rounded-[11px] text-xs font-bold ${day.practiced ? "bg-[#ddf6ea] text-[#156244]" : "bg-[#f0edf4] text-[#625b72]"}`}
+                className="flex min-w-0 flex-col items-center gap-1.5 text-xs font-semibold text-muted-foreground"
               >
                 {day.label}
+                <span
+                  className={`grid aspect-square w-full max-w-8 place-items-center rounded-full ${day.practiced ? "bg-primary text-primary-foreground" : "bg-muted"}`}
+                  aria-hidden
+                >
+                  {day.practiced ? <Check size={14} /> : day.date}
+                </span>
               </li>
             ))}
           </ol>
-          <p className="text-xs text-[#625b72]">Meta da semana · {weekCount} de 5 dias</p>
+          <p className="text-sm text-muted-foreground">Meta da semana · {weekCount} de 5 dias</p>
           <progress
-            className="h-2 w-full accent-[#5222aa]"
+            className="enem-mission-progress"
             value={Math.min(weekCount, 5)}
             max={5}
             aria-label="Meta semanal"
           />
         </section>
       </div>
-      <section className="space-y-3">
+      <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-[22px] font-extrabold">Escolha o que praticar</h2>
-          <Link to="/questoes" className="enem-button enem-button-secondary">
+          <Link
+            to="/questoes"
+            className="enem-link inline-flex min-h-11 items-center text-sm font-semibold"
+          >
             Ver banco de questões
           </Link>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {AREAS.map((area, index) => (
             <Link
               key={area}
               to="/questoes"
               search={{ area }}
-              className="enem-card flex flex-col items-start gap-2 p-4 hover:border-[#5222aa]"
+              className="flex min-w-0 flex-col items-start gap-2 border-t border-border py-4 hover:border-foreground"
             >
-              <span className="flex items-center gap-2 text-sm font-bold">
-                <EnemIcon name={AREA_ICONS[index] ?? "math"} size={17} /> {area}
+              <span className="mb-1 font-serif text-2xl leading-none" aria-hidden>
+                {AREA_SYMBOLS[index]}
               </span>
-              <span className="text-xs text-[#625b72]">{AREA_DETAILS[index]}</span>
-              <Chip tone={AREA_TONES[index] ?? "purple"}>Praticar →</Chip>
+              <span className="font-bold">{area}</span>
+              <span className="text-sm text-muted-foreground">{AREA_DETAILS[index]}</span>
+              <span className="enem-link mt-auto pt-2 text-sm font-semibold" aria-hidden>
+                Praticar →
+              </span>
             </Link>
           ))}
         </div>
       </section>
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#effbdd] p-4">
-        <div className="flex items-center gap-3">
-          <EnemIcon name="notebook-callout" size={24} />
-          <div>
-            <h2 className="text-base font-bold">Seus erros têm um próximo passo.</h2>
-            <p className="text-sm text-[#625b72]">
-              Confira explicações e refaça as questões no Caderno de Erros Plus.
-            </p>
-          </div>
+      <section className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-6">
+        <div className="space-y-2">
+          <p className="enem-kicker">Focli Plus</p>
+          <h2 className="text-lg font-bold">Um erro também pode ser um começo.</h2>
+          <p className="text-sm text-muted-foreground">
+            Confira os comentários disponíveis e refaça questões no Caderno de Erros.
+          </p>
         </div>
         <Link to="/caderno-de-erros" className="enem-button enem-button-secondary">
           Abrir caderno
@@ -257,14 +258,14 @@ export function Bank({
         }
         years={YEARS}
         additionalOptions={
-          <label className="flex min-h-9 w-fit cursor-pointer items-center gap-2 text-sm font-bold">
+          <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
             <input
               type="checkbox"
               checked={inAppPrompt}
               onChange={(event) =>
                 onViewChange({ ...view, inAppPrompt: event.target.checked, page: 1 })
               }
-              className="size-4 accent-[#5222aa]"
+              className="size-4"
             />
             Com enunciado no Focli
           </label>
@@ -295,7 +296,7 @@ export function Bank({
       </FilterBar>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-[22px] font-extrabold">Questões para praticar</h2>
-        <p aria-live="polite" className="text-sm text-[#625b72]">
+        <p aria-live="polite" className="text-sm text-muted-foreground">
           {results.length} de {QUESTIONS.length} questões
         </p>
       </div>
@@ -304,37 +305,36 @@ export function Bank({
           Nenhuma questão corresponde aos filtros. Tente escolher a área em vez da matéria.
         </p>
       )}
-      <ul className="space-y-3">
+      <ul className="divide-y divide-border border-y border-border">
         {visibleResults.map((question) => {
           const attempt = latest.get(question.id);
           return (
             <li
               key={question.id}
-              className="enem-card flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
+              className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-5"
             >
-              <div>
-                <h3 className="text-base font-bold">{question.title}</h3>
-                <p className="text-xs text-[#625b72]">{origin(question)}</p>
-                {question.topic && (
-                  <p className="mt-1 text-xs font-semibold text-[#5222aa]">{question.topic}</p>
-                )}
+              <div className="min-w-0 basis-full space-y-1.5 lg:basis-auto lg:flex-1">
+                <h3 className="text-lg font-bold">{question.title}</h3>
+                <p className="text-sm text-muted-foreground">{origin(question)}</p>
+                {question.topic && <p className="text-sm font-semibold">{question.topic}</p>}
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Chip>{question.subject ?? question.area}</Chip>
+                  {!question.prompt && <Chip>Enunciado no PDF</Chip>}
+                  {(question.hasExplanation ?? question.explanation.length > 0) && (
+                    <Chip>Comentada</Chip>
+                  )}
+                  <Chip>{attempt ? "Respondida" : "Não respondida"}</Chip>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Chip>{question.subject ?? question.area}</Chip>
-                {!question.prompt && <Chip tone="gray">Enunciado no PDF</Chip>}
-                {(question.hasExplanation ?? question.explanation.length > 0) && (
-                  <Chip tone="mint">Comentada</Chip>
-                )}
-                <Chip tone="gray">{attempt ? "Respondida" : "Não respondida"}</Chip>
-                <Link
-                  to="/questoes"
-                  search={{ questao: question.id }}
-                  state={{ focliEnemBank: { ...view, page: currentPage } }}
-                  className="enem-button"
-                >
-                  Resolver →
-                </Link>
-              </div>
+              <Link
+                to="/questoes"
+                search={{ questao: question.id }}
+                state={{ focliEnemBank: { ...view, page: currentPage } }}
+                className="enem-button enem-button-secondary"
+                aria-label={`Resolver: ${question.title}`}
+              >
+                Resolver <ArrowRight size={16} aria-hidden />
+              </Link>
             </li>
           );
         })}
@@ -352,7 +352,7 @@ export function Bank({
           >
             ← Anterior
           </button>
-          <span className="text-sm text-[#625b72]" aria-live="polite">
+          <span className="text-sm text-muted-foreground" aria-live="polite">
             Página {currentPage} de {pages}
           </span>
           <button
@@ -365,7 +365,7 @@ export function Bank({
           </button>
         </nav>
       )}
-      <p className="text-xs text-[#625b72]">
+      <p className="text-xs text-muted-foreground">
         PPL e 2ª aplicação podem compartilhar itens. O enunciado original está na prova do Inep.
       </p>
     </div>
@@ -413,7 +413,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
       <EnemHeading
         label="Sua revisão / Focli Plus"
         title="Caderno de Erros"
-        description="Todas as questões erradas em um lugar, com explicação e nova tentativa."
+        description="Reúna as questões que errou, consulte os comentários disponíveis e tente de novo."
       />
       {!ready || error ? (
         <PracticeFeedback />
@@ -423,13 +423,13 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             {[
-              { title: "Erros no histórico", value: errors.length, color: "bg-[#ede4ff]" },
-              { title: "Para revisar", value: errors.length - corrected, color: "bg-[#ffe9e3]" },
-              { title: "Acertadas ao refazer", value: corrected, color: "bg-[#ddf6ea]" },
+              { title: "Erros no histórico", value: errors.length },
+              { title: "Para revisar", value: errors.length - corrected },
+              { title: "Acertadas ao refazer", value: corrected },
             ].map((item) => (
-              <div className={`rounded-2xl p-4 ${item.color}`} key={item.title}>
+              <div className="enem-card p-5" key={item.title}>
                 <p className="font-display text-[26px] font-extrabold">{item.value}</p>
-                <p className="text-sm text-[#625b72]">{item.title}</p>
+                <p className="text-sm text-muted-foreground">{item.title}</p>
               </div>
             ))}
           </div>
@@ -481,13 +481,14 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="text-base font-bold">{question.title}</h3>
-                      <p className="text-xs text-[#625b72]">
+                      <p className="text-xs text-muted-foreground">
                         {origin(question)} · {entry.wrongCount}{" "}
                         {entry.wrongCount === 1 ? "erro" : "erros"}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <Chip tone={entry.lastAttempt.correct ? "mint" : "rose"}>
+                      <Chip>
+                        {entry.lastAttempt.correct && <Check size={14} aria-hidden />}
                         {entry.lastAttempt.correct ? "Acertada ao refazer" : "Para revisar"}
                       </Chip>
                       <button

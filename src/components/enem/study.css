@@ -1,40 +1,73 @@
 .enem-shell {
-  --enem-ink: #211a30;
-  --enem-plum: #5222aa;
-  --enem-line: #e4e0eb;
-  --enem-paper: #f7f6f2;
+  --enem-ink: #171717;
+  --enem-muted: #5c5c5c;
+  --enem-paper: #fafafa;
+  --enem-surface: #fff;
+  --enem-soft: #f1f1f1;
+  --enem-line: #ddd;
+  --enem-control: #888;
+  --enem-inverse-muted: #d0d0d0;
+
+  --background: var(--enem-paper);
+  --foreground: var(--enem-ink);
+  --card: var(--enem-surface);
+  --card-foreground: var(--enem-ink);
+  --primary: var(--enem-ink);
+  --primary-foreground: var(--enem-surface);
+  --primary-soft: var(--enem-soft);
+  --primary-softer: #f6f6f6;
+  --muted: var(--enem-soft);
+  --muted-foreground: var(--enem-muted);
+  --subtle: var(--enem-muted);
+  --border: var(--enem-line);
+  --input: var(--enem-control);
+  --ring: var(--enem-ink);
+  --sidebar: var(--enem-surface);
+  --sidebar-foreground: var(--enem-muted);
+  --sidebar-accent: var(--enem-soft);
+  --sidebar-accent-foreground: var(--enem-ink);
+  --sidebar-border: var(--enem-line);
+  --shadow-primary: none;
+  --shadow-card: none;
+
   background: var(--enem-paper);
   color: var(--enem-ink);
+  accent-color: var(--enem-ink);
 }
 
 .enem-card {
   min-width: 0;
-  border: 1px solid var(--enem-line, #e4e0eb);
-  border-radius: 18px;
-  background: #fff;
+  border: 1px solid var(--enem-line);
+  border-radius: 12px;
+  background: var(--enem-surface);
 }
 
 .enem-hero {
-  background: #281348;
-  color: #fff;
+  --enem-focus: var(--enem-surface);
+  background: var(--enem-ink);
+  color: var(--enem-surface);
+}
+
+.enem-hero .enem-kicker {
+  color: var(--enem-inverse-muted);
 }
 
 .enem-mission-progress {
-  --mission-progress-color: #5222aa;
+  --mission-progress-color: var(--enem-ink);
   display: block;
   width: 100%;
-  height: 0.5rem;
+  height: 0.25rem;
   overflow: hidden;
   appearance: none;
   border: 0;
   border-radius: 9999px;
-  background: #e4deed;
+  background: var(--enem-line);
   color: var(--mission-progress-color);
 }
 
 .enem-hero .enem-mission-progress {
-  --mission-progress-color: #d5ff78;
-  background: #513673;
+  --mission-progress-color: var(--enem-surface);
+  background: #5a5a5a;
 }
 
 .enem-mission-progress::-webkit-progress-bar {
@@ -52,75 +85,73 @@
 }
 
 .enem-kicker {
-  color: var(--enem-plum, #5222aa);
+  color: var(--enem-muted);
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .enem-button {
   display: inline-flex;
-  width: fit-content;
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  border: 1px solid transparent;
-  border-radius: 11px;
-  background: var(--enem-plum, #5222aa);
-  padding: 0.68rem 1rem;
-  color: #fff;
+  gap: 0.625rem;
+  border: 1px solid var(--enem-ink);
+  border-radius: 8px;
+  background: var(--enem-ink);
+  padding: 0.625rem 1rem;
+  color: var(--enem-surface);
   font-size: 0.875rem;
   font-weight: 700;
   text-align: center;
   cursor: pointer;
 }
 
-.enem-button:hover {
-  filter: brightness(0.94);
-}
-
 .enem-button:disabled {
-  opacity: 0.5;
+  border-color: var(--enem-line);
+  background: var(--enem-soft);
+  color: var(--enem-muted);
   cursor: not-allowed;
 }
 
 .enem-button-secondary {
-  border-color: var(--enem-line, #e4e0eb);
-  background: #fff;
-  color: var(--enem-ink, #211a30);
+  border-color: var(--enem-control);
+  background: var(--enem-surface);
+  color: var(--enem-ink);
 }
 
-.enem-button-lime {
-  background: #d5ff78;
-  color: #281348;
+.enem-button-inverse {
+  border-color: var(--enem-surface);
+  background: var(--enem-surface);
+  color: var(--enem-ink);
 }
 
+.enem-link,
 .enem-source {
-  color: var(--enem-plum, #5222aa);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .enem-input,
 .enem-filter select {
   min-height: 44px;
-  border: 1px solid var(--enem-line, #e4e0eb);
-  border-radius: 10px;
-  background: var(--enem-paper, #f7f6f2);
+  border: 1px solid var(--enem-control);
+  border-radius: 8px;
+  background: var(--enem-surface);
   padding: 0.55rem 0.65rem;
-  color: var(--enem-ink, #211a30);
-  font-size: 0.875rem;
-  font-weight: 500;
+  color: var(--enem-ink);
+  font-size: 1rem;
 }
 
 .enem-filter {
   display: grid;
   min-width: 0;
-  gap: 0.25rem;
-  color: #625b72;
-  font-size: 0.75rem;
+  gap: 0.375rem;
+  color: var(--enem-muted);
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 
@@ -129,26 +160,73 @@
 }
 
 .enem-filter-pill {
-  min-height: 36px;
-  border-radius: 999px;
-  background: #f0edf4;
+  min-height: 44px;
+  border: 1px solid var(--enem-control);
+  border-radius: 8px;
+  background: var(--enem-surface);
   padding: 0.35rem 0.75rem;
-  color: var(--enem-ink, #211a30);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .enem-filter-pill[aria-pressed="true"] {
-  background: var(--enem-plum, #5222aa);
-  color: #fff;
+  border-color: var(--enem-ink);
+  background: var(--enem-ink);
+  color: var(--enem-surface);
 }
 
-.enem-shell :is(a, button, select, input):focus-visible {
-  outline: 2px solid #7b55a9;
+.enem-chip {
+  border: 1px solid var(--enem-line);
+  background: var(--enem-soft);
+  color: var(--enem-ink);
+}
+
+.enem-hero .enem-chip {
+  border-color: #676767;
+  background: transparent;
+  color: var(--enem-surface);
+}
+
+.enem-option {
+  border: 1px solid var(--enem-control);
+  border-radius: 8px;
+  background: var(--enem-surface);
+}
+
+.enem-option[data-state="selected"],
+.enem-option[data-state="correct"] {
+  border-color: var(--enem-ink);
+  background: var(--enem-soft);
+  box-shadow: inset 0 0 0 1px var(--enem-ink);
+}
+
+.enem-option[data-state="incorrect"] {
+  border-style: dashed;
+  border-color: var(--enem-ink);
+}
+
+.enem-shell :is(a, button, select, input, summary):focus-visible {
+  outline: 2px solid var(--enem-focus, var(--enem-ink));
   outline-offset: 3px;
 }
 
-.enem-shell .enem-home-hero :is(a, button):focus-visible {
-  outline-color: #d5ff78;
+@media (hover: hover) {
+  .enem-button:not(:disabled):hover {
+    background: #333;
+  }
+
+  :is(.enem-button-secondary, .enem-button-inverse):not(:disabled):hover {
+    background: var(--enem-soft);
+  }
+
+  .enem-option:has(input:not(:disabled)):hover {
+    background: var(--enem-soft);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .enem-button {
+    transition: background-color 140ms ease;
+  }
 }
