@@ -2,12 +2,17 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bookmark, ExternalLink, Lightbulb, Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { Chip, EnemHeading } from "@/components/enem/ui";
+import type { BankView } from "@/lib/enem/bank-view";
 import { AREAS, SUBJECTS, type Area } from "@/lib/enem/catalog";
 import {
   savedMaterialOwner,
   toggleSavedStudyMaterial,
   useSavedStudyMaterials,
 } from "@/lib/enem/saved-study-materials";
+import {
+  createStudyPracticeView,
+  STUDY_MATERIAL_PRACTICE,
+} from "@/lib/enem/study-material-practice";
 import { filterStudyMaterials, STUDY_TIPS } from "@/lib/enem/study-materials";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
@@ -73,10 +78,14 @@ function StudyLibrary() {
   }
   const tips = area ? STUDY_TIPS.filter((tip) => tip.area === area) : STUDY_TIPS;
 
-  function practiceArea() {
+  function openPractice(practiceArea: Area | undefined, view: BankView) {
     if (mode === "loading") return;
     if (mode === "none") startGuest();
-    void navigate({ to: "/questoes", search: { area } });
+    void navigate({
+      to: "/questoes",
+      search: { area: practiceArea },
+      state: { focliEnemBank: view },
+    });
   }
 
   return (
@@ -92,7 +101,7 @@ function StudyLibrary() {
             type="button"
             className="enem-button"
             disabled={mode === "loading"}
-            onClick={practiceArea}
+            onClick={() => openPractice(area, createStudyPracticeView(area, materia))}
           >
             Praticar questões <ArrowRight size={16} aria-hidden />
           </button>
@@ -203,49 +212,67 @@ function StudyLibrary() {
         </div>
         {materials.length ? (
           <ul className="grid gap-3 lg:grid-cols-2">
-            {materials.map((item) => (
-              <li key={item.url} className="enem-card flex min-w-0 flex-col gap-3 p-4 sm:p-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Chip>{item.subject}</Chip>
-                  <span className="text-xs font-semibold text-muted-foreground">{item.format}</span>
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-display text-lg font-extrabold break-words">{item.title}</h3>
-                  <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                    {item.topic} · {item.provider}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="enem-link inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold"
-                  >
-                    Abrir material <span className="sr-only">{item.title} (nova aba)</span>
-                    <ExternalLink size={15} aria-hidden />
-                  </a>
-                  <button
-                    type="button"
-                    disabled={!owner}
-                    aria-label={"Salvar " + item.title}
-                    aria-pressed={saved.has(item.url)}
-                    onClick={() => toggleSaved(item)}
-                    className="enem-filter-pill inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <Bookmark
-                      size={15}
-                      fill={saved.has(item.url) ? "currentColor" : "none"}
-                      aria-hidden
-                    />
-                    Salvar
-                  </button>
-                </div>
-              </li>
-            ))}
+            {materials.map((item) => {
+              const practice = STUDY_MATERIAL_PRACTICE.get(item.url);
+              return (
+                <li key={item.url} className="enem-card flex min-w-0 flex-col gap-3 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Chip>{item.subject}</Chip>
+                    <span className="text-xs font-semibold text-muted-foreground">
+                      {item.format}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-extrabold break-words">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                      {item.topic} · {item.provider}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="enem-link inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold"
+                    >
+                      Abrir material <span className="sr-only">{item.title} (nova aba)</span>
+                      <ExternalLink size={15} aria-hidden />
+                    </a>
+                    <button
+                      type="button"
+                      disabled={!owner}
+                      aria-label={"Salvar " + item.title}
+                      aria-pressed={saved.has(item.url)}
+                      onClick={() => toggleSaved(item)}
+                      className="enem-filter-pill inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Bookmark
+                        size={15}
+                        fill={saved.has(item.url) ? "currentColor" : "none"}
+                        aria-hidden
+                      />
+                      Salvar
+                    </button>
+                  </div>
+                  {practice && (
+                    <button
+                      type="button"
+                      className="enem-button enem-button-secondary w-full justify-between sm:w-fit"
+                      disabled={mode === "loading"}
+                      aria-label={practice.label + " · " + item.title}
+                      onClick={() => openPractice(practice.area, practice.view)}
+                    >
+                      {practice.label} <ArrowRight size={15} aria-hidden />
+                    </button>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <div className="enem-card p-5">

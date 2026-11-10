@@ -161,7 +161,7 @@ export function FilterBar({
         />
       </label>
       <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">
-        <label className="enem-filter">
+        <label className="enem-filter col-span-2 min-[420px]:col-span-1">
           Área
           <select
             value={filters.area}
@@ -173,7 +173,7 @@ export function FilterBar({
             ))}
           </select>
         </label>
-        <label className="enem-filter">
+        <label className="enem-filter col-span-2 min-[420px]:col-span-1">
           Matéria
           <select
             value={filters.subject}
