@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Bookmark, ExternalLink, Lightbulb, Search } from "lucide-react";
+import { ArrowRight, Bookmark, ExternalLink, FileText, Lightbulb, Search } from "lucide-react";
 import { useRef, useState } from "react";
+import { ExamLibrary } from "@/components/enem/ExamLibrary";
 import { Chip, EnemHeading } from "@/components/enem/ui";
 import type { BankView } from "@/lib/enem/bank-view";
 import { AREAS, SUBJECTS, type Area } from "@/lib/enem/catalog";
@@ -110,6 +111,12 @@ function StudyLibrary() {
             className="enem-link inline-flex min-h-11 items-center gap-2 px-1 text-sm font-bold"
           >
             <Lightbulb size={16} aria-hidden /> Ver dicas
+          </a>
+          <a
+            href="#provas-e-gabaritos"
+            className="enem-link inline-flex min-h-11 items-center gap-2 px-1 text-sm font-bold"
+          >
+            <FileText size={16} aria-hidden /> Provas e gabaritos
           </a>
         </div>
       </div>
@@ -302,6 +309,8 @@ function StudyLibrary() {
           </div>
         )}
       </section>
+
+      <ExamLibrary />
 
       <section id="dicas" aria-labelledby="dicas-title" className="space-y-4 scroll-mt-20">
         <h2
