@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { EnemBrand } from "@/components/enem/ui";
+import { EnemBrand } from "@/components/enem/EnemBrand";
 import { Mascot } from "@/components/volta/Mascot";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";

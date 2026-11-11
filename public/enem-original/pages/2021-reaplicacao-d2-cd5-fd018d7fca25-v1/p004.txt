@@ -1,0 +1,276 @@
+4 
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+*020125AM4*
+Questão 98
+E	
+ técnicas
+Consumo de energia:
+127 V ~ 60 Hz, 1 200 W
+Potência máxima:
+700 W
+Frequência operacional:
+2 450 MHz
+Dimensões externas (A x L x P):
+(26,5 x 45,3 x 32,8) cm
+Dimensões do compartimento 
+do forno (A x L x P):
+(22,5 x 32,0 x 29,2) cm
+Capacidade do forno:
+20 litros
+Uniformidade de cozimento:
+Sistema de prato 
+giratório
+Peso líquido:
+10,22 kg
+{	
+	%
+'
+	{	
+
+P
+/	$
+
+{%		G#
+2	J
+
+
+a potência consumida pelo eletrodoméstico quando ligado 
+em uma rede elétrica sob determinadas condições de 
+
+	
+2{
+P
+>
+?@%>P
+
+	2
+	
+2
+
+	(!{	J
+/	
+
+P
+>
+/	$*22
+{	!
+$
+e a frequência da rede elétrica.
+2Y/	
+ 
+		
+ 
+%
+ % 
+	J
+2 
+alimento durante 15 minutos, em potência máxima.
+Durante o descongelamento, a frequência da onda 
+eletromagnética que aquece o alimento e a quantidade 
+%@ 
+ 
+
+J P
+ % 
+>/2 	$
+respectivamente,
+A  2 450 MHz e 630 kJ.
+B  2 450 MHz e 114 kJ.
+C  2 390 MHz e 630 kJ.
+D  60 Hz e 114 kJ.
+E  60 Hz e 127 kJ.
+Questão 99
+O consumo excessivo de sal de cozinha é responsável 
+% #?	 
+'	$ 
+
+ 
+2	  +%
+
+	 
+2( 
+O sal rosa é uma novidade culinária pelo seu baixo teor 
+de sódio se comparado a de outros sais. Cada 1 g desse 
+sal contém cerca de 230 mg de sódio contra os cerca de 
+400 mg de sódio encontrados nessa mesma quantidade 
+
+	2
+Y+2(	/	
+
+	2
+a dose diária de consumo de sal de cozinha seja de 12 g, 
+e a dose máxima  recomendada é de menos de 5 g por 
+dia. Considere a massa molar do sódio igual a 23 g/mol.
+^77$(_(
+2(	#	
+	2%
+2%%2'!	2
+I
+	2
+Pesquisa Nacional de Saúde 2013. Rev. Bras. Epidemiol., n. 22, 2019 (adaptado). 
+	
+/	
+	
+
+	
+	
+	2
+
+cozinha no Brasil, em 30 dias um indivíduo que substituir 
+o sal de cozinha tradicional pelo sal rosa promove uma 
+
+'
+
+	BJ
+$
+2$	
+próxima de
+A  1,1.
+B  2,7.
+C  3,6.
+D  6,3.
+E  9,9.
+Questão 100
+O biodiesel é um combustível alternativo ao diesel de 
+petróleo que tem sido produzido em grande escala no Brasil a 
+%	
+	
+'B2
+
+	"
+
+22(
+=	
+Y%
+'K	2
+G$	
+B2
+	
+P
+	
+
+	{	/%	2
+#	
+que têm sido consideradas. Porém, o seu uso no processo 
+2{2%	
+Y
+	
+$
+
+	
+#2#
+%
+		
+
+J'B2
+$
+conforme mostra o esquema genérico em que R representa 
+um grupamento alquila qualquer.
+O
+OH
+R
+HO
+R
+R
+O
+O
+O
+O
+O
+O
+O
+O
+O
+O
+O2
+H2O
+Rancidez
+hidrolítica
+Rancidez
+oxidativa
+Triacilglicerol: principal componente de óleos e gorduras
+O
+OH
+R
+O
+R
+R
+O
+H
+R
+ 2
+ 
+ { J
+ %
+2 %
+	
+' 
+
+grupamentos:
+A  
+O
+OH
+R
+D  
+B  
+O
+R
+R
+E  
+HO
+R
+R
+O
+O
+O
+O
+C  
+O
+H
+R
+Questão 101
+
+		%
+			PG		
+	
+%'
+de componentes em misturas complexas, um professor 
+de química apresentou para seus alunos uma mistura de 
+limalha de ferro, areia, cloreto de sódio, bolinhas de isopor 
+
+J	
+P
+"(	%
+
+	P	
+%	
+
+etapas, na seguinte ordem:
+Etapa
+Material separado
+		
+
+1
+_	
+P
+"
+'
+2
+Limalha de ferro
+^'
+3
+Bolinhas de isopor
+42'
+4
+Areia
+42'
+5
+Cloreto de sódio
+#%'
+Em qual etapa foi necessário adicionar água para dar 
+sequência às separações?
+A  1
+B  2
+C  3
+D  4
+E  5

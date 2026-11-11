@@ -45,7 +45,7 @@ export function RelatedPractice({
                   <span className="min-w-0">
                     <span className="block font-bold group-hover:underline">{candidate.title}</span>
                     <span className="mt-1 block text-xs text-muted-foreground">
-                      {match} · {candidate.prompt ? "No Focli" : "No PDF"} · {origin(candidate)}
+                      {match} · {origin(candidate)}
                     </span>
                   </span>
                   <ArrowRight size={16} className="shrink-0" aria-hidden />
@@ -94,6 +94,17 @@ export function RelatedPractice({
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
+                  {item.answerUrl && (
+                    <a
+                      href={item.answerUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="enem-link inline-flex min-h-11 items-center gap-2 text-xs font-bold"
+                    >
+                      Conferir resposta <span className="sr-only">de {item.title} (nova aba)</span>
+                      <ExternalLink size={14} aria-hidden />
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

@@ -1,0 +1,49 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 174
+2VJXLQGDVWHVVmRIXQGDPHQWDLVHPFDQWHLURVGHREUDVQRPDQHMRGHPDWHULDLVSHVDGRVFRPRYLJDVGHDoR
+$¿JXUDLOXVWUDXPDVHTXrQFLDGHHVWiJLRVHPTXHXPJXLQGDVWHLoDXPDYLJDGHDoRTXHVHHQFRQWUDLQLFLDOPHQWH
+no solo.
+Cabo de aço
+Viga
+M
+M
+O
+Estágio 1
+O
+Estágio 2
+M
+O
+Estágio 3
+1D¿JXUDRSRQWR2UHSUHVHQWDDSURMHomRRUWRJRQDOGRFDERGHDoRVREUHRSODQRGRFKmRHHVWHVHPDQWpP
+na vertical durante todo o movimento de içamento da viga, que se inicia no tempo t  HVWiJLRH¿QDOL]DQR
+tempo tf (estágio 3). Uma das extremidades da viga é içada verticalmente a partir do ponto O, enquanto que a outra 
+H[WUHPLGDGHGHVOL]DVREUHRVRORHPGLUHomRDRSRQWR2&RQVLGHUHTXHRFDERGHDoRXWLOL]DGRSHORJXLQGDVWH
+SDUDLoDUDYLJD¿TXHVHPSUHQDSRVLomRYHUWLFDO1D¿JXUDRSRQWR0UHSUHVHQWDRSRQWRPpGLRGRVHJPHQWRTXH
+representa a viga.
+2JUi¿FRTXHGHVFUHYHDGLVWkQFLDGRSRQWR0DRSRQWR2HPIXQomRGRWHPSRHQWUHW  0 e tf, é
+A
+Distância
+Tempo
+t f
+0
+D
+Distância
+Tempo
+0
+t f
+B
+Distância
+Tempo
+0
+t f
+E
+Distância
+Tempo
+0
+t f
+C
+Distância
+Tempo
+0
+t f
+*DO0525AM28*

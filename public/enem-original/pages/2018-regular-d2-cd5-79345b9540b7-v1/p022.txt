@@ -1,0 +1,88 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 155
+$URVDGRVYHQWRVpXPD¿JXUDTXHUHSUHVHQWDRLWR
+sentidos, que dividem o círculo em partes iguais.
+UmaFkPHUDGHYLJLOkQFLDHVWi¿[DGDQRWHWRGHXP
+shopping e sua lente pode ser direcionada remotamente, 
+através de um controlador, para qualquer sentido. A lente 
+da câmera está apontada inicialmente no sentido Oeste 
+e o seu controlador efetua três mudanças consecutivas, 
+a saber:
+ 1aPXGDQoDQRVHQWLGRDQWLKRUiULR
+ aPXGDQoDQRVHQWLGRKRUiULR
+ 3aPXGDQoDQRVHQWLGRDQWLKRUiULR
+Após a 3a mudança, ele é orientado a reposicionar 
+a câmera, com a menor amplitude possível, no sentido 
+Noroeste (NO) devido a um movimento suspeito de 
+um cliente.
+Qual mudança de sentido o controlador deve efetuar para 
+reposicionar a câmera?
+A QRVHQWLGRKRUiULR
+B QRVHQWLGRDQWLKRUiULR
+C QRVHQWLGRDQWLKRUiULR
+D QRVHQWLGRDQWLKRUiULR
+E QRVHQWLGRKRUiULR
+QUESTÃO 156
+Na teoria das eleições, o Método de Borda sugere 
+que, em vez de escolher um candidato, cada juiz deve 
+criar um ranking de sua preferência para os concorrentes 
+LVWR p FULDU XPD OLVWD FRP D RUGHP GH FODVVL¿FDomR
+dos concorrentes). A este ranking é associada uma 
+SRQWXDomRXPSRQWRSDUDR~OWLPRFRORFDGRQRranking,
+dois pontos para o penúltimo, três para o antepenúltimo, 
+HDVVLPVXFHVVLYDPHQWH$R¿QDOVRPDVHDSRQWXDomR
+atribuída a cada concorrente por cada um dos juízes.
+Em uma escola houve um concurso de poesia no qual 
+cinco alunos concorreram a um prêmio, sendo julgados 
+SRU  MXt]HV 3DUD D HVFROKD GD SRHVLD YHQFHGRUD
+IRL XWLOL]DGR R 0pWRGR GH %RUGD 1RV TXDGURV HVWmR
+apresentados os rankings dos juízes e a frequência de 
+cada ranking.
+Colocação
+Ranking
+,
+,,
+,,,
+,9
+1o
+Ana
+Dani
+Bia
+Edu
+o
+Bia
+Caio
+Ana
+Ana
+3o
+Caio
+Edu
+Caio
+Dani
+o
+Dani
+Ana
+Edu
+Bia
+5o
+Edu
+Bia
+Dani
+Caio
+Ranking
+Frequência
+,
+
+,,
+9
+,,,
+
+,9
+5
+A poesia vencedora foi a de
+A Edu.
+B Dani.
+C Caio.
+D Bia.
+E Ana.
+*DO0525AM22*

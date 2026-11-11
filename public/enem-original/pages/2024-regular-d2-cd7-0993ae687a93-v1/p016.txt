@@ -1,0 +1,71 @@
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+QUESTÃO 136	
+O tamanho mínimo que a visão humana é capaz de 
+visualizar sem o uso de equipamento auxiliar é equivalente 
+a 100 micrômetros (1 micrômetro = 10-3 milímetros). 
+Uma estudante pretende visualizar e analisar hemácias 
+do sangue humano, que medem 0,007 mm de diâmetro. 
+Ela adquiriu um microscópio óptico que tem uma lente 
+ocular que amplia em 10 vezes a imagem do objeto em 
+observação, e um conjunto de lentes objetivas com estas 
+capacidades de ampliação:
+•	 lente I: 2 vezes;
+•	 lente II: 10 vezes;
+•	 lente III: 15 vezes;
+•	 lente IV: 1,1 vez;
+•	 lente V: 1,4 vez.
+O funcionamento desse microscópio permite o uso da 
+lente ocular sozinha ou a combinação dela com uma 
+de suas lentes objetivas, proporcionando, nesse caso, 
+um aumento de sua capacidade de ampliação final, que é 
+dada pelo produto entre as capacidades de ampliação da 
+ocular e da objetiva.
+Essa estudante pretende selecionar a lente objetiva de 
+menor capacidade de ampliação que permita, na combinação 
+com a ocular, visualizar hemácias do sangue humano.
+A lente objetiva a ser selecionada pela estudante é a
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+QUESTÃO 137	
+Ao calcular a média de suas notas em 4 provas, um 
+estudante dividiu, por engano, a soma das notas por 5. 
+Com isso, a média obtida foi 1 unidade menor do que 
+deveria ser, caso fosse calculada corretamente.
+O valor correto da média das notas desse estudante é
+A	4.
+B	5.
+C	6.
+D	19.
+E	21.
+QUESTÃO 138	
+Para abrir a porta de uma empresa, cada funcionário 
+deve cadastrar uma senha utilizando um teclado 
+alfanumérico como o representado na figura.
+Por exemplo: a tecla que contém o número 2 traz as 
+letras correlacionadas A, B e C. Cada toque nessa tecla 
+mostra, sequencialmente, os seguintes caracteres: 2, A, B 
+e C. Para os próximos toques, essa sequência se repete. 
+As demais teclas funcionam da mesma maneira.
+As senhas a serem cadastradas pelos funcionários 
+devem conter 5 caracteres, sendo 2 algarismos distintos 
+seguidos de 3 letras diferentes, nessa ordem. Um funcionário 
+irá cadastrar a sua primeira senha, podendo escolher entre 
+as teclas que apresentam os números 1, 2, 5, 7 e 0 e as 
+respectivas letras correlacionadas, quando houver.
+O número de possibilidades diferentes que esse 
+funcionário tem para cadastrar sua senha é
+A	11 520.
+B	14 400.
+C	18 000.
+D	312 000.
+E	390 000.
+*020325AZ16*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+16
+MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •

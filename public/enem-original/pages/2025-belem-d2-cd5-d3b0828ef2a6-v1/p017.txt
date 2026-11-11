@@ -1,0 +1,114 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+17
+Questão 138	
+Um jogador de videogame tem quatro personagens com 
+diferentes habilidades para avançar no jogo. Para uma missão, 
+é apresentado um quadro que descreve os níveis de cada 
+personagem em suas diferentes habilidades, no qual 10 é o 
+maior nível de qualquer habilidade. O jogador sabe que, para 
+avançar nessa missão, deve escolher um personagem cuja 
+média entre os níveis de suas diferentes habilidades seja igual 
+ou superior a 6.
+Personagem
+Habilidades
+Força
+Agilidade
+Poder
+Magia
+Sabedoria
+I
+10
+8
+7
+3
+4
+II
+3
+6
+10
+6
+4
+III
+5
+5
+5
+6
+9
+IV
+7
+7
+7
+7
+1
+De acordo com as informações apresentadas, os possíveis 
+personagens para avançar nessa missão são
+A	I e II.
+B	I e III.
+C	I e IV.
+D	I, II e IV.
+E	I, II, III e IV.
+Questão 139	
+A prefeitura de um município, dependendo do consumo 
+mensal C de água, em litro, concederá ao consumidor um dos 
+cinco tipos de desconto:
+•	tipo I, se 29 000 ≤ C ≤ 30 000;
+•	tipo II, se 27 500 ≤ C < 29 000;
+•	tipo III, se 26 000 ≤ C < 27 500;
+•	tipo IV, se 24 000 ≤ C < 26 000;
+•	tipo V, se C < 24 000.
+O desconto será aplicado no valor da conta a ser paga, 
+e não será concedido desconto para contas com consumo 
+superior a 30 000 L.
+Um consumidor, no primeiro mês, não obteve desconto. 
+Se consumisse 40% a menos de água, alcançaria o consumo 
+máximo estabelecido para conseguir o desconto do tipo I. 
+No segundo mês, seu consumo de água reduziu 20% em relação 
+ao consumo do primeiro mês; e no terceiro mês, seu consumo 
+de água reduziu 30% em relação ao consumo do segundo mês.
+Assim, no terceiro mês, esse consumidor receberá desconto 
+do tipo
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+Questão 140	
+De acordo com pesquisas realizadas pela Inserção de 
+Imigrantes no Mercado de Trabalho Brasileiro (IIMTB), o número 
+de estrangeiros trabalhando com carteira assinada no Brasil 
+cresceu entre os anos de 2011 e 2012, passando de 80 000 para 
+96 000, e também cresceu entre os anos de 2012 e 2013, quando 
+passou de 96 000 para 120 000. 
+Disponível em: www.redebrasilatual.com.br. 
+Acesso em: 10 abr. 2015 (adaptado).
+À época, os pesquisadores da IIMTB estimaram que 
+o aumento percentual desse número, tanto de 2013 para 
+2014 quanto de 2014 para 2015, seria igual à média dos 
+percentuais anuais de aumento observados nos períodos de 
+2011 a 2012 e de 2012 a 2013. Considere que essa estimativa 
+tenha se concretizado.
+A quantidade de estrangeiros trabalhando com carteira assinada 
+no Brasil em 2015 foi de
+A	147 000.
+B	174 000.
+C	180 000.
+D	180 075.
+E	228 000.
+Questão 141	
+Um ciclista, durante seu treinamento, percorreu duas voltas 
+completas na pista de automobilismo. Essa pista é formada por 
+três trechos retilíneos e cinco trechos curvilíneos, que são arcos 
+de circunferências, conforme ilustrado na figura.
+Um dos arcos é subtendido por um ângulo reto, e a medida 
+de seu raio é 90 m. A medida do raio dos demais arcos é 260 m, 
+e as medidas de seus ângulos centrais estão indicadas na figura.
+Utilize 3 como valor aproximado para π.
+Qual foi a distância, em metro, percorrida pelo ciclista?
+A	7 620
+B	7 110
+C	5 540
+D	5 285
+E	4 900
+*020525AM17*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

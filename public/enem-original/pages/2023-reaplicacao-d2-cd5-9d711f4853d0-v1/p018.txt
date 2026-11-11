@@ -1,0 +1,126 @@
+18
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+QUESTÃO 136	
+No ano em que uma empresa lançou seu novo modelo 
+de celular no mercado brasileiro, investiu 45 milhões de 
+reais no primeiro semestre em cada uma das cinco regiões 
+do país, colocando à venda 30 mil aparelhos por região. 
+No primeiro semestre, todos os aparelhos colocados 
+à venda foram vendidos, gerando um lucro total de 
+30 milhões de reais. No segundo semestre, a empresa 
+decidiu que faria o mesmo investimento e colocou à 
+venda as mesmas quantidades de aparelhos por região. 
+Por causa da demanda observada, a empresa considerou 
+que todos os aparelhos desse modelo que fossem 
+ofertados sejam vendidos e, além disso, planeja obter um 
+lucro total 10% maior no segundo semestre do que o que 
+obteve no primeiro.
+Para que essa empresa alcance o lucro planejado, qual 
+deve ser o valor de venda, em real, de um aparelho 
+celular desse modelo, no segundo semestre desse ano?
+A	
+A	 R$ 1 650,00
+B	
+B	 R$ 1 720,00
+C	
+C	 R$ 1 870,00
+D	
+D	 R$ 2 500,00
+E	
+E	 R$ 2 600,00
+QUESTÃO 137	
+A amplitude é uma medida estatística que detecta 
+a variabilidade dos dados de uma amostra. Ela pode 
+ser utilizada como critério de qualidade da produção na 
+indústria de peças, indicando, por exemplo, a necessidade 
+do descarte de um lote defeituoso.
+Uma fábrica analisou cinco unidades de cada um 
+dos cinco lotes da produção de um tipo de peça que, por 
+projeto, devem ter comprimento igual a 10 cm. As medidas, 
+em centímetro, dessas unidades estão distribuídas 
+a seguir:
+•	 lote I: 9,80; 10,30; 10,30; 10,30 e 10,30;
+•	 lote II: 10,55; 10,58; 10,58; 10,60 e 10,60;
+•	 lote III: 9,80; 9,80; 10,00; 10,00 e 10,20;
+•	 lote IV: 9,90; 9,90; 9,90; 10,20 e 10,20;
+•	 lote V: 9,30; 9,30; 9,50; 9,50 e 9,50.
+Foi determinado o descarte do lote que apresentasse 
+a maior amplitude.
+De acordo com o critério adotado, a fábrica descartará 
+o lote
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V.
+QUESTÃO 138	
+Em um ateliê de costura, para confeccionar 
+200 calças jeans, em 5 dias de trabalho, são necessários 
+10 funcionários. Devido a uma crise financeira no ateliê, 
+a gerência decidiu demitir 4 funcionários visando a 
+redução de custos. Sabe-se que a produção deverá ser 
+mantida com o novo quadro de funcionários, ou seja, após 
+a demissão.
+Em quantos dias de trabalho o novo quadro de funcionários 
+confeccionará a mesma quantidade de calças jeans?
+A	
+A	 2,0
+B	
+B	 3,0
+C	
+C	 3,3
+D	
+D	 8,3
+E	
+E	 12,0
+QUESTÃO 139	
+No espaço, a falta de gravidade faz com que o 
+organismo produza mais cálcio e, como o mineral não 
+é usado, o corpo o expele, fazendo com que os ossos 
+diminuam de tamanho. Um dos ossos que sofrem essa 
+redução é o fêmur. O gráfico apresenta a evolução linear 
+do tamanho desse osso, ao longo de três meses, em um 
+astronauta que, antes de ir para o espaço, tinha um fêmur 
+de 50 cm.
+50
+49,5
+49
+48,5
+48
+47,5
+47
+46,5
+46
+0
+1
+2
+3
+Tempo (mês)
+Tamanho (cm)
+4
+5
+DUARTE, M. O guia dos curiosos. São Paulo: Panda Books, 2015 (adaptado).
+Como esse astronauta ficará cinco meses no espaço, 
+considere que a tendência de sua evolução óssea, 
+observada nos três primeiros meses, mantenha-se a 
+mesma ao longo dos próximos meses.
+O tamanho, em centímetro, do fêmur desse astronauta, 
+ao completar quatro meses no espaço, será
+A	
+A	 44,8.
+B	
+B	 46,0.
+C	
+C	 46,8.
+D	
+D	 47,0.
+E	
+E	 47,8.
+*020125AM18*

@@ -1,0 +1,69 @@
+QUESTÃO 105	
+Uma equipe de pesquisadores interessados em estudar 
+a concentração de ozônio em uma região da atmosfera 
+planeja enviar um balão para captar dados meteorológicos 
+a 20 000 m de altitude. Para recuperar os dados captados 
+pelo dispositivo de medida, o balão precisa estourar quando 
+atingir a altitude desejada e retornar ao solo, o que ocorrerá 
+quando seu volume atingir o valor limite a partir do qual não 
+há mais expansão. As figuras mostram a forma do balão e 
+como a temperatura e a pressão atmosférica variam com 
+a altitude em relação ao nível do mar.
+Para essa situação, considera-se o gás dentro do balão 
+e os gases atmosféricos como gases ideais. Assume-se 
+também que a pressão interna ao balão depende somente 
+da pressão atmosférica.
+Quantas vezes o raio do balão deve aumentar para captar 
+os dados meteorológicos desejados?
+A	10,00
+B	8,00
+C	2,83
+D	2,00
+E	1,25
+QUESTÃO 106	
+A hipertensão arterial é um problema de saúde que 
+se agrava pelo crescente consumo de sal rico em sódio. 
+O consumo máximo diário recomendado pelo Ministério da 
+Saúde é de, aproximadamente, 5 g de NaCl. No entanto, 
+os brasileiros consomem em média 12 g desse sal por dia. 
+Por isso, a indústria lançou no mercado o chamado sal 
+light, que apresenta um teor reduzido de cloreto de sódio. 
+Sua composição é cerca de 50% de NaCl e 50% de KCl, 
+em massa.
+Massas molares: 
+Na = 23 g
+mol; Cl = 35,5 g
+mol; K = 39 g
+mol
+Pesquisa de orçamentos familiares: análise do consumo alimentar 
+pessoal no Brasil. Disponível em: www.biblioteca.ibge.gov.br. 
+Acesso em: 27 nov. 2019 (adaptado).
+Ainda que os brasileiros consumam apenas sal light, a massa 
+de sódio ingerida em excesso será mais próxima de
+A	0,4 g.
+B	1,0 g.
+C	1,4 g.
+D	2,8 g.
+E	3,5 g.
+QUESTÃO 107	
+Um experimento foi montado com o intuito de determinar 
+o tempo de queda livre de corpos com tamanhos e massas 
+distintas. Para isso, utilizou-se uma prateleira a 50,0 cm do 
+chão, onde foram colocadas três frutas, conforme a figura. 
+Em um determinado instante, a prateleira foi removida, 
+liberando todas as frutas simultaneamente.
+Considere o tempo de queda da melancia como t1, 
+do melão como t2 e da maçã como t3.
+Desprezando-se as forças dissipativas, a relação entre 
+os tempos de queda das frutas é
+A	t1 = t2 = t3.
+B	t1 > t2 > t3.
+C	t1 < t2 < t3.
+D	t1 > t2 < t3.
+E	t1 < t2 > t3.
+*020325AZ8*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+8
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

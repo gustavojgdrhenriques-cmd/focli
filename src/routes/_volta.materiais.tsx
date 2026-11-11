@@ -163,7 +163,7 @@ function StudyLibrary() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Ex.: porcentagem"
+              placeholder="Ex.: porcentagem ou questão externa"
               className="enem-input enem-input-with-icon w-full"
             />
           </span>
@@ -250,6 +250,18 @@ function StudyLibrary() {
                       Abrir material <span className="sr-only">{item.title} (nova aba)</span>
                       <ExternalLink size={15} aria-hidden />
                     </a>
+                    {item.answerUrl && (
+                      <a
+                        href={item.answerUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="enem-link inline-flex min-h-11 items-center gap-2 text-sm font-bold"
+                      >
+                        Conferir resposta{" "}
+                        <span className="sr-only">de {item.title} (nova aba)</span>
+                        <ExternalLink size={15} aria-hidden />
+                      </a>
+                    )}
                     <button
                       type="button"
                       disabled={!owner}

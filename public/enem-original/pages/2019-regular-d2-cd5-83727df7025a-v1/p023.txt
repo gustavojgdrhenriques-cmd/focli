@@ -1,0 +1,99 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 23
+Questão 155	
+Três sócios resolveram fundar uma fábrica. 
+O investimento inicial foi de R$ 1 000 000,00. 
+E, independentemente do valor que cada um investiu 
+nesse primeiro momento, resolveram considerar que cada 
+um deles contribuiu com um terço do investimento inicial.
+Algum tempo depois, um quarto sócio entrou para 
+a sociedade, e os quatro, juntos, investiram mais 
+R$ 800 000,00 na fábrica. Cada um deles contribuiu 
+com um quarto desse valor. Quando venderam a fábrica, 
+nenhum outro investimento havia sido feito. Os sócios 
+decidiram então dividir o montante de R$ 1 800 000,00 
+obtido com a venda, de modo proporcional à quantia 
+total investida por cada sócio.
+Quais os valores mais próximos, em porcentagens, 
+correspondentes às parcelas financeiras que cada um 
+dos três sócios iniciais e o quarto sócio, respectivamente, 
+receberam?
+A	 29,60 e 11,11.
+B	 28,70 e 13,89.
+C	 25,00 e 25,00.
+D	 18,52 e 11,11.
+E	 12,96 e 13,89.
+Questão 156	
+Para contratar três máquinas que farão o reparo de 
+vias rurais de um município, a prefeitura elaborou um 
+edital que, entre outras cláusulas, previa:
+•	 Cada empresa interessada só pode cadastrar uma 
+única máquina para concorrer ao edital; 
+•	 O total de recursos destinados para contratar o 
+conjunto das três máquinas é de R$ 31 000,00; 
+•	 O valor a ser pago a cada empresa será 
+inversamente proporcional à idade de uso 
+da máquina cadastrada pela empresa para o 
+presente edital.
+As três empresas vencedoras do edital cadastraram 
+máquinas com 2, 3 e 5 anos de idade de uso.
+Quanto receberá a empresa que cadastrou a máquina 
+com maior idade de uso?
+A	 R$ 3 100,00
+B	 R$ 6 000,00
+C	 R$ 6 200,00
+D	 R$ 15 000,00
+E	 R$ 15 500,00
+Questão 157	
+Segundo o Instituto Brasileiro de Geografia e 
+Estatística (IBGE), o rendimento médio mensal 
+dos trabalhadores brasileiros, no ano 2000, era de 
+R$ 1 250,00. Já o Censo 2010 mostrou que, em 2010, 
+esse valor teve um aumento de 7,2% em relação a 
+2000. Esse mesmo instituto projeta que, em 2020, o 
+rendimento médio mensal dos trabalhadores brasileiros 
+poderá ser 10% maior do que foi em 2010.
+IBGE. Censo 2010. Disponível em: www.ibge.gov.br. 
+Acesso em: 13 ago. 2012 (adaptado).
+Supondo que as projeções do IBGE se realizem, o 
+rendimento médio mensal dos brasileiros em 2020 será de
+A	 R$ 1 340,00.
+B	 R$ 1 349,00.
+C	 R$ 1 375,00.
+D	 R$ 1 465,00.
+E	 R$ 1 474,00.
+Questão 158	
+Charles Richter e Beno Gutenberg desenvolveram a 
+escala Richter, que mede a magnitude de um terremoto. 
+Essa escala pode variar de 0 a 10, com possibilidades 
+de valores maiores. O quadro mostra a escala de 
+magnitude local (Ms) de um terremoto que é utilizada 
+para descrevê-lo.
+Descrição
+Magnitude local (Ms) 
+(µm ⋅ Hz)
+Pequeno
+0 ≤ Ms ≤ 3,9
+Ligeiro
+4,0 ≤ Ms ≤ 4,9
+Moderado
+5,0 ≤ Ms ≤ 5,9
+Grande
+6,0 ≤ Ms ≤ 9,9
+Extremo
+Ms ≥ 10,0
+ Para se calcular a magnitude local, usa-se a fórmula 
+Ms = 3,30 + log(A⋅f ), em que A representa a amplitude 
+máxima da onda registrada por um sismógrafo em 
+micrômetro (µm) e f representa a frequência da onda, 
+em hertz (Hz). Ocorreu um terremoto com amplitude 
+máxima de 2 000 µm e frequência de 0,2 Hz. 
+Disponível em: http://cejarj.cecierj.edu.br. Acesso em: 1 fev. 2015 (adaptado).
+Utilize 0,3 como aproximação para log 2.
+De acordo com os dados fornecidos, o terremoto 
+ocorrido pode ser descrito como
+A	 Pequeno.
+B	 Ligeiro.
+C	 Moderado.
+D	 Grande.
+E	 Extremo.
+*DO0525AM23*

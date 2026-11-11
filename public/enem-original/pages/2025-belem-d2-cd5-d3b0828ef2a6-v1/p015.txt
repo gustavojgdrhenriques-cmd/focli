@@ -1,0 +1,32 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+15
+Questão 134	
+O manual técnico de instalação de telhas de PVC indica a inclinação mínima que deve ter uma cobertura. Seguindo essa 
+orientação, foi construída uma edificação conforme a figura.
+Para coletar as águas das chuvas, é utilizada uma calha, que está no solo a uma distância horizontal D da base do telhado. 
+O telhado apresenta inclinação de 30°. Como sua base se encontra a uma altura de 3 metros em relação ao solo, o tempo de 
+queda das águas é de 0,6 segundo. Com isso, somente as águas das chuvas mais fortes, que escoam pelo telhado a uma velocidade 
+de módulo V = 4 m/s, são coletadas diretamente pela calha. Considere g = 10 m/s2, sen 30° = 0,50 e cos 30° = 0,87.
+A distância horizontal D da calha à base do telhado é mais próxima de
+A	0,8 m.
+B	1,2 m.
+C	1,8 m.
+D	2,1 m.
+E	2,4 m.
+Questão 135	
+Os satélites artificiais e as sondas para exploração espacial são algumas das grandes realizações humanas desenvolvidas 
+no último século. Para coletar e armazenar informações ao longo de anos, esses equipamentos precisam de energia. 
+Como forma de fornecer energia limpa ao satélite, são acoplados diversos painéis de células solares, que, em fotografias, muitas 
+vezes são confundidos com “asas”.
+Um satélite geoestacionário precisa armazenar a energia obtida pelos seus painéis solares em suas baterias. Como forma 
+de otimizar o processo de absorção da energia solar, o ideal é que a superfície dos painéis mantenha-se perpendicular aos raios 
+solares incidentes. Para isso, foi adaptado um sistema que rotaciona os painéis solares com velocidade angular constante.
+Qual é a velocidade de rotação dos painéis em comparação à velocidade de rotação da Terra (RT)?
+A	0,25 RT
+B	0,5 RT
+C	RT
+D	2 RT
+E	4 RT
+*020525AM15*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

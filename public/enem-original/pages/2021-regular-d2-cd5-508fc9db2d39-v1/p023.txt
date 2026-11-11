@@ -1,0 +1,261 @@
+ 23
+*020125AM23*
+MT - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+Questão 156
+	$%
+
+
+#
+		'
+de imóveis em uma metrópole com cinco grandes 
+regiões, fez uma pesquisa sobre a quantidade de famílias 
+
+  
+  
+J % $ 
+  
+
+
+ 2 
+J P  
+	   @ 
+
+PG2	$	
+2
+#
+	
+'K
+
+PG2	
+
+ 
+@  
+J( 	 #2
+	  %
+		 
+	
+dispostos em uma matriz A aij, 
+	 Ä{$~$$$&Å
+i, j 
+, 
+em que o elemento aij corresponde ao total de famílias 
+_
+
+
+k
+	
+
+Ji%
+Jj 
+durante um certo período, e o elemento aii é considerado 
+2$#
+
+	
+
+		
+	'	
+entre regiões distintas. A seguir, está apresentada a 
+matriz com os dados da pesquisa.
+A 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4
+2
+2
+5
+0
+0
+6
+2
+3
+2
+2
+0
+3
+0
+0
+1
+0
+2
+0
+4
+1
+2
+0
+4
+0
+2 
+J P 	
+2
+ %  #
+	
+ 
+	
+A  1
+B  2
+C  3
+D  4
+E  5
+Questão 157
+Para realizar um voo entre duas cidades que distam 
+2 000 km uma da outra, uma companhia aérea utilizava 
+um modelo de aeronave A, capaz de transportar até 
+200 passageiros. Quando uma dessas aeronaves está 
+lotada de passageiros, o consumo de combustível 
+Z
+}$}~2%2Y
+
+%%		J
+(		
+companhia resolveu trocar o modelo de aeronave A 
+pelo modelo de aeronave B, que é capaz de transportar 
+10% de passageiros a mais do que o modelo A, mas 
+	{}
+	!	G#
+2%2Y
+
+
+por passageiro.
+A quantidade de combustível consumida pelo modelo 
+
+
+#
+¦$
+
+2'*
+2
+
+#
+$
+em um voo lotado entre as duas cidades, é
+A  10% menor.
+B  1% menor.
+C  igual.
+D  1% maior.
+E  11% maior.
+Questão 158
+Em uma corrida automobilística, os carros podem fazer 
+paradas nos boxes para efetuar trocas de pneus. Nessas 
+trocas, o trabalho é feito por um grupo de três pessoas em 
+cada pneu. Considere que os grupos iniciam o trabalho no 
+mesmo instante, trabalham à mesma velocidade e cada grupo 
+trabalha em um único pneu. Com os quatro grupos completos, 
+	
+
+		?		
+J	%
+	
+"
+P
+(
+tempo gasto por um grupo para trocar um pneu é inversamente 
+proporcional ao número de pessoas trabalhando nele. Em 
+
+			%	$	!2+
+	%		2$
+%Y
+%%
+
+P	!	G$
+P
+
+	J%	
+
+(
+
+		%
+	%
+G$	J%	
+$2
+P
+%J	$
+	
+J$%	%
+	
+A 6,0
+B  5,7
+C 5,0
+D  4,5
+E  4,4
+Questão 159
+	#
+$
+?	
+2
+
+$
+a falta de 800 mg do mineral A, de 1 000 mg do mineral 
+B e de 1 200 mg do mineral C. Por isso, recomendou a 
+compra de suplementos alimentares que forneçam os 
+
+	P2
+	
+P
++#
+%!2
+	
+
+consumisse mais desses minerais do que o recomendado. 
+O cliente encontrou cinco suplementos, vendidos 
+em sachês unitários, cujos preços e as quantidades dos 
+
+	
+	%
+	
+		
+JI
+• Suplemento I: contém 50 mg do mineral A, 100 mg 
+
+2¦
+~}}J
+2
+	½~$}}¤
+• Suplemento II:  contém 800 mg do mineral A, 250 mg 
+
+2¦
+~}}J
+2
+	½$}}¤
+• Suplemento III: contém 250 mg do mineral A, 1 000 mg 
+
+2¦
+}}J
+2
+	½&$}}¤
+• Suplemento IV: contém 600 mg do mineral A, 500 mg 
+
+2¦
+{}}}J
+2
+	½¹$}}¤
+• Suplemento V:  contém 400 mg do mineral A, 800 mg 
+
+2¦
+{~}}J
+2
+	½³$}}(
+O cliente decidiu comprar sachês de um único suplemento 
+no qual gastasse menos dinheiro e ainda suprisse a falta de 
+minerais indicada pelo nutricionista, mesmo que consumisse 
+alguns deles além de sua necessidade.
+Nessas condições, o cliente deverá comprar sachês do 
+suplemento
+A  I.
+B  II.
+C  III.
+D  IV.
+E  V.

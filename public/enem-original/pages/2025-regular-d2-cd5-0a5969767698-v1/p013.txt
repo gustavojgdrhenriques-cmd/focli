@@ -1,0 +1,79 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+13
+Questão 126	
+Objetos de prata escurecem em contato com compostos 
+contendo enxofre por causa da formação de uma fina camada 
+de sulfeto de prata. Um método simples para clarear o objeto 
+consiste em forrar um recipiente com papel alumínio, adicionar 
+ao recipiente uma solução aquosa de cloreto de sódio e, 
+enfim, mergulhar o objeto de prata enegrecido. Em cerca de 
+três minutos, a prata volta à coloração original. As seguintes 
+semirreações e os respectivos potenciais-padrão de redução 
+são úteis para a compreensão dos fenômenos ocorridos.
+Ag2S (s) + 2 e− → 2 Ag (s) + S2− (aq)
+O2 (g) + 4 H+ (aq) + 4 e− → 2 H2O (l)
+Al3+ (aq) + 3 e− → Al (s)
+−0,69 V
++1,23 V
+−1,68 V
+SARTORI, E. R.; BATISTA, E. F.; FATIBELLO-FILHO, O. Escurecimento e limpeza 
+de objetos de prata: um experimento simples e de fácil execução envolvendo 
+reações de oxidação-redução. Química Nova na Escola, n. 30, 2008 (adaptado).
+Os valores das diferenças de potencial-padrão das reações que 
+representam o escurecimento e o clareamento do objeto de 
+prata são, respectivamente:
+A	+0,54 V e +2,37 V.
+B	+1,92 V e +0,99 V.
+C	−0,15 V e +5,43 V.
+D	+2,61 V e +1,29 V.
+E	+0,15 V e −1,29 V.
+Questão 127	
+Apaixonada por culinária e química, uma chefe de cozinha 
+calculou que, para promover o crescimento adequado da 
+massa durante o cozimento de um bolo a 180 °C (453 K) e 
+1,00 atm, ela precisaria utilizar uma quantidade de fermento 
+químico suficiente para produzir um volume de gás igual a 
+4,00 L. Com esse objetivo, ela escolheu utilizar o bicarbonato de 
+amônio, um composto que, sob aquecimento, degrada-se em 
+três gases distintos, que são os responsáveis pelo crescimento 
+da massa. A decomposição do bicarbonato de amônio ocorre 
+conforme a equação química apresentada e, nas condições do 
+cozimento, seu rendimento é de 80%.
+NH4HCO3 (s) → NH3 (g) + CO2 (g) + H2O (g)
+Considere que a mistura dos gases se comporta como gás 
+ideal nas condições de cozimento utilizadas pela chefe.
+Dados: Massa molar do NH4HCO3 = 79 g ⋅ mol−1 e 
+R = 0,082 atm ⋅ L ⋅ mol−1 ⋅ K−1.
+A massa, em grama, de bicarbonato de amônio que ela deve 
+utilizar é mais próxima de
+A	2,3 g.
+B	3,5 g.
+C	5,9 g.
+D	6,8 g.
+E	8,9 g.
+Questão 128	
+Segundo o princípio da independência dos movimentos, de 
+Galileu, sempre que a velocidade resultante de um corpo puder 
+ser decomposta em duas ou mais componentes perpendiculares 
+entre si, cada um desses movimentos poderá ser analisado 
+separadamente como se os outros não existissem. Esse princípio 
+é muito útil para a simplificação de alguns problemas reais, em 
+três dimensões.
+Considere um avião que, ao decolar, é instruído pela 
+torre a atingir, em 6 minutos, uma posição de 20 km a Leste, 
+20 km a Norte e 1 km de altitude em relação ao ponto de 
+decolagem, conforme a figura (fora de escala). No entanto, 
+no instante da decolagem, começa a soprar um vento cujo 
+vetor velocidade tem componentes 30 km/h para Leste, 
+20 km/h para Sul e 1 km/h de cima para baixo.
+Durante a ação do vento, a velocidade v que o piloto deve 
+estabelecer em relação ao ar para que o avião chegue à posição 
+esperada no tempo indicado tem as componentes
+A	230 km/h para Leste, 180 km/h para Sul e 9 km/h para baixo.
+B	230 km/h para Leste, 180 km/h para Norte e 9 km/h para cima.
+C	200 km/h para Oeste, 200 km/h para Norte e 10 km/h para cima.
+D	170 km/h para Leste, 220 km/h para Norte e 11 km/h para cima.
+E	170 km/h para Leste, 180 km/h para Norte e 11 km/h para cima.
+*020125AM13*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

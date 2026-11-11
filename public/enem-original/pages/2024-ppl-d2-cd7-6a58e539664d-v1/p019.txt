@@ -1,0 +1,69 @@
+QUESTÃO 140	
+Num dia de promoção, um supermercado propõe dar 
+desconto em um produto e, mantendo fixo o preço da 
+unidade, apresenta ao consumidor as seguintes propostas:
+•	 opção 1: pague 8 e leve 9 unidades;
+•	 opção 2: leve 8 e pague 7 unidades.
+Um consumidor quer escolher a opção que lhe 
+oferecerá o maior desconto percentual.
+A opção que oferece o maior desconto, e o percentual 
+desse desconto é
+A	opção 1, com 8,88% de desconto.
+B	opção 1, com 11,11% de desconto.
+C	opção 1, com 12,50% de desconto.
+D	opção 2, com 12,50% de desconto.
+E	opção 2, com 14,28% de desconto.
+QUESTÃO 141	
+Para reforçar sua renda familiar, uma pessoa inaugurou 
+um estabelecimento que vende refrigerantes. Ela adquiriu 
+um tipo de refrigerante para revenda no primeiro mês de 
+funcionamento do estabelecimento. Foram compradas 
+20 caixas desse refrigerante, pagando R$ 18,00 a caixa, 
+com 12 latas cada. Ao final desse mês, obteve R$ 600,00 
+de lucro com a venda de todas as latas.
+No segundo mês, ela compra a mesma quantidade 
+de latas de refrigerante comprada no primeiro mês, pelo 
+mesmo preço, e decide aumentar o preço de venda de cada 
+lata de refrigerante, de modo a aumentar o seu lucro em 
+R$ 360,00 em relação ao lucro do mês anterior.
+Qual será o novo preço de venda, em real, de cada lata 
+de refrigerante?
+A	1,50
+B	2,40
+C	3,00
+D	4,00
+E	5,50
+QUESTÃO 142	
+Em um curso de desenho artístico, a professora 
+organizou uma oficina prática com dois estudantes, 
+envolvendo uma atividade de representação visual. 
+A figura representa um balanço, constituído de um assento 
+retangular paralelo ao plano xOy do chão, ligado a uma 
+haste horizontal por cordas de sustentação paralelas entre 
+si e de mesma medida. O ponto M representa a posição de 
+um objeto, fixado pela professora, no centro do assento. 
+Foi solicitado que o estudante I se posicionasse tendo vista 
+frontal da trajetória descrita pelo ponto M, e a estudante II, 
+tendo vista lateral dessa trajetória enquanto o balanço se 
+movimentava. Nesse movimento, as cordas de sustentação 
+permaneciam esticadas e ortogonais à haste horizontal. 
+A professora solicitou que os estudantes observassem e 
+descrevessem a trajetória realizada pelo ponto M ao longo 
+do movimento.
+As projeções ortogonais da trajetória realizada pelo ponto 
+M vistas pelo estudante I no plano yOz e pela estudante II 
+no plano xOz são, respectivamente, representadas por
+A	um segmento de reta vertical e um segmento de reta 
+horizontal.
+B	um segmento de reta vertical e uma curva em forma 
+de parábola.
+C	uma curva em forma de parábola e um segmento de 
+reta vertical.
+D	um arco de circunferência e um segmento de reta vertical.
+E	um segmento de reta vertical e um arco de circunferência.
+*020325AZ19*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+19
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

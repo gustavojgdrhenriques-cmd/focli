@@ -1,0 +1,63 @@
+ 3
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+QUESTÃO 95	
+Esteiras e escadas rolantes são dispositivos que deslocam, a velocidade constante, os objetos neles colocados, 
+por meio de sistemas de controle com sensores. Quando a massa total do dispositivo varia, seja pelo acréscimo ou 
+pela retirada de objetos, a ação de forças impulsivas mantém a velocidade constante. Como exemplo, considere que 
+a massa total diminua de 1 200 kg para 1 000 kg em um intervalo de tempo de 0,10 s, e que, então, seja aplicada uma 
+força impulsiva constante de 250 N para manter constante a velocidade.
+No exemplo mencionado, o valor da velocidade constante do dispositivo rolante é, em m
+s
+,
+A	
+A	 0,011.
+B	
+B	 0,021.
+C	
+C	 0,025.
+D	
+D	 0,125.
+E	
+E	 0,500.
+QUESTÃO 96	
+A troposfera consiste basicamente em N2 e O2 que, juntos, compreendem 99% da atmosfera da Terra. Outros 
+gases, compreendidos como constituintes atmosféricos secundários, apesar de estarem presentes em concentrações 
+muito baixas, podem ter efeitos importantes ou danosos no meio ambiente. O quadro apresenta as principais fontes 
+e concentrações típicas de alguns desses gases secundários.
+Constituinte secundário
+Principais fontes
+Ozônio (O3)
+Descargas elétricas; difusão da 
+estratosfera; névoa fotoquímica
+Metano (CH4)
+Decomposição de matéria orgânica; 
+vazamento de gás natural
+Dióxido de enxofre (SO2)
+Gases vulcânicos; incêndios fl orestais; 
+ação de bactérias; queima de 
+combustíveis fósseis; processos industriais
+Monóxido de carbono (CO)
+Decomposição de matéria orgânica; 
+processos industriais; queima de 
+combustíveis fósseis
+Monóxido de nitrogênio (NO)
+Descargas elétricas; combustão interna de 
+motores; combustão de matéria orgânica 
+nitrogenada
+ Pode-se reduzir as concentrações de um desses constituintes gasosos secundários na atmosfera pela passagem 
+dos gases através de purificadores químicos contendo uma pasta de calcário, cujo principal constituinte é o CaCO3, 
+sendo o gás removido por sua conversão em um sal (composto iônico sólido).
+SPIRO, T. G.; STIGLIANI, W. M. Química ambiental. São Paulo: Pearson Prentice Hall, 2009 (adaptado).
+BROWN, L.; LeMAY, H. E.; BURSTEN, B. E. Química: a ciência central. São Paulo: Pearson Prentice Hall, 2005 (adaptado).
+Entre os constituintes secundários apresentados, qual pode ser removido pela ação desse purificador químico?
+A	
+A	 Ozônio.
+B	
+B	 Metano.
+C	
+C	 Dióxido de enxofre.
+D	
+D	 Monóxido de carbono.
+E	
+E	 Monóxido de nitrogênio.
+*020125AM3*

@@ -1,0 +1,159 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 19
+Questão 142	
+Nos seis cômodos de uma casa há sensores de presença posicionados de forma que a luz de cada cômodo 
+acende assim que uma pessoa nele adentra, e apaga assim que a pessoa se retira desse cômodo. Suponha que o 
+acendimento e o desligamento sejam instantâneos.
+O morador dessa casa visitou alguns desses cômodos, ficando exatamente um minuto em cada um deles. 
+O gráfico descreve o consumo acumulado de energia, em watt × minuto, em função do tempo t, em minuto, das 
+lâmpadas de LED dessa casa, enquanto a figura apresenta a planta baixa da casa, na qual os cômodos estão 
+numerados de 1 a 6, com as potências das respectivas lâmpadas indicadas.
+Energia (W⋅min)
+Tempo (min)
+(0 ; 0)
+(1 ; 20)
+(2 ; 35)
+(3 ; 40)
+(4 ; 55)
+(5 ; 75)
+(6 ; 85)
+(7 ; 105)
+(8 ; 120)
+1
+2
+4
+5
+6
+3
+QUARTO
+(13 W)
+SALA
+(20 W)
+BANHO
+(2 W)
+BANHO
+(5 W)
+COZINHA
+(10 W)
+ENTRADA
+SUÍTE
+(15 W)
+A sequência de deslocamentos pelos cômodos, conforme o consumo de energia apresentado no gráfico, é
+A 1
+4
+5
+4
+1
+6
+1
+4
+→
+→
+→
+→
+→
+→
+→
+B 1
+2
+3
+1
+4
+1
+4
+4
+→
+→
+→
+→
+→
+→
+→
+C 1
+4
+5
+4
+1
+6
+1
+2
+3
+→
+→
+→
+→
+→
+→
+→
+→
+D 1
+2
+3
+5
+4
+1
+6
+1
+4
+→
+→
+→
+→
+→
+→
+→
+→
+E 1
+4
+2
+3
+5
+1
+6
+1
+4
+→
+→
+→
+→
+→
+→
+→
+→
+Questão 143	
+Um casal planejou uma viagem e definiu como teto para o gasto diário um valor de até R$ 1 000,00. Antes de 
+decidir o destino da viagem, fizeram uma pesquisa sobre a taxa de câmbio vigente para as moedas de cinco países 
+que desejavam visitar e também sobre as estimativas de gasto diário em cada um, com o objetivo de escolher o 
+destino que apresentasse o menor custo diário em real.
+O quadro mostra os resultados obtidos com a pesquisa realizada.
+País de destino
+Moeda local
+Taxa de câmbio
+Gasto diário
+França 
+Euro (€) 
+R$ 3,14 
+315,00 €
+EUA  
+Dólar (US$) 
+R$ 2,78 
+US$ 390,00 
+Austrália 
+Dólar australiano (A$) 
+R$ 2,14 
+A$ 400,00
+Canadá 
+Dólar canadense (C$) 
+R$ 2,10 
+C$ 410,00
+Reino Unido 
+Libra esterlina (£) 
+R$ 4,24 
+£ 290,00
+Nessas condições, qual será o destino escolhido para a viagem?
+A	 Austrália.
+B	 Canadá.
+C	 EUA.
+D	 França.
+E	 Reino Unido
+*DO0525AM19*
+.

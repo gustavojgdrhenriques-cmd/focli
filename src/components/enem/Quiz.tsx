@@ -1,7 +1,7 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import { origin, type Filters, type Question } from "@/lib/enem/catalog";
@@ -9,6 +9,7 @@ import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
+import { OriginalQuestion } from "./OriginalQuestion";
 import { RelatedPractice } from "./RelatedPractice";
 import { SaveQuestionButton } from "./SaveQuestionButton";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
@@ -22,8 +23,33 @@ export function Quiz({
   position,
   bankView,
   reviewFilters,
+  requestId: providedRequestId,
+  initialSelected,
+  onSubmitPrepared,
+  onConfirmed,
+  onHintUsed,
+  onSubmitPendingChange,
+  disabledReason,
+  showHints = false,
+  hint,
 }: {
   question: Question;
+  requestId?: string;
+  initialSelected?: number | undefined;
+  onSubmitPrepared?: (selected: number) => boolean | void;
+  onConfirmed?: (result: {
+    id: string;
+    questionId: string;
+    selected: number;
+    answerIndex: number;
+    correct: boolean;
+    at: string;
+  }) => void;
+  onHintUsed?: () => void;
+  onSubmitPendingChange?: (pending: boolean) => void;
+  disabledReason?: string | undefined;
+  showHints?: boolean;
+  hint?: string | undefined;
   retry?: boolean;
   onNext?: () => void;
   position?: string;
@@ -32,16 +58,34 @@ export function Quiz({
 }) {
   const { owner, attempts, record, ready, hasPlus, source, error } = usePractice();
   const savedQuestions = useSavedQuestions(owner);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(initialSelected ?? null);
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [correction, setCorrection] = useState<PracticeCorrection | null>(null);
   const [saveFailed, setSaveFailed] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [requestId] = useState(() => crypto.randomUUID());
-  const [requestAttempt, setRequestAttempt] = useState<Parameters<typeof record>[0] | null>(null);
+  const [requestId] = useState(() => providedRequestId ?? crypto.randomUUID());
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const [hintOpen, setHintOpen] = useState(false);
+  const [requestAttempt, setRequestAttempt] = useState<Parameters<typeof record>[0] | null>(() =>
+    initialSelected === undefined
+      ? null
+      : {
+          questionId: question.id,
+          selected: initialSelected,
+          correct: initialSelected === question.answer,
+          at: new Date().toISOString(),
+        },
+  );
   const name = useId();
+  const today = practiceDay(new Date(), source);
   const answeredToday = attempts.filter(
-    (attempt) => practiceDay(new Date(attempt.at), source) === practiceDay(new Date(), source),
+    (attempt) => practiceDay(new Date(attempt.at), source) === today,
   );
   const existing = [...(source === "account" ? attempts : answeredToday)]
     .reverse()
@@ -58,7 +102,7 @@ export function Quiz({
 
   const answerIndex = correction?.answerIndex ?? question.answer;
   const solution = correction
-    ? { answerIndex: correction.answerIndex, explanation: correction.explanation }
+    ? correction
     : source === "account" && !hasPlus
       ? { answerIndex, explanation: null }
       : undefined;
@@ -143,7 +187,15 @@ export function Quiz({
           className="enem-card min-w-0 space-y-5 p-5 sm:p-8"
           onSubmit={(event) => {
             event.preventDefault();
-            if (selected === null || result !== null || pending || !ready) return;
+            if (selected === null || result !== null || pending || !ready || disabledReason) return;
+            try {
+              if (onSubmitPrepared?.(selected) === false) return;
+            } catch {
+              setSaveFailed(
+                "Não foi possível preservar esta resposta no navegador. Tente novamente.",
+              );
+              return;
+            }
             const attempt = requestAttempt ?? {
               questionId: question.id,
               selected,
@@ -151,11 +203,14 @@ export function Quiz({
               at: new Date().toISOString(),
             };
             setSaveFailed(null);
+            onSubmitPendingChange?.(true);
             if (source === "account") {
               setRequestAttempt(attempt);
               setPending(true);
             }
             const failed = (cause?: unknown) => {
+              if (!mounted.current) return;
+              onSubmitPendingChange?.(false);
               if (cause instanceof PendingAttemptConflict) {
                 setSelected(cause.selected);
                 setRequestAttempt({
@@ -174,10 +229,22 @@ export function Quiz({
               setPending(false);
             };
             const confirmed = (saved: boolean | PracticeCorrection) => {
+              if (!mounted.current) return;
               if (!saved) return failed();
               if (typeof saved !== "boolean") setCorrection(saved);
               setSubmitted(attempt.selected);
               setPending(false);
+              onSubmitPendingChange?.(false);
+              const confirmedAnswer =
+                typeof saved === "boolean" ? question.answer : saved.answerIndex;
+              onConfirmed?.({
+                id: typeof saved === "boolean" ? requestId : (saved.id ?? requestId),
+                questionId: question.id,
+                selected: attempt.selected,
+                answerIndex: confirmedAnswer,
+                correct: attempt.selected === confirmedAnswer,
+                at: typeof saved === "boolean" ? attempt.at : (saved.at ?? attempt.at),
+              });
             };
             try {
               const saved = record(attempt, requestId);
@@ -189,13 +256,18 @@ export function Quiz({
           }}
         >
           <EnemHeading label={origin(question)} title={question.title} />
-          {question.prompt ? (
-            <>
-              <p className="text-xs text-muted-foreground">
-                Enunciado resumido · Consulte a prova para ler o original.
+          <OriginalQuestion question={question} />
+          {question.prompt && (
+            <details className="rounded-xl border p-4">
+              <summary className="cursor-pointer text-sm font-bold">
+                Resumo de estudo do Focli
+              </summary>
+              <p className="pt-3 text-xs text-muted-foreground">
+                Adaptação editorial. A imagem acima contém o original.
               </p>
               {question.passage && (
                 <p
+                  className="pt-3 leading-relaxed"
                   lang={
                     question.subject === "Inglês"
                       ? "en"
@@ -203,24 +275,48 @@ export function Quiz({
                         ? "es"
                         : undefined
                   }
-                  className="max-w-[65ch] border-l-2 border-[var(--enem-line)] pl-4 leading-relaxed"
                 >
                   {question.passage}
                 </p>
               )}
-              <p className="max-w-[65ch] leading-relaxed">{question.prompt}</p>
-              {question.note && <p className="rounded-xl bg-muted p-3 text-sm">{question.note}</p>}
-            </>
-          ) : (
-            <div className="space-y-2.5 rounded-xl bg-muted p-4">
-              <p className="text-sm leading-relaxed">
-                Leia a questão {question.number} na página {question.page} do caderno oficial.
-                Depois, volte e marque a letra escolhida.
-              </p>
-              <SourceLinks question={question} includeKey={false} />
+              <p className="pt-3 leading-relaxed">{question.prompt}</p>
+              {question.note && <p className="pt-3 text-sm">{question.note}</p>}
+            </details>
+          )}
+          {showHints && result === null && (
+            <div className="rounded-xl border p-4">
+              <button
+                type="button"
+                className="enem-source text-sm"
+                aria-expanded={hintOpen}
+                onClick={() => {
+                  if (!hintOpen) onHintUsed?.();
+                  setHintOpen((value) => !value);
+                }}
+              >
+                {hintOpen ? "Ocultar dica de estratégia" : "Ver dica de estratégia"}
+              </button>
+              {hintOpen && (
+                <p className="pt-3 text-sm leading-relaxed">
+                  {hint ??
+                    "Leia o comando, identifique os dados relevantes e descarte apenas alternativas que contradizem o texto ou os cálculos."}
+                </p>
+              )}
             </div>
           )}
-          <fieldset className="space-y-2.5" disabled={result !== null || choicesLocked}>
+          {disabledReason && result === null && (
+            <p role="status" className="rounded-xl border p-3 text-sm font-semibold">
+              {disabledReason}
+            </p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            Marque a letra correspondente na prova original. Os textos das alternativas, quando
+            presentes, são resumos de estudo.
+          </p>
+          <fieldset
+            className="space-y-2.5"
+            disabled={result !== null || choicesLocked || Boolean(disabledReason)}
+          >
             <legend className="sr-only">Escolha uma alternativa</legend>
             {question.options.map((option, index) => {
               const chosen = (result ?? selected) === index;
@@ -264,7 +360,11 @@ export function Quiz({
             })}
           </fieldset>
           {result === null ? (
-            <button type="submit" className="enem-button" disabled={selected === null || pending}>
+            <button
+              type="submit"
+              className="enem-button"
+              disabled={selected === null || pending || Boolean(disabledReason)}
+            >
               {pending
                 ? "Salvando resposta…"
                 : saveFailed
@@ -276,7 +376,11 @@ export function Quiz({
               <span className="text-sm font-bold">
                 {result === answerIndex
                   ? "Você acertou!"
-                  : (correction ? correction.explanation?.length : question.explanation.length)
+                  : (
+                        correction
+                          ? correction.optionExplanations?.length || correction.explanation?.length
+                          : question.explanation.length
+                      )
                     ? "Veja como resolver na explicação."
                     : "Confira a alternativa do gabarito oficial."}
               </span>
@@ -320,7 +424,7 @@ export function Quiz({
                 ? question.area + " · " + question.subject
                 : question.area}
             </p>
-            {question.prompt && <SourceLinks question={question} includeKey={false} />}
+            <SourceLinks question={question} includeKey={false} />
           </aside>
         )}
       </div>

@@ -1,0 +1,75 @@
+QUESTÃO 130	
+Alguns modelos mais modernos de fones de ouvido 
+contam com uma fonte de energia elétrica para poderem 
+funcionar. Esses novos fones têm um recurso, denominado 
+“Cancelador de Ruídos Ativo”, constituído de um circuito 
+eletrônico que gera um sinal sonoro semelhante ao 
+sinal externo de frequência fixa. No entanto, para que o 
+cancelamento seja realizado, o sinal sonoro produzido 
+pelo 
+circuito 
+precisa 
+apresentar 
+simultaneamente 
+características específicas bem determinadas.
+Quais são as características do sinal gerado pelo circuito 
+desse tipo de fone de ouvido?
+A	 Sinal com mesma amplitude, mesma frequência 
+e diferença de fase igual a 90° em relação ao sinal 
+externo.
+B	 Sinal com mesma amplitude, mesma frequência e 
+diferença de fase igual a 180° em relação ao sinal 
+externo.
+C	 Sinal com mesma amplitude, mesma frequência 
+e diferença de fase igual a 45° em relação ao sinal 
+externo.
+D	 Sinal de amplitude maior, mesma frequência e 
+diferença de fase igual a 90° em relação ao sinal 
+externo.
+E	 Sinal com mesma amplitude, mesma frequência e 
+mesma fase do sinal externo.
+QUESTÃO 131	
+Para preparar um sopa instantânea, uma pessoa 
+aquece em um forno micro-ondas 500 g de água em uma 
+tigela de vidro de 300 g. A temperatura inicial da tigela e da 
+água era de 6 °C. Com o forno de micro-ondas funcionando 
+a uma potência de 800 W, a tigela e a água atingiram a 
+temperatura de 40 °C em 2,5 min. Considere que os 
+calores específicos do vidro e da sopa são, respectivamente, 
+0,2 cal
+g °C e 1,0 cal
+g °C, e que 1 cal = 4,2 J.
+Que percentual aproximado da potência usada pelo 
+micro-ondas é efetivamente convertido em calor para o 
+aquecimento?
+A	 11,8%
+B	 45,0%
+C	 57,1%
+D	 66,7%
+E	 78,4%
+QUESTÃO 132	
+Gregor Mendel, no século XIX, investigou os 
+mecanismos da herança genética observando algumas 
+características de plantas de ervilha, como a produção 
+de sementes lisas (dominante) ou rugosas (recessiva), 
+característica determinada por um par de alelos com 
+dominância completa. Ele acreditava que a herança era 
+transmitida por fatores que, mesmo não percebidos nas 
+características visíveis (fenótipo) de plantas híbridas 
+(resultantes de cruzamentos de linhagens puras), estariam 
+presentes e se manifestariam em gerações futuras.
+A autofecundação que fornece dados para corroborar a 
+ideia da transmissão dos fatores idealizada por Mendel 
+ocorre entre plantas
+A	 híbridas, de fenótipo dominante, que produzem 
+apenas sementes lisas.
+B	 híbridas, de fenótipo dominante, que produzem 
+sementes lisas e rugosas.
+C	 de linhagem pura, de fenótipo dominante, que 
+produzem apenas sementes lisas.
+D	 de linhagem pura, de fenótipo recessivo, que 
+produzem sementes lisas e rugosas.
+E	 de linhagem pura, de fenótipo recessivo, que 
+produzem apenas sementes rugosas.
+CN - 2º dia | Caderno 18 - CINZA - Página 14
+*DO1825CI14*

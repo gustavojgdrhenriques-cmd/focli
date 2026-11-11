@@ -1,0 +1,130 @@
+25
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 161	
+Em 1953, o veterinário francês Monsier LeBeau 
+descobriu que um cão de pequeno porte tem um ritmo de 
+envelhecimento maior do que o de um ser humano, sendo 
+mais acentuado nos dois primeiros anos de vida. Depois 
+desse tempo, esse ritmo de envelhecimento diminui 
+e obtêm-se as seguintes relações:
+•	 um cão de um ano corresponde a um humano de 
+15 anos;
+•	 um cão de 2 anos corresponde a um humano de 
+24 anos;
+•	 depois de 2 anos de idade, cada ano vivido por um 
+cão equivale a quatro anos vividos por humanos.
+Disponível em: http://online.wsj.com. Acesso em: 16 nov. 2014 (adaptado).
+Considere o dia em que um cão de pequeno porte 
+completou 6 anos de idade.
+Com base nessas informações, a idade humana, em 
+ano, correspondente à idade desse cão, nesse dia, é
+A	
+A	 90.
+B	
+B	 60.
+C	
+C	 44.
+D	
+D	 40.
+E	
+E	 35.
+QUESTÃO 162	
+Uma pessoa foi a um supermercado comprar uma 
+caixa de sabão em pó. Lá encontrou várias marcas desse 
+produto, disponibilizado em embalagens com diferentes 
+capacidades e preços. No quadro são fornecidos o preço, 
+em real, e o conteúdo, em quilograma, das embalagens 
+de cinco diferentes marcas de sabão em pó que estão à 
+venda nesse supermercado.
+Marca
+Preço por 
+embalagem (R$)
+Conteúdo da 
+embalagem (kg)
+I
+18,00
+3,0
+II
+10,00
+2,5
+III
+8,00
+0,5
+IV
+7,00
+1,0
+V
+34,00
+2,0
+A marca cuja embalagem oferece o menor preço, em 
+real, por quilograma de sabão em pó é
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V.
+QUESTÃO 163	
+Uma piscina de um clube tem o formato de 
+paralelepípedo reto retângulo com 50 m de comprimento, 
+25 m de largura e 3 m de profundidade. O proprietário 
+do clube construirá duas novas piscinas, de formatos 
+diferentes, e necessita que cada uma tenha o mesmo volume 
+da existente ou o mais próximo possível desse volume. 
+A empresa de construção contratada disponibilizou, 
+para a avaliação desse proprietário, uma proposta com 
+cinco projetos de piscina: três com o formato de cilindro 
+circular reto e duas com o formato de paralelepípedo 
+reto retângulo:
+•	 piscina cilíndrica I (C1): 50 m de diâmetro de base 
+e 2 m de profundidade;
+•	 piscina cilíndrica II (C2): 40 m de diâmetro de base 
+e 3 m de profundidade;
+•	 piscina cilíndrica III (C3): 46 m de diâmetro de base 
+e 2,5 m de profundidade;
+•	 piscina em formato de paralelepípedo I (P1): 62 m de 
+comprimento, 24 m de largura e 2 m de profundidade;
+•	 piscina em formato de paralelepípedo II (P2): 
+64 m de comprimento, 30 m de largura e 2 m 
+de profundidade.
+Considere 3 como valor aproximado de π.
+Para atender às suas necessidades, dentre os projetos 
+propostos, o proprietário desse clube deverá escolher 
+as piscinas
+A	
+A	 C1 e P2.
+B	
+B	 C1 e C3.
+C	
+C	 C2 e P1.
+D	
+D	 C3 e P2.
+E	
+E	 P1 e P2.
+QUESTÃO 164	
+Um professor de matemática desenvolveu uma 
+atividade educacional relacionada aos Jogos Olímpicos 
+e confeccionou uma maquete que representa uma piscina 
+nas dimensões olímpicas. Admitiu que a piscina olímpica 
+deve ter capacidade mínima de 2 500 000 litros e construiu 
+sua maquete, referente a esse valor mínimo, na forma de 
+paralelepípedo reto retângulo com dimensões internas 
+2 cm, 25 cm e 50 cm, cujo volume é 2 500  cm3. Considere 
+que 1 L = 103 cm3.
+A maquete confeccionada pelo professor foi elaborada 
+na escala
+A	
+A	 1 : 100.
+B	
+B	 1 : 1 000.
+C	
+C	 1 : 2 000.
+D	
+D	 1 : 50 000.
+E	
+E	 1 : 1 000 000.
+*020125AM25*

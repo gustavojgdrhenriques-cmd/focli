@@ -1,0 +1,44 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+25
+Questão 163 
+Uma fábrica produzirá caixas de papelão com capacidade para exatamente 48 potes cilíndricos idênticos, cuja altura mede 
+o dobro do diâmetro de sua base. Essas caixas têm formato de paralelepípedo reto retângulo, fechadas nas laterais e na base. 
+A parte superior é tampada por quatro abas (duas grandes e duas pequenas) que se sobrepõem para fechar a caixa. Cada aba 
+grande ocupa metade da face superior do paralelepípedo, enquanto cada aba pequena ocupa um terço. A figura apresenta uma 
+dessas caixas com as abas abertas.
+Em uma reunião, cinco funcionários apresentaram expressões para calcular a quantidade de papelão para confeccionar cada 
+caixa, em função da medida (d) do diâmetro de cada pote.
+• Funcionário 1: 80d 2.
+• Funcionário 2: 104d 2.
+• Funcionário 3: 128d 2.
+• Funcionário 4: 144d 2.
+• Funcionário 5: 152d 2.
+Para a fábrica produzir caixas nas condições pretendidas, deverá ser utilizada a expressão apresentada pelo funcionário
+A 1.
+B 2.
+C 3.
+D 4.
+E 5.
+Questão 164 
+Um mestre de obras coordena o andamento da construção de uma pequena ponte. Esse trabalho estava inicialmente sendo 
+realizado por 24 profissionais, com um mesmo rendimento r, que completariam a obra em um determinado prazo. Entretanto, 
+durante o andamento da obra, 18 deles abandonaram o serviço e os demais continuaram trabalhando com rendimento r. 
+Para terminar a obra exatamente no prazo estabelecido, o mestre de obras solicitou ao setor de recursos humanos (RH) da 
+empresa a contratação de novos profissionais. Para isso, o RH sugeriu que fossem contratados menos profissionais e ofereceu 
+as seguintes opções de contratação, indicando o rendimento desses profissionais em relação ao rendimento dos que saíram.
+• Opção I: contratar 6 profissionais com rendimento igual a 2r.
+• Opção II: contratar 8 profissionais com rendimento igual a 2,2r.
+• Opção III: contratar 9 profissionais com rendimento igual a 1,5r.
+• Opção IV: contratar 12 profissionais com rendimento igual a 1,5r.
+• Opção V: contratar 15 profissionais com rendimento igual a 2r.
+O mestre de obras deverá escolher a opção que permita terminar a obra dentro do prazo e com o menor número de 
+profissionais.
+Nessas condições, a escolha do mestre de obras deverá ser a opção
+A I.
+B II.
+C III.
+D IV.
+E V.
+*020625CI25*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

@@ -1,0 +1,39 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+29
+Questão 171	
+Em uma empresa, existem duas equipes de vendedores: 
+uma denominada Profissional, formada pelos vendedores 
+mais experientes, e outra denominada Iniciante, formada 
+pelos vendedores que ainda se encontram em fase de 
+aperfeiçoamento. Durante uma semana, as quantidades de 
+unidades vendidas por equipe foram registradas no gráfico.
+Vendas: Profissional × Iniciante
+O gerente da empresa pesquisou os dias dessa semana em 
+que a equipe Profissional vendeu pelo menos o dobro do que 
+vendeu a equipe Iniciante.
+Quantas unidades a equipe Profissional vendeu a mais do que 
+a equipe Iniciante no total dos dias pesquisados pelo gerente?
+A	10
+B	20
+C	35
+D	45
+E	90
+Questão 172	
+No piso de uma sala, há obstáculos. Cada obstáculo tem 
+uma cor: azul, cinza ou alaranjado. Um robô foi colocado na 
+posição representada pela seta, conforme a figura.
+Esse robô foi programado para, ao iniciar sua movimentação, 
+seguir continuamente sempre no sentido que aponta a seta. 
+Ele tem um sensor que, ao tocar em um obstáculo, identifica 
+sua cor. Se a cor é cinza, o robô gira 90° no sentido horário; 
+se a cor é alaranjado, gira 90° no sentido anti-horário, e se a 
+cor for azul, gira 180°.
+Para sair dessa sala, em quantos obstáculos ele tocará?
+A	11
+B	8
+C	7
+D	6
+E	1
+*020525AM29*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

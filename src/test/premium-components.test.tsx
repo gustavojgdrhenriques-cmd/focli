@@ -7,6 +7,7 @@ import { CustomJourneys } from '@/components/volta/CustomJourneys';
 import { WeeklyPlanning } from '@/components/volta/WeeklyPlanning';
 import { AdvancedStatistics } from '@/components/volta/AdvancedStatistics';
 import { Route as MascotRoute } from '@/routes/_volta.mascote';
+import { PracticeProvider } from "@/components/enem/PracticeContext";
 const harness = vi.hoisted(() => ({ useStore: null as null | (() => unknown) }));
 vi.mock('@/lib/volta-store', () => ({ useVolta: () => harness.useStore?.() }));
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (options: unknown) => ({ options }), Link: ({ children, to, search: _search, ...rest }: { children: ReactNode; to: string; search?: unknown }) => <a href={to} {...rest}>{children}</a> }));
@@ -105,10 +106,10 @@ describe('authenticated component simulations (not hosted auth)', () => {
  it('B applies every Premium palette and remount retains the choice; A cannot apply it', async () => {
   const Page = MascotRoute.options.component;
   if (typeof Page !== 'function') throw new Error('Mascot page missing');
-  mount(<Page />);
+  mount(<PracticeProvider owner={"test:" + identity} hasPlus><Page /></PracticeProvider>);
   for (const color of ['dourado', 'rosa', 'oceano'] as const) { fireEvent.click(screen.getByRole('button', { name: `Prévia ${color}` })); fireEvent.click(screen.getByRole('button', { name: 'Aplicar paleta' })); await waitFor(() => expect(records.color).toBe(color)); await waitFor(() => expect(screen.queryByRole('button', { name: 'Aplicar paleta' })).not.toBeInTheDocument()); }
-  cleanup(); mount(<Page />); expect(records.color).toBe('oceano');
-  identity = 'A'; cleanup(); mount(<Page />);
+  cleanup(); mount(<PracticeProvider owner={"test:" + identity} hasPlus><Page /></PracticeProvider>); expect(records.color).toBe('oceano');
+  identity = 'A'; cleanup(); mount(<PracticeProvider owner={"test:" + identity} hasPlus={false}><Page /></PracticeProvider>);
   fireEvent.click(screen.getByRole('button', { name: 'Prévia rosa' }));
   expect(screen.queryByRole('button', { name: 'Aplicar paleta' })).not.toBeInTheDocument();
   expect(records.color).toBe('oceano');

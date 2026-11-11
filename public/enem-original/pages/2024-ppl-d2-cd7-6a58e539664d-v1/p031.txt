@@ -1,0 +1,105 @@
+QUESTÃO 177	
+Na planta baixa de uma casa, um quarto retangular, 
+cuja área é de 24 m2, está representado por um retângulo 
+com lados medindo 0,10 m e 0,15 m.
+A escala dessa planta é
+A	1 : 24.
+B	1 : 40.
+C	1 : 60.
+D	1 : 1 600.
+E	1 : 16 000.
+QUESTÃO 178	
+O dono de dois cachorrinhos, um shitzu e um poodle, 
+fez uma pesquisa na internet sobre preços de banho para 
+seus cães em cinco lojas próximas à sua casa. Ele pretendia 
+levar os dois cachorrinhos a um mesmo petshop naquela 
+semana para tomar banho.
+Petshop
+Shitzu
+Poodle
+Promoção da 
+semana
+I
+R$ 29,00 R$ 18,00
+Banho para cães da raça 
+poodle: R$ 15,00
+II
+R$ 23,00 R$ 20,00
+10% de desconto no valor 
+do banho para cães da 
+raça poodle
+III
+R$ 25,00 R$ 20,00
+Traga dois cachorrinhos 
+para tomar banho e ganhe 
+R$ 5,00 de desconto no 
+valor total
+IV
+R$ 22,00 R$ 28,00
+Traga dois cachorrinhos 
+para tomar banho e ganhe 
+10% de desconto no 
+valor total
+V
+R$ 30,00 R$ 24,00
+20% de desconto no valor 
+do banho para cães da 
+raça shitzu
+O local escolhido foi o que apresentou o menor preço 
+para banho dos dois cachorrinhos.
+O petshop escolhido foi o
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+QUESTÃO 179	
+Um tanque de armazenamento de líquidos tem o 
+formato de uma pirâmide reta de base quadrada, cujo 
+plano que contém essa base é paralelo a um solo plano 
+e horizontal. Esse tanque tem capacidade de 240 litros e 
+altura de 2 metros. Inicialmente vazio, nele é despejado 
+um líquido à vazão constante de 0,015 m3/s.
+Sabe-se que 1 L = 1 dm3 = 0,001 m3.
+Qual expressão fornece a altura, em metro, da coluna de 
+líquido dentro desse tanque em função do tempo t, em 
+segundo?
+A	
+t
+2
+3
+B	
+t
+3
+2
+C	 1
+10
+2
+3 t
+D	 1
+10
+8
+3 t
+E	 3
+10
+2
+3 t
+QUESTÃO 180	
+Um pintor pretende fazer uma reprodução do quadro 
+Guernica em uma tela de dimensões 20 cm por 30 cm. Essa 
+obra, de autoria do espanhol Pablo Picasso, é uma pintura 
+com 3,6 m de altura e 7,8 m de comprimento. A reprodução 
+a ser feita deverá preencher a maior área possível da tela, 
+mantendo a proporção entre as dimensões da obra original.
+A escala que deve ser empregada para essa reprodução é
+A	1 : 12.
+B	1 : 18.
+C	1 : 21.
+D	1 : 23.
+E	1 : 26.
+*020325AZ31*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+31
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

@@ -1,0 +1,135 @@
+ 5
+LC - 1° dia | Caderno 1 - AZUL - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+LINGUAGENS, CÓDIGOS E SUAS TECNOLOGIAS
+Questões de 06 a 45
+QUESTÃO 06	
+O povo indígena Wajãpi utiliza o Kusiwa — 
+reconhecido como bem imaterial da humanidade em 
+2003 — como repertório codificado de padrões gráficos 
+que decora e colore o corpo e os objetos. Para além de 
+enfeitar, Kusiwa aparece como “arte”, “marca”, “pintura” e 
+“desenho”. Esses grafismos ultrapassam a noção estética 
+e alcançam a cosmologia e as crenças religiosas.
+ALMEIDA, C. S.; CARDOSO, P. B. Arte coussiouar, perspectivas históricas de alteridade e 
+reconhecimento. Espaço Ameríndio, n. 1, jan.-jul. 2021.
+O povo Wajãpi, que vive na Serra do Tumucumaque, 
+entre Amapá, Pará e Guiana Francesa, vivencia práticas 
+culturais que
+A	
+A	 perdem significado quando desprovidas de elementos 
+gráficos.
+B	
+B	 revelam uma concepção de arte para além de funções 
+estéticas.
+C	
+C	 funcionam 
+como 
+elementos 
+de 
+representação 
+figurativa de seu mundo.
+D	
+D	 padronizam uma mesma identidade gráfica entre 
+diferentes povos indígenas.
+E	
+E	 primam 
+pela 
+utilização 
+dos 
+grafismos 
+como 
+contraposição ao mundo imaginário.
+QUESTÃO 07	
+TEXTO I
+O homem atual está sacrificando conhecimentos 
+profundos de qualidade em prol de informações cada 
+vez mais reduzidas, o que dá uma imagem incompleta 
+do mundo em que cremos viver. Por isso as numerosas 
+notícias de hoje serão esquecidas amanhã, uma vez que 
+serão substituídas por outras numerosas notícias. Quanto 
+mais informações tem uma sociedade, um acúmulo 
+excessivo, menos memória guardamos, o que diminui 
+sua profundidade histórica, e, por conseguinte, também 
+a capacidade que se tem para conduzi-la com as nossas 
+próprias mãos.
+Disponível em: www.revistaesfinge.com.br. Acesso em: 13 out. 2021 (adaptado).
+TEXTO II
+Esc (Caverna digital)
+O que Maria vê
+Seu João não vê
+Dentro de cada universo
+Cada um enxerga e sente
+Com seu cada qual
+O que Francisco diz
+Bia num entendeu
+Já tinha visto tanta coisa
+Que na sua cabeça tudo logo se perdeu
+Me faz lembrar onde estamos
+Digitalmente perdidos
+Me faz lembrar nosso rumo
+Liquidamente entretidos [...]
+Lá fora um vendaval (aqui na)
+Caverna digital
+Ficamos inventando histórias
+Uma ilusão perfeita do que era pra ser
+Olho que tudo vê
+Ela ele você
+SCALENE. Magnitite. São Paulo: Red Bull Studios, 2017 (fragmento).
+Na comparação entre os dois textos, constata-se que a 
+crítica comum a ambos refere-se ao(à)
+A	
+A	 aversão ao controverso.
+B	
+B	 incompreensão entre as pessoas.
+C	
+C	 esvaziamento das relações sociais.
+D	
+D	 distanciamento sistemático da realidade.
+E	
+E	 incredulidade frente aos acontecimentos.
+QUESTÃO 08	
+Conseguindo, porém, escapar à vigilância dos 
+interessados, e depois de curtir uma noite, a mais escura 
+de sua vida, numa espécie de jaula com grades de ferro, 
+Amaro, que só temia regressar à “fazenda”, voltar ao seio 
+da escravidão, estremeceu diante de um rio muito largo 
+e muito calmo, onde havia barcos vogando em todos 
+os sentidos, à vela, outros deitando fumaça, e lá cima, 
+beirando a água, um morro alto, em ponta, varando as 
+nuvens, como ele nunca tinha visto...
+[...] todo o conjunto da paisagem comunicava-lhe uma 
+sensação tão forte de liberdade e vida, que até lhe vinha 
+vontade de chorar, mas chorar francamente, abertamente, 
+na presença dos outros, como se estivesse enlouquecendo... 
+Aquele magnífico cenário gravara-se-lhe na retina para 
+toda a existência; nunca mais o havia de esquecer, oh! 
+Nunca mais! Ele, o escravo, “o negro fugido”, sentia-se 
+verdadeiramente homem, igual aos outros homens, feliz de 
+o ser, grande como a natureza, em toda a pujança viril da 
+sua mocidade, e tinha pena, muita pena dos que ficavam 
+na “fazenda” trabalhando, sem ganhar dinheiro, desde a 
+madrugadinha té... sabe Deus!
+CAMINHA, A. Bom Crioulo. São Paulo: Martin Claret, 2008.
+A situação descrita no fragmento aproxima-o dos 
+padrões estéticos do Naturalismo em função da
+A	
+A	 fragilidade 
+emocional 
+atribuída 
+ao 
+indivíduo 
+oprimido.
+B	
+B	 influência da paisagem sobre a capacidade de 
+resiliência.
+C	
+C	 impossibilidade de superação dos traumas da 
+escravidão.
+D	
+D	 correlação de causalidade entre força física e origem 
+étnica.
+E	
+E	 condição moral do indivíduo vinculada aos papéis de 
+gênero.
+*010175AZ5*

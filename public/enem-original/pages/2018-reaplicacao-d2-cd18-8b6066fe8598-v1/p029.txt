@@ -1,0 +1,72 @@
+QUESTÃO 173	
+Um comerciante abrirá um supermercado, no mês 
+de outubro, e precisa distribuir 5 produtos de limpeza em 
+uma gôndola de cinco prateleiras que estão dispostas 
+uma acima da outra (um tipo de produto por prateleira). 
+Ele sabe que a terceira prateleira oferece uma melhor 
+visibilidade dos produtos aos clientes.
+Ele fez uma pesquisa sobre o número de vendas 
+desses produtos, nos meses de agosto e setembro, em 
+uma loja da concorrência (mostrada a seguir), e pretende 
+incrementar suas vendas, em relação a seu concorrente, 
+colocando na terceira prateleira de seu supermercado o 
+produto que teve o maior índice de aumento nas vendas 
+no mês de setembro em relação ao mês de agosto, na 
+loja concorrente.
+Produto
+Número de 
+unidades vendidas 
+em agosto
+Número de 
+unidades vendidas 
+em setembro
+I
+400
+450
+II
+210
+295
+III
+200
+220
+IV
+300
+390
+V
+180
+240
+O comerciante deve colocar na terceira prateleira o 
+produto número
+A	 I.
+B	 II.
+C	 III.
+D	 IV.
+E	 V.
+QUESTÃO 174	
+A figura a seguir representa parte da planta de um 
+loteamento, em que foi usada a escala 1 : 1 000. No 
+centro da planta uma área circular, com diâmetro de 
+8 cm, foi destinada para a construção de uma praça.
+8 cm
+O diâmetro real dessa praça, em metro, é:
+A	 1 250
+B	 800
+C	 125
+D	 80
+E	 8
+QUESTÃO 175	
+O gerente de uma empresa sabe que 70% de seus 
+funcionários são do sexo masculino e foi informado de 
+que a porcentagem de empregados fumantes nessa 
+empresa é de 5% dos homens e de 5% das mulheres. 
+Selecionando, ao acaso, a ficha de cadastro de um dos 
+funcionários, verificou tratar-se de um fumante.
+Qual a probabilidade de esse funcionário ser do sexo 
+feminino?
+A	 50,0%
+B	 30,0%
+C	 16,7%
+D	 5,0%
+E	 1,5%
+MT - 2º dia | Caderno 18 - CINZA - Página 29
+*DO1825CI29*

@@ -1,0 +1,79 @@
+27
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 167	
+Veja o gasto médio de calorias, por hora de atividade, quando são exercidas algumas atividades domésticas:
+•	 varrer o chão: 200 calorias;
+•	 passar aspirador de pó: 350 calorias;
+•	 limpar janelas: 260 calorias.
+Disponível em: www.corpoacorpo.uol.com.br. Acesso em: 4 dez. 2017 (adaptado).
+Uma pessoa varreu o chão da casa, depois passou o aspirador de pó e, por fim, limpou as janelas, gastando 
+30 minutos em cada atividade, sem parar para descansar. Considere que o gasto de calorias em uma atividade varie 
+proporcionalmente em relação ao tempo.
+O gráfico que melhor representa o gasto acumulado de calorias dessa pessoa durante as atividades desenvolvidas é
+A	
+A	  
+405
+275
+100
+30
+Tempo
+(min)
+60
+0
+90
+Caloria 
+(cal)
+B	
+B	  
+30
+Tempo
+(min)
+60
+0
+90
+175
+130
+100
+Caloria 
+(cal)
+C	
+C	  
+30
+Tempo
+(min)
+60
+0
+90
+100
+275
+405
+Caloria 
+(cal)
+D	
+D	  
+30
+60
+0
+90
+120
+175
+275
+405
+Tempo
+(min)
+Caloria 
+(cal)
+E	
+E	  
+30
+Tempo
+(min)
+60
+0
+90
+100
+130
+175
+Caloria
+(cal)
+*020125AM27*

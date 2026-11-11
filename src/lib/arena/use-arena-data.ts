@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -27,15 +28,41 @@ type AsyncState<T> = {
   reload: () => void;
 };
 
-const ArenaRefreshContext = createContext<{ version: number; refresh: () => void }>({
+type OverviewRequest = {
+  userId: string | null;
+  version: number;
+  promise: Promise<ArenaResult<ArenaOverview>>;
+};
+
+const ArenaRefreshContext = createContext<{
+  version: number;
+  refresh: () => void;
+  readOverview: typeof arenaService.getOverview;
+}>({
   version: 0,
   refresh: () => {},
+  readOverview: arenaService.getOverview,
 });
 
 export function ArenaRefreshProvider({ children }: { children: ReactNode }) {
   const [version, setVersion] = useState(0);
+  const overview = useRef<OverviewRequest | null>(null);
   const refresh = useCallback(() => setVersion((current) => current + 1), []);
-  const value = useMemo(() => ({ version, refresh }), [version, refresh]);
+  const readOverview = useCallback(
+    (userId: string | null) => {
+      const previous = overview.current;
+      if (previous?.userId === userId && previous.version === version) return previous.promise;
+
+      const promise = arenaService.getOverview(userId);
+      overview.current = { userId, version, promise };
+      return promise;
+    },
+    [version],
+  );
+  const value = useMemo(
+    () => ({ version, refresh, readOverview }),
+    [version, refresh, readOverview],
+  );
   return createElement(ArenaRefreshContext.Provider, { value }, children);
 }
 
@@ -45,28 +72,30 @@ export function useArenaRefresh() {
 
 function useAsyncArena<T>(key: string, load: () => Promise<ArenaResult<T>>): AsyncState<T> {
   const { version, refresh } = useArenaRefresh();
-  const [loading, setLoading] = useState(true);
-  const [result, setResult] = useState<ArenaResult<T> | null>(null);
+  const [completed, setCompleted] = useState<{
+    key: string;
+    version: number;
+    result: ArenaResult<T>;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    setResult(null);
     void load()
-      .then((next) => {
-        if (!cancelled) setResult(next);
+      .then((result) => {
+        if (!cancelled) setCompleted({ key, version, result });
       })
       .catch(() => {
         if (!cancelled) {
-          setResult({
-            status: "error",
-            message: "Não foi possível carregar esta área da Arena agora.",
-            data: null,
+          setCompleted({
+            key,
+            version,
+            result: {
+              status: "error",
+              message: "Não foi possível carregar esta área da Arena agora.",
+              data: null,
+            },
           });
         }
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
@@ -75,13 +104,13 @@ function useAsyncArena<T>(key: string, load: () => Promise<ArenaResult<T>>): Asy
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, version]);
 
-  return { loading, result, reload: refresh };
+  const result = completed?.key === key && completed.version === version ? completed.result : null;
+  return { loading: result === null, result, reload: refresh };
 }
 
 export function useArenaOverview(userId: string | null) {
-  return useAsyncArena<ArenaOverview>(`overview:${userId ?? "guest"}`, () =>
-    arenaService.getOverview(userId),
-  );
+  const { readOverview } = useArenaRefresh();
+  return useAsyncArena<ArenaOverview>(`overview:${userId ?? "guest"}`, () => readOverview(userId));
 }
 
 export function useArenaRanking(userId: string | null, scope: RankingBoard["scope"]) {

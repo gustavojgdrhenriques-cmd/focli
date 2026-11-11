@@ -1,0 +1,136 @@
+20
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 143	
+O Torcidômetro é uma ferramenta para se entender 
+a dinâmica do crescimento ou encolhimento das torcidas 
+dos times de futebol no país. O gráfico mostra a variação 
+percentual, entre 1993 e 2007, das torcidas de cinco times 
+numerados em: I, II, III, IV e V.
+11/11/93
+20/08/00
+28/06/01
+07/06/02
+16/08/02
+11/12/02
+15/12/03
+18/12/04
+21/10/05
+02/02/06
+24/06/06
+15/08/07
+28/11/07
+20
+19
+18
+17
+16
+15
+14
+13
+12
+11
+10
+09
+08
+07
+06
+05
+04
+03
+02
+01
+00
+(em %)
+I
+II
+III
+IV
+V
+Disponível em: www.netvasco.com.br. Acesso em: 25 fev. 2009.
+Os dados exibidos no gráfico indicam que a torcida que 
+apenas cresceu, entre fevereiro de 2006 e agosto de 
+2007, foi a torcida do time
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V.
+QUESTÃO 144	
+Um tipo de célula se reproduz constantemente por 
+divisão celular, triplicando sua quantidade a cada duas 
+horas, sob condições ideais de proliferação. Suponha uma 
+quantidade inicial Q0 dessas células sob as condições 
+ideais de proliferação durante um certo período.
+Qual a representação algébrica da quantidade Q dessas 
+células em função do tempo t, em hora, nesse período?
+A	
+A	 Q(t) = Q0 ⋅ 3t
+B	
+B	 Q(t) = Q0 ⋅ 32t
+C	
+C	 Q(t) = Q0 ⋅ 2
+t
+3
+D	
+D	 Q(t) = Q0 ⋅ 3
+t
+2
+E	
+E	 Q(t) = Q0 ⋅ 3
+t
+2 1
+−
+QUESTÃO 145	
+A proprietária de uma confecção pretende liquidar 
+as camisas que possui em estoque, por meio de uma 
+promoção na qual fará a venda de lotes com iguais 
+quantidades de camisas. Para a 1ª semana, pretende 
+anunciar a venda de cada lote de camisas por R$ 720,00. 
+Na 2ª semana, para acelerar as vendas, planeja anunciar 
+a venda de lotes com 3 unidades a mais do que os lotes 
+vendidos na primeira semana, ainda por R$ 720,00 cada 
+lote, e de forma que o preço unitário de cada peça seja 
+R$ 20,00 mais baixo do que o valor que teria sido cobrado 
+por peça na 1ª semana de promoção.
+Quantas camisas deverão conter os lotes que serão 
+colocados à venda na 1ª semana para que seja possível 
+praticar essa promoção?
+A	
+A	 9
+B	
+B	 12
+C	
+C	 24
+D	
+D	 33
+E	
+E	 105
+QUESTÃO 146	
+Um rolo de papel higiênico tradicional é representado 
+por um cilindro circular reto retirando-se outro cilindro 
+circular reto interior, de mesmo eixo de simetria, mesma 
+altura e diâmetro menor, conforme a figura.
+Diâmetro externo
+Diâmetro 
+interno
+Altura
+Considere um rolo de papel higiênico com 12 cm de 
+diâmetro externo, 4 cm de diâmetro interno e 10 cm 
+de altura.
+O volume, em centímetro cúbico, desse rolo é
+A	
+A	 80π.
+B	
+B	 160π.
+C	
+C	 320π.
+D	
+D	 640π.
+E	
+E	 1 280π.
+*020125AM20*

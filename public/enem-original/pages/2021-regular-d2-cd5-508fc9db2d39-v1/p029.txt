@@ -1,0 +1,190 @@
+ 29
+*020125AM29*
+MT - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+Questão 174
+Uma rede de hamburgueria tem três franquias em 
+cidades distintas. Visando incluir um novo tipo de lanche 
+no cardápio, o gerente de marketing da rede sugeriu que 
+fossem colocados à venda cinco novos tipos de lanche, 
+em edições especiais. Os lanches foram oferecidos pelo 
+mesmo período de tempo em todos os franqueados. 
+O tipo que apresentasse a maior média por franquia 
+	
+2G
+#
+
+?%(
+
+período de experiência, a gerência recebeu um relatório 
+descrevendo as quantidades vendidas, em unidade, de 
+cada um dos cinco tipos de lanche nas três franquias.
+Lanche
+I
+Lanche 
+II
+Lanche 
+III
+Lanche 
+IV
+Lanche 
+V
+Franquia I
+415
+395
+425
+430
+435
+Franquia II
+415
+445
+370
+370
+425
+Franquia III
+415
+390
+425
+433
+420
+Com base nessas informações, a gerência decidiu incluir 
+no cardápio o lanche de tipo
+A  I.
+B  II.
+C  III.
+D  IV.
+E  V.
+Questão 175
+Uma grande rede de supermercados adota um 
+		
+ 
+ #2' 	 P
+	 
+ 		 2	$
+considerando a média de faturamento mensal em 
+2+(   
+
+ %J  		 % 	
+representantes dos supermercados que atingirem uma 
+média de faturamento mensal (M), conforme apresentado 
+no quadro.
+Comissão
+Média de faturamento mensal (M)
+I
+{ÉM < 2
+II
+~ÉM < 4
+III
+ÉM < 5
+IV
+&ÉM < 6
+V
+MË¹
+Um supermercado da rede obteve os faturamentos 
+num dado ano, conforme apresentado no quadro.
+Faturamento mensal 
+(em milhão de real)
+Quantidade de meses
+3,5
+3
+2,5
+2
+5
+2
+3
+4
+7,5
+1
+Nas condições apresentadas, os representantes desse 
+	%
+
+#2
+
+
+!
+$	
+J
+$
+		
+%
+A  I.
+B  II.
+C  III.
+D  IV.
+E  V.
+Questão 176
+Aplicativos que gerenciam serviços de hospedagem 
+têm ganhado espaço no Brasil e no mundo por oferecer 
+%'
+	P
+
+	
+
+	
+22'
+#2
+	
+de hospedagem. Em um desses aplicativos, o preço P a 
+ser pago  pela hospedagem é calculado considerando um 
+preço por diária d$
+	
+@@
+2%
+L 
+e de uma taxa de serviço. Essa taxa de serviço é um valor 
+percentual s calculado sobre o valor pago pelo total das 
+diárias.
+
+			'$%
+'	
+%J%2#%
+hospedagem de n?	%
+	
+!%
+2
+@%
+		
+A  P = dn + L + dns
+B  P = dn + L + ds
+C  P = d + L + s
+D  P = dns + L
+E  P = dn + L + s
+Questão 177
+J
+%
+'
+2'
+
+
+dardos pretende tornar o campeonato mais competitivo. 
+
+2	 
+J	 	  %
+'$  $ 
+jogador lança 3 dardos e pontua caso acerte pelo menos 
+um deles no alvo. O organizador considera que, em 
+média, os jogadores têm, em cada lançamento, 1
+2 de 
+probabilidade de acertar um dardo no alvo.
+
+"J	#$%2
+"
+as regras de modo que a probabilidade de um jogador 
+pontuar em uma rodada seja igual ou superior a 9
+10. Para 
+isso, decide aumentar a quantidade de dardos a serem 
+lançados em cada rodada.
+Com base nos valores considerados pelo organizador da 
+%
+'$
+G
+	
+
+#
+
+ser disponibilizados em uma rodada para tornar o jogo 
+mais atrativo é
+A  2.
+B  4.
+C  6.
+D  9.
+E  10.

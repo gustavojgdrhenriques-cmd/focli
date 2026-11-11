@@ -1,0 +1,77 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+11
+Questão 118	
+A figura ilustra as informações contidas no manual de um 
+sistema de alarme que utiliza transmissores e receptores de 
+radiação eletromagnética para a detecção de movimento. 
+O receptor é regulado pelo tempo de resposta, que corresponde ao 
+intervalo de tempo necessário para o corpo do invasor atravessar 
+completamente o feixe, de diâmetro d = 15 cm. Considere que a 
+menor porção do corpo de um invasor é a sua posição de perfil, 
+cuja espessura típica é 20 cm. São indicados cinco possíveis 
+movimentos de um invasor e suas velocidades típicas, que devem 
+ser observadas para a escolha do tempo de resposta.
+Manual de referência e instalação: sensor de barreira ativo. 
+Disponível em: cs.ind.br. Acesso em: 2 dez. 2021 (adaptado).
+Nesse sistema, o menor tempo de resposta, em milissegundo, 
+que garante a detecção de um possível invasor é mais próximo de
+A	30 ms.
+B	70 ms.
+C	300 ms.
+D	400 ms.
+E	700 ms.
+Questão 119	
+A dimetilamina é uma substância de elevada toxidez que 
+entra em ebulição a 7 °C. Na madrugada de um dia frio, essa 
+substância se espalhou por uma rodovia após um acidente de 
+trânsito envolvendo um caminhão que transportava esse produto. 
+Para minimizar a agressão ao meio ambiente, bem como evitar 
+a evaporação da dimetilamina com a elevação da temperatura 
+ao longo do dia, um químico considerou o uso de algumas 
+substâncias ou misturas como água, vinagre, óleo de soja, sal 
+de cozinha e bicarbonato de sódio.
+Dentre as opções apresentadas, o tratamento correto para 
+minimizar esse problema é usar
+A	água.
+B	vinagre.
+C	óleo de soja.
+D	sal de cozinha.
+E	bicarbonato de sódio.
+Questão 120	
+O aquecimento em fogões por indução utiliza bobinas 
+para produzir um campo magnético variável. Essa bobina se 
+localiza abaixo do vidro cerâmico sobre o qual a panela se apoia. 
+O mecanismo aquece apenas a panela que se encontra na zona 
+de cozimento, o que é uma das principais vantagens em relação 
+ao uso do fogão a gás ou de resistência elétrica.
+PEREIRA, A. B. et al. Fogões de indução: montagem e testes de um circuito 
+disponível. Disponível em: https://publicacoes.fatecsertaozinho.edu.br. 
+Acesso em: 21 maio 2025 (adaptado).
+O uso do campo magnético variável tem a finalidade de
+A	imantar o material da panela por indução.
+B	movimentar os átomos de ferro concentrados no fundo da panela.
+C	emitir radiação eletromagnética, aquecendo a panela através 
+do vidro cerâmico.
+D	induzir corrente elétrica na parte inferior da panela, aquecendo-a 
+por efeito Joule.
+E	gerar um fluxo de corrente de convecção no ar contido entre 
+a região da bobina e o vidro cerâmico.
+Questão 121	
+Plantas e algas realizam fotossíntese oxigênica para 
+síntese de matéria orgânica e, para isso, utilizam trifosfato de 
+adenosina (ATP) e nicotinamida adenina dinucleotídeo fosfato 
+reduzido (NADPH). Já algumas bactérias fotossintetizantes 
+não apresentam cloroplasto e clorofila, mas um pigmento 
+denominado bacterioclorofila. Esses procariotos realizam a 
+fotossíntese anoxigênica, um processo de síntese de matéria 
+orgânica utilizando o gás carbônico (CO2) e o gás sulfídrico (H2S).
+Na fotossíntese oxigênica, qual composto desempenha função 
+análoga à do H2S?
+A	ATP.
+B	NADPH.
+C	Oxigênio.
+D	Clorofila.
+E	Água.
+*020125AM11*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

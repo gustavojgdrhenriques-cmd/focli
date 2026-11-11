@@ -1,0 +1,86 @@
+QUESTÃO 143	
+Uma confecção de roupas pretende contratar novos 
+funcionários e, para treiná-los, dispõe de duas opções:
+•	 ela própria realizar o treinamento que teria custo 
+de R$ 9 000,00 por funcionário. Nesse caso, ao fim 
+do treinamento, as coleções de peças de roupas 
+confeccionadas por funcionário serão vendidas por 
+R$ 1 500,00 pela confecção, valor que será abatido do 
+investimento com o treinamento de cada funcionário;
+•	 contratar uma empresa especializada que cobra 
+R$ 4 000,00 por funcionário. Nesse caso, as 
+peças produzidas no treinamento não poderão ser 
+comercializadas pela confecção.
+A confecção investirá um total de R$ 2 520 000,00 no 
+treinamento desses futuros funcionários.
+Quantos funcionários essa confecção conseguirá treinar a 
+mais se optar pela empresa especializada em vez de ela 
+própria realizar o treinamento?
+A	294
+B	336
+C	390
+D	504
+E	630
+QUESTÃO 144	
+Uma pessoa ampliou uma foto no computador e, 
+ao imprimi-la, verificou que a qualidade não estava 
+boa. Assim, ficou curioso em saber as grandezas 
+envolvidas no parâmetro que define a qualidade de 
+uma imagem. Ao pesquisar, descobriu que um parâmetro 
+que define a qualidade da imagem, ou resolução, pode 
+ser considerado pela quantidade de pontos, chamados 
+pixels, que há em cada quadradinho de 1 cm de lado 
+contido na imagem.
+Considerando a pesquisa realizada, a unidade de medida 
+do parâmetro de qualidade de uma imagem é expressa por
+A	cm2 ⋅ pixel 
+B	cm ⋅ pixel
+C	
+cm
+pixel
+
+
+2
+D	 pixel
+cm
+E	 pixel
+cm2
+QUESTÃO 145	
+Os preços da gasolina e do etanol no Brasil são 
+frequentemente noticiados nos telejornais. Após pesquisa 
+realizada pelo Índice de Preços Ticket Car (IPTC), os 
+preços desses combustíveis, em real por litro, em quatro 
+estados e no Distrito Federal, foram divulgados pelo 
+telejornal, conforme o quadro.
+Disponível em: http://economia.uol.com.br. 
+Acesso em: 19 jan. 2015 (adaptado).
+Dentre os locais divulgados pelo telejornal, o que 
+apresenta a maior razão entre os preços, em real por litro, 
+da gasolina e do etanol é
+A	Distrito Federal.
+B	Goiás.
+C	Mato Grosso.
+D	Rio de Janeiro.
+E	São Paulo.
+QUESTÃO 146	
+Três amigos foram a um restaurante que 
+vende diferentes opções de pratos, cada um deles 
+comercializados a um mesmo valor fixo, em real. Eles 
+consumiram, juntos, R$ 16,50 em sucos e cada um pediu 
+exatamente um desses pratos, sendo esses os únicos 
+gastos efetuados no restaurante. O valor total da conta 
+foi de R$ 82,50, incluída nesse valor uma taxa de serviço 
+de 10%, calculada sobre todos os gastos efetuados.
+Qual é o preço cobrado, em real, de cada prato 
+comercializado nesse restaurante?
+A	19,25
+B	19,50
+C	19,80
+D	20,00
+E	24,20
+*020325AZ20*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+20
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

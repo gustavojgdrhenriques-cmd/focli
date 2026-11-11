@@ -1,0 +1,121 @@
+2 
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS
+Questões de 91 a 135
+QUESTÃO 91	
+O fenol (hidroxi-benzeno) e vários de seus 
+derivados são compostos tóxicos presentes na lista 
+de poluentes prioritários da Agência de Proteção 
+Ambiental norte-americana, totalizando 11 fenóis 
+das 129 substâncias presentes na lista. No Brasil, a 
+Resolução Federal (Conama) n. 20, de 1986, limitava 
+o teor máximo de fenóis, para lançamento em corpos 
+de água doce, em 0,5 ppm.
+Resolução Conama n. 20, de 18 de junho de 1986.
+Diário Oficial da União, de 30 jul. 1986 (adaptado).
+A solução recomendável para o descarte de efluentes 
+industriais contendo fenol é
+A	
+A	 incinerar o efluente.
+B	
+B	 aquecer a mistura para evaporar o fenol.
+C	
+C	 armazenar o rejeito em piscinas de contenção.
+D	
+D	 extrair e reinserir o produto na linha de produção.
+E	
+E	 adicionar água suficiente para permitir o despejo 
+nos rios.
+QUESTÃO 92	
+No ciclo biogeoquímico do nitrogênio participam 
+vários organismos vivos. Um dos efeitos desse 
+ciclo é aumentar a disponibilidade dos compostos 
+nitrogenados no solo.
+As minhocas participam desse ciclo quando
+A	
+A	 oxidam o nitrito a nitrato.
+B	
+B	 reduzem o nitrito a amônia.
+C	
+C	 oxidam a amônia liberada da matéria orgânica.
+D	
+D	 transformam a matéria orgânica, liberando amônia.
+E	
+E	 fixam o nitrogênio molecular presente no ar atmosférico.
+QUESTÃO 93	
+Na área de comunicações, a demanda por 
+grande volume de dados exige uma transmissão em 
+alta frequência. Uma inovação nesse sentido foi o 
+desenvolvimento da fibra óptica, que faz uso da luz 
+como portadora de sinais. A fibra óptica é um meio de 
+propagação da luz formada por duas camadas de vidro, 
+com índices de refração diferentes. Considere que a 
+camada externa da fibra apresente índice de refração n2, 
+e a camada interna, índice de refração n1, como ilustrado 
+na figura.
+n2
+n1
+Luz incidente
+O objetivo dessa diferença é obter a condição de 
+reflexão interna total do sinal óptico que se encontre na 
+camada interna, de forma que ele se propague por toda 
+a extensão da fibra.
+A tecnologia envolvida na confecção das fibras ópticas 
+deve garantir que o ângulo de refração e a relação entre 
+n1 e n2 sejam, respectivamente,
+A
+45
+2
+1
+°en
+n
+ 
+ .
+B
+nulo en
+n
+ 
+
+2
+1.
+C
+nulo en
+n
+ 
+
+2
+1.
+D
+90°en
+n
+ 
+
+2
+1.
+E
+90°en
+n
+ 
+
+2
+1.
+QUESTÃO 94	
+Em um sistema hipotético mantido sob iluminação, 
+estão presentes uma célula autotrófica e uma célula 
+heterotrófica. A esse sistema são fornecidos água, glicose 
+e gás oxigênio, sendo esse último na forma de 18O2.
+Ao final de um período de 24 horas, a análise dos 
+compostos presentes nesse sistema permitirá a detecção 
+do isótopo no(a)
+A	
+A	 água produzida na respiração.
+B	
+B	 piruvato produzido na glicólise.
+C	
+C	 etanol produzido na fermentação.
+D	
+D	 glicose produzida na fotossíntese.
+E	
+E	 gás carbônico produzido no ciclo de Krebs.
+*020125AM2*

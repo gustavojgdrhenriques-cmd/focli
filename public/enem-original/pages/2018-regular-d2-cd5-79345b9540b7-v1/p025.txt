@@ -1,0 +1,136 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 164
+A Transferência Eletrônica Disponível (TED) é uma 
+WUDQVDomR ¿QDQFHLUD GH YDORUHV HQWUH GLIHUHQWHV EDQFRV
+Um economista decide analisar os valores enviados por 
+PHLRGH7('VHQWUHFLQFREDQFRVHGXUDQWH
+um mês. Para isso, ele dispõe esses valores em uma 
+matriz A   [aij], em que 1 d i d 5 e 1 d j d 5, e o elemento 
+aij corresponde ao total proveniente das operações feitas 
+YLD7('HPPLOKmRGHUHDOWUDQVIHULGRVGREDQFRi para 
+o banco j durante o mês. Observe que os elementos
+aii   0, uma vez que TED é uma transferência entre bancos 
+distintos. Esta é a matriz obtida para essa análise:
+A =
+⎡
+⎣
+⎢
+⎢
+⎢
+⎢
+⎢
+⎢
+⎤
+⎦
+⎥
+⎥
+⎥
+⎥
+⎥
+⎥
+0
+2
+2
+0
+0
+2
+1
+0
+1
+2
+0
+1
+1
+0
+2
+2
+0
+0
+3
+0
+1
+1
+0
+Com base nessas informações, o banco que transferiu a 
+maior quantia via TED é o banco
+A 1.
+B 
+C 3.
+D 
+E 5.
+QUESTÃO 165
+Um contrato de empréstimo prevê que quando uma 
+SDUFHODpSDJDGHIRUPDDQWHFLSDGDFRQFHGHUVHiXPD
+UHGXomRGHMXURVGHDFRUGRFRPRSHUtRGRGHDQWHFLSDomR
+1HVVH FDVR SDJDVH R YDORU SUHVHQWH TXH p R YDORU
+naquele momento, de uma quantia que deveria ser paga 
+em uma data futura. Um valor presente P submetido a 
+juros compostos com taxa i, por um período de tempo n,
+produz um valor futuro V determinado pela fórmula
+V
+P
+i n
+=
+⋅
++
+1
+Em um contrato de empréstimo com sessenta 
+SDUFHODV ¿[DV PHQVDLV GH 5  D XPD WD[D GH
+MXURV GH  DR PrV MXQWR FRP D WULJpVLPD SDUFHOD
+será paga antecipadamente uma outra parcela, desde 
+TXHRGHVFRQWRVHMDVXSHULRUDGRYDORUGDSDUFHOD
+8WLOL]H  FRPR DSUR[LPDomR SDUD ,Q
+4
+3
+ e 
+FRPRDSUR[LPDomRSDUD,Q
+A primeira das parcelas que poderá ser antecipada junto 
+com a 30a é a
+A 56a
+B 55a
+C a
+D 51a
+E a
+QUESTÃO 166
+8P MRJR SHGDJyJLFR XWLOL]DVH GH XPD LQWHUIDFH
+DOJpEULFRJHRPpWULFDGRVHJXLQWHPRGRRVDOXQRVGHYHP
+eliminar os pontos do plano cartesiano dando “tiros”, 
+seguindo trajetórias que devem passar pelos pontos 
+escolhidos. Para dar os tiros, o aluno deve escrever em 
+XPDMDQHODGRSURJUDPDDHTXDomRFDUWHVLDQDGHXPD
+reta ou de uma circunferência que passa pelos pontos 
+e pela origem do sistema de coordenadas. Se o tiro for 
+GDGRSRUPHLRGDHTXDomRGDFLUFXQIHUrQFLDFDGDSRQWR
+GLIHUHQWH GD RULJHP TXH IRU DWLQJLGR YDOH  SRQWRV 6H
+RWLURIRUGDGRSRUPHLRGDHTXDomRGHXPDUHWDFDGD
+ponto diferente da origem que for atingido vale 1 ponto. 
+(P XPD VLWXDomR GH MRJR DLQGD UHVWDP RV VHJXLQWHV
+pontos para serem eliminados: ABC
+DHE
+Passando pelo ponto ATXDOHTXDomRIRUQHFHULDDPDLRU
+SRQWXDomR"
+A x = 0
+B y = 0
+C x + y = 16
+D x\í 
+E [í\í = 8
+5
+5
+4
+4
+3
+3
+2
+2
+1
+1
+0
+6
+y
+A
+x
+D
+E
+B
+C
+*DO0525AM25*

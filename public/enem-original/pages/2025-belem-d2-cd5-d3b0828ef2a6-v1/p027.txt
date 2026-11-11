@@ -1,0 +1,48 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+27
+Questão 165	
+Em uma loja de informática, 5 dispositivos de armazenagem de dados contêm as seguintes capacidades, expressas em 
+gigabytes (GB): 32, 64, 128, 256 e 512. Nessa loja, esses dispositivos têm os preços P1, P2, P3, P4 e P5, respectivamente, os quais 
+são determinados considerando-se R$ 10,00 por GB.
+Qual é o termo geral da sequência desses preços?
+A	2n+4
+B	5 ⋅ 2n+6
+C	10 ⋅ 2n+4
+D	10 ⋅ (2n + 4)
+E	10 ⋅ (2n-1 + 32)
+Questão 166	
+Em uma loja, um computador é vendido por R$ 2 000,00 à vista ou, de forma financiada, mediante uma entrada e mais 
+15 parcelas mensais iguais, envolvendo cobrança de juros. Inicialmente, um cliente propôs dar R$ 500,00 de entrada e, para esse 
+caso, o vendedor calculou em R$ 150,00 o valor das prestações mensais. Para facilitar a escolha do cliente, o vendedor informou 
+que cada R$ 1,00 de redução no valor das prestações corresponde a um acréscimo de R$ 10,00 no valor da entrada. Com essas 
+informações, o cliente decidiu pela compra financiada, pagando prestações mensais de R$ 120,00.
+Quanto, em real, esse cliente deve acrescentar ao valor inicial de sua proposta de entrada para viabilizar as prestações no valor 
+de R$ 120,00?
+A	100,00
+B	200,00
+C	300,00
+D	600,00
+E	800,00
+Questão 167	
+Na avaliação de riscos em investimentos no setor financeiro, compreender o desvio padrão das taxas de retorno ao longo 
+de um período permite analisar riscos potenciais associados a um investimento. Quanto maior o desvio padrão, maior a variação 
+das taxas de retorno e, consequentemente, maior o risco associado ao investimento. Um desvio padrão mais baixo indica um 
+investimento mais estável e previsível.
+Uma classificação de risco de investimento que adota o desvio padrão (dp) como medida para avaliação é:
+•	muito baixo: dp < 5%;
+•	baixo: 5% ≤ dp < 10%;
+•	moderado: 10% ≤ dp < 20%;
+•	alto: 20% ≤ dp < 30%;
+•	muito alto: dp ≥ 30%.
+Um investidor analisou, ao longo de cinco meses, as taxas de retorno de um tipo de investimento na bolsa de valores 
+e identificou, respectivamente, retornos mensais de 3%, 15%, 6%, 9% e 12%. Ele pretende aplicar um capital nesse tipo de 
+investimento e adotará o desvio padrão como medida para avaliar a classificação do risco associado.
+A classificação do risco desse tipo de investimento é
+A	muito baixo.
+B	baixo.
+C	moderado.
+D	alto.
+E	muito alto.
+*020525AM27*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

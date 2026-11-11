@@ -4,6 +4,7 @@ import { QUESTIONS, DAILY_MISSION, filterQuestions } from "@/lib/enem/catalog";
 import { QUESTIONS as source } from "@/lib/enem/catalog-source.server";
 import { practiceDay } from "@/lib/enem/contracts";
 import { missionForDay } from "@/lib/enem/mission";
+import { reviewedOptionFeedback } from "@/lib/enem/option-feedback.server";
 
 it("publishes the 3133 official questions without Plus explanation content and preserves filters", () => {
   expect(QUESTIONS).toHaveLength(3133);
@@ -17,8 +18,10 @@ it("publishes the 3133 official questions without Plus explanation content and p
       year: "",
       application: "",
       commented: true,
-    }),
-  ).toHaveLength(45);
+    })
+      .map(({ id }) => id)
+      .sort(),
+  ).toEqual(Object.keys(reviewedOptionFeedback).sort());
   const sourceById = new Map(source.map((question) => [question.id, question]));
   for (const question of QUESTIONS) {
     const original = sourceById.get(question.id)!;

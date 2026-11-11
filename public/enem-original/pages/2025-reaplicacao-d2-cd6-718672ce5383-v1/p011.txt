@@ -1,0 +1,39 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+11
+Questão 123 
+O complexo mecanismo da visão humana depende de uma reação de isomerização da molécula do retinal quando ligada à 
+proteína opsina, estimulada pela incidência de luz, conforme o esquema.
+MARTINS, G. B. C.; SUCUPIRA, R. R.; SUAREZ, P. A. Z. A química e as cores. Revista Virtual de Química, n. 7, 2015 (adaptado).
+Portanto, o tipo de isomeria responsável pela visão humana é a
+A óptica.
+B de cadeia.
+C de posição.
+D geométrica.
+E de compensação.
+Questão 124 
+As infecções parasitárias dos intestinos, de acordo com a sua prevalência, refletem com boa margem de segurança as 
+condições de vida de diferentes comunidades. Por exemplo, em regiões onde a criação de gado corresponde à principal atividade 
+econômica, uma das parasitoses mais comuns é a teníase, causada pela Taenia saginata.
+CHIEFFI, P. P.; AMATO NETO, V. Vermes, verminoses e saúde pública. Revista Ciência e Cultura, n. 1, 2003 (adaptado).
+Nesse sentido, para reduzir a incidência dessa verminose na comunidade, uma ação eficiente é
+A promover a vacinação do gado.
+B controlar a população de vetores.
+C tratar com hipoclorito de sódio a água consumida.
+D construir redes de saneamento básico.
+E evitar contato humano com solos contaminados.
+Questão 125 
+Para monitoramento do funcionamento de dispositivos silenciosos, é necessário que alguma sinalização visual ou sonora 
+seja instalada. Uma solução simples é a instalação de um diodo emissor de luz (LED) em paralelo com o dispositivo, conforme o 
+esquema do circuito elétrico. Para minimizar o consumo de energia, sugere-se que o LED opere com tensão de 3 V. Assim, sua 
+instalação em paralelo com um dispositivo de resistência R igual a 300 Ω, que opera em 12 V, requer a inclusão de um resistor 
+de proteção, RP, ligado em série com o LED.
+O gráfico apresenta a curva da corrente elétrica (em miliampère) versus a tensão elétrica (em volt), característica de um LED.
+O valor da resistência de proteção RP, em ohm, é igual a
+A 1 200 Ω.
+B 900 Ω.
+C 300 Ω.
+D 0,9 Ω.
+E 0,3 Ω.
+*020625CI11*
+eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeN2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025
+eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeN2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025

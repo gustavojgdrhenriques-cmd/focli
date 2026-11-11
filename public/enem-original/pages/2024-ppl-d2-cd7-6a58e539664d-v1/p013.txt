@@ -1,0 +1,32 @@
+QUESTÃO 120	
+Doenças negligenciadas são um grupo de enfermidades tropicais endêmicas que incapacitam ou matam milhões de 
+pessoas e representam uma necessidade médica importante que permanece não atendida. Comuns em áreas pobres 
+do mundo, as populações atingidas por essas doenças não possuem recursos para pagar por um tratamento que 
+exigiria anos de pesquisa e um alto investimento dos laboratórios. Por isso, uma parcela considerável de investimentos 
+aplicados em estudos dessas doenças vem de atividades filantrópicas.
+Esses investimentos filantrópicos poderiam melhorar a realidade de doentes acometidos pelo(a):
+A	Infarto.
+B	Câncer.
+C	Alzheimer.
+D	Influenza A.
+E	Leishmaniose.
+QUESTÃO 121	
+O ouvido humano apresenta algumas características interessantes. Uma delas é que existe uma intensidade mínima, 
+ou limiar de audibilidade, I0, abaixo da qual o som não é audível. O nível de audibilidade é a grandeza que quantifica 
+a audibilidade (sensação) e sua unidade é o fon, medido em decibéis (dB). O gráfico contém, em escala logarítmica, 
+curvas de igual audibilidade, isto é, cada curva representa uma mesma audibilidade para diferentes frequências.
+Curvas de igual audibilidade
+Fonte: H. Fletcher and W. A. Munson, J.A.S.A., n. 5, 1933.
+MAGALHÃES, D. A.; ALVES FILHO, J. P. A discreta dança do ar ao som das equações da física acústica. Física na Escola, n. 16, 2018.
+Considerando a frequência de 90 Hz, o menor nível de intensidade, em dB, para que possamos perceber algum som é, 
+aproximadamente,
+A	−20.
+B	0.
+C	30.
+D	40.
+E	4 000.
+*020325AZ13*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+13
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

@@ -1,0 +1,156 @@
+ 3
+/}~
+&/7/}%2'
+*020125AM3*
+Questão 95
+Buscando conhecer as informações técnicas de um ferro 
+elétrico para avaliar o consumo de energia, um estudante 
+
+ 2J	 P'
+	 
+		
+ 
+2
+{	
+P
+	%
+2P!
+$	J(
+115 VCA
+750 W
+!
+/	
+ 
+ 
+		
+ %
+2+ { 2Y$ 
+ {$
+30 minutos por dia, durante 30 dias.
+GREF. Física 3: Eletromagnetismo(2I	%$`%k(
+Qual é o valor mais próximo do consumo mensal de 
+energia desse eletrodoméstico, em kWh?
+A  0,87
+B  1,73
+C  3,45
+D  11,3
+E  22,5
+Questão 96
+
+			%	#	
+2
+
+J
+
+	
+presentes em inúmeros aparelhos portáteis. Uma bateria 
+
+2%		
+		>
+(
+$!
+	
+reais apresentam resistência interna disponibilizando uma 
+
+	
+P
+#VP
+*	
+	2, conforme 
+J(#
+Y
+	
+	!
+#2
+	2
+ !
+$ 
+
+/	
+ 	 J %
+2 +
+
+
+da corrente i enquanto está conectada a um circuito de 
+resistência R$
+
+	
+P
+#V, e da resistência interna 
+r da bateria.
+Bateria
+r
+
+De posse de um voltímetro V , de um amperímetro A  e 
+
+
+		>/
+	
+R$J'
+%
+avaliar a carga da bateria é:
+A
+R
+A
+V
+B
+R
+A
+V
+C
+R
+V
+A
+D
+R
+A
+V
+E
+R
+V
+A
+Questão 97
+No manual de instruções de um conjunto de 
+30 lâmpadas idênticas, usadas para enfeite, está 
+
+	%
+
+"
+#
+	
+2J
+
+rede elétrica de 120 V resultando em uma corrente 
+2 
+ $& (  
+$  2  P 
+%>2
+2%%	'
+
+2%	#	
+
+%	'
+	
+
+(
+
+%	
+2J"$%
+
+!
+/	
+
+$
+
+2
+2%$
+'	
+	
+
+(
+Qual a potência nominal de cada lâmpada?
+A  4 W
+B  18 W
+C  55 W
+D  180 W
+E  540 W

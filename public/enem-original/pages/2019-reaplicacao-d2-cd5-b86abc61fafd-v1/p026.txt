@@ -1,0 +1,102 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 26
+Questão 162	
+O dono de um salão de festas precisa decorar cinco 
+pilastras verticais cilíndricas idênticas, cujo raio da base 
+mede 10 cm. O objetivo é revestir integralmente essas 
+pilastras com faixas de menor comprimento possível, de 
+modo que cada uma tenha seis faixas de cor preta e 
+cinco faixas de cor branca, conforme ilustrado na figura.
+Ele orçou as faixas em cinco lojas que as 
+comercializam na largura e nas cores desejadas, 
+porém, em todas elas, só são vendidas peças inteiras. 
+Os comprimentos e os respectivos preços das peças 
+comercializadas por loja estão apresentados no quadro.
+Loja
+Comprimento da 
+peça (em metro)
+Preço da peça 
+(em real)
+I 
+3 
+11,00 
+II 
+7 
+19,00 
+III 
+10 
+33,00 
+IV 
+14 
+37,00 
+V 
+22 
+61,00 
+O dono do salão de festas decidiu efetuar a compra 
+em uma única loja, optando por aquela em que a compra 
+ficaria mais barata.
+Utilize 3 como valor aproximado para π. 
+A loja na qual o dono do salão de festas deve comprar 
+as peças necessárias para confeccionar as faixas é
+A	 I.
+B	 II.
+C	 III.
+D	 IV.
+E	 V.
+Questão 163	
+Considere que a safra nacional de cereais, 
+leguminosas e oleaginosas, em 2012, aponte uma 
+participação por região conforme indicado no gráfico. 
+Em valores absolutos, essas estimativas indicam que 
+as duas regiões maiores produtoras deveriam produzir 
+juntas um total de 119,8 milhões de toneladas em 2012.
+Sul
+37,2%
+Sudeste
+11,4%
+Nordeste
+10,4%
+Norte
+2,7%
+Centro-Oeste
+38,3%
+De acordo com esses dados, a produção estimada, 
+em milhão de tonelada, de cereais, leguminosas e 
+oleaginosas, em 2012, na Região Sudeste do país, 
+foi um valor mais aproximado de
+A	 11,4.
+B	 13,6.
+C	 15,7.
+D	 18,1.
+E	 35,6.
+Questão 164	
+O projeto de transposição do Rio São Francisco 
+consiste na tentativa de solucionar um problema que 
+há muito afeta as populações do semiárido brasileiro, 
+a seca. O projeto prevê a retirada de 26,4 m³/s de água 
+desse rio. Para tornar mais compreensível a informação 
+do volume de água a ser retirado, deseja-se expressar 
+essa quantidade em litro por minuto.
+Disponível em: www.infoescola.com. Acesso em: 28 out. 2015.
+Com base nas informações, qual expressão representa 
+a quantidade de água retirada, em litro por minuto?
+A
+26 4
+1000
+60
+,
+×
+B
+26 4
+10
+60
+,
+×
+C
+26,4 × 1 × 60 
+D
+26,4 × 10 × 60
+E
+26,4 × 1 000 × 60
+Vista lateral
+da pilastra
+*DO0525AM26*

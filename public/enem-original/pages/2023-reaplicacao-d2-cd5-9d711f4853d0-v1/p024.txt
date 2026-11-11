@@ -1,0 +1,133 @@
+24
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 159	
+Estudantes de psicologia experimental estão analisando 
+um modelo matemático que foi desenvolvido a partir de 
+um experimento com pombos. Nesse experimento, um 
+alimento considerado como uma recompensa reforçadora 
+era fornecido em quantidades (Q) para as aves, com a 
+possibilidade de atraso no tempo de entrega.
+O modelo matemático que relaciona os valores 
+reforçadores V1 e V2 de duas recompensas em função de suas 
+respectivas quantidades Q1 e Q2 e de seus respectivos tempos 
+de atraso T1 e T2 na disponibilização de cada uma delas é
+V
+V
+Q
+Q
+T
+T
+1
+2
+1
+2
+2
+1
+
+
+Ao analisarem o caso em que a quantidade Q1 é o 
+dobro da quantidade Q2, cinco estudantes fizeram as 
+seguintes afirmações sobre em que condição o valor V1 
+será maior que o valor V2:
+•	 estudante 1: sempre, pois Q1 é o dobro de Q2;
+•	 estudante 2: apenas quando a razão entre T2 e T1 
+for maior que 0,5;
+•	 estudante 3: apenas quando a razão entre T2 e T1 
+for menor que 0,5;
+•	 estudante 4: apenas quando T1 for igual a T2;
+•	 estudante 5: apenas quando a razão entre T2 e T1 
+ for maior que 0,5 e menor que 1.
+Qual estudante fez a afirmação correta?
+A	
+A	 1
+B	
+B	 2
+C	
+C	 3
+D	
+D	 4
+E	
+E	 5
+QUESTÃO 160	
+Em uma sala escura há um ponto luminoso, a mais 
+de 3 metros de distância de uma parede, e um disco 
+pendurado, paralelo à parede, entre ela e o ponto 
+luminoso. O disco encontra-se a 1 metro de distância do 
+ponto luminoso, projetando uma sombra S1, em formato 
+de círculo, na parede. Esse disco é afastado mais 2 m do 
+ponto luminoso, em direção à sombra e sem encostar na 
+parede, projetando outra sombra S2, também no formato 
+de um círculo.
+Sejam A1 a área de S1 e A2 a área de S2.
+O valor de A
+A
+1
+2
+ é
+A	
+A	 1.
+B	
+B	 2.
+C	
+C	 3.
+D	
+D	 4.
+E	
+E	 9.
+QUESTÃO 157	
+Em um pronto-socorro, um paciente ingeriu, à 
+meia-noite, um comprimido que continha 800 mg de uma 
+medicação. O médico, ao liberar o paciente, informou 
+que, caso ele voltasse a sentir dores, deveria tomar outro 
+comprimido daquele, no máximo três vezes, nas próximas 
+24 horas, dependendo das recomendações da bula. 
+Como o paciente voltou a sentir dores ao chegar em 
+casa, ainda na madrugada, decidiu seguir a orientação 
+do médico e leu a bula do remédio. O paciente verificou 
+que, a cada 6 horas, a quantidade dessa medicação no 
+organismo se reduzia à metade da quantidade anterior. 
+Observou também a recomendação de que a pessoa 
+deveria, preferencialmente, ingerir um novo comprimido 
+quando a quantidade de medicação no organismo 
+estivesse compreendida entre 200 mg e 100 mg.
+Seguindo as informações e recomendações da bula, em 
+que período(s) do dia o paciente deveria tomar novamente 
+o remédio?
+A	
+A	 Um na mesma madrugada, um de manhã e mais um 
+à tarde.
+B	
+B	 Dois pela manhã e mais um à tarde.
+C	
+C	 Um pela manhã, um à tarde e mais um à noite.
+D	
+D	 Apenas um à tarde.
+E	
+E	 Apenas um à noite.
+QUESTÃO 158	
+Uma pessoa, procurando um estacionamento, encontrou 
+cinco opções com as seguintes formas de cobrança:
+•	 A: R$ 6,00 por hora ou fração de hora;
+•	 B: R$ 6,00 pelas duas primeiras horas e R$ 3,00 
+a cada hora ou fração de hora subsequente;
+•	 C: R$ 6,00 por hora ou fração de hora, com tolerância 
+de 15 minutos;
+•	 D: R$ 6,00 pelas duas primeiras horas e R$ 3,00 
+a cada hora ou fração de hora subsequente, com 
+tolerância de 15 minutos;
+•	 E: R$ 0,10 por minuto.
+Essa pessoa irá utilizar o estacionamento por 5 horas 
+e 12 minutos.
+O estacionamento que permite a essa pessoa pagar o 
+menor valor possível é
+A	
+A	 A.
+B	
+B	 B.
+C	
+C	 C.
+D	
+D	 D.
+E	
+E	 E.
+*020125AM24*

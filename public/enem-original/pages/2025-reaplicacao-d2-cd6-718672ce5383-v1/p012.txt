@@ -1,0 +1,32 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+12
+Questão 126 
+Pretende-se utilizar um aquecedor d’água, mas a rede elétrica local não suporta a potência dissipada, interrompendo seu 
+funcionamento. A solução criativa adotada foi associar em série, ao primeiro, um segundo aquecedor idêntico. Com essa solução, 
+o tempo que leva para ferver determinado volume de água é t.
+Quanto tempo levaria para ferver o mesmo volume de água, se a rede suportasse um único aquecedor?
+A 4t
+B 2t
+C t
+D t
+2
+E t
+4
+Questão 127 
+Considere o esquema básico de funcionamento de uma usina nuclear responsável pelo fornecimento de energia elétrica a 
+uma cidade próxima.
+No reator, ocorre a fissão nuclear, que gera energia suficiente para aquecer a água dentro do gerador de vapor. O vapor 
+passa pelas pás da turbina gerando energia elétrica. Em seguida, ele é resfriado no condensador. A bomba l é responsável por 
+fazer a água aquecida pela fissão nuclear circular e aquecer a água dentro da câmara geradora de vapor. A bomba ll leva a água 
+do condensador para a câmara geradora de vapor. A bomba lll faz circular a água do ambiente aquático para resfriar/condensar 
+o vapor que passou pelas turbinas. As setas cinza indicam o sentido do fluxo de água.
+Disponível em: https://energiainteligenteufjf.com.br. Acesso em: 5 mar. 2024 (adaptado).
+Se a bomba l parar de funcionar, o que ocorrerá na usina nuclear?
+A Aquecimento do reator da usina.
+B Aumento da atividade da turbina.
+C Resfriamento do ambiente aquático.
+D Inundação de água no condensador.
+E Aceleração do consumo de combustível.
+*020625CI12*
+eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeN2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025
+eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeN2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025

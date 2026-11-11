@@ -1,0 +1,86 @@
+CN - 2° dia | Caderno 7 - AZUL - Página 7
+*020725AZ7*
+2ª aplicação
+Questão 110          
+Tanto a conservação de materiais biológicos como 
+o resfriamento de certos fotodetectores exigem baixas 
+temperaturas que não são facilmente atingidas por 
+refrigeradores. Uma prática comum para atingi-las é 
+o uso de nitrogênio líquido, obtido pela expansão 
+adiabática do gás N2, contido em um recipiente 
+acoplado a um êmbolo, que resulta no resfriamento 
+em temperaturas que chegam até seu ponto de 
+liquefação em −196 °C. A figura exibe o esboço de 
+curvas de pressão em função do volume ocupado por 
+uma quantidade de gás para os processos isotérmico 
+e adiabático. As diferenças entre esses processos 
+podem ser identificadas com base na primeira lei da 
+termodinâmica, que associa a variação de energia 
+interna à diferença entre o calor trocado com o meio 
+exterior e o trabalho realizado no processo.
+Isoterma
+Volume
+Adiabática
+Pressão
+ 
+A expansão adiabática viabiliza o resfriamento do N2 
+porque
+A 	 a entrada de calor que ocorre na expansão por causa 
+do trabalho contribui para a diminuição da temperatura.
+B 	 a saída de calor que ocorre na expansão por causa do 
+trabalho contribui para a diminuição da temperatura.
+C 	 a variação da energia interna é nula e o trabalho é 
+associado diretamente ao fluxo de calor, que diminui 
+a temperatura do sistema.
+D 	 a variação da energia interna é nula e o trabalho é 
+associado diretamente à entrada de frio, que diminui 
+a temperatura do sistema.
+E 	 o trabalho é associado diretamente à variação de 
+energia interna e não há troca de calor entre o gás e 
+o ambiente.
+Questão 111          
+O peróxido de hidrogênio é um produto secundário do 
+metabolismo celular e apresenta algumas funções úteis, 
+mas, quando em excesso, é prejudicial, gerando radicais 
+que são tóxicos para as células. Para se defender, o 
+organismo vivo utiliza a enzima catalase, que decompõe 
+H2O2 em H2O e O2. A energia de reação de decomposição, 
+quando na presença e ausência da catalase, está 
+mostrada no gráfico.
+H2O2
+Progresso da reação
+Reação sem catalase
+Reação com catalase
+Energia potencial
+H2O + ¹/2 O2
+Disponível em: www.pontociencia.org.br.  Acesso em: 14 ago. 2013 (adaptado).
+Na situação descrita, o organismo utiliza a catalase 
+porque ela
+A 	 diminui a energia de ativação.
+B 	 permite maior rendimento da reação.
+C 	 diminui o valor da entalpia da reação.
+D 	 consome rapidamente o oxigênio do reagente.
+E 	 reage rapidamente com o peróxido de hidrogênio.
+Questão 112          
+As plantas, em sua fase de crescimento, necessitam 
+de grande quantidade de carbono, sequestrado pela 
+fotossíntese, para a produção de biomassa.
+O sequestro de carbono pelas plantas é aumentado
+A 	 reciclando papel.
+B 	 mantendo intactas as florestas nativas.
+C 	 fazendo o replantio das áreas degradadas.
+D 	 evitando a queima de madeira e de áreas de floresta.
+E 	 substituindo a madeira de bens duráveis por materiais 
+alternativos.
+Questão 113          
+A irradiação e o sucesso evolutivo das angiospermas 
+estão associados à ação de animais que atuam na 
+polinização de suas flores, principalmente os insetos. 
+Nessa relação, os insetos foram e ainda são beneficiados 
+com alimento.
+Para as angiospermas, essa coevolução foi vantajosa por
+A 	 reduzir a ação dos herbívoros.
+B 	 reduzir a competição interespecífica.
+C 	 aumentar sua variabilidade genética.
+D 	 aumentar a produção de grãos de pólen.
+E 	 aumentar a independência da água para reprodução.

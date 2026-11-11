@@ -10,7 +10,12 @@ import { Quiz } from "@/components/enem/Quiz";
 import { Bank, Notebook } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts } from "@/lib/enem/attempts";
 import { createBankView } from "@/lib/enem/bank-view";
-import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog";
+import {
+  DAILY_MISSION,
+  QUESTIONS,
+  QUESTIONS_BY_ID,
+  hasReviewedExplanation,
+} from "@/lib/enem/catalog";
 import { PendingAttemptConflict } from "@/lib/enem/contracts";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -305,7 +310,11 @@ describe("prática do ENEM", () => {
 
     render(practice(<BankHarness />));
     fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(screen.getByText(`45 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    const reviewed = QUESTIONS.filter(hasReviewedExplanation);
+    expect(reviewed.length).toBeGreaterThan(45);
+    expect(
+      screen.getByText(`${reviewed.length} de ${QUESTIONS.length} questões`),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });

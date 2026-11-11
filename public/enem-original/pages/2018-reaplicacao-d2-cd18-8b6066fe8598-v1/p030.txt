@@ -1,0 +1,91 @@
+QUESTÃO 176	
+Em um jogo de tabuleiro, a pontuação é marcada 
+com fichas coloridas. Cada ficha vermelha vale um ponto. 
+Três fichas vermelhas podem ser trocadas por uma azul, 
+três fichas azuis podem ser trocadas por uma branca, e 
+três fichas brancas podem ser trocadas por uma verde. 
+Ao final do jogo, os jogadores A, B e C terminaram, cada 
+um, com as quantidades de fichas, conforme a tabela 
+seguinte:
+Fichas 
+verdes
+Fichas 
+brancas
+Fichas 
+azuis
+Fichas 
+vermelhas
+Jogador A
+3
+1
+1
+4
+Jogador B
+2
+4
+0
+9
+Jogador C
+1
+5
+8
+2
+De acordo com essa tabela, as classificações em primeiro, 
+segundo e terceiro lugares ficaram, respectivamente, 
+para os jogadores
+A	 A, B e C.
+B	 B, A e C.
+C	 C, B e A.
+D	 B, C e A.
+E	 C, A e B.
+QUESTÃO 177	
+Em março de 2011, um terremoto de 9,0 graus de 
+magnitude na escala Richter atingiu o Japão matando 
+milhares de pessoas e causando grande destruição. 
+Em janeiro daquele ano, um terremoto de 7,0 graus na 
+escala Richter atingiu a cidade de Santiago Del Estero, 
+na Argentina. A magnitude de um terremoto, medida 
+pela escala Richter, é R
+A
+A
+= log
+)
+(
+ 0
+, em que A é a 
+amplitude do movimento vertical do solo, informado em 
+um sismógrafo, A 0 é uma amplitude de referência e log 
+representa o logaritmo na base 10.
+Disponível em: http://earthquake.usgs.gov. Acesso em: 28 fev. 2012 (adaptado).
+A razão entre as amplitudes dos movimentos verticais dos 
+terremotos do Japão e da Argentina é
+A 128
+,
+B 2 0
+,
+C 10
+9
+7
+D 100
+E 10
+10
+9
+7
+−
+QUESTÃO 178	
+A figura mostra uma anticlepsidra, que é um sólido 
+geométrico obtido ao se retirar dois cones opostos pelos 
+vértices de um cilindro equilátero, cujas bases coincidam 
+com as bases desse cilindro. A anticlepsidra pode ser 
+considerada, também, como o sólido resultante da 
+rotação de uma figura plana em torno de um eixo.
+Disponível em: www.klickeducacao.com.br. Acesso em: 12 dez. 2012 (adaptado).
+A figura plana cuja rotação em torno do eixo indicado gera 
+uma anticlepsidra como a da figura acima é
+A	  
+D
+B	  
+E
+C	  
+MT - 2º dia | Caderno 18 - CINZA - Página 30
+*DO1825CI30*

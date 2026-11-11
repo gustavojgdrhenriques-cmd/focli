@@ -1,0 +1,155 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 157
+6REUH XP VLVWHPD FDUWHVLDQR FRQVLGHUDVH XPD
+malha formada por circunferências de raios com medidas 
+GDGDV SRU Q~PHURV QDWXUDLV H SRU  VHPLUUHWDV FRP
+extremidades na origem, separadas por ângulos de π
+6
+rad, 
+FRQIRUPHD¿JXUD
+A
+B
+6
+5
+4
+3
+2
+1
+5
+6
+4
+3
+2
+1
+0
+1
+1
+2
+3
+4
+5
+6
+2
+3
+4
+5
+6
+x
+y
+Suponha que os objetos se desloquem apenas pelas 
+VHPLUUHWDV H SHODV FLUFXQIHUrQFLDV GHVVD PDOKD QmR
+podendo passar pela origem (0 ; 0).
+Considere o valor de S FRP DSUR[LPDomR GH SHOR
+menos, uma casa decimal.
+Para realizar o percurso mais curto possível ao longo da 
+malha, do ponto B até o ponto A, um objeto deve percorrer 
+uma distância igual a
+A
+2
+1
+3
+8
+⋅
+⋅+
+π
+B
+2
+2
+3
+6
+⋅
+⋅
++
+π
+C
+2
+3
+3
+4
+⋅
+⋅
++
+π
+D
+2
+4
+3
+2
+⋅
+⋅
++
+π
+E
+2
+5
+3
+2
+⋅
+⋅
++
+π
+QUESTÃO 158
+8P DUWHVmR SRVVXL SRWHV FLOtQGULFRV GH WLQWD FXMDV
+PHGLGDV H[WHUQDV VmR  FP GH GLkPHWUR H  FP GH
+altura. Ele pretende adquirir caixas organizadoras para 
+armazenar seus potes de tinta, empilhados verticalmente 
+com tampas voltadas para cima, de forma que as caixas 
+possam ser fechadas.
+No mercado, existem cinco opções de caixas 
+organizadoras, com tampa, em formato de paralelepípedo 
+reto retângulo, vendidas pelo mesmo preço, possuindo as 
+seguintes dimensões internas:
+Modelo
+Comprimento
+(cm)
+Largura
+(cm)
+Altura
+(cm)
+,
+8
+8
+
+,,
+8
+
+
+,,,
+18
+5
+35
+,9
+
+
+
+V
+
+8
+
+4XDO GHVVHV PRGHORV R DUWHVmR GHYH DGTXLULU SDUD
+conseguir armazenar o maior número de potes por caixa?
+A ,
+B ,,
+C ,,,
+D ,9
+E V
+QUESTÃO 159
+A prefeitura de um pequeno município do interior 
+GHFLGH FRORFDU SRVWHV SDUD LOXPLQDomR DR ORQJR GH
+uma estrada retilínea, que inicia em uma praça central 
+e termina numa fazenda na zona rural. Como a praça 
+Mi SRVVXL LOXPLQDomR R SULPHLUR SRVWH VHUi FRORFDGR D
+80 metros da praça, o segundo, a 100 metros, o terceiro, 
+D  PHWURV H DVVLP VXFHVVLYDPHQWH PDQWHQGRVH
+sempre uma distância de vinte metros entre os postes, 
+até que o último poste seja colocado a uma distância de 
+1 380 metros da praça.
+Se a prefeitura pode pagar, no máximo, R$ 8 000,00 por 
+poste colocado, o maior valor que poderá gastar com a 
+FRORFDomRGHVVHVSRVWHVp
+A 5
+B 5
+C 5
+D 5
+E 5
+*DO0525AM23*

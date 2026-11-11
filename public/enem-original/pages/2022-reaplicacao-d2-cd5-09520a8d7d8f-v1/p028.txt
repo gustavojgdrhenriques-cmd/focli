@@ -1,0 +1,88 @@
+28 
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 171	
+Uma empresa produz um equipamento para 
+aquecimento de banheiras de hidromassagem. 
+Por meio de uma amostra representativa de seus 
+produtos, registrou em um quadro a quantidade desses 
+equipamentos que apresentaram algum defeito e em 
+quanto tempo isso ocorreu. 
+Durabilidade 
+(mês)
+Número de 
+equipamentos 
+com defeito
+01
+05
+03
+07
+05
+38
+06
+12
+09
+102
+12
+24
+15
+90
+18
+110
+20
+02
+24
+10
+Total
+400
+Essa empresa pretende estabelecer um tempo de 
+garantia para esse equipamento, trocando-o caso não 
+dure o tempo de garantia estabelecido. No entanto, 
+a empresa não deseja trocar mais do que 3% dos 
+equipamentos.
+Com base nessas informações, o tempo de garantia 
+deve ser de
+A	
+A	 3 meses.
+B	
+B	 6 meses.
+C	
+C	 12 meses.
+D	
+D	 20 meses.
+E	
+E	 24 meses.
+QUESTÃO 172	
+O gráfico a seguir associa a distância percorrida (em 
+quilômetro) com o tempo (em minuto) gasto por um grupo 
+de carros que partiu de um mesmo ponto e se deslocou 
+em um trecho de uma rodovia. Esse grupo parou em três 
+semáforos (S1, S2 e S3) ao longo do percurso feito.
+Distância (km)
+Tempo (min)
+14
+12
+10
+8
+6
+4
+2
+0
+2
+4
+6
+8 10 12 14 16 18 20
+TEIXEIRA, P. et al. Funções 10º escolaridade. Lisboa: Ministério da Educação, 1997.
+As distâncias, em quilômetro, do ponto de partida a cada 
+um dos semáforos S1, S2 e S3 são
+A	
+A	 2, 6 e 8.
+B	
+B	 2, 8 e 16.
+C	
+C	 4, 4 e 2.
+D	
+D	 4, 8 e 10.
+E	
+E	 4, 10 e 18.
+*020125AM28*

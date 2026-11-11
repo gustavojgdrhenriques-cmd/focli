@@ -1,0 +1,68 @@
+QUESTÃO 113	
+A evolução das populações envolve processos de variação 
+e adaptação ao longo do tempo, podendo desencadear 
+o surgimento de novas raças ou espécies a partir de uma 
+preexistente. A grande diversidade de organismos presentes 
+em nosso planeta pode ser explicada pela moderna teoria 
+evolucionista, que associa o darwinismo aos conceitos de 
+genética. Com base nesses conhecimentos, é possível realizar 
+a reprodução diferencial de genótipos e a formação de raças 
+com diferentes fenótipos, como representado na figura.
+CAIN, M. et al. Discover Biology. Nova York: 
+W. W. Norton & Company, 2002 (adaptado).
+A formação dessas raças deve-se ao processo de
+A	deriva genética.
+B	seleção artificial.
+C	formação de híbridos.
+D	especiação alopátrica.
+E	divergência adaptativa.
+QUESTÃO 114	
+Um grupo de pesquisadores realizou um experimento 
+para identificar condições ideais para o crescimento de 
+ervilhas. Utilizaram um solo rico em nutrientes e minerais 
+(nitrogênio orgânico, fosfato, cálcio, potássio). Em um lote, 
+o solo foi esterilizado por calor; em outro, não. Após o 
+cultivo, em condições ideais de luminosidade e umidade, 
+as plantas cultivadas em solo esterilizado tiveram um 
+desenvolvimento inferior.
+A esterilização reduziu, para as ervilhas, a disponibilidade de
+A	água.
+B	cálcio.
+C	fosfato.
+D	potássio.
+E	nitrogênio.
+QUESTÃO 115	
+Os satélites em órbitas geoestacionárias ocupam uma 
+posição fixa em relação à superfície da Terra e, por isso, 
+podem ser usados como sistemas de comunicação. Pela 
+limitação de espaço, o número de satélites que podem ser 
+posicionados numa órbita é finito. O lançamento de um 
+satélite geoestacionário envolve três etapas:
+•	 Lança-se o satélite da base terrestre até uma órbita 
+circular próxima (órbita R1).
+•	 No estágio de propulsão, aplica-se um impulso 
+tangencial à trajetória no ponto A, mudando-se para 
+uma órbita elíptica até o satélite atingir o ponto B, 
+que coincide com o raio de sua órbita geoestacionária.
+•	 No ponto B, efetua-se uma mudança para a órbita 
+circular R2, aplicando-se um impulso tangente 
+à trajetória.
+Identificando a órbita interna como R1, a órbita 
+geoestacionária como R2 e a órbita elíptica como E, 
+as energias mecânicas do satélite nas três órbitas são 
+identificadas, respectivamente, como E1, E2 e EE.
+BEER, F. P. et al. Vector Mechanics: Static and Dynamic. 
+Nova York: McGraw-Hill, 2009.
+A relação de comparação entre as energias mecânicas 
+do satélite nas três órbitas é
+A	E2 > EE > E1.
+B	E2 < EE < E1.
+C	E1 = EE < E2.
+D	E1 < EE = E2.
+E	E1 > EE = E2.
+*020325AZ11*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+11
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

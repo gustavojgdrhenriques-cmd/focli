@@ -1,0 +1,121 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 171
+&RP R DYDQoR HP FLrQFLD GD FRPSXWDomR HVWDPRV
+próximos do momento em que o número de transistores no 
+processador de um computador pessoal será da mesma 
+ordem de grandeza que o número de neurônios em um 
+cérebro humano, que é da ordem de 100 bilhões.
+Uma das grandezas determinantes para o desempenho 
+de um processador é a densidade de transistores, que 
+é o número de transistores por centímetro quadrado. 
+Em 1986, uma empresa fabricava um processador 
+contendo 100  WUDQVLVWRUHV GLVWULEXtGRV HP  FP
+GH iUHD 'HVGH HQWmR R Q~PHUR GH WUDQVLVWRUHV SRU
+centímetro quadrado que se pode colocar em um 
+SURFHVVDGRUGREUDDFDGDGRLVDQRV/HLGH0RRUH
+'LVSRQtYHOHPZZZSRFNHWOLQWFRP$FHVVRHPGH]DGDSWDGR
+&RQVLGHUHFRPRDSUR[LPDomRSDUDORJ10
+Em que ano a empresa atingiu ou atingirá a densidade de 
+100 bilhões de transistores?
+A 1999
+B 
+C 
+D 
+E 
+QUESTÃO 172
+Uma loja vende automóveis em N parcelas iguais 
+VHP MXURV 1R PRPHQWR GH FRQWUDWDU R ¿QDQFLDPHQWR
+caso o cliente queira aumentar o prazo, acrescentando 
+mais 5 parcelas, o valor de cada uma das parcelas 
+GLPLQXL 5  RX VH HOH TXLVHU GLPLQXLU R SUD]R
+FRP  SDUFHODV D PHQRV R YDORU GH FDGD XPD GDV
+SDUFHODVVREH5&RQVLGHUHDLQGDTXHQDVWUrV
+possibilidades de pagamento, o valor do automóvel é o 
+PHVPRWRGDVVmRVHPMXURVHQmRpGDGRGHVFRQWRHP
+nenhuma das situações.
+Nessas condições, qual é a quantidade N de parcelas a 
+serem pagas de acordo com a proposta inicial da loja?
+A 
+B 
+C 
+D 
+E 58
+QUESTÃO 173
+O salto ornamental é um esporte em que cada 
+competidor realiza seis saltos. A nota em cada salto é 
+calculada pela soma das notas dos juízes, multiplicada 
+SHODQRWDGHSDUWLGDRJUDXGHGL¿FXOGDGHGHFDGDVDOWR
+)LFDHPSULPHLUROXJDURDWOHWDTXHREWLYHUDPDLRUVRPD
+das seis notas recebidas.
+2 DWOHWD  LUi UHDOL]DU R ~OWLPR VDOWR GD ¿QDO
+Ele observa no Quadro 1, antes de executar o salto, 
+o recorte do quadro parcial de notas com a sua 
+FODVVL¿FDomR H D GRV WUrV SULPHLURV OXJDUHV DWp DTXHOH
+momento.
+Quadro 1
+&ODVVL¿FDomR
+Atleta
+6o Salto
+Total
+1o
+3
+135,0
+
+o
+
+
+
+3o
+8
+
+
+6o
+10
+
+Ele precisa decidir com seu treinador qual salto 
+deverá realizar. Os dados dos possíveis tipos de salto 
+HVWmRQR4XDGUR
+Quadro 2
+Tipo
+de
+salto
+Nota
+de
+partida
+Estimativa da 
+soma das notas 
+dos  juízes
+Probabilidade
+de obter a 
+nota
+T1
+
+
+
+7
+
+58
+
+T3
+
+55
+
+7
+
+50
+
+T5
+3,0
+53
+
+O atleta optará pelo salto com a maior probabilidade 
+de obter a nota estimada, de maneira que lhe permita 
+alcançar o primeiro lugar.
+Considerando essas condições, o salto que o atleta 
+deverá escolher é o de tipo
+A T1.
+B 7
+C T3.
+D 7
+E T5.
+*DO0525AM27*

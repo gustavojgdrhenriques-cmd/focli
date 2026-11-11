@@ -1,0 +1,138 @@
+30
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 175	
+A tartaruga ou tachão de trânsito é um dispositivo de 
+sinalização horizontal utilizado para canalizar o tráfego 
+ou garantir o afastamento do fluxo de veículos de zonas 
+perigosas ou com grande risco de acidentes. A Figura 1 
+apresenta alguns deles já instalados.
+Figura 1
+Disponível em: www.alfasinalizacao.com.br. Acesso em: 28 nov. 2021 (adaptado).
+O modelo geométrico de um tachão está representado 
+na Figura 2. Ele é formado por duas faces retangulares 
+paralelas e quatro faces trapezoidais. Suas arestas 
+laterais, se prolongadas, concorrem em um mesmo ponto.
+Figura 2
+Qual é o sólido representado pelo modelo geométrico 
+do tachão?
+A	
+A	 Paralelepípedo reto.
+B	
+B	 Paralelepípedo oblíquo.
+C	
+C	 Pirâmide quadrangular.
+D	
+D	 Tronco de pirâmide hexagonal.
+E	
+E	 Tronco de pirâmide quadrangular.
+ 
+QUESTÃO 176	
+Os candidatos A, B e C participaram de um concurso 
+composto por uma prova de Matemática, uma de Português 
+e outra de Geografia, sendo os pesos dessas três provas 
+diferentes. As notas obtidas por esses três candidatos e 
+os pesos atribuídos a essas provas estão representados 
+nas tabelas:
+Candidato
+Matemática
+Português
+Geografi a
+A
+9
+6
+7
+B
+8
+7
+8
+C
+9
+5
+6
+Tabela I (Notas)
+Matérias
+Pesos
+Matemática
+3
+Português
+2
+Geografi a
+1
+Tabela II (Pesos)
+As notas finais são obtidas somando-se os produtos 
+das notas pelos respectivos pesos. As notas finais dos três 
+candidatos podem ser obtidas multiplicando-se a matriz 
+das notas dos três candidatos nas três provas pela matriz 
+dos pesos das três provas.
+A matriz das notas finais dos três candidatos é
+A	
+A	  52
+37
+43
+
+
+B	
+B	  
+46
+46
+43
+
+
+
+
+
+
+
+
+C	
+C	  
+66
+46
+20
+
+
+
+
+
+
+
+
+D	
+D	  
+27
+12
+7
+24
+14
+8
+27
+10
+6
+
+
+
+
+
+
+
+
+E	
+E	  
+27
+18
+21
+16
+14
+16
+9
+5
+6
+
+
+
+
+
+
+
+
+*020125AM30*

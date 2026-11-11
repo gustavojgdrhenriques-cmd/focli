@@ -1,0 +1,71 @@
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 24
+*020725AZ24*
+Questão 159          
+Um professor pediu aos seus alunos que esboçassem um gráfico representando a relação entre metro cúbico e litro, 
+utilizando um software. Pediu ainda que representassem graficamente os pontos correspondentes às transformações 
+de 0 m³, 2 m³ e 4 m³ em litro.
+O professor recebeu de cinco alunos os seguintes gráficos:
+2
+3
+3 4
+2 000
+4 000
+I
+V
+L
+L
+L
+L
+L
+1 600
+400
+II
+2
+4
+III
+200
+400
+IV
+m3
+0
+2
+4
+m3
+0
+2
+4
+m3
+0
+2
+4
+m3
+0
+2
+4
+m3
+0
+2
+4
+O gráfico que melhor representa o esboço da transformação de metro cúbico para litro é o do aluno
+A	 I.
+B	 II.
+C	 III.
+D 	 IV.
+E	 V.
+Questão 160          
+O nanofio é um feixe de metais semicondutores usualmente utilizado na fabricação de fibra óptica. A imagem 
+ilustra, sem escala, as representações das medidas dos diâmetros de um nanofio e de um fio de cabelo, possibilitando 
+comparar suas espessuras e constatar o avanço das novas tecnologias.
+ 
+O número que expressa a razão existente entre o comprimento do diâmetro de um fio de cabelo e o de um nanofio é
+A  6 × 10
+−14
+B  6 × 10
+−5
+9
+C  6 × 10
+5
+9
+D  6 × 10 4
+E  6 × 10 45

@@ -1,0 +1,72 @@
+*020725AZ29*
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 29
+Questão 174          
+No desenho técnico, é comum representar um 
+sólido por meio de três vistas (frontal, perfil e superior), 
+resultado da projeção do sólido em três planos, 
+perpendiculares dois a dois.
+A figura representa as vistas de uma torre.
+Vista
+frontal
+Vista
+perfil
+Vista
+superior
+Disponível em: www.uems.br. Acesso em: 11 dez. 2012 (adaptado).
+Com base nas vistas fornecidas, qual figura melhor 
+representa essa torre?
+A
+B
+C
+D
+E
+Questão 175          
+O governador de um estado propõe a ampliação de 
+investimentos em segurança no transporte realizado por 
+meio de trens. Um estudo para um projeto de lei prevê que 
+se tenha a presença de três agentes mulheres, distribuídas 
+entre os 6 vagões de uma composição, de forma que 
+duas dessas agentes não estejam em vagões adjacentes, 
+garantindo assim maior segurança aos usuários.
+Disponível em: www.sisgraph.com.br. Acesso em: 29 jan. 2015 (adaptado).
+A expressão que representa a quantidade de maneiras 
+distintas das três agentes serem distribuídas nos vagões é
+A  C
+3
+4 + 3!
+B  C
+3
+6
+C  C
+3
+4
+3!
+×
+D  A
+3
+6
+E  A
+3
+4
+3!
+×
+Questão 176          
+Em uma campanha promocional de uma loja, um 
+cliente gira uma roleta, conforme a apresentada no 
+esquema, almejando obter um desconto sobre o valor 
+total de sua compra. O resultado é o que está marcado na 
+região apontada pela seta, sendo que todas as regiões 
+são congruentes. Além disso, um dispositivo impede 
+que a seta venha a apontar exatamente para a linha 
+de fronteira entre duas regiões adjacentes. Um cliente 
+realiza uma compra e gira a roleta, torcendo para obter o 
+desconto máximo.
+A probabilidade, em porcentagem, de esse cliente ganhar 
+o desconto máximo com um único giro da roleta é melhor 
+aproximada por
+A 	 8,3.
+B 	 10,0.
+C 	 12,5.
+D 	 16,6.
+E 	 50,0

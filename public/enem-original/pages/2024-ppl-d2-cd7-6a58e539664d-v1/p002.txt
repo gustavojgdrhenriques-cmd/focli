@@ -1,0 +1,95 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS
+Questões de 91 a 135
+QUESTÃO 91	
+Tendo em vista a necessidade de economia de energia elétrica, os climatizadores de ar surgem como uma 
+alternativa econômica. Esses dispositivos utilizam a evaporação da água como método de troca de calor, conforme 
+esquematizado na figura.
+O ar externo (quente) é aspirado para o interior do painel evaporativo e, em contato com a água fria, tem sua 
+temperatura diminuída. Umidificado e mais frio, o ar é empurrado pelo ventilador ao ambiente interno. Quanto maior 
+é a redução de temperatura produzida pelo climatizador, maior é a sua eficiência. A Tabela 1 apresenta a redução 
+de temperatura produzida por um desses aparelhos, em função da temperatura de entrada do ar e de sua umidade 
+relativa (UR) percentual; enquanto a Tabela 2 apresenta os valores médios de temperatura (T) e os valores da UR do 
+ar de cinco cidades brasileiras, no mês de setembro.
+Tabela 1
+Temperatura de entrada do ar (°C)
+25,5
+26,0
+26,5
+27,0
+27,5
+28,0
+28,5
+Umidade relativa do ar (%)
+Redução de temperatura produzida
+30 a 39
+8,6
+8,7
+8,8
+9,0
+9,1
+9,2
+9,4
+40 a 49
+7,1
+7,2
+7,3
+7,4
+7,5
+7,6
+7,8
+50 a 59
+5,6
+5,7
+5,8
+5,9
+6,0
+6,1
+6,2
+60 a 69
+4,5
+4,6
+4,6
+4,7
+4,7
+4,8
+4,8
+70 a 80
+2,5
+2,5
+2,5
+2,5
+2,6
+2,6
+2,6
+Tabela 2
+Cidade
+T (°C)
+UR (%)
+Barbalha (CE)
+26,0
+58
+Belém (PA)
+27,5
+75
+Cáceres (MT)
+28,5
+51
+Corumbá (MS)
+27,0
+52
+Janaúba (MG)
+25,5
+40
+Disponível em: https://pt.climate-data.org.; www.brizztech.com.br. Acesso em: 25 nov. 2021(adaptado).
+Considerando os dados apresentados para o mês de setembro, em qual destas cidades o climatizador de ar é 
+mais eficiente?
+A	Barbalha.
+B	Belém.
+C	Cáceres.
+D	Corumbá.
+E	Janaúba.
+*020325AZ2*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+2
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

@@ -1,0 +1,82 @@
+6 
+CN - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+*020125AM6*
+Questão 105
+Um garoto precisa montar um circuito que acenda 
+três lâmpadas de cores diferentes, uma de cada vez. 
+2
+ 	%
+ 	 2%	$ 
+ 	$  !
+ 
+ 	
+interruptores, como ilustrado, junto com seu símbolo de 
+três pontos. Quando esse interruptor fecha AB, abre BC 
+
+#
+/#
+	(
+Lâmpadas
+VERDE
+VERMELHA
+AZUL
+Bateria
+A
+B
+C
+A
+B
+C
+O garoto fez cinco circuitos elétricos usando os dois 
+interruptores, mas apenas um satisfaz a sua necessidade. 
+Esse circuito é representado por
+A 
+VERDE
+VERMELHA
+AZUL
+A
+B
+C
+A
+B
+C
+B 
+VERDE
+VERMELHA
+AZUL
+A
+B
+C
+A
+B
+C
+C 
+VERDE
+VERMELHA
+AZUL
+A
+B
+C
+A
+B
+C
+D 
+VERDE
+VERMELHA
+AZUL
+A
+B
+C
+A
+B
+C
+E 
+VERDE
+VERMELHA
+AZUL
+A
+B
+C
+A
+B
+C

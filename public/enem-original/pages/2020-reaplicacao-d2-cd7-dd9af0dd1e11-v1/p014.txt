@@ -1,0 +1,103 @@
+*020725AZ14*
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 14
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+Questão 136          
+O quadro mostra o número de gols feitos pela equipe 
+A em campeonatos estaduais de futebol, no período de 
+2007 a 2012.
+Ano
+Número de gols
+2007
+64
+2008
+59
+2009
+61
+2010
+45
+2011
+61
+2012
+58
+Faltando ainda alguns jogos para o término do 
+campeonato estadual de 2013, o número de gols 
+marcados pela equipe B era 52. O técnico dessa equipe 
+fez um levantamento para saber quantos gols sua equipe 
+deveria marcar nos próximos jogos de modo que, ao 
+final do campeonato, o número total de gols marcados 
+pela equipe B ultrapasse a média de gols marcados pela 
+equipe A nos campeonatos de 2007 a 2012.
+Quantos gols, no mínimo, a equipe B ainda precisaria marcar?
+A	 2
+B 	 6
+C	 7
+D	 9
+E	 10
+Questão 137          
+Provedores de conteúdos postam anúncios de 
+empresas em seus websites. O provedor A cobra R$ 0,10 
+por clique feito no anúncio, além do pagamento de uma 
+taxa de contratação de R$ 50,00. O provedor B cobra uma 
+taxa de contratação por anúncio mais atrativa, no valor de 
+R$ 20,00, mais um valor por clique feito no anúncio. Para 
+um anúncio que receberá 100 cliques, o provedor B fixará 
+uma proposta com um valor a ser cobrado por clique, de 
+modo que venha a receber, pelo menos, o mesmo total 
+que receberia o provedor A.
+O gerente do provedor B deve avaliar os valores por 
+clique a serem fixados.
+O valor mínimo que o gerente do provedor B deverá 
+escolher é
+A 	 R$ 0,11
+B 	 R$ 0,14
+C 	 R$ 0,30
+D 	 R$ 0,40  
+E 	 R$ 0,41
+Questão 138          
+O índice pluviométrico é uma medida, em milímetro, 
+que fornece a quantidade de precipitação de chuva num 
+determinado local e num intervalo de tempo (hora, dia, 
+mês e/ou ano). Os valores mensais do índice pluviométrico 
+de uma cidade brasileira, no primeiro semestre, são 
+mostrados no gráfico.
+ Abr.  Maio   Jun.      
+110
+90
+70
+50
+30
+10
+0
+Jan.   Fev.   Mar.
+Índice pluviométrico (mm)
+De acordo com a previsão meteorológica, o índice 
+pluviométrico no mês de julho será igual ao índice do mês 
+de junho somado à variação correspondente ao maior 
+acréscimo, em milímetro, do índice pluviométrico entre 
+dois meses consecutivos do semestre apresentado.
+O índice pluviométrico, em milímetro, previsto para o mês 
+de julho, na cidade considerada, será igual a
+A 	 30.
+B 	 50.
+C	 70.
+D 	 80.
+E 	 90.
+Questão 139          
+Um banho propicia ao indivíduo um momento de 
+conforto e reenergização. Porém, o desperdício de água 
+gera prejuízo para todos.
+Considere que cada uma das cinco pessoas de 
+uma família toma dois banhos por dia, de 15 minutos 
+cada. Sabe-se que a cada hora de banho são gastos 
+aproximadamente 540 litros de água. Considerando que 
+um mês tem 30 dias, podemos perceber que o consumo 
+de água é bem significativo.
+A quantidade total de litros de água consumida, nos banhos 
+dessa família, durante um mês, é mais próxima de
+A 	 1 350.
+B	 2 700.
+C	 20 250.
+D	 20 520.
+E 	 40 500.

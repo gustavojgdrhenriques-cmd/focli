@@ -1,0 +1,71 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 17
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+Questão 136	
+O boliche é um esporte cujo objetivo é derrubar, com 
+uma bola, uma série de pinos alinhados em uma pista. 
+A professora de matemática organizou um jogo de 
+boliche em que os pinos são garrafas que possuem 
+rótulos com números, conforme mostra o esquema.
+6,8
+9
+12
+34% 0,75
+3
+4
+6
+8
+75%
+3,4
+4
+3
+4,3
+O aluno marca pontos de acordo com a soma das 
+quantidades expressas nos rótulos das garrafas que 
+são derrubadas. Se dois ou mais rótulos representam 
+a mesma quantidade, apenas um deles entra na 
+contagem dos pontos. Um aluno marcou 7,55 pontos em 
+uma jogada. Uma das garrafas que ele derrubou tinha o 
+rótulo 6,8.
+A quantidade máxima de garrafas que ele derrubou para 
+obter essa pontuação é igual a
+A	 2.
+B	 3.
+C	 4.
+D	 5.
+E	 6.
+Questão 137	
+As coordenadas usualmente utilizadas na localização 
+de um ponto sobre a superfície terrestre são a latitude 
+e a longitude. Para tal, considera-se que a Terra tem a 
+forma de uma esfera.
+Um meridiano é uma circunferência sobre a 
+superfície da Terra que passa pelos polos Norte e Sul, 
+representados na figura por PN e PS. O comprimento 
+da semicircunferência que une os pontos PN e PS tem 
+comprimento igual a 20 016 km. A linha do Equador 
+também é uma circunferência sobre a superfície da 
+Terra, com raio igual ao da Terra, sendo que o plano 
+que a contém é perpendicular ao que contém qualquer 
+meridiano.
+Seja P um ponto na superfície da Terra, C o centro 
+da Terra e o segmento PC  um raio, conforme mostra a 
+figura. Seja ϕ  o ângulo que o segmento PC  faz com 
+o plano que contém a linha do Equador. A medida em 
+graus de ϕ  é a medida da latitude de P.
+Meridiano
+Equador
+PN
+P
+C
+PS
+Suponha que a partir da linha do Equador um navio 
+viaja subindo em direção ao Polo Norte, percorrendo um 
+meridiano, até um ponto P com 30 graus de latitude.
+Quantos quilômetros são percorridos pelo navio?
+A	 1 668
+B	 3 336
+C	 5 004
+D	 6 672
+E	 10 008
+*DO0525AM17*

@@ -1,0 +1,78 @@
+MATEMÁTICA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+31
+Questão 177	
+Em uma cidade, será construído um túnel que atravessa uma 
+montanha para facilitar o trânsito de automóveis e bicicletas. 
+Dois projetos foram elaborados e os esquemas com as vistas 
+frontais desses projetos são apresentados na figura.
+O Projeto 1 conta com dois túneis, um exclusivo para 
+bicicletas e o outro, para automóveis. O Projeto 2 conta com 
+um único túnel, com espaços reservados para o trânsito exclusivo 
+de bicicletas e automóveis. Nos dois projetos, os túneis têm o 
+formato de semicilindro reto de mesma extensão, com vias de 
+ida e volta para os dois tipos de veículos, separados por muretas.
+O projeto a ser aprovado será aquele que apresentar a 
+menor área da seção transversal, pois implicará menor volume 
+de material retirado da montanha.
+Considere 3 como aproximação para p e desconsidere as 
+espessuras das muretas.
+O projeto a ser aprovado é
+A	o 1, pois apresenta área de seção transversal medindo 
+67,5 m2.
+B	o 2, pois apresenta área de seção transversal medindo 
+121,5 m2.
+C	o 1, pois apresenta área de seção transversal medindo 135 m2.
+D	o 2, pois apresenta área de seção transversal medindo 243 m2.
+E	qualquer um dos dois, pois apresentam áreas de suas seções 
+transversais com medidas iguais.
+Questão 178	
+Um carro que custa 60 mil reais é comercializado por uma 
+revendedora que oferece duas opções de pagamento, todas 
+sem entrada e sem juros:
+•	opção 1: pagamento em n parcelas iguais;
+•	opção 2: pagamento em 6 parcelas a mais do que na 
+opção 1 e, com isso, o valor de cada parcela se torna 
+R$ 500,00 menor do que o valor da parcela na opção 1.
+Nas duas opções de pagamento, o valor total a ser pago 
+pelo carro é o mesmo.
+Qual é a quantidade n de parcelas contidas na opção 1 de 
+pagamento?
+A	18
+B	24
+C	30
+D	42
+E	48
+Questão 179	
+Um pai comprou oito presentes diferentes (dentre os 
+quais, uma bicicleta e um celular) para dar a seus três filhos. 
+Ele pretende distribuir os presentes de modo que o filho 
+mais velho e o mais novo recebam três presentes cada um, 
+e o do meio receba os dois presentes restantes. O mais velho 
+ganhará, entre seus presentes, ou uma bicicleta ou um celular, 
+mas não ambos.
+De quantas maneiras distintas a distribuição dos presentes 
+pode ser feita?
+A	36
+B	53
+C	300
+D	360
+E	560
+Questão 180	
+A final de um campeonato de futebol foi disputada em 2 tempos 
+regulamentares, de 45 minutos cada, sem acréscimos, com uma 
+prorrogação de 30 minutos, também sem acréscimos. Um jogador 
+entrou no início do segundo tempo, com um equipamento para 
+medir a distância percorrida durante sua participação no jogo. 
+Ao final do segundo tempo regulamentar, esse jogador havia 
+percorrido 4,5 km. Ele manteve na prorrogação a mesma velocidade 
+média que havia mantido no segundo tempo regulamentar.
+A distância percorrida por esse jogador durante sua participação 
+na partida, em quilômetro, foi
+A	4,5.
+B	6,0.
+C	7,5.
+D	9,0.
+E	12,0.
+*020125AM31*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

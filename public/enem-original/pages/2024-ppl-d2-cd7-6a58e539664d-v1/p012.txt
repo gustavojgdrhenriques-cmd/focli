@@ -1,0 +1,83 @@
+QUESTÃO 116	
+O DNA mitocondrial pode ser utilizado para evidenciar 
+um parentesco ou uma descendência. Sabe-se que o 
+zigoto recebe mitocôndrias apenas do gameta feminino. 
+O heredograma apresenta a genealogia de uma família.
+O DNA mitocondrial do indivíduo W é igual ao do indivíduo
+A	1.
+B	2.
+C	3.
+D	4.
+E	5.
+QUESTÃO 117	
+Aquecedores elétricos utilizam resistência de fio, 
+suportando uma corrente máxima dimensionada pelo 
+fabricante. O dimensionamento original do circuito elétrico 
+de um aquecedor, esquematizado na figura, foi utilizado 
+para provocar a elevação de temperatura em um volume 
+de água, durante um determinado intervalo de tempo.
+Caso se pretenda utilizar uma tensão de 250 V, 
+o circuito precisará ser redimensionado, para garantir o 
+correto funcionamento do aquecedor. A corrente deve 
+ser mantida, considerando-se o aquecimento do mesmo 
+volume de água, à mesma temperatura, durante o mesmo 
+intervalo de tempo.
+Nesse redimensionamento, deve-se acrescentar ao 
+circuito um resistor de
+A	22,5 Ω em paralelo.
+B	22,5 Ω em série.
+C	71,1 Ω em paralelo.
+D	71,1 Ω em série.
+E	101,1 Ω em paralelo.
+QUESTÃO 118	
+Um professor solicita a um grupo de alunos que 
+organizem uma coleção de vegetais para apresentar em uma 
+feira de ciências. Dessa forma, os alunos coletaram um 
+musgo, um cogumelo, uma samambaia, uma alga e ramos 
+de pinheiro e de goiabeira. Durante a apresentação do 
+trabalho, o professor explicou que, embora todas as 
+espécies coletadas tenham muitas características em 
+comum, nem todas são vegetais.
+Os cogumelos diferem das demais espécies por serem
+A	talófitos, não apresentando corpo segmentado em 
+diferentes órgãos.
+B	criptógamos, não apresentando órgãos de reprodução 
+sexuais visíveis.
+C	heterótrofos, não apresentando capacidade de 
+sintetizarem seu alimento.
+D	haploides, não apresentando capacidade de se 
+reproduzirem sexuadamente.
+E	avasculares, não apresentando tecidos especializados 
+de transporte de água e nutrientes.
+QUESTÃO 119	
+O titânio é encontrado na natureza em minerais, dos 
+quais o rutilo (TiO2) está presente na principal mina do 
+Brasil, localizada no Rio Grande do Norte. Para obtenção 
+do titânio metálico, o TiO2 é submetido a duas operações 
+industriais. A primeira consiste na cloração, produzindo 
+tetracloreto de titânio, conforme a equação:
+TiO2 + 2 Cl2 + 2 CO →
+← TiCI4 + 2 CO2
+A segunda operação consiste na redução do tetracloreto 
+de titânio, utilizando magnésio metálico:
+2 Mg + TiCl4 →
+← 2 MgCl2 + Ti
+Considere as massas molares: 
+Cl = 35,5 g
+mol
+; Ti = 48 g
+mol
+.
+Qual a massa de gás cloro necessária para produzir 480 kg 
+de titânio metálico?
+A	179 kg
+B	359 kg
+C	480 kg
+D	710 kg
+E	1 420 kg
+*020325AZ12*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+12
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

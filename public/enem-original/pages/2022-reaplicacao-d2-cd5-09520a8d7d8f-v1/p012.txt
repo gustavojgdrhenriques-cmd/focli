@@ -1,0 +1,105 @@
+12 
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 126	
+A fim de reaproveitar o resíduo de um processo 
+industrial, cuja composição está indicada, foi proposto 
+um tratamento seguindo o esquema de separações 
+apresentado.
+Fração 
+aquosa I
+NaHCO3 (aq)
+Resíduo dissolvido em éter etílico
+Fração
+etérea I
+NaOH (aq)
+HCI (aq)
+Fração 
+aquosa II
+Fração
+etérea II
+Fração 
+aquosa III
+Fração
+etérea III
+Fenol
+Anilina
+Ácido acético
+Acetona
+OH
+NH2
+C
+CH3
+C
+H3
+O
+C
+H3
+C
+OH
+O
+ENGEL, R. G. et al. Química orgânica experimental. São Paulo: Cengage Learning, 2012.
+Os componentes do resíduo que estão presentes nas 
+frações aquosas II e III são, respectivamente,
+A	
+A	 fenol e anilina.
+B	
+B	 fenol e acetona.
+C	
+C	 anilina e acetona.
+D	
+D	 ácido acético e anilina.
+E	
+E	 ácido acético e acetona.
+QUESTÃO 127	
+Em virtude do frio intenso, um casal adquire uma 
+torneira elétrica para instalar na cozinha. Um eletricista 
+é contratado para fazer um novo circuito elétrico para a 
+cozinha, cuja corrente será de 30 A, com a finalidade de 
+alimentar os terminais da torneira elétrica. Ele utilizou 
+um par de fios de cobre, de área da seção reta igual a 
+4 mm2 e de 28 m de comprimento total, desde o quadro 
+de distribuição (onde ficam os disjuntores) até a cozinha. 
+A tensão medida na saída do quadro de distribuição é 
+220 V. Considere que a resistividade do fio de cobre é de 
+17 10 8
+, 
+ m.
+Considerando a resistência da fiação, a tensão aplicada 
+aos terminais da torneira é mais próxima de
+A	
+A	 211 V.
+B	
+B	 213 V.
+C	
+C	 216 V.
+D	
+D	 219 V.
+E	
+E	 220 V.
+QUESTÃO 128	
+Bebidas alcoólicas, algumas soluções desinfetantes 
+ou até álcool combustível são exemplos de misturas 
+constituídas por etanol (CH3CH2OH) e água. A “afinidade” 
+entre esses líquidos é suficiente para possibilitar que a 
+mistura formada por 500 mL de água e 500 mL de etanol 
+origine uma solução de 970 mL, em um processo que 
+envolve liberação de pequena quantidade de energia. 
+De certa forma, isso constitui um problema para os 
+fabricantes, uma vez que, para obterem um litro dessa 
+mistura, necessitariam misturar mais do que 500 mL de 
+cada um dos líquidos.
+Do ponto de vista da química, a que se deve essa variação 
+de volume?
+A	
+A	 À redução do volume das moléculas.
+B	
+B	 Ao abaixamento da massa molecular.
+C	
+C	 À formação de ligações covalentes mais fortes.
+D	
+D	 À diminuição do grau de agitação das moléculas.
+E	
+E	 Ao estabelecimento de interações intermoleculares 
+mais intensas.
+*020125AM12*

@@ -1,0 +1,174 @@
+ 25
+*020125AM25*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+Questão 164
+Para um evento que acontecerá no centro de uma 
+
+$+?%'
+>	
+	
+	$
+!
+da seguinte maneira:
+Estacionamento 
+X
+Estacionamento 
+Y
+Estacionamento
+Z
+·$%
+2
+hora ou 
+P'
++
+R$ 3,70 por hora 
+ou
+P'
++
+·&$%
+2
+hora ou 
+P'
++
+R$ 2,50 por 
+cada hora 
+subsequente ou 
+P'
++
+R$ 2,00 por 
+cada hora 
+subsequente ou 
+P'
++
+	%
+			
+%%
+#
+%
+	
+estacionar seus carros, uma delas pelo período de 
+1 hora e 50 minutos e a outra pelo período de 4 horas, 
+pretendendo cada uma pagar o menor preço total pelo 
+uso do estacionamento. 
+			 %
+			 
+#
+ %$ 
+	%
+#
+
+$ %
+2	
+estacionamentos
+A  X e Z.
+B  Y e Y.
+C  Y e Z.
+D  Z e X.
+E  Z e Z.
+Questão 165
+Um casal decidiu aplicar em um fundo de investimentos 
+
+
+@
+
+
+
+$«>	$
+
+J
+
+%2Y'%	(
+#22F a ser resgatado, depois de n meses, a 
+uma taxa de rendimento mensal x${%
+2
+@%
+		
+algébrica F  C (1 
+ x)n, em que C representa o capital 
+inicial aplicado.
+ 	2 %2
+" 
+  %2' %
+2 
+%
+necessário para que o capital inicial de R$ 100 000,00 
+duplique, sem outros depósitos ou retiradas.
+Fazendo uso da tabela, o casal pode determinar esse 
+número de meses.
+Y
+Log Y
+1,008
+0,003
+1,08
+0,03
+1,8
+0,20
+2
+0,30
+3
+0,47
+Para atender ao seu planejamento, o número de meses 
+determinado pelo casal é 
+A  156.
+B  125.
+C  100.
+D  10.
+E  1,5.
+Questão 166
+Uma confeiteira pretende divulgar em um sítio 
+da internet os doces que produz, mas só fará isso 
+se acreditar que o número de acessos por semana 
+%
+	?	
+J	#2J'(		$%
+
+que lhe enviassem dados sobre o número de acessos ao 
+	G	K2	&	
+	
+
+
+!
+J?	
+J(
+162
+1ª
+2ª
+3ª
+4ª
+5ª
+160
+160
+158
+158
+156
+156
+154
+154
+152
+152
+150
+148
+Acesso
+Semana
+A confeiteira acredita que, se o número de acessos 
+mantiver o mesmo crescimento semanal para as próximas 
+&	
+	$2
+		
+%
+G#2
+?%
+#
+	
+#2J'(
+O número de acessos que a confeiteira acredita ser 
+	
+
+%
+#2J'	G#2+%
+{
+A  162.
+B  170.
+C  172.
+D  312.
+E  320.

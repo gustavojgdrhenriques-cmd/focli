@@ -1,0 +1,124 @@
+6
+CN • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 101	
+A primeira tecnologia comercial de comunicação da 
+internet foi realizada usando a rede de voz telefônica, 
+implantada por pares de fios condutores (par trançado), 
+que permitiam uma transferência máxima de 56 kbps 
+(quilobites por segundo). Nesse padrão de comunicação, a 
+transferência se faz usando uma onda quadrada modulada, 
+com os níveis 1 e 0 representados pela diferença de 
+potencial (d.d.p.) nos fios ou pela ausência dessa d.d.p. 
+Nas comunicações atuais, a capacidade de transferência 
+de dados por fibra óptica ou micro-ondas (usando uma 
+onda de 2,5 GHz na tecnologia 4G ou uma de 3,5 GHz 
+na tecnologia 5G) é muito superior. Na 5G está prevista 
+uma capacidade de transferência superior a 10 Gbps para 
+cada dispositivo conectado. Considere que a informação 
+é transportada a uma velocidade igual a 2
+3
+ da velocidade 
+da luz (c = 3 × 108 m/s), por uma perturbação do campo 
+elétrico ou por uma onda eletromagnética.
+Os comprimentos, em metro, de um bit de informação 
+transportado no par trançado e na rede 5G, 
+respectivamente, são mais próximos de
+A	
+A	 3,6 × 103 e 2,0 × 10–2.
+B	
+B	 3,6 × 103 e 8,6 × 10–2.
+C	
+C	 3,6 × 10–1 e 2,0 × 10–1.
+D	
+D	 5,4 × 10–1 e 8,6 × 10–2.
+E	
+E	 5,4 × 10–1 e 3,0 × 10–2.
+QUESTÃO 102	
+O ser humano é incapaz de enxergar a radiação 
+infravermelha e as ondas de rádio (baixas frequências), 
+assim como a ultravioleta e os raios X (altas frequências). 
+A observação dessas faixas do espectro pode ser 
+realizada por meios indiretos, por exemplo, usando um 
+cintilador, que é uma placa utilizada como sensor para 
+detectar um feixe de raios X, pois emite luz quando o 
+feixe incide sobre ela.
+Para que uma pessoa enxergue a incidência de raios X 
+no cintilador, é necessário que essa placa
+A	
+A	 reflita o feixe de raios X, alterando sua polarização.
+B	
+B	 transmita o feixe de raios X, alterando sua polarização.
+C	
+C	 absorva o feixe de raios X, reemitindo parte de sua 
+energia na região do visível.
+D	
+D	 absorva o feixe de raios X, reemitindo parte de sua 
+energia na região do ultravioleta.
+E	
+E	 absorva o feixe de raios X, reemitindo parte de sua 
+energia na região do infravermelho.
+QUESTÃO 103	
+Uma microempresa adquire um sistema fotovoltaico 
+de captação de energia solar para reduzir o gasto mensal de 
+energia elétrica. O sistema é composto de 15 placas 
+com potência média útil de 150 W por placa, realizando 
+captação de energia solar oito horas por dia. A energia 
+captada é armazenada em um conjunto de baterias de 12 V. 
+O sistema apresenta também um inversor, cuja função é 
+converter a tensão de 12 V contínua para 120 V alternada, 
+e sua eficiência é de 80%. A microempresa trabalha doze 
+horas por dia, utilizando a energia captada pelo sistema solar.
+As intensidades das correntes elétricas, em ampère, na 
+entrada e saída do inversor são, respectivamente,
+A	
+A	 100 e 8.
+B	
+B	 100 e 10.
+C	
+C	 125 e 10.
+D	
+D	 125 e 12,5.
+E	
+E	 1 500 e 150.
+QUESTÃO 104	
+No manual de bolso sobre a sífilis, disponibilizado 
+gratuitamente pelo Ministério da Saúde, é informado que a 
+sífilis congênita é resultado da disseminação hematogênica 
+do Treponema pallidum, presente no sangue da gestante 
+infectada. A falta de tratamento ou tratamento inadequado 
+durante o período embrionário causa a transmissão vertical 
+por via transplacentária. 
+Manual de bolso — sífilis. Disponível em: http://bvsms.saude.gov.br. 
+Acesso em: 10 fev. 2012 (adaptado).
+Considere uma gestante que descobre, no primeiro mês 
+de gravidez, estar contaminada por essa bactéria. Para 
+diminuir a chance de contaminação do feto, a gestante 
+deverá
+A	
+A	 realizar um transplante de placenta.
+B	
+B	 tratar por via transplacentária o embrião.
+C	
+C	 fazer exames sorológicos durante a gestação.
+D	
+D	 eliminar o quanto antes o parasita de seu sangue.
+E	
+E	 medicar adequadamente a criança logo após o 
+nascimento.
+QUESTÃO 105	
+Balões cheios de gás hélio são soltos no ar pelas 
+crianças e sobem até não serem mais vistos em poucos 
+minutos.
+Durante a subida, o gás no interior do balão sofre 
+aumento de
+A	
+A	 volume.
+B	
+B	 pressão.
+C	
+C	 densidade.
+D	
+D	 temperatura.
+E	
+E	 massa molar.
+*020125AM6*

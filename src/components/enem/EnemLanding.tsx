@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { EnemBrand } from "@/components/enem/ui";
+import { EnemBrand } from "@/components/enem/EnemBrand";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
@@ -193,8 +193,8 @@ export function EnemLanding() {
                   Escolha o que praticar.
                 </h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-[var(--enem-muted)]">
-                  Mais de 600 questões, com links para a prova e o gabarito do Inep. Alguns
-                  enunciados ficam no PDF oficial e parte do banco tem resolução comentada.
+                  Mais de 3.000 questões oficiais com texto e imagens da prova. Monte um simulado
+                  por área, matéria ou nível e revise as respostas com o gabarito do Inep.
                 </p>
               </div>
               <button

@@ -1,0 +1,25 @@
+/
+Questão 132 - Ciências da Natureza e suas Tecnologias
+O eixo de rotação da Terra apresenta uma inclinação em relação ao plano de sua
+órbita em torno do Sol, interferindo na duração do dia e da noite ao longo do ano.
+Uma pessoa instala em sua residência uma placa fotovoltaica, que transforma
+energia solar em elétrica. Ela monitora a energia total produzida por essa placa em 4 dias
+do ano, ensolarados e sem nuvens, e lança os resultados no gráfico.
+Energia
+Dia
+10/01
+10/04
+10/07
+10/10
+Disponível em: www.fisica.ufpr.br. Acesso em: 27 maio 2022 (adaptado).
+Próximo a que região se situa a residência onde as placas foram instaladas?
+A
+Trópico de Capricórnio.
+B
+Trópico de Câncer.
+C
+Polo Norte.
+D
+Polo Sul.
+E
+Equador.

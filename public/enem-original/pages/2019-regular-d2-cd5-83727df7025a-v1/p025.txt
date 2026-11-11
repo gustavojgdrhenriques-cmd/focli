@@ -1,0 +1,37 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 25
+Questão 163	
+Uma empresa presta serviço de abastecimento de água em uma cidade. O valor mensal a pagar por esse 
+serviço é determinado pela aplicação de tarifas, por faixas de consumo de água, sendo obtido pela adição dos 
+valores correspondentes a cada faixa.
+•	 Faixa 1: para consumo de até 6 m3, valor fixo de R$ 12,00;
+•	 Faixa 2: para consumo superior a 6 m3 e até 10 m3, tarifa de R$ 3,00 por metro cúbico ao que exceder a 6 m3;
+•	 Faixa 3: para consumo superior a 10 m3, tarifa de R$ 6,00 por metro cúbico ao que exceder a 10 m3.
+Sabe-se que nessa cidade o consumo máximo de água por residência é de 15 m3 por mês.
+O gráfico que melhor descreve o valor P, em real, a ser pago por mês, em função do volume V de água consumido, 
+em metro cúbico, é
+A
+P (R$)
+V (m³)
+15
+0
+D
+P (R$)
+V (m³)
+15
+0
+B
+P (R$)
+V (m³)
+15
+0
+E
+P (R$)
+V (m³)
+15
+0
+C
+P (R$)
+V (m³)
+15
+0
+*DO0525AM25*

@@ -1,0 +1,139 @@
+ 27
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+*020125AM27*
+Questão 170
+Um laboratório farmacêutico pretende implementar a entrega própria de seus produtos em uma cidade, dentre as 
+cinco cidades onde hoje esse serviço é terceirizado. Obteve relatórios dos seus entregadores terceirizados destacando: 
+a quantidade (em litro) de combustível gasto em cada dia de entrega, o valor do combustível na respectiva cidade da 
+entrega e os gastos com a limpeza diária do veículo após as entregas realizadas.
+	#2
+	
+		
+	
+	$
+
+2$
+	%
+	
+	(
+Cidade
+São Paulo
+Curitiba
+Belo Horizonte
+Rio de Janeiro
+Brasília
+Litros de combustível gastos por dia
+7,5
+9,5
+8,0
+14,5
+13,0
+
+			
+20,00
+15,50
+16,50
+18,00
+15,00
+
+!"#&
+2,50
+2,40
+2,24
+2,10
+3,00
+A diretoria desse laboratório implementará a entrega própria na cidade que apresentar o menor gasto diário desse 
+serviço.
+2
+%2
+
+'	
+#'
+
+
+J%B%	
+?
+2Y£
+A  Belo Horizonte.
+B  Brasília.
+C  Curitiba.
+D  Rio de Janeiro.
+E  2(
+Questão 171
+Um nutricionista preparou cinco opções de dieta para seus clientes. A quantidade de calorias, em quilocaloria, de 
+
+{%
+	
+$
+P'
+>	%
+
+	!?		I%
+G	$!	
+	%2
+
+	(
+Dieta
+Proteínas
+(kcal)
+Carboidratos 
+(kcal)
+Suplementos 
+(kcal)
+I
+66
+42
+87
+II
+57
+42
+105
+III
+63
+39
+96
+IV
+66
+48
+84
+V
+69
+36
+93
+
+	
+	2
+
+	%
+	
+
+'
+		%2$	
+
+
+
+2
+
+escolhesse uma das cinco dietas do quadro e quadruplicasse a quantidade de proteínas, triplicasse a quantidade de 
+carboidratos e duplicasse a quantidade de suplementos recomendadas pela dieta escolhida.
+2
+
+	
+J?
+
+'	$	
+	
+"
+	2+
+
+2
+2
+	?
+
+quantidade de calorias dentre as opções disponíveis.
+O cliente deverá escolher a dieta
+A  I.
+B  II.
+C  III.
+D  IV.
+E  V.

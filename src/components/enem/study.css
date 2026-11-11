@@ -7,6 +7,12 @@
   --enem-line: #ddd;
   --enem-control: #888;
   --enem-inverse-muted: #d0d0d0;
+  --enem-correct-ink: #14532d;
+  --enem-correct-fill: #edf8ef;
+  --enem-correct-line: #217448;
+  --enem-incorrect-ink: #841b25;
+  --enem-incorrect-fill: #fff0ef;
+  --enem-incorrect-line: #ad2d3d;
 
   --background: var(--enem-paper);
   --foreground: var(--enem-ink);
@@ -213,16 +219,32 @@
   background: var(--enem-surface);
 }
 
-.enem-option[data-state="selected"],
-.enem-option[data-state="correct"] {
+.enem-option[data-state="selected"] {
   border-color: var(--enem-ink);
   background: var(--enem-soft);
   box-shadow: inset 0 0 0 1px var(--enem-ink);
 }
 
+.enem-option[data-state="correct"] {
+  border-color: var(--enem-correct-line);
+  background: var(--enem-correct-fill);
+  color: var(--enem-correct-ink);
+  box-shadow: inset 0 0 0 1px var(--enem-correct-line);
+  accent-color: var(--enem-correct-line);
+}
+
 .enem-option[data-state="incorrect"] {
+  border-color: var(--enem-incorrect-line);
   border-style: dashed;
-  border-color: var(--enem-ink);
+  background: var(--enem-incorrect-fill);
+  color: var(--enem-incorrect-ink);
+  accent-color: var(--enem-incorrect-line);
+}
+
+.enem-option:is([data-state="correct"], [data-state="incorrect"]) .enem-chip {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
 }
 
 .enem-shell :is(a, button, select, input, summary):focus-visible {

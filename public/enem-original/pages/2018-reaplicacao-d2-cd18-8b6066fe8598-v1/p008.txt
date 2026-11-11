@@ -1,0 +1,104 @@
+QUESTÃO 110	
+As indústrias de cerâmica utilizam argila para produzir 
+artefatos como tijolos e telhas. Uma amostra de argila 
+contém 45% em massa de sílica (SiO2) e 10% em massa 
+de água (H2O). Durante a secagem por aquecimento em 
+uma estufa, somente a umidade é removida.
+Após o processo de secagem, o teor de sílica na argila 
+seca será de
+A	 45%.
+B	 50%.
+C	 55%.
+D	 90%.
+E	 100%.
+QUESTÃO 111	
+A ricina, substância tóxica extraída da mamona, 
+liga-se ao açúcar galactose presente na membrana 
+plasmática 
+de 
+muitas 
+células 
+do 
+nosso 
+corpo. 
+Após serem endocitadas, penetram no citoplasma da 
+célula, onde destroem os ribossomos, matando a célula 
+em poucos minutos.
+SADAVA, D. et al. Vida: a ciência da biologia. Porto Alegre: Artmed, 2009 (adaptado).
+O uso dessa substância pode ocasionar a morte de uma 
+pessoa ao inibir, diretamente, a síntese de
+A	 RNA.
+B	 DNA.
+C	 lipídios.
+D	 proteínas.
+E	 carboidratos.
+QUESTÃO 112	
+Objetos de prata sofrem escurecimento devido à 
+sua reação com enxofre. Estes materiais recuperam seu 
+brilho característico quando envoltos por papel alumínio e 
+mergulhados em um recipiente contendo água quente e 
+sal de cozinha.
+A reação não balanceada que ocorre é:
+Ag2S (s) + Al (s) → Al2S3 (s) + Ag (s)
+Dados da massa molar dos elementos (g mol−1): 
+Ag = 108; S = 32.
+UCKO, D. A. Química para as ciências da saúde: uma introdução à química geral, 
+orgânica e biológica. São Paulo: Manole, 1995 (adaptado).
+Utilizando o processo descrito, a massa de prata metálica 
+que será regenerada na superfície de um objeto que 
+contém 2,48 g de Ag2S é
+A	 0,54 g.
+B	 1,08 g.
+C	 1,91 g.
+D	 2,16 g.
+E	 3,82 g.
+QUESTÃO 113	
+O princípio básico de produção de imagens em 
+equipamentos de ultrassonografia é a produção de ecos. 
+O princípio pulso-eco refere-se à emissão de um pulso 
+curto de ultrassom que atravessa os tecidos do corpo. 
+No processo de interação entre o som e órgãos ou 
+tecidos, uma das grandezas relevantes é a impedância 
+acústica, relacionada à resistência do meio à passagem 
+do som, definida pelo produto da densidade (ρ) do 
+material pela velocidade (v) do som nesse meio. Quanto 
+maior a diferença de impedância acústica entre duas 
+estruturas, maior será a intensidade de reflexão do pulso 
+e mais facilmente será possível diferenciá-las. A tabela 
+mostra os diferentes valores de densidade e velocidade 
+para alguns órgãos ou tecidos.
+Estruturas
+ρ
+kg
+m3
+(
+(
+v
+m
+s
+(
+(
+Cérebro
+1 020
+1 530
+Músculo
+1 040
+1 580
+Gordura
+920
+1 450
+Osso
+1 900
+4 040
+CAVALCANTE, M. A.; PEÇANHA, R.; LEITE, V. F. Princípios básicos de imagens 
+ultrassônicas e a determinação da velocidade do som no ar através do eco. 
+Física na Escola, n. 1, 2012 (adaptado).
+Em uma imagem de ultrassom, as estruturas mais 
+facilmente diferenciáveis são
+A	 osso e gordura.
+B	 cérebro e osso.
+C	 gordura e cérebro.
+D	 músculo e cérebro.
+E	 gordura e músculo.
+CN - 2º dia | Caderno 18 - CINZA - Página 8
+*DO1825CI8*

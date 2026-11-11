@@ -1,0 +1,130 @@
+24 
+MT - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+*020125AM24*
+Questão 160
+2
+%	%B%
+P
+'	@
+½{}$}}(2Z%	%}}J
+PJ$¹}}J
+
+!/
+
++2'(2
+
+$	%
+'		%	%
+		
+P
+'	I
+Refeição
+Frango (kg)
+Batata-doce (kg)
+Hortaliças (unidade)
+½{~$&}
+½&$}}
+½~$}}
+
+2'
+		
+	%
+'	$+#
+?
+
+&}%
+'2J
+!/
+$
+		
+%
+'		
+2
+	(2
+
+	
+"
+	
+P
+'$
+
+!/
+
++2'(
+Portanto, terá que reduzir a quantidade de frango.
+2
+#
+	
+
+'%
+
+2
+
+PJ%
+2
+2
+	
+!"
+#
+A  12,5
+B  28,0
+C  30,0
+D  50,0
+E  70,0
+Questão 161
+2Z	2%	'	
+P
+J(J*
+
+%
+	
+J?%	'P (em cm) 
+da massa m
+P'
+%t (em segundo) em um sistema de coordenadas cartesianas. Esse movimento periódico 
+Z
+	%
+@%
+		%P(t) = A cos (t)  ou P(t) = A sen (t), em que A > 0 é a amplitude de deslocamento 
+máximo e  é a frequência, que se relaciona com o período T pela fórmula 
+T
+2  . 
+Considere a ausência de quaisquer forças dissipativas.
+1
+2
+3
+0
+1
+2
+3
+P
+2
+
+
+2
+3
+2
+2
+5
+3
+t
+Gráfico
+Posição
+de equilíbrio
+m
+m
+Mola distendida
+
+@%
+		2JZ!
+
+%
+	
+	%	'
+	P(t) da massa m$2J
+%$J?$Z
+A  3 cos (2t)
+B  3 sen (2t)
+C  3 cos (2t)
+D  6 cos (2t)
+E  6 sen (2t)

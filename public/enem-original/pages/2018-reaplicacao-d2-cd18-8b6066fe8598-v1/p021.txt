@@ -1,0 +1,63 @@
+QUESTÃO 149	
+Para pintar um automóvel, cuja cor é personalizada, 
+a oficina encarregada de fazer o serviço terá de, por meio 
+de uma mistura adequada de tintas, compor tons de azul 
+e de branco. O tom azul representa 40% dessa mistura. 
+Sabe-se, ainda, que a oficina deverá adquirir somente a 
+tinta de tom azul, pois já possui, em seus estoques, 6 litros 
+da tinta de tom branco, que serão totalmente utilizados na 
+referida composição.
+A quantidade, em litro, de tinta de tom azul que a oficina 
+deverá adquirir para compor essa mistura, sem que haja 
+sobras, é
+A	 2,4.
+B	 3,6.
+C	 4,0.
+D	 9,0.
+E	 10,0.
+QUESTÃO 150	
+Uma pessoa possui um terreno em forma de um 
+pentágono, como ilustrado na figura.
+A
+E
+B
+C
+D
+Sabe-se que a diagonal AD mede 50 m e é paralela 
+ao lado BC, que mede 29 m. A distância do ponto B a AD 
+é de 8 m e a distância do ponto E a AD é de 20 m.
+A área, em metro quadrado, deste terreno é igual a
+A	 658.
+B	 700.
+C	 816.
+D	 1 132.
+E	 1 632.
+QUESTÃO 151	
+A Lei da Gravitação, de Isaac Newton, estabelece a 
+intensidade da força entre dois objetos. Ela é dada pela 
+equação F
+g m m
+d
+=
+1
+2
+2
+ 
+, sendo m1 e m2 as massas dos 
+objetos, d a distância entre eles, g a constante universal 
+da gravitação e F a intensidade da força gravitacional que 
+um objeto exerce sobre o outro.
+Considere um esquema que represente cinco satélites 
+de mesma massa orbitando a Terra. Denote os satélites 
+por A, B, C, D e E, sendo esta a ordem decrescente da 
+distância da Terra (A o mais distante e E o mais próximo 
+da Terra).
+De acordo com a Lei da Gravitação Universal, a Terra 
+exerce maior força sobre o satélite
+A	 A.
+B	 B.
+C	 C.
+D	 D.
+E	 E.
+MT - 2º dia | Caderno 18 - CINZA - Página 21
+*DO1825CI21*

@@ -1,0 +1,59 @@
+ 29
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+QUESTÃO 173	
+Para tornar uma pista de automobilismo mais segura, foram solicitadas intervenções em seu traçado. 
+Os engenheiros contratados elaboraram um projeto com cinco possíveis modificações, destacadas nos setores 
+(I), (II), (III), (IV) e (V) pelas linhas tracejadas, como mostra a figura. No entanto, na temporada atual, só é permitido 
+que se façam duas dessas alterações.
+Todos os trechos passíveis de modificação, tanto no traçado original quanto no novo traçado, são semicircunferências 
+ou segmentos de reta.
+III
+II
+IV
+200 m
+V
+I
+60°
+60°
+50 m
+360 m
+480 m
+400 m
+300 m
+Pista original
+Novo trecho
+na pista
+ 
+Pretende-se que a nova pista tenha extensão mais próxima que a da original após duas modificações. Os trechos 
+em comum da pista original e da nova pista não serão alterados.
+Utilize 3 como aproximação para π.
+Para atender às condições apresentadas, quais setores deverão ser modificados?
+A	
+A	 I e V
+B	
+B	 II e III
+C	
+C	 II e V
+D	
+D	 III e IV
+E	
+E	 IV e V
+QUESTÃO 174	
+Um túnel viário de uma única via possui a entrada na forma de um triângulo equilátero de lado 6 m. O motorista 
+de um caminhão com 3 m de largura deve decidir se passa por esse túnel ou se toma um caminho mais longo. Para 
+decidir, o motorista calcula a altura que esse caminhão deveria ter para tangenciar a entrada do túnel. Considere o 
+caminhão como um paralelepípedo reto.
+Essa altura, em metro, é
+A	
+A	 3
+B	
+B	 3 2
+C	
+C	 3 3
+D	
+D	 3 2
+2
+E	
+E	 3 3
+2
+*020125AM29*

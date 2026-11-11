@@ -1,0 +1,450 @@
+14 
+*020125AM14*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+Questão 136
+Na loteria Lotex, cada aposta corresponde à 
+'
+
+K
+	
+(	
+apostador marque uma quantidade inferior a cinquenta 
+números, o sistema completará aleatoriamente a sua 
+aposta até integralizar os cinquenta números necessários. 
+
+@
+%2$
+%	
+
+%
+	
+	
+escolhas de um jogador antes que o sistema integralize o 
+seu preenchimento.
+ 
+Lotex
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+]
+02
+03
+05
+06
+07
+09
+02
+11
+12
+13
+14
+16
+17
+18
+19
+20
+21
+23
+24
+25
+26
+28
+29
+31
+32
+33
+35
+36
+37
+38
+39
+40
+42
+44
+46
+47
+48
+49
+51
+52
+53
+54
+55
+56
+57
+58
+60
+61
+63
+64
+65
+67
+69
+70
+71
+72
+73
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+86
+87
+88
+89
+92
+93
+94
+95
+96
+98
+99
+00
+ 
+2'   
+@!$  "J 
++
+
+
+que o número racional que corresponde ao quociente do 
+número de pontos marcados pelo sistema, em seu jogo, 
+pelo número máximo de pontos para validar a aposta é 
+igual a
+A   11
+ 
+__
+ 25
+B   14
+ 
+__
+ 25
+C  
+ 14
+ 
+__
+ 11
+D   25
+ 
+__
+ 14
+E  
+ 25
+ 
+__
+ 11
+Questão 137
+J
+
+%
+	
+22
+G
+duas teclas destacadas. A tecla A eleva ao quadrado o 
+número que está no visor da calculadora, e a tecla B 
+extrai a raiz cúbica do número apresentado no visor.
+8
+Graus
+Radianos
+Grados
+MC
+MR
+MS
+M+
+M-
+CE
+C
+M-
+8
+9
+/
+%
+4
+5
+6
+1/
+1
+2
+3
+-
++-
+0
+2
+3
+7
+-
++
+=
+10
+Inv
+Int
+
+
+
+	
+	
+n!
+In
+tanh
+tan
+F-E
+Exp
+Mod
+log
+3
+(
+(
+*
+A
+B
+Uma pessoa digitou o número 8 na calculadora e em 
+seguida apertou três vezes a tecla A e depois uma vez a 
+tecla B.
+ 
+@%
+		 
+ 
+%
+	
+ 
+
+
+  ?22
+efetuado na calculadora é
+A  
+83
+3
+3
+2
+B  
+82
+2
+2
+3
+C  
+8
+8
+8
+3
+3
+3
+2
+D  
+8
+8
+8
+2
+2
+2
+3
+E  
+8
+8
+8
+2
+2
+2
+3

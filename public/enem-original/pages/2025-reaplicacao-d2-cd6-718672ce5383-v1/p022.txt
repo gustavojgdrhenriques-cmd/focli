@@ -1,0 +1,77 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+22
+Questão 155 
+Com o objetivo de reduzir o consumo de água potável e 
+combater o desperdício, o síndico de um prédio pretende instalar 
+um sistema de captação de água da chuva para uso na limpeza 
+das áreas externas e irrigação do jardim. Para isso, ao lado desse 
+prédio, será instalado um reservatório cilíndrico, cujo diâmetro 
+interno terá 3 metros. Esse reservatório receberá toda a água 
+da chuva, sem perdas, que cai na laje superior desse prédio, 
+cuja área mede 450 m2. Sua capacidade deverá ser igual ao 
+volume de água captada através dessa laje durante um dia com 
+uma chuva de 60 mm, ou seja, 60 litros por metro quadrado.
+Utilize 3 como aproximação para p.
+O reservatório a ser instalado deverá ter altura interna mínima, 
+em metro, igual a
+A 1,00.
+B 1,50.
+C 2,25.
+D 3,00.
+E 4,00.
+Questão 156 
+Em um jogo de computador, uma nave só pode se localizar 
+em um dos vértices de um cubo com posição fixada na tela. 
+A partir de um vértice, a nave só pode se deslocar para outro 
+vértice que não lhe seja adjacente. A figura exemplifica algumas 
+possibilidades de deslocamento da nave quando ela está 
+posicionada no vértice V.
+O número total de deslocamentos distintos que podem ser 
+observados nesse jogo é
+A 16.
+B 24.
+C 26.
+D 32.
+E 56.
+Questão 157 
+Os dados apresentados indicam os volumes médios de chuva 
+nos diversos meses do ano em um município, onde as médias 
+climatológicas são valores calculados com base em uma série 
+de dados observados ao longo de 30 anos.
+Mês
+Precipitação pluviométrica (mm)
+Janeiro
+237
+Fevereiro
+222
+Março
+161
+Abril
+73
+Maio
+71
+Junho
+50
+Julho
+44
+Agosto
+40
+Setembro
+71
+Outubro
+127
+Novembro
+143
+Dezembro
+201
+A mediana da distribuição das médias das precipitações 
+pluviométricas mensais descritas no quadro, expressa em 
+milímetro, é
+A 120.
+B 100.
+C 73.
+D 50.
+E 47.
+*020625CI22*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

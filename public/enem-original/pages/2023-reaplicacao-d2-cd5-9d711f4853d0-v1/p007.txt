@@ -1,0 +1,111 @@
+7
+CN • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 106	
+Na produção do politereftalato de etileno, o PET, 
+utiliza-se como reagente o para-dimetilbenzeno, 
+também chamado de para-xileno, que deve ter alta 
+pureza. No entanto, o para-xileno obtido do petróleo 
+possui contaminação dos seus isômeros orto-xileno 
+e meta-xileno, cujas estruturas são apresentadas na 
+figura. No quadro, são listadas as temperaturas de fusão 
+e ebulição desses três isômeros.
+CH3
+CH3
+CH3
+CH3
+CH3
+CH3
+orto-xileno
+meta-xileno
+para-xileno
+Isômero
+Temperatura de 
+fusão (°C)
+Temperatura de 
+ebulição (°C)
+orto-xileno
+−25
+144
+meta-xileno
+− 47,4
+139,3
+para-xileno
+13,5
+137,5
+Qual processo de separação permite a purificação desse 
+reagente?
+A	
+A	 Destilação simples.
+B	
+B	 Cristalização simples.
+C	
+C	 Destilação fracionada.
+D	
+D	 Extração líquido-líquido.
+E	
+E	 Solidificação fracionada.
+ 
+QUESTÃO 107	
+O tratamento do esgoto gerado por fábricas e 
+residências pode se tornar mais acessível em virtude de 
+uma nova proposta tecnológica, que utiliza um reator capaz 
+de transformar nitrogênio orgânico, presente no esgoto, em 
+nitrogênio inorgânico. A tecnologia prevê o uso de um cilindro 
+de acrílico com espuma de poliuretano em seu interior, 
+sob a qual se fixam bactérias capazes de tratar o efluente. 
+As bactérias que ficam no exterior da espuma realizam 
+reações de nitrificação desse substrato, e as que ficam 
+no interior da espuma realizam reações de desnitrificação.
+Disponível em: http://cienciahoje.uol.com.br. Acesso em: 25 jun. 2015 (adaptado).
+Na primeira etapa do processo, que ocorre no exterior da 
+espuma, a ação das bactérias consiste em
+A	
+A	 converter nitrogênio gasoso (N2) em fertilizante.
+B	
+B	 usar CO2 para converter nitrato em nitrogênio 
+gasoso (N2).
+C	
+C	 transformar a matéria orgânica morta em íons 
+amônio (NH4
++).
+D	
+D	 capturar nitrogênio gasoso (N2) e convertê-lo em 
+amônia (NH3).
+E	
+E	 utilizar O2 para transformar amônia (NH3) em nitrito 
+e, após, em nitrato.
+QUESTÃO 108	
+O lançamento de 60 satélites altamente refletores 
+pela empresa SpaceX está preocupando os cientistas: 
+a “superpopulação” de satélites ameaça a nossa 
+observação das estrelas. A SpaceX espera que um 
+dia seja possível ter 12 mil satélites na órbita da Terra, 
+permitindo o acesso à internet de alta velocidade, com 
+a qual toda a humanidade só pode sonhar. A SpaceX é 
+só uma das companhias no setor da internet via satélite.
+“Se muitos dos satélites dessas novas 
+megaconstelações tiverem esse tipo de brilho constante, 
+então em 20 anos ou menos, o olho humano passará a ver, 
+durante boa parte da noite em qualquer lugar do mundo, 
+mais satélites do que estrelas”.
+Astrônomos alertam: satélites da SpaceX podem mudar céu noturno. 
+Disponível em: https://br.sputniknews.com. Acesso em: 21 nov. 2019 (adaptado).
+A preocupação dos astrônomos baseia-se no fato de 
+esses satélites
+A	
+A	 refletirem a luz do Sol durante o período noturno, 
+ofuscando a luz das demais estrelas.
+B	
+B	 emitirem para a Terra muita radiação luminosa que se 
+sobrepõe à das estrelas.
+C	
+C	 refratarem a luz das estrelas, desviando os raios dos 
+telescópios posicionados na superfície da Terra.
+D	
+D	 refletirem a luz do Sol durante o período diurno, 
+ofuscando a luz das demais estrelas.
+E	
+E	 emitirem de volta para o espaço a luz das estrelas 
+que seria captada pelos telescópios posicionados na 
+superfície da Terra.
+*020125AM7*

@@ -1,0 +1,97 @@
+QUESTÃO 101	
+Após realizar uma inspeção veicular, um cidadão descobre 
+que seu automóvel a gasolina emite anualmente 3 000 kg de 
+CO2 (massa molar 44 g mol−1). Pensando em compensar 
+esse impacto, resolveu plantar árvores nativas do Brasil 
+eficientes na fixação de carbono (massa molar 12 g mol−1). 
+Ao pesquisar espécies nativas para esse fim, encontrou 
+os seguintes dados para a espécie angico-branco: i) cada 
+1 000 m2 de plantação dessa árvore correspondem a uma 
+massa arbórea de 3 520 kg; ii) sua massa arbórea contém 
+50% de carbono; e iii) apresenta boa adaptação à região.
+Disponível em: www.cnpf.embrapa.br. 
+Acesso em: 12 out. 2015 (adaptado).
+A menor área que o cidadão deve utilizar para a plantação 
+de angico-branco, visando compensar as emissões de CO2, 
+é mais próxima de
+A	230 m2.
+B	465 m2.
+C	850 m2.
+D	1 700 m2.
+E	2 000 m2.
+QUESTÃO 102	
+Na lavagem a seco, um solvente é considerado efetivo 
+para limpeza de roupas quando evita o encolhimento dos 
+tecidos, evapora facilmente e dissolve manchas lipofílicas, 
+como óleos, ceras e gorduras em geral, por apresentar 
+polaridade similar.
+BORGES, L.; MACHADO, P. F. L. Lavagem a seco. 
+Química Nova na Escola, n. 1, fev. 2013.
+Qual estrutura molecular representa o solvente mais efetivo 
+na lavagem a seco de roupas?
+A	
+B	
+C	
+D	
+E	
+QUESTÃO 103	
+Um cronômetro eletrônico de precisão importado é 
+utilizado para realizar medidas em um laboratório de 
+pesquisa. No manual do equipamento, constam as tensões 
+(110 V/220 V) e a frequência (50 Hz) da rede elétrica para 
+as quais o equipamento foi calibrado. O manual também 
+informa que a precisão do aparelho está relacionada a um 
+circuito eletrônico interno que realiza a contagem dos ciclos 
+da tensão da rede elétrica. O técnico do laboratório testa 
+a calibragem do equipamento realizando a medida de um 
+evento padrão cuja duração é de 60 segundos, mas observa 
+que o intervalo de tempo indicado na tela do cronômetro 
+é diferente. Com isso, percebe que, no laboratório de 
+pesquisa, a rede elétrica opera a uma frequência de 60 Hz.
+Nessa situação, a indicação do intervalo de tempo na tela 
+do cronômetro, em segundo, é
+A	10.
+B	50.
+C	60.
+D	72.
+E	132.
+QUESTÃO 104	
+A suspensão de um automóvel funciona como um 
+sistema massa-mola amortecido cuja função é reduzir a 
+amplitude de oscilação do automóvel. Esse sistema pode ser 
+caracterizado por uma frequência de oscilação w
+k
+m
+0 =
+, 
+em que k é a constante elástica da mola e m é a massa total 
+do sistema formado por mola, amortecedor, pneu e roda. 
+A suspensão do automóvel é originalmente dimensionada 
+para que a relação entre w0 e um parâmetro fixo b seja:
+•	 w0 = b, quando não há oscilação do automóvel e o 
+sistema volta à posição original rapidamente.
+Porém, seu amortecimento pode ser determinado 
+também por outras duas relações entre w0 e b:
+•	 w0 > b, quando o sistema oscila algumas vezes até parar;
+•	 w0 < b, quando o sistema não oscila, retornando à 
+sua posição original lentamente.
+Por questões estéticas, o proprietário de um automóvel 
+reduz à metade o comprimento original das molas de sua 
+suspensão e troca rodas e pneus, de modo a manter a 
+mesma massa total do sistema. Os demais componentes 
+permanecem inalterados.
+Como essas alterações modificam a oscilação do sistema?
+A	A constante elástica diminui e o sistema não oscila.
+B	A constante elástica aumenta e o sistema passa a oscilar.
+C	A constante elástica diminui e o sistema volta à posição 
+original lentamente.
+D	A constante elástica diminui e o sistema volta à posição 
+original rapidamente.
+E	A constante elástica aumenta e o sistema volta à posição 
+original lentamente.
+*020325AZ7*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+7
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

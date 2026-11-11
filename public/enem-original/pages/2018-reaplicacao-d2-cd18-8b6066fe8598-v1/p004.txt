@@ -1,0 +1,61 @@
+QUESTÃO 97	
+O fitato, presente em diversos cereais, apresenta a propriedade de associar-se a alguns minerais, proteínas e 
+carboidratos, formando complexos insolúveis e incapazes de serem digeridos por animais monogástricos. Por esse 
+motivo, muitas rações ricas em cereais contêm, na sua formulação final, a enzima fitase como aditivo. O esquema de 
+ação dessa enzima sobre o fitato está representado na figura.
+Fitase
+Ca
+Proteína
+Fitase
+Fitase
+Amido
+O4P
+PO4
+PO4
+PO4
+O4P
+Ca
+PO4
+ROMANO, F.; RUSSO, A. Biocatalysis Research Progress. Hauppauge (NY): Nova Science Publishers, 2008 (adaptado).
+A adição de fitase nessas rações acarretará um aumento da
+A	 eliminação de produtos nitrogenados.
+B	 disponibilidade de nutrientes.
+C	 desnaturação de proteínas.
+D	 assimilação de fitato.
+E	 absorção de amido.
+QUESTÃO 98	
+Pesquisadores desenvolveram uma nova e mais eficiente rota sintética para produzir a substância 
+atorvastatina, empregada para reduzir os níveis de colesterol. Segundo os autores, com base nessa descoberta, 
+a síntese da atorvastatina cálcica (CaC66H68F2N4O10, massa molar igual a 1 154 g
+mol) é realizada a partir do 
+éster 4-metil-3-oxopentanoato de metila (C7H12O3, massa molar igual a 144 g
+mol).
+Unicamp descobre nova rota para produzir medicamento mais vendido no mundo. Disponível em: www.unicamp.br. Acesso em: 26 out. 2015 (adaptado).
+Considere o rendimento global de 20% na síntese da atorvastatina cálcica a partir desse éster, na proporção de 1 : 1. 
+Simplificadamente, o processo é ilustrado na figura.
+11 etapas de síntese
+O
+O
+O
+O
+NH
+N
+OH
+OH
+O
+O
+F
+2
+Ca2+
+Rendimento global
+de 20%
+VIEIRA, A. S. Síntese total da atorvastatina cálcica. Disponível em: http://ipd-farma.org.br. Acesso em: 26 out. 2015 (adaptado).
+Considerando o processo descrito, a massa, em grama, de atorvastatina cálcica obtida a partir de 100 g do éster é 
+mais próxima de
+A	 20.
+B	 29.
+C	 160.
+D	 202.
+E	 231.
+CN - 2º dia | Caderno 18 - CINZA - Página 4
+*DO1825CI4*

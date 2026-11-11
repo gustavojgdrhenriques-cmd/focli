@@ -1,0 +1,101 @@
+QUESTÃO 169	
+A criptografia refere-se à construção e análise de protocolos que impedem terceiros de lerem mensagens privadas. 
+Júlio César, imperador romano, utilizava um código para proteger as mensagens enviadas a seus generais. Assim, 
+se a mensagem caísse em mãos inimigas, a informação não poderia ser compreendida. Nesse código, cada letra do 
+alfabeto era substituída pela letra três posições à frente, ou seja, o “A” era substituído pelo “D”, o “B” pelo “E”, o “C” 
+pelo “F”, e assim sucessivamente.
+A B C D E F G H
+I
+J
+K L M N O P Q R S T U V W X Y Z A B C Letra do texto codifi cado
+A B C D E F G H
+I
+J
+K L M N O P Q R S T U V W X Y Z Letra do texto original
+Disponível em: www.codifica.ibict.br. Acesso em: 15 out. 2019.
+Qualquer código que tenha um padrão de substituição de letras como o descrito é considerado uma Cifra de César 
+ou um Código de César. Note que, para decifrar uma Cifra de César, basta descobrir por qual letra o “A” foi substituído, 
+pois isso define todas as demais substituições a serem feitas.
+Uma mensagem, em um alfabeto de 26 letras, foi codificada usando uma Cifra de César. Considere a probabilidade 
+de se descobrir, aleatoriamente, o padrão utilizado nessa codificação, e que uma tentativa frustrada deverá ser eliminada 
+nas tentativas seguintes.
+A probabilidade de se descobrir o padrão dessa Cifra de César apenas na terceira tentativa é dada por
+A 
+1
+25
+1
+25
+1
+25
++
++
+B 24
+25
+23
+24
+1
+23
++
++
+C 
+1
+25
+1
+24
+1
+23
+×
+×
+D 24
+25
+23
+25
+1
+25
+×
+×
+E
+24
+25
+23
+24
+1
+23
+×
+×
+QUESTÃO 170	
+Em uma região com grande incidência de terremotos, observou-se que dois terremotos ocorridos apresentaram 
+magnitudes M1 e M2, medidos segundo a escala Richter, e liberaram energias iguais a E1 e E2, respectivamente. Entre 
+os estudiosos do assunto, é conhecida uma expressão algébrica relacionando esses valores dada por
+M
+M
+E
+E
+2
+1
+2
+1
+2
+3
+
+
+
+
+
+
+
+
+log
+Estudos mais abrangentes observaram que o primeiro terremoto apresentou a magnitude M1 = 6,9 e a energia 
+liberada foi um décimo da observada no segundo terremoto.
+O valor aproximado da magnitude M2 do segundo terremoto, expresso com uma casa decimal, é igual a
+A	5,4.
+B	6,2.
+C	7,6.
+D	8,2.
+E	8,4.
+*020325AZ27*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+27
+• MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL
