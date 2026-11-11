@@ -8,6 +8,7 @@ import {
   Home,
   LibraryBig,
   ListChecks,
+  ClipboardList,
   LogOut,
   MoreHorizontal,
   Swords,
@@ -15,7 +16,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
-import { EnemBrand } from "@/components/enem/ui";
+import { EnemBrand } from "@/components/enem/EnemBrand";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
 
@@ -27,8 +28,9 @@ export const Route = createFileRoute("/_volta")({
 const STUDY = [
   { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
   { to: "/questoes", label: "Questões", short: "Questões", icon: ListChecks },
+  { to: "/simulados", label: "Simulados", short: "Simulados", icon: ClipboardList },
   { to: "/materiais", label: "Materiais de estudo", short: "Materiais", icon: LibraryBig },
-  { to: "/caderno-de-erros", label: "Caderno de Erros", short: "Erros", icon: BookOpen },
+  { to: "/caderno-de-erros", label: "Caderno de Erros", icon: BookOpen },
   { to: "/progresso-enem", label: "Progresso", icon: BarChart3 },
   { to: "/arena", label: "Arena", icon: Swords },
   { to: "/planos-enem", label: "Focli Plus", icon: BookOpen },

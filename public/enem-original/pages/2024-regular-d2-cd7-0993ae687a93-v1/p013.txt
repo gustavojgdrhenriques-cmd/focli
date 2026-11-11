@@ -1,0 +1,81 @@
+QUESTÃO 128	
+Placas solares comuns dependem de dias ensolarados 
+para gerar energia. Mas podemos gerar eletricidade com 
+a ajuda de gotas de chuva, revestindo placas solares 
+com uma fina camada de grafeno. Os íons dissociados a 
+partir da água da chuva (Am+ e Bn−) tornam a combinação 
+grafeno e água da chuva um par perfeito para geração 
+de energia. O processo requer apenas uma camada de 
+grafeno para que grande quantidade de elétrons (e−) 
+se movimente ao longo da superfície.
+TANG, Q. et al. A Solar Cell that is Triggered by Sun and Rain. 
+Angewandte Chemie International Edition, n. 55, 2016 (adaptado).
+Ao produzir eletricidade em dias chuvosos, o grafeno
+A	oxida os cátions dissolvidos na água da chuva.
+B	impede a difusão da água através das placas solares.
+C	diminui a energia de ativação da reação no pseudocapacitor.
+D	forma um compósito não metálico com os íons na água 
+da chuva.
+E	gera uma diferença de potencial pela interação dos 
+elétrons com os cátions.
+QUESTÃO 129	
+Um estudante comprou uma cafeteira elétrica de 700 W 
+de potência e com capacidade de 0,5 L de água (500 g). 
+Enquanto o café estava em preparação na capacidade 
+máxima da cafeteira, ele marcou que demorou 3 minutos 
+para a cafeteira ferver toda a água (100 °C) a partir da 
+temperatura ambiente de 20 °C. Em seguida, para avaliar a 
+eficiência da cafeteira, ele calculou esse tempo desprezando 
+quaisquer perdas energéticas. É necessária 1 cal (4,2 J) 
+para elevar em 1 °C a temperatura de 1 grama de água.
+Qual a eficiência energética calculada pelo estudante?
+A	100%
+B	75%
+C	60%
+D	7,5%
+E	5,1%
+QUESTÃO 130	
+O diagrama P-V a seguir representa o ciclo de Otto 
+para um motor de combustão interna, como os motores a 
+gasolina ou a etanol, utilizados nos automóveis.
+As etapas representadas no diagrama estão descritas 
+no quadro.
+Etapa Processo
+Descrição
+I
+0 a 1
+Admissão isobárica da mistura
+ar-combustível no cilindro do motor.
+II
+1 a 2
+Compressão adiabática da mistura.
+III
+2 a 3
+Introdução de energia na forma
+de calor da combustão.
+IV
+3 a 4
+Expansão adiabática.
+V
+4 a 1
+Liberação de energia
+na forma de calor.
+VI
+1 a 0
+Liberação dos gases
+resultantes da combustão.
+Disponível em: www.mspc.eng.br. 
+Acesso em: 24 fev. 2013 (adaptado).
+A transformação da energia térmica em energia útil ocorre 
+na etapa
+A	II.
+B	III.
+C	IV.
+D	V.
+E	VI.
+*020325AZ13*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+• CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL
+13

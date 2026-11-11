@@ -1,0 +1,151 @@
+QUESTÃO 126	
+Na fissão do urânio-235, esse átomo é dividido em 
+átomos mais leves quando bombardeado por um nêutron.
+Nos reatores nucleares, novas reações ocorrem a partir 
+dos nêutrons liberados na fissão, caracterizando uma reação 
+em cadeia. Essa reação é mais eficiente quando esses 
+nêutrons têm energia cinética baixa. Por isso, é utilizada 
+uma substância moderadora na qual os nêutrons possam 
+colidir, transferindo parte da energia.
+Considere que essas colisões são frontais e 
+aproximadamente elásticas, que a substância moderadora é 
+um alvo em repouso e que as velocidades dos nêutrons, υnf, 
+e da substância moderadora, υsf, após a colisão, são:
+
+
+nf
+n
+s
+n
+s
+m
+m
+m
+m
+
+
+
+
+
+
+
+
+
+0
+
+
+sf
+n
+n
+s
+m
+m
+m
+
+
+
+
+
+
+
+
+2
+0
+em que mn é a massa do nêutron, ms é a massa da 
+substância moderadora e υ0 é a velocidade inicial do nêutron.
+A substância moderadora que promoverá a maior redução 
+de velocidade dos nêutrons, nesse processo de colisão, 
+será:
+A	 1
+2D
+B	 2
+4He
+C	 6
+12C
+D	 7
+14N
+E	 38
+94Sr
+QUESTÃO 127	
+Atualmente, temos um número considerável de 
+alternativas de fontes primárias de energia: geotérmica, 
+maremotriz, biomassa, nuclear e eólica. Essas são 
+usadas para obtenção de energias secundárias, como 
+a energia elétrica.
+Disponível em: www.energiasdomundo.com.br. 
+Acesso em: 24 nov. 2014 (adaptado).
+Qual fonte primária permite obter essa energia secundária 
+por processos químicos?
+A	Eólica.
+B	Nuclear.
+C	Biomassa.
+D	Maremotriz.
+E	Geotérmica.
+QUESTÃO 128	
+Ao realizar os preparativos para o Natal, uma pessoa 
+resolveu aumentar o número de lâmpadas incandescentes 
+de um pisca-pisca que originalmente tinha 20 lâmpadas 
+associadas em paralelo, cada uma com resistência R. 
+Adicionou outras 20 lâmpadas com as mesmas 
+especificações e também em paralelo. O circuito passou 
+a ser composto por 40 lâmpadas em paralelo e uma fonte 
+de resistência interna r. A corrente total do circuito com 
+40 lâmpadas é proporcional à corrente do circuito com 
+20 lâmpadas, ou seja, i40 = a ⋅ i20. Ao ligar o sistema, 
+ela observou que o brilho das lâmpadas diminuiu com 
+fator de proporcionalidade igual a a2.
+Qual é o fator a, utilizado para a obtenção da redução do 
+brilho em cada lâmpada?
+A	 1
+2
+B	 1
+20
+C	
+R
+r
+R
+r
+20
+40
++
++
+D	
+R
+r
+R
+r
+40
+20
++
++
+E	 R
+r
+40 +
+QUESTÃO 129	
+A agência norte-americana que regula medicamentos 
+(FDA) aprovou um fármaco cujo uso contínuo reduz o risco 
+de infecção do vírus HIV. Esse fármaco surge como profilaxia 
+medicamentosa aos grupos de alto risco, uma vez que age 
+na célula infectada inibindo a ação da enzima transcriptase 
+reversa. Contudo, a camisinha ainda é o método mais 
+seguro, barato e eficaz na prevenção de doenças como a 
+aids, com taxas de aproximadamente 100% de proteção.
+SEGATTO, C. Época, n. 740, jul. 2012 (adaptado).
+O bloqueio dessa enzima contribui para o controle da 
+doença, pois
+A	inibe a transcrição do DNA viral, que impede a formação 
+de moléculas de RNA celular.
+B	impede a transformação do RNA viral numa fita dupla 
+de DNA, que se integra ao DNA celular.
+C	evita a duplicação do RNA viral, que leva à formação 
+de proteínas virais defeituosas e inativas.
+D	dificulta a duplicação do DNA celular, com a formação 
+de duas novas fitas a partir do DNA viral.
+E	controla a formação de moléculas de RNA transportadoras, 
+que impedem a formação de novos vírus.
+*020325AZ16*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+16
+2º DIA • CADERNO 7 • AZUL • CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS

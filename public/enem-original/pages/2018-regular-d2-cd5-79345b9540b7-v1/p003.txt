@@ -1,0 +1,91 @@
+&1GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 96
+Muitos primatas, incluindo nós humanos, possuem 
+YLVmR WULFURPiWLFD WrP WUrV SLJPHQWRV YLVXDLV QD UHWLQD
+sensíveis à luz de uma determinada faixa de comprimentos 
+GHRQGD,QIRUPDOPHQWHHPERUDRVSLJPHQWRVHPVLQmR
+SRVVXDP FRU HVWHV VmR FRQKHFLGRV FRPR SLJPHQWRV
+³D]XO´ ³YHUGH´ H ³YHUPHOKR´ H HVWmR DVVRFLDGRV j FRU
+TXHFDXVDJUDQGHH[FLWDomRDWLYDomR$VHQVDomRTXH
+WHPRVDRREVHUYDUXPREMHWRFRORULGRGHFRUUHGDDWLYDomR
+relativa dos três pigmentos. Ou seja, se estimulássemos 
+DUHWLQDFRPXPDOX]QDIDL[DGHQPUHWkQJXOR,QR
+JUi¿FRQmRH[FLWDUtDPRVRSLJPHQWR³D]XO´RSLJPHQWR
+“verde” seria ativado ao máximo e o “vermelho” seria 
+DWLYDGR HP DSUR[LPDGDPHQWH  H LVVR QRV GDULD
+D VHQVDomR GH YHU XPD FRU DPDUHODGD -i XPD OX] QD
+IDL[DGHFRPSULPHQWRGHRQGDGHQPUHWkQJXOR,,
+estimularia o pigmento “verde” um pouco e o “vermelho” 
+HPFHUFDGHHLVVRQRVGDULDDVHQVDomRGHYHU
+ODUDQMDDYHUPHOKDGR 1R HQWDQWR Ki FDUDFWHUtVWLFDV
+genéticas presentes em alguns indivíduos, conhecidas 
+coletivamente como Daltonismo, em que um ou mais 
+SLJPHQWRVQmRIXQFLRQDPSHUIHLWDPHQWH
+Ativação (%)
+Comprimento de onda (nm)
+azul
+“azul”
+“verde”
+“vermelho”
+verde
+roxo
+amarelo laranja vermelho
+400
+100
+50
+450
+500
+I
+II
+550
+600
+650
+'LVSRQtYHOHPZZZFRPSUHKHQVLYHSK\VLRORJ\FRP$FHVVRHPDJRDGDSWDGR
+Caso estimulássemos a retina de um indivíduo com essa 
+FDUDFWHUtVWLFDTXHQmRSRVVXtVVHRSLJPHQWRFRQKHFLGR
+como “verde”, com as luzes de 530 nm e 600 nm na mesma 
+intensidade luminosa, esse indivíduo seria incapaz de
+A LGHQWL¿FDURFRPSULPHQWRGHRQGDGRDPDUHORXPD
+YH]TXHQmRSRVVXLRSLJPHQWR³YHUGH´
+B ver o estímulo de comprimento de onda laranja, pois 
+QmRKDYHULDHVWLPXODomRGHXPSLJPHQWRYLVXDO
+C detectar ambos os comprimentos de onda, uma vez 
+TXHDHVWLPXODomRGRVSLJPHQWRVHVWDULDSUHMXGLFDGD
+D visualizar o estímulo do comprimento de onda roxo, 
+já que este se encontra na outra ponta do espectro.
+E distinguir os dois comprimentos de onda, pois 
+ambos estimulam o pigmento “vermelho” na mesma 
+intensidade.
+QUESTÃO 97
+O grafeno é uma forma alotrópica do carbono 
+constituído por uma folha planar (arranjo bidimensional) 
+de átomos de carbono compactados e com a espessura 
+de apenas um átomo. Sua estrutura é hexagonal, 
+FRQIRUPHD¿JXUD
+1HVVHDUUDQMRRViWRPRVGHFDUERQRSRVVXHPKLEULGDomR
+A sp de geometria linear.
+B sp de geometria trigonal planar.
+C sp3DOWHUQDGRVFRPFDUERQRVFRPKLEULGDomRsp de 
+geometria linear.
+D sp3d de geometria planar.
+E sp3d com geometria hexagonal planar.
+QUESTÃO 98
+Um projetista deseja construir um brinquedo que 
+lance um pequeno cubo ao longo de um trilho horizontal, 
+H R GLVSRVLWLYR SUHFLVD RIHUHFHU D RSomR GH PXGDU D
+velocidade de lançamento. Para isso, ele utiliza uma mola 
+e um trilho onde o atrito pode ser desprezado, conforme 
+D¿JXUD
+Para que a velocidade de lançamento do cubo seja 
+aumentada quatro vezes, o projetista deve
+A manter a mesma mola e aumentar duas vezes a sua 
+GHIRUPDomR
+B manter a mesma mola e aumentar quatro vezes a sua 
+GHIRUPDomR
+C manter a mesma mola e aumentar dezesseis vezes a 
+VXDGHIRUPDomR
+D trocar a mola por outra de constante elástica duas 
+YH]HVPDLRUHPDQWHUDGHIRUPDomR
+E trocar a mola por outra de constante elástica quatro 
+YH]HVPDLRUHPDQWHUDGHIRUPDomR
+*DO0525AM3*

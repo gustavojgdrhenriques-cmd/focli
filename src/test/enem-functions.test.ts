@@ -152,6 +152,54 @@ describe("ENEM authenticated server handlers", () => {
   });
 });
 
+describe("Reviewed alternative explanations", () => {
+  const reviewedQuestion = "2024-regular-d2-cd7-140";
+  const reviewedInput = { ...input, questionId: reviewedQuestion, selected: 0 };
+  const reviewedCorrection = {
+    ...correction,
+    questionId: reviewedQuestion,
+    selected: 0,
+    answerIndex: 1,
+  };
+
+  it("adds all five explanations only to a Plus correction with the matching official key", async () => {
+    rpc.mockResolvedValueOnce({ data: reviewedCorrection, error: null });
+    expect(await invoke(enemSubmitAttempt, reviewedInput)).toEqual({
+      correction: reviewedCorrection,
+    });
+    rpc.mockResolvedValueOnce({
+      data: { ...reviewedCorrection, hasPlus: true, answerIndex: 2 },
+      error: null,
+    });
+    expect(await invoke(enemSubmitAttempt, reviewedInput)).not.toHaveProperty(
+      "correction.optionExplanations",
+    );
+    rpc.mockResolvedValueOnce({ data: { ...reviewedCorrection, hasPlus: true }, error: null });
+    const result = await invoke(enemSubmitAttempt, reviewedInput);
+    expect(result).toHaveProperty(
+      "correction.optionExplanations",
+      Array.from({ length: 5 }, () => expect.any(String)),
+    );
+  });
+
+  it("supplies the same rationale for an owned error and respects the RPC denial", async () => {
+    rpc.mockResolvedValueOnce({ data: null, error: { message: "solution_unavailable" } });
+    expect(
+      await invoke(enemStudySolution, { userId, questionId: reviewedQuestion }),
+    ).not.toHaveProperty("solution");
+    rpc.mockResolvedValueOnce({
+      data: { questionId: reviewedQuestion, answerIndex: 1, explanation: [] },
+      error: null,
+    });
+    expect(
+      await invoke(enemStudySolution, { userId, questionId: reviewedQuestion }),
+    ).toHaveProperty(
+      "solution.optionExplanations",
+      Array.from({ length: 5 }, () => expect.any(String)),
+    );
+  });
+});
+
 describe("ENEM account solution handlers", () => {
   it("rejects invalid or stale-account requests before reading a solution", async () => {
     await expect(invoke(enemStudySolution, { userId, questionId: "" })).rejects.toThrow();

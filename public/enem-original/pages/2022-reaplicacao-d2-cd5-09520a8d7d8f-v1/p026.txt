@@ -1,0 +1,132 @@
+26 
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 164	
+Um engenheiro fará um projeto de uma casa cujo 
+terreno tem o formato de um retângulo de 36 m de 
+comprimento por 9 m de largura. Para isso, ele fará um 
+desenho de um retângulo de 24 cm de comprimento por 
+6 cm de largura.
+Qual deve ser a escala utilizada pelo engenheiro?
+A	
+A	 150 : 1
+B	
+B	 225 : 1
+C	
+C	 600 : 1
+D	
+D	 2,25 : 1
+E	
+E	 1,5 : 1
+QUESTÃO 165	
+Três amigos, A, B e C, se encontraram em um 
+supermercado. Por coincidência, estavam comprando os 
+mesmos itens, conforme o quadro.
+Amigos
+Arroz (kg)
+Feijão (kg)
+Macarrão (kg)
+A
+3
+2
+4
+B
+2
+3
+3
+C
+2
+2
+2
+Os amigos estavam muito entretidos na conversa e 
+nem perceberam que pagaram suas compras, pegaram 
+seus trocos e esqueceram seus comprovantes. Já longe 
+do supermercado, “A” lembrou que precisava saber o 
+quanto pagou por um quilo de arroz e dois quilos de 
+macarrão, pois estava comprando para sua vizinha e 
+esperava ser ressarcido. “B”, que adorava desafios 
+matemáticos, disse que pagou suas compras com 
+R$ 40,00 e obteve troco de R$ 7,30, e que conseguiria 
+determinar o custo desses itens se os amigos 
+dissessem como pagaram e quanto foram seus 
+respectivos trocos. “A” disse que pagou com R$ 40,00 
+e obteve troco de R$ 4,00, e “C” pagou com R$ 30,00 e 
+obteve troco de R$ 5,40.
+A vizinha de “A” deve a ele pela compra, em reais, o valor 
+de
+A	
+A	 8,10.
+B	
+B	 10,00.
+C	
+C	 11,40.
+D	
+D	 12,00.
+E	
+E	 13,20.
+QUESTÃO 166	
+Uma empresa tem cinco setores, cada um com quatro 
+funcionários, sendo que cada funcionário de um setor tem 
+um cargo diferente. O quadro apresenta os salários, em 
+real, dos funcionários de cada um desses setores, por 
+cargo.
+Setor
+Salário 
+para o 
+cargo 1
+(R$)
+Salário 
+para o 
+cargo 2
+(R$)
+Salário 
+para o 
+cargo 3
+(R$)
+Salário 
+para o 
+cargo 4
+(R$)
+I
+1 550,00
+1 140,00
+1 140,00
+1 150,00
+II
+1 100,00
+1 100,00
+1 520,00
+1 200,00
+III
+1 050,00
+1 050,00
+1 600,00
+2 000,00
+IV
+1 300,00
+1 160,00
+1 280,00
+1 280,00
+V
+1 250,00
+1 300,00
+1 300,00
+1 150,00
+A empresa pretende incentivar a qualificação 
+profissional, oferecendo cursos gratuitos para os 
+funcionários de todos os cinco setores. Entretanto, o 
+primeiro curso será oferecido aos funcionários do setor 
+que apresenta a menor média salarial por cargo.
+O primeiro curso será oferecido aos funcionários do 
+setor
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V.
+*020125AM26*

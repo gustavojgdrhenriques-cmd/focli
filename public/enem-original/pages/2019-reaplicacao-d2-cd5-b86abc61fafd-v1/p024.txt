@@ -1,0 +1,81 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 24
+Questão 155	
+Em um laboratório, cientistas observaram o 
+crescimento de uma população de bactérias submetida 
+a uma dieta magra em fósforo, com generosas porções 
+de arsênico. Descobriu-se que o número de bactérias 
+dessa população, após t horas de observação, poderia 
+ser modelado pela função exponencial N(t) = N0ekt, em 
+que N0 é o número de bactérias no instante do início 
+da observação (t = 0) e representa uma constante real 
+maior que 1, e k é uma constante real positiva.
+Sabe-se que, após uma hora de observação, o 
+número de bactérias foi triplicado.
+Cinco horas após o início da observação, o número de 
+bactérias, em relação ao número inicial dessa cultura, foi
+A	 3N0
+B	 15N0
+C	 243N0
+D	 360N0
+E	 729N0
+Questão 156	
+No ano de 1751, o matemático Euler conseguiu 
+demonstrar a famosa relação para poliedros convexos 
+que relaciona o número de suas faces (F), arestas (A) e 
+vértices (V): V + F = A + 2. No entanto, na busca dessa 
+demonstração, essa relação foi sendo testada em 
+poliedros convexos e não convexos. Observou-se que 
+alguns poliedros não convexos satisfaziam a relação 
+e outros não. Um exemplo de poliedro não convexo 
+é dado na figura. Todas as faces que não podem ser 
+vistas diretamente são retangulares.
+Qual a relação entre os vértices, as faces e as arestas 
+do poliedro apresentado na figura?
+A	 V + F = A
+B	 V + F = A - 1
+C	 V + F = A + 1
+D	 V + F = A + 2
+E	 V + F = A + 3
+Questão 157	
+Uma pessoa fez um depósito inicial de R$ 200,00 
+em um Fundo de Investimentos que possui rendimento 
+constante sob juros compostos de 5% ao mês. 
+Esse Fundo possui cinco planos de carência (tempo 
+mínimo necessário de rendimento do Fundo sem 
+movimentação do cliente). Os planos são: 
+•	 Plano A: carência de 10 meses; 
+•	 Plano B: carência de 15 meses; 
+•	 Plano C: carência de 20 meses; 
+•	 Plano D: carência de 28 meses; 
+•	 Plano E: carência de 40 meses. 
+O objetivo dessa pessoa é deixar essa aplicação 
+rendendo até que o valor inicialmente aplicado duplique, 
+quando somado aos juros do Fundo. Considere as 
+aproximações: log 2 = 0,30 e log 1,05 = 0,02.
+Para que essa pessoa atinja seu objetivo apenas 
+no período de carência, mas com a menor carência 
+possível, deverá optar pelo plano
+A	 A.
+B	 B.
+C	 C.
+D	 D.
+E	 E.
+Questão 158	
+Muitos restaurantes servem refrigerantes em copos 
+contendo limão e gelo. Suponha um copo de formato 
+cilíndrico, com as seguintes medidas: diâmetro = 6 cm e 
+altura = 15 cm. Nesse copo, há três cubos de gelo, cujas 
+arestas medem 2 cm cada, e duas rodelas cilíndricas 
+de limão, com 4 cm de diâmetro e 0,5 cm de espessura 
+cada. Considere que, ao colocar o refrigerante no copo, 
+os cubos de gelo e os limões ficarão totalmente imersos. 
+(Use 3 como aproximação para π).
+O volume máximo de refrigerante, em centímetro cúbico, 
+que cabe nesse copo contendo as rodelas de limão e os 
+cubos de gelo com suas dimensões inalteradas, é igual a
+A	 107.
+B	 234.
+C	 369.
+D	 391.
+E	 405.
+*DO0525AM24*

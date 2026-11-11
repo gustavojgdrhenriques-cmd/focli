@@ -1,0 +1,118 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+31
+Questão 177	
+O gerente de um restaurante, para melhorar o atendimento 
+em seu estabelecimento, registrou nesta semana o número de 
+mesas ocupadas de segunda a sexta-feira, em cinco intervalos 
+de tempo, conforme apresentado na tabela.
+Horários
+seg
+ter
+Qua
+Qui
+sex
+11 h às 12 h
+10
+12
+12
+10
+6
+12 h às 13 h
+73
+83
+20
+48
+38
+13 h às 14 h
+124
+110
+35
+50
+56
+14 h às 15 h
+57
+39
+20
+24
+44
+15 h às 16 h
+8
+12
+24
+56
+105
+Total
+272
+256
+111
+188
+249
+Atualmente o restaurante conta com 3 garçons, e cada um 
+atende, no máximo, 24 mesas por hora. O gerente pretende 
+contratar, para a próxima semana, garçons adicionais para 
+aqueles dias em que os 3 garçons foram insuficientes para 
+atender à demanda de mesas em algum dos intervalos 
+considerados. Para isso, utilizou os dados registrados na tabela.
+A quantidade mínima de novos garçons a serem contratados será
+A	5 garçons na segunda-feira, 4 na terça-feira, 1 na quarta-feira, 
+2 na quinta-feira e 4 na sexta-feira.
+B	2 garçons na segunda-feira, 2 na terça-feira, 1 na quinta-feira 
+e 2 na sexta-feira.
+C	1 garçom na segunda-feira, 1 na terça-feira e 1 na sexta-feira.
+D	2 garçons na segunda-feira, 2 na terça-feira e 2 na sexta-feira.
+E	3 garçons na segunda-feira, 2 na terça-feira e 2 na sexta-feira.
+Questão 178	
+Um relatório sobre a equipe inicial dos estudantes de uma 
+escola, inscritos para uma competição esportiva, informava que a 
+média das alturas desses estudantes era 1,66 m. Após a elaboração 
+desse relatório, houve a inclusão de dois novos estudantes na 
+equipe, cujas alturas eram de 1,75 m e 1,85 m. Com isso, a média 
+das alturas dos estudantes da nova equipe passou a ser 1,67 m.
+O número de estudantes que formam a nova equipe é
+A	14.
+B	16.
+C	26.
+D	28.
+E	30.
+Questão 179	
+Uma pessoa pretende comprar peças em formato de bloco 
+retangular, que serão colocadas uma ao lado da outra para 
+montar um armário cujo comprimento seja exatamente 150 cm. 
+Em uma pesquisa na internet, ela encontrou cinco tipos de 
+peças diferentes, de mesma altura e mesma profundidade, 
+com larguras externas medindo:
+•	peça I: 25 cm;
+•	peça II: 35 cm;
+•	peça III: 40 cm;
+•	peça IV: 60 cm;
+•	peça V: 75 cm.
+Essa pessoa comprará pelo menos dois tipos de peças com 
+larguras diferentes e na menor quantidade, de modo que a soma 
+das medidas das larguras corresponda a 150 cm.
+Para que seu objetivo seja alcançado, ela deverá comprar quantas 
+peças?
+A	2
+B	3
+C	4
+D	5
+E	6
+Questão 180	
+Uma piscina com capacidade total de 100 m3 precisava 
+ser enchida. Inicialmente, prevendo um determinado tempo 
+de enchimento, um registro de vazão constante foi aberto 
+e começou-se a enchê-la a partir de 0 hora. O volume V de 
+água dentro da piscina, em metro cúbico, t horas após 0 hora, 
+era dado pela função V(t) = 20 + 5t. Às 10 horas, um novo registro, 
+também de vazão constante, foi aberto e passou a funcionar 
+conjuntamente com o anterior, de maneira a diminuir em 4 horas 
+o tempo de enchimento inicialmente previsto.
+A vazão do novo registro, em metro cúbico por hora, foi de
+A	5.
+B	9.
+C	10.
+D	15.
+E	35.
+ 
+*020525AM31*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

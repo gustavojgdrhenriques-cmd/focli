@@ -1,0 +1,69 @@
+CN - 2º dia | Caderno 5 - AMARELO - Página 12
+Questão 116	
+O 2-BHA é um fenol usado como antioxidante para 
+retardar a rancificação em alimentos e cosméticos que 
+contêm ácidos graxos insaturados. Esse composto 
+caracteriza-se por apresentar uma cadeia carbônica 
+aromática 
+mononuclear, 
+apresentando 
+o 
+grupo 
+substituinte terc-butil na posição orto e o grupo metóxi 
+na posição para.
+A fórmula estrutural do fenol descrito é
+A
+CH2CH(CH3)2
+H3CO
+HO
+B
+C(CH3)3
+H3CO
+HO
+C
+C(CH3)3
+H2COH
+HO
+D
+C(CH3)3
+H3CO
+HO
+E
+C(CH3)3
+H3CO
+HO
+Questão 117	
+A ação de uma nova droga antitumoral sobre o 
+citoesqueleto foi investigada. O pesquisador comparou 
+o efeito da droga na velocidade de deslocamento celular 
+e na integridade de filamentos do córtex celular e de 
+flagelos, conforme apresentado na figura.
+O pesquisador concluiu que a droga age sobre os
+A	 microtúbulos apenas.
+B	 filamentos de actina apenas.
+C	 filamentos intermediários apenas.
+D	 filamentos de actina e microtúbulos.
+E	 filamentos de actina e filamentos intermediários.
+Questão 118	
+Uma das formas de se obter energia elétrica é usar 
+uma lente convergente circular para concentrar os raios 
+de sol em um único ponto, aquecendo um dispositivo 
+localizado nesse ponto a uma temperatura elevada. Com 
+a transformação da energia luminosa em energia térmica, 
+pode ser criado vapor-d’água que moverá uma turbina e 
+gerará energia elétrica. Para projetar um sistema de 
+geração de energia elétrica, a fim de alimentar um 
+chuveiro elétrico de 2 000 W de potência, sabe-se que, 
+neste local, a energia recebida do Sol é 1 000 W
+m2 . 
+Esse sistema apresenta taxa de eficiência de 
+conversão em energia elétrica de 50% da energia 
+solar incidente. Considere  = 1,8.
+Qual deve ser, em metro, o raio da lente para que esse 
+sistema satisfaça aos requisitos do projeto?
+A	 0,28
+B	 0,32
+C	 0,40
+D	 0,80
+E	 1,11
+*DO0525AM12*

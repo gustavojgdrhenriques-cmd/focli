@@ -1,0 +1,55 @@
+QUESTÃO 171	
+Um jardineiro dispõe de k metros lineares de cerca baixa para fazer um jardim ornamental. O jardim, delimitado 
+por essa cerca, deve ter a forma de um triângulo equilátero, um quadrado ou um hexágono regular. A escolha será 
+pela forma que resulte na maior área.
+O jardineiro escolherá a forma de
+A	hexágono regular, pois a área do jardim, em metro quadrado, será k 2 3
+24
+.
+B	hexágono regular, pois a área do jardim, em metro quadrado, será 3
+3
+2
+2
+k
+.
+C	quadrado, pois a área do jardim, em metro quadrado, será k 2
+16
+.
+D	triângulo equilátero, pois a área do jardim, em metro quadrado, será k 2 3
+36
+.
+E	triângulo equilátero, pois a área do jardim, em metro quadrado, será k 2 3
+4
+.
+QUESTÃO 172	
+Um aeroporto disponibiliza o serviço de transporte gratuito entre seus dois terminais utilizando os ônibus A e B, que 
+partem simultaneamente, de hora em hora, de terminais diferentes. A distância entre os terminais é de 9 000 metros, 
+e o percurso total dos ônibus, de um terminal ao outro, é monitorado por um sistema de cinco câmeras que cobrem 
+diferentes partes do trecho, conforme o esquema.
+O alcance de cada uma das cinco câmeras é:
+•	 câmera I: 1
+5
+ do percurso;
+•	 câmera II: 3
+10  do percurso;
+•	 câmera III: 1
+10
+ do percurso;
+•	 câmera IV: 1
+10  do percurso;
+•	 câmera V: 3
+10
+ do percurso.
+Em determinado horário, o ônibus A parte do terminal 1 e realiza o percurso total com velocidade constante de 
+250 m/min; enquanto o ônibus B, que parte do terminal 2, realiza o percurso total com velocidade constante de 150 m/min.
+Qual câmera registra o momento em que os ônibus A e B se encontram?
+A	I
+B	II
+C	III
+D	IV
+E	V
+*020325AZ28*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+28
+MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •

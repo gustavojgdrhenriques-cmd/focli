@@ -1,0 +1,91 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 176
+Para ganhar um prêmio, uma pessoa deverá retirar, 
+VXFHVVLYDPHQWHHVHPUHSRVLomRGXDVERODVSUHWDVGH
+uma mesma urna.
+,QLFLDOPHQWHDVTXDQWLGDGHVHFRUHVGDVERODVVmR
+como descritas a seguir:
+ Urna A – Possui três bolas brancas, duas bolas 
+pretas e uma bola verde;
+ Urna B – Possui seis bolas brancas, três bolas 
+pretas e uma bola verde;
+ Urna C – Possui duas bolas pretas e duas bolas 
+verdes;
+ Urna D – Possui três bolas brancas e três bolas 
+pretas.
+A pessoa deve escolher uma entre as cinco opções 
+apresentadas:
+ 2SomR±5HWLUDUDOHDWRULDPHQWHGXDVERODVGDXUQD$
+ 2SomR±5HWLUDUDOHDWRULDPHQWHGXDVERODVGD
+urna B;
+ 2SomR±3DVVDUDOHDWRULDPHQWHXPDERODGDXUQD
+C para a urna A; após isso, retirar, aleatoriamente, 
+duas bolas da urna A;
+ 2SomR±3DVVDUDOHDWRULDPHQWHXPDERODGDXUQD
+D para a urna C; após isso, retirar, aleatoriamente, 
+duas bolas da urna C;
+ 2SomR±3DVVDUDOHDWRULDPHQWHXPDERODGDXUQD
+C para a urna D; após isso, retirar, aleatoriamente, 
+duas bolas da urna D.
+Com o objetivo de obter a maior probabilidade possível de 
+JDQKDURSUrPLRDSHVVRDGHYHHVFROKHUDRSomR
+A 1.
+B 
+C 3.
+D 
+E 5.
+QUESTÃO 177
+A Ecofont possui design baseado na velha fonte 
+Vera Sans. Porém, ela tem um diferencial: pequenos 
+buraquinhos circulares congruentes, e em todo o seu corpo, 
+presentes em cada símbolo. Esses furos proporcionam 
+um gasto de tinta menor na hora da iPSUHVVmR
+'LVSRQtYHOHPZZZJRRJO$FHVVRHPGH]DGDSWDGR
+Suponha que a palavra ECO esteja escrita nessa fonte, 
+FRPWDPDQKRHTXHVHMDFRPSRVWDSRUOHWUDVIRUPDGDV
+por quadrados de lados x com furos circulares de raio
+x
+3
+r =
+. Para que a área a ser pintada seja reduzida a 1
+16
+da área inicial, pretenGHVHUHGX]LURWDPDQKRGDIRQWH
+6DEHVHTXHDRDOWHUDURWDPDQKRGDIRQWHRWDPDQKR
+da letra é alterado na mHVPDSURSRUomR
+Nessas condições, o tamanho adequado da fonte será
+A 
+B 
+C 
+D 
+E 
+QUESTÃO 178
+3DUD FULDU XP ORJRWLSR XP SUR¿VVLRQDO GD iUHD GH
+designJUi¿FRGHVHMDFRQVWUXtORXWLOL]DQGRRFRQMXQWRGH
+pontos do plano na forma de um triângulo, exatamente 
+como mostra a imagem.
+15
+10
+5
+5
+5
+10
+15
+0
+10
+15
+5
+15
+10
+x
+y
+Para construir tal imagem utilizando uma ferramenta 
+JUi¿FD VHUi QHFHVViULR HVFUHYHU DOJHEULFDPHQWH R
+FRQMXQWRTXHUHSUHVHQWDRVSRQWRVGHVVHJUi¿FR
+Esse conjunto é dado pelos pares ordenados (x ; y) `u`,
+tais que
+A 0 d x d y d 10
+B 0 d y d x d 10
+C 0 d x d 10, 0 dyd
+D 0 d x  y d 10
+E 0 d x  y d
+*DO0525AM30*

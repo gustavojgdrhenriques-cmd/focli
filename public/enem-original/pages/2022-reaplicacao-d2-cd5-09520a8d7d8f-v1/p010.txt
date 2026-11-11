@@ -1,0 +1,138 @@
+10 
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 120	
+Um dos fármacos usados como quimioterápico contra 
+o câncer é a colchicina. Ela age como um bloqueador 
+da divisão celular, intervindo na polimerização dos 
+microtúbulos, formadores das fibras do fuso acromático, 
+inibindo, assim, o crescimento do tumor.
+A colchicina age no tratamento do câncer, pois
+A	
+A	 inibe a atividade das mitocôndrias, diminuindo a 
+produção de ATP.
+B	
+B	 bloqueia a síntese proteica, o que impede a 
+polimerização dos microtúbulos.
+C	
+C	 impede a polimerização do fuso, que promove a 
+condensação da cromatina nuclear.
+D	
+D	 causa a despolimerização de proteínas do fuso, 
+impedindo a separação das células-filhas no final da 
+mitose.
+E	
+E	 promove a despolimerização das fibras do fuso, 
+impossibilitando a separação dos cromossomos na 
+divisão.
+QUESTÃO 121	
+Os combustíveis são materiais utilizados na produção 
+de energia que, dependendo da sua composição, podem 
+produzir diferentes substâncias. Por exemplo, numa 
+queima completa, o hidrogênio se transforma em H2O; e 
+o carbono, em CO2.
+O quadro apresenta as entalpias de combustão de 
+alguns combustíveis nas condições padrão.
+Combustível
+Fórmula
+Entalpia padrão de 
+combustão 
+kJ
+mol
+
+
+
+
+Carbono
+C
+-394
+Etino
+C2H2
+-1 300
+Propano
+C3H8
+-2 220
+Butano
+C4H10
+-2 878
+Octano
+C8H18
+-5 471
+ATKINS, P.; JONES, L.; LAVERMAN, L. Princípios de química: questionando a vida 
+moderna e o meio ambiente. São Paulo: Bookman, 2018 (adaptado).
+Visando a redução do impacto ambiental, qual dos 
+combustíveis listados libera maior quantidade de energia 
+com menor produção de CO2?
+A	
+A	 Carbono.
+B	
+B	 Etino.
+C	
+C	 Propano.
+D	
+D	 Butano.
+E	
+E	 Octano.
+QUESTÃO 122	
+Em muitos animais, machos e fêmeas da mesma 
+espécie 
+apresentam 
+diferenças 
+morfológicas 
+ou 
+comportamentais evidentes. Um exemplo clássico de 
+dimorfismo sexual é o caso do pavão, em que o macho 
+possui cauda vistosa e penas coloridas, as quais estão 
+ausentes nas fêmeas. Em outras espécies, os machos 
+possuem chifres, garras ou dentes maiores do que 
+as fêmeas, e utilizam essas estruturas em combates 
+físicos para defender territórios e ter acesso a fêmeas 
+coespecíficas e receptivas.
+Esse padrão de dimorfismo evolui porque
+A	
+A	 desenvolve-se no processo direcional de deriva 
+genética.
+B	
+B	 as fêmeas sofrem menor pressão seletiva total do 
+ambiente.
+C	
+C	 machos e fêmeas coespecíficos são fenotipicamente 
+distintos.
+D	
+D	 a seleção sexual favorece o sucesso reprodutivo 
+individual de machos dimórficos.
+E	
+E	 o material genético de machos dimórficos é mais 
+susceptível a mutações gênicas.
+QUESTÃO 123	
+Carregadores 
+elétricos 
+são 
+projetados 
+para 
+fornecerem energia a baterias recarregáveis, como as 
+usadas em aparelhos celulares e máquinas fotográficas. 
+As especificações típicas de um desses dispositivos são:
+Carregador:
+Entrada AC 100-240 V / 200 mA / 50-60 Hz
+Saída DC 5,0 V / 1 000 mA
+Bateria recarregável:
+1,5 V / 4 000 mAh
+Usando o carregador com corrente máxima, o tempo total 
+de recarga dessa bateria totalmente descarregada, em 
+hora, é
+A	
+A	 1
+6
+.
+B	
+B	 5
+6
+.
+C	
+C	 4.
+D	
+D	 6.
+E	
+E	 8.
+*020125AM10*

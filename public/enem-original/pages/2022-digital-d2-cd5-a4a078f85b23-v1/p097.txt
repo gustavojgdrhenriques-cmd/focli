@@ -1,0 +1,39 @@
+/
+Questão 177 - Matemática e suas Tecnologias
+Um atleta iniciou seu treinamento visando as competições de fim de ano. Seu
+treinamento consiste em cinco tipos diferentes de treinos: treino T , treino T , treino T ,
+treino T  e treino T . A sequência dos treinamentos deve seguir esta ordem: 
+A letra R significa repouso. Após completar a sequência de treinamentos, o atleta
+começa novamente a sequência a partir do treino T e segue a ordem descrita. Após
+24 semanas completas de treinamento, se dará o início das competições.
+A sequência de treinamentos que o atleta realizará na 24ª semana de treinos é
+1
+2
+3
+4
+5
+1 
+A
+T R T R R T R.
+3 
+4 
+5 
+B
+R T R T R R T .
+3 
+4 
+5
+C
+R T R R T R T .
+4 
+5 
+1
+D
+R R T R T R R.
+5 
+1 
+E
+R T R T R R T .
+5 
+1 
+2

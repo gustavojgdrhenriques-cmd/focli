@@ -1,0 +1,102 @@
+15
+CN • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 129	
+Com o objetivo de demonstrar a transferência 
+de energia de um sistema para outro, um professor 
+solicitou a seus alunos que determinassem o calor 
+de combustão de alguns alimentos e, para auxiliar 
+nessa tarefa, forneceu um quadro que apresenta cinco 
+alimentos identificados por números e seus respectivos 
+calores de combustão.
+Alimento
+Calor de combustão (cal/g)
+I
+15
+II
+120
+III
+160
+IV
+240
+V
+400
+Posteriormente, entregou uma amostra de 0,5 g de 
+um alimento indeterminado a um dos estudantes, que 
+realizou o seguinte procedimento experimental: colocou 
+4 mL de água em um tubo de ensaio e mediu a temperatura, 
+encontrando 20 °C. Em seguida, o estudante queimou o 
+alimento recebido, abaixo do tubo de ensaio contendo a 
+água, o que elevou a temperatura da água para 50 °C. 
+Considere que, nas condições do experimento, a perda de 
+calor para o ambiente é desprezível e o calor específico 
+da água e sua densidade são, respectivamente, 
+1 cal/(g °C) e 1 g/mL.
+Qual alimento do quadro o estudante recebeu do professor?
+A	
+A	 I
+B	
+B	 II
+C	
+C	 III
+D	
+D	 IV
+E	
+E	 V
+QUESTÃO 130	
+Um fabricante de eletrodomésticos desenvolveu 
+um compartimento refrigerador inovador que consegue 
+resfriar, em apenas 7 minutos, duas latas de refrigerante 
+(350 mL cada), com densidade igual a 1,0 g/mL. 
+A refrigeração do líquido consome 21% da potência 
+do sistema quando o refrigerante tem sua temperatura 
+diminuída em 15 °C. Considere o calor específico do 
+refrigerante igual a 1,0 cal/(g °C) e 1 cal = 4,2 J.
+A potência total, em watt, desse dispositivo refrigerador 
+é, aproximadamente,
+A	
+A	 105.
+B	
+B	 120.
+C	
+C	 315.
+D	
+D	 500.
+E	
+E	 1 500.
+QUESTÃO 131	
+Lentes fotocrômicas escurecem em ambientes externos 
+com alta incidência de luz ultravioleta (UVA), conforme 
+ilustrado. Uma vez na sombra, as lentes se tornam claras 
+novamente.
+Ambiente
+interno
+Ambiente
+externo
+Em lentes fotocrômicas de plástico, são utilizados 
+corantes orgânicos pertencentes à família dos 
+indenonaftopiranos. Quando o corante fotocrômico 
+(Estrutura 1) é exposto à alta incidência de radiação 
+UVA, uma ligação química é quebrada. A molécula 
+então se rearranja, transformando-se em uma espécie 
+que absorve radiação de comprimento de onda maior 
+(Estrutura 2), fazendo com que a lente escureça.
+Estrutura 1
+Estrutura 2
+O
+UVA
+O
+ERICKSON, B. Self-Darkening Eyeglasses. Chemical & Engineering News, 
+n. 87, 2009 (adaptado).
+O escurecimento desse tipo de lente ocorre porque as 
+moléculas de indenonaftopirano
+A	
+A	 polimerizam, pela alta incidência de radicais.
+B	
+B	 tautomerizam, pela reação no grupo enol.
+C	
+C	 polarizam a luz, pela alta energia da luz UVA absorvida.
+D	
+D	 oxidam, pela conversão do grupo éter em uma carbonila.
+E	
+E	 dispersam a luz, pela ampliação do tamanho da molécula.
+*020125AM15*

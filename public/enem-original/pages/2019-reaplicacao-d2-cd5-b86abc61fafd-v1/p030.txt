@@ -1,0 +1,113 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 30
+Questão 175	
+Uma empresa sorteia prêmios entre os funcionários 
+como reconhecimento pelo tempo trabalhado. A tabela 
+mostra a distribuição de frequência de 20 empregados 
+dessa empresa que têm de 25 a 35 anos trabalhados. 
+A empresa sorteou, entre esses empregados, uma 
+viagem de uma semana, sendo dois deles escolhidos 
+aleatoriamente.
+Tempo de serviço
+Número de empregados
+25
+4
+27
+1
+29
+2
+30
+2
+32
+3
+34
+5
+35
+3
+Qual a probabilidade de que ambos os sorteados tenham 
+34 anos de trabalho?
+A
+1
+20
+B
+1
+19
+C
+1
+16
+D
+2
+20
+E
+5
+20
+Questão 176	
+Para decorar sua casa, uma pessoa comprou um 
+vaso de vidro em forma de um paralelepípedo retangular, 
+cujas medidas internas são: 40 cm de comprimento, 
+35 cm de largura e 60 cm de altura. Em seguida, foi 
+até uma floricultura e escolheu uma planta aquática 
+para colocar nesse vaso. Segundo uma proposta do 
+gerente do local, essa pessoa avaliou a possibilidade 
+de enfeitar o vaso colocando uma certa quantidade de 
+pedrinhas artificiais brancas, de volume igual a 100 cm3 
+cada uma delas, que ficarão totalmente imersas na água 
+que será colocada no vaso. O gerente alertou que seria 
+adequado, em função da planta escolhida, que metade 
+do volume do vaso fosse preenchido com água e que, 
+após as pedrinhas colocadas, a altura da água deveria 
+ficar a 10 cm do topo do vaso, dando um razoável 
+espaço para o crescimento da planta. A pessoa aceitou 
+as sugestões apresentadas, adquirindo, além da planta, 
+uma quantidade mínima de pedrinhas, satisfazendo as 
+indicações do gerente.
+Nas condições apresentadas, a quantidade de pedrinhas 
+compradas foi
+A	 140.
+B	 280.
+C	 350.
+D	 420.
+E	 700.
+Questão 177	
+Uma empresa especializou-se no aluguel de 
+contêineres que são utilizados como unidades comerciais 
+móveis. O modelo padrão alugado pela empresa tem 
+altura de 2,4 m e as outras duas dimensões (largura e 
+comprimento), 3,0 m e 7,0 m, respectivamente.
+3,0 m
+7,0 m
+2,4 m
+Um cliente solicitou um contêiner com altura padrão, 
+porém, com largura 40% maior e comprimento 20% 
+menor que as correspondentes medidas do modelo 
+padrão. Para atender às necessidades de mercado, a 
+empresa também disponibiliza um estoque de outros 
+modelos de contêineres, conforme o quadro.
+Modelos com 
+altura de 2,4 m
+Largura  
+(em metro)
+Comprimento 
+(em metro)
+ I 
+4,2 
+8,4 
+II 
+4,2 
+5,6 
+III 
+4,2 
+5,8 
+IV 
+5,0 
+5,6 
+V 
+5,0 
+8,4 
+Dos modelos disponíveis, qual atende às necessidades 
+do cliente?
+A	 I
+B	 II
+C	 III
+D	 IV
+E	 V
+*DO0525AM30*

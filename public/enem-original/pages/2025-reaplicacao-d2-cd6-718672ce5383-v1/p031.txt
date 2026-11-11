@@ -1,0 +1,60 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+31
+Questão 178 
+Em um país, todos os produtos comercializados estão associados a uma única sequência numérica de 13 dígitos, e cada 
+sequência numérica pode ser representada por um código de barras. Essas sequências são formadas de acordo com as 
+seguintes regras:
+• os três primeiros dígitos são associados ao país que comercializa o produto. Esses dígitos são 7, 8 e 9 (nessa ordem);
+• dígitos nas posições quatro a nove identificam a empresa que comercializa o produto. Eles assumem os valores 4, 5, 6 ou 7;
+• dígitos nas posições dez a doze identificam o produto. Eles podem ser qualquer algarismo de 0 a 9.
+O último dígito, chamado de dígito verificador, é consequência dos doze primeiros, sendo obtido por meio de operações, 
+previamente definidas, realizadas com os doze primeiros.
+Quantos diferentes códigos de barras podem estar associados a produtos comercializados nesse país?
+A 46 × 93
+B 46 × 103
+C 106 × 103
+D 3! × 46 × 103
+E (6 × 4) × (10 × 3)
+Questão 179 
+Com o intuito de revestir o piso de uma sala retangular, com 8 m de largura por 4 m de comprimento, um construtor dirigiu-se 
+a uma loja de revestimentos. Ao chegar à loja, constatou que dois tipos de porcelanato estavam com preços promocionais, 
+caso fossem comprados em caixas fechadas, sem fracionamento. O quadro apresenta as características dos porcelanatos em 
+promoção, como tamanho das peças, preço por caixa e quantidade de peças em cada caixa.
+tipo
+tamanho das peças (cm)
+Preço da caixa (R$)
+Quantidade de peças por caixa
+1
+40 × 40
+6,00
+2
+2
+80 × 80
+70,00
+5
+O construtor pretende adquirir o tipo de porcelanato que apresente o menor custo para revestir todo o piso da sala.
+Para garantir o menor custo, o construtor deve comprar o porcelanato do tipo
+A 1, pois apresenta valor unitário por peça menor do que o tipo 2.
+B 2, pois utilizará 10 caixas, enquanto seriam necessárias 100 caixas do tipo 1.
+C 1, pois gastará R$ 600,00, enquanto com as peças do tipo 2 gastaria R$ 700,00.
+D 2, pois serão necessárias 50 peças, enquanto seriam necessárias 200 peças do tipo 1.
+E 2, pois a quantidade de peças por caixa e o tamanho das peças são maiores do que as do tipo 1.
+Questão 180 
+Durante anos, as medições de colesterol e triglicerídeos no sangue têm sido usadas para avaliar o risco de doenças cardíacas. 
+Estudos descobriram que a relação entre os níveis de triglicerídeos e o colesterol HDL se correlacionam fortemente com a 
+incidência da doença arterial coronariana. Se a razão entre os níveis de triglicerídeos (T) e de colesterol HDL (C), nessa ordem, 
+for superior a 4, ela indica risco de doença arterial coronariana.
+Disponível em: www.docsopinion.com. Acesso em: 2 dez. 2018 (adaptado).
+A expressão algébrica que relaciona T e C indicando o risco de doença arterial coronariana é
+A T ⋅ C < 4
+B T ⋅ C > 4
+C T − C > 4
+D C
+T > 1
+4
+E C
+T < 1
+4
+*020625CI31*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

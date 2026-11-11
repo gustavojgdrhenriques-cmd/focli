@@ -1,0 +1,126 @@
+QUESTÃO 152	
+A água comercializada em garrafões pode ser 
+classificada como muito ácida, ácida, neutra, alcalina 
+ou muito alcalina, dependendo de seu pH, dado pela 
+expressão
+pH
+H
+= log
+,
+10
+1
+em que H é a concentração de íons de hidrogênio, em mol 
+por decímetro cúbico. A classificação da água de acordo 
+com seu pH é mostrada no quadro.
+pH
+Classificação
+pH ≥ 9
+Muito alcalina
+7,5 ≤ pH < 9
+Alcalina
+6 ≤ pH < 7,5
+Neutra
+3,5 ≤ pH < 6
+Ácida
+ pH < 3,5
+Muito ácida
+Para o cálculo da concentração H, uma distribuidora 
+mede dois parâmetros A e B, em cada fonte, e adota 
+H como sendo o quociente de A por B. Em análise 
+realizada em uma fonte, obteve A = 10−7 e a água dessa 
+fonte foi classificada como neutra.
+O parâmetro B, então, encontrava-se no intervalo
+A
+−
+−
+(
+
+1014 5
+13
+, , 
+10
+B
+10
+6
+7
+1
+−
+−
+
+
+
+
+
+
+, 10
+C
+10 1
+1
+2
+−
+
+
+
+
+
+
+, 10
+D
+1013
+14 5
+,
+,
+ 10
+
+)
+E
+106 107
+7 5 107
+×
+×
+
+
+)
+,
+,
+ 10
+QUESTÃO 153	
+Alguns modelos de rádios automotivos estão 
+protegidos por um código de segurança. Para ativar 
+o sistema de áudio, deve-se digitar o código secreto 
+composto por quatro algarismos. No primeiro caso de erro 
+na digitação, a pessoa deve esperar 60 segundos para 
+digitar o código novamente. O tempo de espera duplica, 
+em relação ao tempo de espera anterior, a cada digitação 
+errada. Uma pessoa conseguiu ativar o rádio somente na 
+quarta tentativa, sendo de 30 segundos o tempo gasto 
+para digitação do código secreto a cada tentativa. Nos 
+casos da digitação incorreta, ela iniciou a nova tentativa 
+imediatamente após a liberação do sistema de espera.
+O tempo total, em segundo, gasto por essa pessoa para 
+ativar o rádio foi igual a
+A	 300.
+B	 420.
+C	 540.
+D	 660.
+E	 1 020.
+QUESTÃO 154	
+Uma fábrica comercializa chocolates em uma caixa 
+de madeira, como na figura.
+20 cm
+8 cm
+20 cm
+A caixa de madeira tem a forma de um paralelepípedo 
+reto-retângulo cujas dimensões externas, em centímetro, 
+estão indicadas na figura. Sabe-se também que a espessura 
+da madeira, em todas as suas faces, é de 0,5 cm.
+Qual é o volume de madeira utilizado, em centímetro 
+cúbico, na construção de uma caixa de madeira como a 
+descrita para embalar os chocolates?
+A	 654
+B	 666
+C	 673
+D	 681
+E	 693
+MT - 2º dia | Caderno 18 - CINZA - Página 22
+*DO1825CI22*

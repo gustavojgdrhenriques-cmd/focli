@@ -1,0 +1,2 @@
+# Preserve the exact text extracted from the official PDF pages.
+public/enem-original/pages/**/*.txt -text whitespace=-trailing-space

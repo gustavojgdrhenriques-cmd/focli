@@ -1,0 +1,76 @@
+ 21
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 149	
+Um novo produto, denominado bolo de caneca no 
+micro-ondas, foi lançado no mercado com o objetivo de 
+atingir ao público que não tem muito tempo para cozinhar. 
+Para prepará-lo, uma pessoa tem à sua disposição duas 
+opções de canecas, apresentadas na figura.
+Caneca A
+Caneca B
+A caneca A tem formato de um prisma reto regular 
+hexagonal de lado L = 4 cm, e a caneca B tem formato 
+de um cilindro circular reto de diâmetro d = 6 cm. 
+Sabe-se que ambas têm a mesma altura h = 10 cm, e que 
+essa pessoa escolherá a caneca com maior capacidade. 
+Considere π = 3,1 e
+3
+17
+= , .
+A medida da capacidade, em centímetro cúbico, da 
+caneca escolhida é
+A	
+A	 186.
+B	
+B	 279.
+C	
+C	 408.
+D	
+D	 816.
+E	
+E	 1 116.
+QUESTÃO 150	
+Um investidor comprou ações de uma empresa em 
+3 de maio de certo ano (uma segunda-feira), pagando 
+R$ 20,00 por cada uma. As ações mantinham seus 
+preços inalterados por uma semana e tinham novos 
+valores divulgados pela empresa a cada segunda-feira, 
+antes da realização de qualquer negócio. O quadro 
+ilustra o valor de uma dessas ações, em real, ao longo 
+de algumas semanas.
+Semana 
+Valor (R$)
+03 a 09 de maio
+20
+10 a 16 de maio
+25
+17 a 23 de maio
+20
+24 a 30 de maio
+35
+31 de maio a 06 de junho
+45
+O investidor vendeu suas ações em 7 de junho, mas 
+fez isso antes da divulgação do valor das ações naquela 
+semana. E obteve, por cada ação, a média entre os 
+valores unitários da primeira e última semanas indicados 
+no quadro.
+Suponha que o valor divulgado para uma ação 
+daquela empresa na semana de 7 a 13 de junho tenha 
+sido 30% maior que a média dos valores nas semanas 
+observadas no quadro.
+Se o investidor tivesse vendido as ações pelo preço 
+divulgado para a semana de 7 a 13 de junho, quanto ele 
+teria recebido a mais, em real, pela venda de cada ação?
+A	
+A	 4,55
+B	
+B	 5,20
+C	
+C	 9,75
+D	
+D	 16,25
+E	
+E	 26,00
+*020125AM21*

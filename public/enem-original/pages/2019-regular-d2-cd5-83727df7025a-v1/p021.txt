@@ -1,0 +1,129 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 21
+Questão 148	
+Um professor aplica, durante os cinco dias úteis 
+de uma semana, testes com quatro questões de 
+múltipla escolha a cinco alunos. Os resultados foram 
+representados na matriz.
+Nessa matriz os elementos das linhas de 1 a 5 
+representam as quantidades de questões acertadas 
+pelos alunos Ana, Bruno, Carlos, Denis e Érica, 
+respectivamente, 
+enquanto 
+que 
+as 
+colunas 
+de 
+1 a 5 indicam os dias da semana, de segunda-feira 
+a sexta-feira, respectivamente, em que os testes 
+foram aplicados.
+O teste que apresentou maior quantidade de acertos foi 
+o aplicado na
+A	 segunda-feira.
+B	 terça-feira.
+C	 quarta-feira.
+D	 quinta-feira.
+E	 sexta-feira.
+Questão 149	
+Um ciclista quer montar um sistema de marchas 
+usando dois discos dentados na parte traseira de sua 
+bicicleta, chamados catracas. A coroa é o disco dentado 
+que é movimentado pelos pedais da bicicleta, sendo 
+que a corrente transmite esse movimento às catracas, 
+que ficam posicionadas na roda traseira da bicicleta. 
+As diferentes marchas ficam definidas pelos diferentes 
+diâmetros das catracas, que são medidos conforme 
+indicação na figura.
+Diâmetro do
+disco dentado
+O ciclista já dispõe de uma catraca com 7 cm de 
+diâmetro e pretende incluir uma segunda catraca, de 
+modo que, à medida em que a corrente passe por ela, 
+a bicicleta avance 50% a mais do que avançaria se a 
+corrente passasse pela primeira catraca, a cada volta 
+completa dos pedais.
+O valor mais próximo da medida do diâmetro da segunda 
+catraca, em centímetro e com uma casa decimal, é
+A	 2,3.
+B	 3,5.
+C	 4,7.
+D	 5,3.
+E	 10,5.
+Questão 150	
+O serviço de meteorologia de uma cidade emite 
+relatórios diários com a previsão do tempo. De posse 
+dessas informações, a prefeitura emite três tipos de 
+alertas para a população:
+•	 Alerta cinza: deverá ser emitido sempre que a 
+previsão do tempo estimar que a temperatura 
+será inferior a 10 °C, e a umidade relativa do ar 
+for inferior a 40%; 
+•	 Alerta laranja: deverá ser emitido sempre que a 
+previsão do tempo estimar que a temperatura deve 
+variar entre 35 °C e 40 °C, e a umidade relativa do 
+ar deve ficar abaixo de 30%; 
+•	 Alerta vermelho: deverá ser emitido sempre que 
+a previsão do tempo estimar que a temperatura 
+será superior a 40 °C, e a umidade relativa do ar 
+for inferior a 25%.
+Um resumo da previsão do tempo nessa cidade, 
+para um período de 15 dias, foi apresentado no gráfico.
+Temperatura
+(°C)
+Umidade relativa 
+do ar (%)
+40
+60
+20
+40
+ 60
+20
+0
+2
+4
+6
+8
+10
+12
+14
+16 Dia
+Temperatura
+Umidade relativa do ar
+Decorridos os 15 dias de validade desse relatório, 
+um funcionário percebeu que, no período a que se refere 
+o gráfico, foram emitidos os seguintes alertas:
+•	 Dia 1: alerta cinza; 
+•	 Dia 12: alerta laranja; 
+•	 Dia 13: alerta vermelho.
+Em qual(is) desses dias o(s) aviso(s) foi(ram) emitido(s) 
+corretamente?
+A	 1
+B	 12
+C	 1 e 12
+D	 1 e 13
+E	 1, 12 e 13
+3
+3
+2
+3
+0
+2
+2
+2
+2
+2
+0
+4
+2
+4
+0
+1
+1
+3
+1
+4
+2
+2
+2
+0
+4
+*DO0525AM21*

@@ -1,0 +1,142 @@
+ 25
+*020125AM25*
+MT - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+Questão 162
+'
+
+	#	Z2
+ 		
+ 
+ '  !	
+ 
+ #2
+	
+Z	(		$		
+		%
+'
+	
+J2º
+
+	
+2*$
+		!
+"	
+números reais por xºy = x¢ + xyy2 e x * y = xy + x.
+O navio que deseja enviar uma mensagem deve 
+fornecer um valor de entrada b, que irá gerar um valor 
+de saída, a ser enviado ao navio receptor, dado pela 
+	 	 	 
+	 	2'
+	  
+'
+(aºb) * (bºa) = 0. Cada valor possível de entrada e saída 
+representa uma mensagem diferente já conhecida 
+pelos dois navios.
+Um navio deseja enviar ao outro a mensagem 
+¯Ç-±²(		$
+#
+2#2
+
+
+b = 1.
+Dessa forma, o valor recebido pelo navio receptor será
+A 
+&
+B  
+
+C 
+{
+D  
+{ 
+&
+~
+E  
+ 
+&
+~
+Questão 163
+Um parque temático brasileiro construiu uma réplica em 
+miniatura do castelo de Liechtenstein. O castelo original, 
+representado na imagem, está situado na Alemanha e foi 
+reconstruído entre os anos de 1840 e 1842, após duas 
+destruições causadas por guerras.
+O castelo possui uma ponte de 38,4 m de comprimento 
+
+ {$¹³  
+ 2J(  
+	 
+ !2+ % 
+parque produziu a réplica do castelo, em escala. Nessa 
+obra, as medidas do comprimento e da largura da ponte 
+eram, respectivamente, 160 cm e 7 cm.
+A escala utilizada para fazer a réplica é
+A  1 : 576
+B 1 : 240
+C  1 : 24
+D  1 : 4,2
+E  1 : 2,4
+Questão 164
+ 
+J Z Z  
+	  %%2' 
+
+médicos no Brasil nos aspectos quantitativo e qualitativo, 
+sendo um dos seus objetivos fazer projeções sobre 
+ 
+
+		
+  P' 
+ #	 Z	( 
+desses estudos gerou um conjunto de dados que aborda 
+ 
+#2'  K
+ 
+ Z	 
+  %%2'
+brasileira por várias décadas. O quadro apresenta parte 
+desses dados.
+Ano
+Médicos
+População brasileira (em milhar)
+1990
+219 000
+147 000
+2000
+292 000
+170 000
+2010
+365 000
+191 000
+
+J  %"
+' 
+	G	$  #' 
+K
+
+Z	
+%%2'!	2
+
+~}{}
+%~}~}	
+?Z
+
+#'
+{}%
+2000 e a de 2000 para 2010. Com o resultado dessa 
+%"
+'$ 
+
+/	
+  K
+ 
+ Z	 % 2
+habitantes no ano de 2020.  
+Disponível em: www.cremesp.org.br. Acesso em: 24 jun. 2015 (adaptado).
+O número, com duas casas na parte decimal, mais 
+próximo do número de médicos por mil habitantes no ano 
+de 2020 seria de
+A  0,17.
+B  0,49.
+C  1,71.
+D  2,06.
+E  3,32.

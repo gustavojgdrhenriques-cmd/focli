@@ -9,6 +9,7 @@ import {
   QUESTIONS,
   QUESTIONS_BY_ID,
   filterQuestions,
+  hasReviewedExplanation,
   origin,
   type Filters,
 } from "@/lib/enem/catalog";
@@ -280,7 +281,7 @@ export function Bank({
                 }
                 className="size-4"
               />
-              Com enunciado no Focli
+              Com resumo do Focli
             </label>
             <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
               <input
@@ -368,10 +369,8 @@ export function Bank({
                 {question.topic && <p className="text-sm font-semibold">{question.topic}</p>}
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <Chip>{question.subject ?? question.area}</Chip>
-                  {!question.prompt && <Chip>Enunciado no PDF</Chip>}
-                  {(question.hasExplanation ?? question.explanation.length > 0) && (
-                    <Chip>Comentada</Chip>
-                  )}
+                  {question.prompt ? <Chip>Com resumo</Chip> : <Chip>Página original</Chip>}
+                  {hasReviewedExplanation(question) && <Chip>Comentada</Chip>}
                   <Chip>{attempt ? "Respondida" : "Não respondida"}</Chip>
                 </div>
               </div>
@@ -593,7 +592,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
                       >
                         {open
                           ? "Fechar"
-                          : (question.hasExplanation ?? question.explanation.length > 0)
+                          : hasReviewedExplanation(question)
                             ? "Ver explicação"
                             : "Ver gabarito"}
                       </button>

@@ -2,7 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
-import { EnemBrand } from "@/components/enem/ui";
+import { EnemBrand } from "@/components/enem/EnemBrand";
 import { lovable } from "@/integrations/lovable/index";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";

@@ -1,0 +1,119 @@
+28
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 168	
+Uma quadra oficial de futebol de salão ocupa uma área 
+que corresponde à área de um retângulo com comprimento 
+de 40 m e largura de 20 m. Para segurança dos atletas, as 
+linhas demarcatórias da quadra, nas laterais e nos fundos, 
+deverão estar a uma distância de, no mínimo, 2 m de 
+obstáculos que não fazem parte da quadra, tais como 
+rede de proteção, tela, grade ou parede.
+Disponível em: www.cbfs.com.br. Acesso em: 20 out. 2019 (adaptado).
+A gerência do Departamento de Obras de uma 
+Prefeitura avalia adquirir um terreno e nele construir 
+uma quadra oficial de futebol de salão. Há cinco terrenos 
+disponíveis, e a gerência comprará o terreno que tiver 
+menor área, desde que comporte a construção da quadra 
+garantindo todas as demandas que ofereçam segurança 
+aos atletas. Planeja-se ainda que a quadra seja construída 
+de modo que o seu lado maior seja paralelo à rua. A figura 
+ilustra os terrenos disponíveis e que estão sendo avaliados.
+Rua
+Calçada
+44 m
+24 m
+22 m
+Terreno 1 
+Rua
+Calçada
+40 m
+20 m
+Terreno 2 
+Rua
+Calçada
+42 m
+22 m
+Terreno 3 
+Rua
+Calçada
+60 m
+48 m
+20 m
+Terreno 4 
+Terreno 5 
+Rua
+Calçada
+50 m
+40 m
+Qual dos cinco terrenos a gerência deve adquirir a fim de 
+atender a todas as exigências apresentadas?
+A	
+A	 1
+B	
+B	 2
+C	
+C	 3
+D	
+D	 4
+E	
+E	 5
+QUESTÃO 169	
+Uma empresa produziu uma bola de chocolate, 
+em formato esférico, para utilizar na decoração de sua 
+loja. Essa bola tem 20 cm de diâmetro externo, sendo oca 
+por dentro, e a medida da espessura entre as superfícies 
+interna e externa corresponde a 1 cm. Considere que, 
+na confecção dessa bola, foi utilizado um tipo de chocolate 
+em que 1 g equivale a 0,75 cm³.
+A quantidade de chocolate, em grama, utilizado na confecção 
+dessa bola é
+A	
+A	  
+76
+3
+π
+B	
+B	  
+304
+9
+π
+C	
+C	  
+4 336
+9
+π
+D	
+D	  
+4 000
+3
+π
+E	
+E	  
+18 256
+9
+π
+QUESTÃO 170	
+Duas empresas do mercado de pequenos reparos 
+domésticos determinam o valor de seus serviços a partir 
+de um valor fixo acrescido de um valor cobrado por hora. 
+A empresa X cobra R$ 60,00 de valor fixo mais R$ 18,00 por 
+hora de serviço prestado. A empresa Y cobra R$ 24,00 de 
+valor fixo e está definindo um novo valor a ser cobrado por 
+hora. Sua estratégia de mercado prevê que, em relação 
+à empresa X, o custo total do serviço deve ser menor ou 
+igual para trabalhos de até duas horas de duração.
+Qual é o valor máximo, em real, que a empresa Y poderá 
+cobrar por hora de serviço prestado a fim de atender à 
+sua estratégia de mercado?
+A	
+A	 18
+B	
+B	 36
+C	
+C	 48
+D	
+D	 54
+E	
+E	 78
+ 
+*020125AM28*

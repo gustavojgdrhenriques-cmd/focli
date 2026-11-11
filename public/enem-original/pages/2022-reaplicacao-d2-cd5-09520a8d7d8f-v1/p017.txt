@@ -1,0 +1,81 @@
+ 17
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 139	
+A tarifa da energia elétrica no Brasil tem sofrido 
+variações em função do seu custo de produção, 
+seguindo um sistema de bandeiras tarifárias. Esse 
+sistema indica se haverá ou não acréscimo no valor 
+do quilowatt-hora (kWh). Suponha que o repasse ao 
+consumidor final seja da seguinte maneira:
+•	 bandeira verde: a tarifa não sofre acréscimo;
+•	 bandeira amarela: a tarifa sofre acréscimo de 
+R$ 0,015 para cada kWh consumido;
+•	 bandeira vermelha — patamar 1: a tarifa sofre 
+acréscimo de R$ 0,04 para cada kWh consumido;
+•	 bandeira vermelha — patamar 2: a tarifa sofre 
+acréscimo de R$ 0,06 para cada kWh consumido.
+A conta de energia elétrica em uma residência é 
+constituída apenas por um valor correspondente à 
+quantidade de energia elétrica consumida no período 
+medido, multiplicada pela tarifa correspondente. 
+O valor da tarifa em um período com uso da bandeira 
+verde é R$ 0,42 por kWh consumido. Uma forte 
+estiagem justificou a alteração da bandeira verde para 
+a bandeira vermelha — patamar 2.
+Um usuário, cujo consumo é tarifado na bandeira 
+verde, observa o seu consumo médio mensal. Para não 
+afetar o seu orçamento familiar, ele pretende alterar a sua 
+prática de uso de energia, reduzindo o seu consumo, de 
+maneira que a sua próxima fatura tenha, no máximo, o 
+mesmo valor da conta de energia do período em que era 
+aplicada a bandeira verde.
+Qual percentual mínimo de redução de consumo esse 
+usuário deverá praticar de forma a atingir seu objetivo?
+A	
+A	 6,0%
+B	
+B	 12,5%
+C	
+C	 14,3%
+D	
+D	 16,6%
+E	
+E	 87,5%
+QUESTÃO 140	
+As bactérias são microrganismos formados por uma 
+única célula. Elas estão presentes em praticamente 
+todos os meios: no ar, na água, no solo ou no interior de 
+outros seres vivos. A forma de reprodução mais comum 
+das bactérias é a assexuada por bipartição. Nesse 
+processo, cada uma delas tem seu DNA duplicado e, 
+posteriormente, se divide em duas células bacterianas.
+De modo geral, em condições favoráveis, esse 
+processo de bipartição se conclui a cada 20 minutos.
+Disponível em: www.sobiologia.com.br. Acesso em: 16 nov. 2013 (adaptado).
+Considere que, no instante t = 0, há uma quantidade N0 
+de bactérias em um meio favorável à sua reprodução, de 
+modo que nele só se reproduzem por bipartição.
+A sequência formada pela quantidade de bactérias nesse 
+meio nos instantes 0, 20, 40, 60, 80 e 100 minutos é
+A	
+A	 N0 , N0
+2, N0
+3, N0
+4, N0
+5, N0
+6 
+B	
+B	 N0 , N0
+2, N0
+4, N0
+8, N0
+16, N0
+32
+C	
+C	 N0 , 2N0 , 3N0 , 4N0 , 5N0 , 6N0
+D	
+D	 N0 , 2N0 , 4N0 , 8N0 , 16N0 , 32N0 
+E	
+E	 N0 , 3N0 , 7N0 , 15N0 , 31N0 , 63N0
+*020125AM17*

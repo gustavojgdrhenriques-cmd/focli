@@ -1,0 +1,112 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 28
+Questão 167	
+Uma empresa divide o balanço anual de vendas de 
+seus produtos em duas partes, calculando o número de 
+vendas dos produtos ao final de cada semestre do ano. 
+Após o balanço do primeiro semestre, foram realizadas 
+ações de marketing para os cinco produtos menos vendidos 
+da empresa. A tabela mostra a evolução das vendas desses 
+produtos, do primeiro para o segundo semestre.
+Produto
+Número de unidades 
+vendidas no 
+primeiro semestre
+Número de unidades 
+vendidas no 
+segundo semestre
+I
+350
+600
+II
+1 000
+1 100
+III
+4 000
+4 500
+IV
+850
+1 200
+V
+2 000
+2 600
+O sucesso de uma ação de marketing de um 
+produto é medido pelo aumento percentual do número 
+de unidades vendidas desse produto, do primeiro para o 
+segundo semestre.
+A ação de marketing mais bem-sucedida foi para o produto
+A	 I.
+B	 II.
+C	 III.
+D	 IV.
+E	 V.
+Questão 168	
+Em um trabalho escolar, um aluno fez uma planta 
+do seu bairro, utilizando a escala 1 : 500, sendo que as 
+quadras possuem as mesmas medidas, conforme a figura.
+Ponte
+9 cm
+8 cm
+20 cm
+O professor constatou que o aluno esqueceu de 
+colocar a medida do comprimento da ponte na planta, 
+mas foi informado por ele que ela media 73 m.
+O valor a ser colocado na planta, em centímetro, 
+referente ao comprimento da ponte deve ser
+A	 1,46.
+B	 6,8.
+C	 14,6.
+D	 68.
+E	 146.
+Questão 169	
+O quadro apresenta a quantidade de um tipo de pão 
+vendido em uma semana em uma padaria.
+Dia da semana
+Número de pães vendidos
+Domingo 
+250 
+Segunda-feira 
+208 
+Terça-feira 
+215 
+Quarta-feira 
+251 
+Quinta-feira 
+187 
+Sexta-feira 
+187 
+Sábado 
+186 
+O dono da padaria decidiu que, na semana 
+seguinte, a produção diária desse tipo de pão seria 
+igual ao número de pães vendidos no dia da semana 
+em que tal quantidade foi a mais próxima da média das 
+quantidades vendidas na semana.
+O dia da semana utilizado como referência para a 
+quantidade de pães a serem produzidos diariamente foi
+A	 domingo.
+B	 segunda-feira.
+C	 terça-feira.
+D	 quarta-feira.
+E	 sábado.
+Questão 170	
+Uma pista circular delimitada por duas circunferências 
+concêntricas foi construída. Na circunferência interna dessa 
+pista, de raio 0,3 km, serão colocados aparelhos de ginástica 
+localizados nos pontos P, Q e R, conforme a figura.
+R
+Q
+P
+O segmento RP é um diâmetro dessa circunferência 
+interna, e o ângulo PRQ
+
+ tem medida igual a π
+5  radianos.
+Para uma pessoa ir do ponto P ao ponto Q andando 
+pela circunferência interna no sentido anti-horário, ela 
+percorrerá uma distância, em quilômetro, igual a
+A	 0,009π
+B	 0,03π
+C	 0,06π
+D	 0,12π
+E	 0,18π
+*DO0525AM28*

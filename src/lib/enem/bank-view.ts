@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Area } from "./catalog";
+import { SUBJECTS, type Area } from "./catalog";
 
 export const questionFiltersSchema = z.object({
   query: z.string(),
@@ -31,12 +31,12 @@ export function readBankView(state: unknown): BankView | undefined {
   return bankViewSchema.safeParse(state).data;
 }
 
-export function createBankView(area?: Area): BankView {
+export function createBankView(area?: Area, subject?: string): BankView {
   return {
     filters: {
       query: "",
       area: area ?? "",
-      subject: "",
+      subject: subject && (!area || SUBJECTS[area].includes(subject)) ? subject : "",
       year: "",
       application: "",
       commented: false,

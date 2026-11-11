@@ -1,0 +1,69 @@
+14 
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 131	
+Um multímetro pode atuar como voltímetro (leitura 
+em volt) ou como amperímetro (leitura em ampère), 
+dependendo da função selecionada. A forma de conectar 
+o multímetro ao circuito depende da grandeza física a 
+ser medida. Uma lâmpada de lanterna, de resistência 
+elétrica igual a 40 Ω, brilha quando conectada a quatro 
+pilhas em série, cada uma com 1,5 V de tensão elétrica. 
+O multímetro 2 indica o valor 5,62, conforme a figura, e o 
+multímetro 1 está conectado, porém desligado.
+Multímetro 1
+Multímetro 2
+Lâmpada
+Lâmpada
+Pilhas em série
+Ao se ligar o multímetro 1, a grandeza física e o seu valor 
+correspondente indicados na tela são, respectivamente,
+A	
+A	 corrente elétrica e 0,14.
+B	
+B	 corrente elétrica e 0,15.
+C	
+C	 corrente elétrica e 0,29.
+D	
+D	 tensão elétrica e 0,14.
+E	
+E	 tensão elétrica e 225.
+QUESTÃO 132	
+Solos ácidos apresentam baixo valor de pH, e o 
+plantio de culturas nesse meio acarreta baixa produção 
+agrícola. Entretanto, esse problema pode ser contornado 
+adicionando-se substâncias que, ao entrarem em contato 
+com a água, liberam íons OH−, que neutralizam os íons 
+H3O+ presentes no solo e elevam o seu pH. Para esse 
+objetivo, um agricultor tem comercialmente à disposição 
+as espécies químicas enumeradas:
+I – KCl     II – MgO     III – NH4Br     IV – AlCl3     V – P2O5
+Para a correção do pH desse solo, o agricultor deverá 
+utilizar a espécie química indicada pelo número
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V.
+QUESTÃO 133	
+O feixe de um laser incide obliquamente na lateral de 
+uma janela de vidro, cujo índice de refração é maior do que 
+o do ar, e a atravessa. Uma representação esquemática 
+dessa situação utiliza linhas pontilhadas para demonstrar 
+a trajetória que o feixe teria, caso não sofresse refração, 
+e linhas contínuas com setas para mostrar a trajetória 
+realmente seguida pelo feixe.
+Qual representação esquemática apresenta a trajetória 
+seguida pelo feixe de laser quando atravessa a janela de 
+vidro?
+A
+B
+C
+D
+E
+*020125AM14*

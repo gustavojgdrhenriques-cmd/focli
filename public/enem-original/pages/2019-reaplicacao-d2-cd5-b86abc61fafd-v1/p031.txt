@@ -1,0 +1,126 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 31
+Questão 178	
+Um fiscal de certa empresa de ônibus registra o 
+tempo, em minuto, que um motorista novato gasta 
+para completar certo percurso. No Quadro 1 figuram 
+os tempos gastos pelo motorista ao realizar o mesmo 
+percurso sete vezes. O Quadro 2 apresenta uma 
+classificação para a variabilidade do tempo, segundo o 
+valor do desvio padrão.
+Quadro 1
+Tempos 
+(em minuto)
+48 
+54 
+50 
+46 
+44 
+52 
+49 
+Quadro 2
+Variabilidade
+Desvio padrão do 
+tempo (min)
+Extremamente baixa
+0 < σ ≤ 2
+Baixa
+2 < σ ≤ 4
+Moderada
+4 < σ ≤ 6
+Alta
+6 < σ ≤ 8
+Extremamente alta
+σ > 8
+Com base nas informações apresentadas nos quadros, 
+a variabilidade do tempo é
+A	 extremamente baixa.
+B	 baixa.
+C	 moderada.
+D	 alta.
+E	 extremamente alta.
+Questão 179	
+Um país decide investir recursos na educação em 
+suas cidades que tenham um alto nível de analfabetismo. 
+Os recursos serão divididos de acordo com a idade média 
+da população que é analfabeta, conforme apresentado 
+no quadro.
+Recurso
+Idade média da população 
+analfabeta (M )
+I
+M < 22
+II
+22 < M < 27
+III
+27 < M < 32
+IV
+32 < M < 37
+V
+M > 37
+Uma cidade desse país possui 60
+100  do total de 
+analfabetos de sua população composto por mulheres. 
+A média de idade das mulheres analfabetas é de 
+30 anos, e a média de idade dos homens analfabetos é 
+de 35 anos.
+Considerando a média de idade da população analfabeta 
+dessa cidade, ela receberá o recurso
+A	 I.
+B	 II.
+C	 III.
+D	 IV.
+E	 V.
+Questão 180	
+Para certas molas, a constante elástica (C) depende 
+do diâmetro médio da circunferência da mola (D), do 
+número de espirais úteis (N), do diâmetro (d) do fio 
+de metal do qual é formada a mola e do módulo de 
+elasticidade do material (G). A fórmula evidencia essas 
+relações de dependência.
+C
+G d
+D
+N
+
+
+
+
+4
+3
+8
+O dono de uma fábrica possui uma mola M1 em um 
+de seus equipamentos, que tem características D1, d1, 
+N1 e G1, com uma constante elástica C1. Essa mola 
+precisa ser substituída por outra, M2, produzida com 
+outro material e com características diferentes, bem 
+como uma nova constante elástica C2, da seguinte 
+maneira: I) D2 = D1
+3 ; II) d2 = 3d1; III) N2 = 9N1. Além 
+disso, a constante de elasticidade G2 do novo material 
+é igual a 4G1.
+O valor da constante C2 em função da constante C1 é
+A
+C2 = 972⋅C1
+B
+C2 = 108⋅C1
+C
+C2 = 4⋅C1
+D
+C
+C
+2
+1
+4
+3
+
+
+E
+C
+C
+2
+1
+4
+9
+
+
+*DO0525AM31*

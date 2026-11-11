@@ -1,0 +1,50 @@
+QUESTÃO 122	
+O suco de repolho-roxo pode ser utilizado como indicador ácido-base em diferentes soluções. Para isso, basta 
+misturar um pouco desse suco à solução desejada e comparar a coloração final com a escala indicadora de pH, com 
+valores de 1 a 14, mostrada a seguir.
+Vermelho
+Rosa
+Roxo
+Azul
+Verde
+Amarelo
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+Utilizando-se o indicador ácido-base e a escala para determinar o pH da saliva humana e do suco gástrico, têm-se, 
+respectivamente, as cores
+A	 vermelha e vermelha.
+B	 vermelha e azul.
+C	 rosa e roxa.
+D	 roxa e amarela.
+E	 roxa e vermelha.
+QUESTÃO 123	
+A figura apresenta o esquema do encanamento de uma casa onde se detectou a presença de vazamento de 
+água em um dos registros. Ao estudar o problema, o morador concluiu que o vazamento está ocorrendo no registro 
+submetido à maior pressão hidrostática.
+IV
+I
+III
+II
+V
+Registro
+Caixa-d’água
+Em qual registro ocorria o vazamento?
+A	 I
+B	 II
+C	 III
+D	 IV
+E	 V
+CN - 2º dia | Caderno 18 - CINZA - Página 11
+*DO1825CI11*

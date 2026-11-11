@@ -1,0 +1,91 @@
+QUESTÃO 142	
+Uma criança, utilizando um aplicativo, escreveu uma 
+mensagem para enviar a um amigo. Essa mensagem foi 
+escrita seguindo estas etapas:
+Etapas
+Visor de escrita
+1ª etapa: inseriu três fi guras 
+do tipo 
+ no visor de 
+escrita da mensagem;
+2ª etapa: copiou o que havia 
+inserido anteriormente e 
+colou (inseriu o que havia 
+copiado) ao lado;
+3ª etapa: copiou o que tinha 
+no visor na 2ª etapa e colou 
+ao lado.
+A criança seguiu copiando e colando, em cada etapa, 
+o que tinha no visor na etapa imediatamente anterior, até 
+concluir a 20ª etapa. Em seguida, enviou a mensagem.
+Qual foi o total de figuras contidas na mensagem enviada?
+A	3 × 219
+B	3 × 220
+C	3 × 221
+D	3 × 220 − 1
+E	3 × 220 − 3
+QUESTÃO 143	
+Uma casa de shows terá um evento cujo custo total 
+de produção é de R$ 34 350,00, sendo que comporta 
+500 pessoas. O preço do ingresso será de R$ 130,00 e, 
+normalmente, 60% das pessoas adquirem meia-entrada, 
+pagando R$ 65,00 pelo ingresso. Além do faturamento 
+proveniente da venda de ingressos, a casa de shows 
+vende, com 60% de lucro, bebidas e petiscos ao público 
+no dia do evento.
+Após ter vendido todos os 500 ingressos, constatou-se 
+que a quantidade de meias-entradas vendidas superou 
+em 50% o que estava previsto, impactando o faturamento 
+estimado com a venda de ingressos.
+No dia do evento, decidiu-se manter o percentual 
+de 60% de lucro sobre as bebidas e petiscos, pois todo 
+o público que comprou ingresso compareceu ao 
+show. Com isso, espera-se ter lucro de R$ 17 000,00 
+nesse evento.
+Para que se alcance o lucro esperado, o gasto médio por 
+pessoa com bebidas e petiscos, em real, deverá ser de
+A	19,50.
+B	28,80.
+C	34,00.
+D	52,00.
+E	68,70.
+QUESTÃO 144	
+Para obter um sólido de revolução (rotação de 360° 
+em torno de um eixo fixo), uma professora realizou as 
+seguintes etapas:
+•	 recortou o trapézio retângulo PQRS de um 
+material rígido;
+•	 afixou o lado PS do trapézio em uma vareta fixa 
+retilínea (eixo de rotação);
+•	 girou o trapézio 360° em torno da vareta e obteve 
+um sólido de revolução.
+Observe a figura que apresenta o trapézio afixado na 
+vareta e o sentido de giro.
+O sólido obtido foi um(a)
+A	cone.
+B	cilindro.
+C	pirâmide.
+D	tronco de cone.
+E	tronco de pirâmide.
+QUESTÃO 145	
+O estádio do Maracanã passou por algumas 
+modificações estruturais para a realização da Copa do 
+Mundo de 2014, como, por exemplo, as dimensões do 
+campo retangular. Para se adaptar aos padrões da Fifa, 
+as dimensões do campo foram reduzidas de 110 m × 75 m 
+para 105 m × 68 m.
+Disponível em: http://virgula.uol.com.br. 
+Acesso em: 14 ago. 2013 (adaptado).
+Em quantos metros quadrados a área do campo do 
+Maracanã foi reduzida?
+A	24
+B	35
+C	555
+D	1 110
+E	1 145
+*020325AZ18*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+18
+MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •

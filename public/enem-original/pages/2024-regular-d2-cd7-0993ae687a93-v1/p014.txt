@@ -1,0 +1,67 @@
+QUESTÃO 131	
+O LED é um dispositivo eletrônico que conduz corrente 
+elétrica em um único sentido, sendo caracterizado por uma 
+tensão e uma corrente máxima de funcionamento, Imáx. Um LED 
+acende apenas se a corrente que o percorre está no sentido 
+permitido e se a diferença de potencial à qual está submetido 
+é igual ou superior à sua tensão de funcionamento. A figura 
+ilustra o símbolo do LED usado na representação de circuitos.
+Um estudante de física analisa as propriedades do LED 
+em um circuito simples de corrente contínua. Ele dispõe dos 
+seguintes materiais: uma bateria ideal de 4,5 V; dois LEDs 
+de tensão 3,0 V e Imáx = 1,0 mA cada; e dois resistores de 
+1,5 kΩ cada.
+O circuito que o estudante pode montar, para que ambos os 
+LEDs fiquem acesos e cada um seja percorrido por Imáx, é
+A	 
+B	 
+C	 
+D	 
+E	 
+QUESTÃO 132	
+Uma caixa decorativa utiliza duas pequenas lâmpadas, 
+L1 (6 V – 9 W) e L2 (12 V – 18 W), ligadas em série a 
+uma bateria de tensão VQR. Um fio resistivo QR, de 
+48 centímetros, está ligado em paralelo à bateria. Cinco 
+pontos, A, B, C, D e E, dividem o fio QR em seis segmentos 
+de comprimentos iguais. O circuito também tem um 
+amperímetro com dois terminais. Um dos terminais (P) está 
+ligado ao fio entre as duas lâmpadas. O outro terminal (S) 
+está livre e será ligado ao fio QR. Dependendo do ponto em 
+que esse terminal livre for conectado, ocorrerá a mudança 
+na tensão à qual as lâmpadas são submetidas. Os demais 
+fios do circuito têm resistências elétricas desprezíveis. 
+A figura ilustra esse circuito.
+Em qual desses pontos o amperímetro deve ser conectado 
+para que as lâmpadas acendam exatamente segundo as 
+especificações de tensão e potência elétricas fornecidas?
+A	A
+B	B
+C	C
+D	D
+E	E
+QUESTÃO 133	
+O biogás é uma alternativa energética muito importante, 
+pois, além de reduzir a dependência por combustíveis 
+fósseis, sua obtenção pode ser realizada a partir de 
+resíduos da produção agroindustrial. Considere que o 
+biogás produzido em um empreendimento de suinocultura 
+contém 70% em volume de metano (massa molar 16 g/mol; 
+volume molar 22 L/mol). Ele será utilizado para geração de 
+energia em substituição ao etanol (massa molar 46 g/mol) 
+em um gerador no qual 1 m3 de biogás de origem suína 
+substitui 0,59 L de etanol anidro (densidade 0,78 g/mL).
+Nessas condições, a massa de metano necessária para 
+substituir 10 mol de etanol na produção de energia é mais 
+próxima de
+A	300 g.
+B	400 g.
+C	510 g.
+D	590 g.
+E	720 g.
+*020325AZ14*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •
+14

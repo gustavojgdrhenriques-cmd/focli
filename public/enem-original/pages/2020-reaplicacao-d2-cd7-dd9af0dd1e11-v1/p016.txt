@@ -1,0 +1,85 @@
+*020725AZ16*
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 16
+Questão 141          
+Um piscicultor cria uma espécie de peixe em 
+um tanque cilíndrico. Devido às características 
+dessa espécie, o tanque deve ter, exatamente, 
+2 metros de profundidade e ser dimensionado 
+de forma a comportar 5 peixes para cada metro 
+cúbico de água. Atualmente, o tanque comporta um 
+total de 750 peixes. O piscicultor deseja aumentar 
+a capacidade do tanque para que ele comporte 
+900 peixes, mas sem alterar a sua profundidade. 
+Considere 3 como aproximação para .
+O aumento da medida do raio do tanque, em metro, deve 
+ser de
+A 
+30 −5
+B 
+30 −5
+2
+C 
+5
+D 
+5
+2
+E 15
+2
+Questão 142          
+Um imposto é dito cumulativo se incide em duas ou 
+mais etapas da circulação de mercadorias, sem que na 
+etapa posterior possa ser abatido o montante pago na 
+etapa anterior. PIS e Cofins são exemplos de impostos 
+cumulativos e correspondem a um percentual total de 
+3,65%, que incide em cada etapa da comercialização 
+de um produto.
+Considere um produto com preço inicial C. Suponha 
+que ele é revendido para uma loja pelo preço inicial 
+acrescido dos impostos descritos. Em seguida, o produto 
+é revendido por essa loja ao consumidor pelo valor pago 
+acrescido novamente dos mesmos impostos.
+Disponível em: www.centraltributaria.com.br. Acesso em: 15 jul. 2015 (adaptado).
+Qual a expressão algébrica que corresponde ao valor 
+pago em impostos pelo consumidor?
+A C × 0,0365
+B 2C × 0,0365
+C C × 1,03652   
+D C × 1 + 2 × 0,0365
+E 2C × 0,0365 + C × 0,03652
+Questão 143          
+Um 
+determinado 
+campeonato 
+de 
+futebol, 
+composto por 20 times, é disputado no sistema de 
+pontos corridos. Nesse sistema, cada time joga 
+contra todos os demais times em dois turnos, isto 
+é, cada time joga duas partidas com cada um dos 
+outros times, sendo que cada jogo pode terminar 
+empatado ou haver um vencedor.
+Sabendo-se que, nesse campeonato, ocorreram 
+126 empates, o número de jogos em que houve 
+ganhador é igual a
+A 	 64.
+B 	 74.
+C 	 254.
+D 	 274.
+E 	 634.
+Questão 144          
+Os alunos do curso de matemática de uma 
+universidade desejam fazer uma placa de formatura, 
+no formato de um triângulo equilátero, em que os seus 
+nomes aparecerão dentro de uma região quadrada, 
+inscrita na placa, conforme a figura.
+Considerando que a área do quadrado, em que 
+aparecerão os nomes dos formandos, mede 1 m2, qual é 
+aproximadamente a medida, em metro, de cada lado do 
+triângulo que representa a placa? (Utilize 1,7 como valor 
+aproximado para 3 ).
+A	 1,6
+B 	 2,1
+C 	 2,4
+D 	 3,7
+E 	 6,4

@@ -1,0 +1,228 @@
+ 17
+*020125AM17*
+MT - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+Questão 136
+		
+
+
+'Z2
+'
+%G2	
+#2
+	
+2#	$
+	J'
+de séculos e, em ordem cronológica, de papas e reis de 
+
+	
+(2		
+
+2
+	2P!
+I
+Quatro fundamentais: I (vale 1); X (vale 10); C (vale 100) e 
+M (vale 1 000).
+Três secundárias: V (vale 5); L (vale 50) e D (vale 500).
+	
+J	%
+	
+#
+K
+			I
+{(
+@	
+	G!2
+	%
+
+
+¤
+2. Os símbolos fundamentais podem ser repetidos até três 
+#
+
+	
+	
+	#2
+			(@
+%2I««« 30;
+3. Uma letra posta à esquerda de outra de maior valor indica 
+	!'	
+	%
+#	#2
+	(@
+%2I`« 10  1  9;
+4. Uma letra posta à direita de outra de maior valor indica 
+'	
+	%
+#	#2
+	(@
+%2I«` 10  1  11.
+Em uma cidade europeia há uma placa indicando o 
+
+	P'I7«`«(
+		
+P'
+		
+
+?
+
+~}&}
+A  379
+B  381
+C  579
+D  581
+E  601
+Questão 137
+Uma das bases mais utilizadas para representar um 
+número é a base decimal. Entretanto, os computadores 
+trabalham com números na base binária. Nessa base, 
+qualquer número natural é representado usando apenas 
+os algarismos 0 e 1. Por exemplo, as representações 
+	K
+	
+{~$!	
+!?$	{}}{
+{{}}$
+
+	%
+#
+
+(%
+'
+'$!	
+!?$
+segue um algoritmo similar ao utilizado na base decimal, 
+como detalhado no quadro:
+a
+b
+a  b
+0
+0
+0
+0
+1
+1
+1
+0
+1
+1
+1
+10
+Por exemplo, na base binária, a soma dos números 
+10 e 10 é 100, como apresentado:
+   10
+ 10
+   
+____
+ 100
+Considerando as informações do texto, o resultado da 
+'o 9  12 será representado, na base binária, por
+A  101.
+B  1101.
+C  1111.
+D  10101.
+E  11001.
+Questão 138
+Uma unidade de medida comum usada para expressar 
+áreas de terrenos de grandes dimensões é o hectare, 
+que equivale a 10 000 m2. Um fazendeiro decide fazer 
+um loteamento utilizando 3 hectares de sua fazenda, dos 
+	}$+
+
+	
+?	%	'
+	
+
+calçadas e o restante será dividido em terrenos com área 
+de 300 m2 cada um. Os 20 primeiros terrenos vendidos 
+
+%
+'	%	
+½~}}}}$}}$
+	
+
+	$½}}}}$}}(
+Nas condições estabelecidas, o valor total, em real, 
+obtido pelo fazendeiro com a venda de todos os terrenos 
+será igual a
+A  700 000.
+B  1 600 000.
+C  1 900 000.
+D  2 200 000.
+E  2 800 000.
+Questão 139
+Uma pessoa produzirá uma fantasia utilizando 
+como materiais: 2 tipos de tecidos diferentes e 5 tipos 
+distintos de pedras ornamentais. Essa pessoa tem à sua 
+	%	'¹
+	P
+
+
+	
+{&%
+	
+	
+distintas.
+A quantidade de fantasias com materiais diferentes que 
+%
+	
+%	Z
+%
+	
+%
+2
+@%
+		
+A    
+6!     15!
+___  ____ 
+4!2!   10!5!
+B    
+6!      15!
+___  ____ 
+4!2!    10!5!
+C  
+6!    15!
+__   ___ 
+2!     5!
+D  
+6!   15!
+__   ___ 
+2!    5!
+E 
+ 21!
+____ 
+7!14!
+Questão 140
+Os diretores de uma escola precisam construir um 
+laboratório para uso dos alunos. Há duas possibilidades:
+(i) um laboratório do tipo A, com capacidade para 
+100 usuários, a um custo de 180 mil reais e gastos de 
+¹}2
+	%%
+'¤
+(ii) um laboratório do tipo B, com capacidade para 
+80 usuários, a um custo de 120 mil reais e gastos com 
+
+'
+{¹2
+	%(
+	
+/	
+ 
+$ 
+ 2
+ 	$  2!B
+implantado será utilizado na totalidade de sua capacidade.
+
+
+	2$2'
+2!B
+tipo B, em vez de um laboratório tipo A, num período de 
+4 anos, por usuário, será de
+A  1,31 mil reais.
+B  1,90 mil reais.
+C  2,30 mil reais.
+D  2,36 mil reais.
+E  2,95 mil reais.

@@ -1,0 +1,84 @@
+QUESTÃO 170	
+Dois objetos metálicos, ambos com temperatura inicial 
+igual a 10 °C, são aquecidos. Suas temperaturas, y1 e y2, 
+em função do tempo t, em segundo, estão representadas 
+no plano cartesiano pelas semirretas com origem no ponto 
+A(0 ; 10) e que passam, respectivamente, pelos pontos 
+B(20 ; 50) e C(40 ; 30). Sabe-se que, em determinado 
+intervalo de tempo, a temperatura y1 aumentou 20 °C.
+Nesse mesmo intervalo de tempo, a temperatura y2, 
+em grau Celsius, aumentou
+A	5.
+B	10.
+C	15.
+D	20.
+E	50.
+QUESTÃO 171	
+Uma empresa produz embalagens para acomodar 
+seu produto. As embalagens atuais são cilíndricas e 
+medem 16 cm de diâmetro e 20 cm de altura. A pedido 
+da direção, as embalagens terão um novo formato. 
+Elas serão na forma de paralelepípedos retos retângulos, 
+de base quadrada, de lado medindo 16 cm. A capacidade 
+delas deverá ser, pelo menos, 400 mL maior que a das 
+embalagens atuais.
+Use 3 como valor aproximado de π.
+O valor aproximado da medida da altura das novas 
+embalagens, em centímetro, é
+A	11.
+B	15.
+C	17.
+D	62.
+E	66.
+QUESTÃO 172	
+Uma fábrica utiliza latas cilíndricas como embalagem 
+de seus produtos. Para embalar um novo produto, essa 
+fábrica necessitará de latas cilíndricas com, no mínimo, o 
+triplo da capacidade volumétrica das que estão em uso, 
+e com o menor custo possível. O representante de uma 
+empresa de embalagens disponibilizou para essa fábrica 
+cinco opções de latas, relacionando as medidas das latas 
+novas com as que estão em uso. São elas:
+•	 I: multiplicar a medida do raio por 6 e manter a da altura;
+•	 II: triplicar as medidas da área da base e da altura;
+•	 III: triplicar a medida do raio e manter a da altura;
+•	 IV: manter a medida do raio e triplicar a da altura;
+•	 V: triplicar as medidas do raio e da altura.
+O preço de cada lata é diretamente proporcional à sua 
+capacidade volumétrica.
+As exigências da fábrica são atendidas pelo tipo de lata 
+apresentada na opção
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+QUESTÃO 173	
+Uma pessoa decide fazer uma viagem de automóvel, 
+cujo trecho a ser percorrido é de 560 km em rodovias 
+asfaltadas. Ela partiu com o tanque contendo 50 litros 
+de gasolina e parou para descansar em um posto de 
+combustível que ficava a 80 km do destino. Na faixa de 
+velocidade em que ela dirigiu até essa parada, o rendimento 
+médio de seu veículo foi de 12 km por litro. Sabendo que, 
+em certa faixa de velocidade, o rendimento médio de seu 
+carro é de 16 km por litro, decide alterar sua velocidade 
+para percorrer o trecho final da viagem de forma a garantir 
+esse maior rendimento. Aproveitando que se encontrava em 
+um posto de gasolina, essa pessoa pretende reabastecer 
+seu carro de modo a conseguir chegar ao destino com, 
+pelo menos, 25 litros de gasolina no tanque.
+A quantidade mínima de gasolina, em litro, com que essa 
+pessoa deve reabastecer seu veículo nesse posto, antes 
+de seguir viagem, é
+A	5.
+B	10.
+C	15.
+D	20.
+E	55.
+*020325AZ29*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+29
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

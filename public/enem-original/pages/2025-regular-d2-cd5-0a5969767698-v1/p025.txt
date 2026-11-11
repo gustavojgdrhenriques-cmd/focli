@@ -1,0 +1,150 @@
+MATEMÁTICA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+25
+Questão 159	
+Um recipiente tem um formato que faz com que, ao ser 
+enchido de água com uma vazão constante, a distância D da 
+lâmina de água ao tampo da mesa, em centímetro, aumente 
+em relação ao tempo T, em minuto, de acordo com uma função 
+do tipo
+D = k + tg[p(T + m)],
+sendo os parâmetros k, p e m números reais, para T variando 
+entre 0 e 4 minutos, conforme ilustrado na figura, na qual estão 
+apresentadas assíntotas verticais da função tangente utilizada 
+na definição de D.
+A expressão algébrica que representa a relação entre D e T é
+A	 D
+T
+
+
+
+
+
+
+
+
+
+
+
+
+2 5
+30
+5
+2
+2
+,
+tg
+
+B	 D
+T
+
+
+
+
+
+
+
+
+
+
+
+4
+30
+5
+2
+tg
+C	 D
+T
+
+
+
+
+
+
+
+
+
+
+
+
+4
+2 5
+5
+2
+2
+tg
+,
+
+D	 D
+T
+
+
+
+
+
+
+
+
+
+30
+1
+2
+5
+tg
+E	 D
+T
+
+
+
+
+
+
+
+
+
+
+
+30
+1
+2
+5
+2
+tg
+Questão 160	
+Os quadrados em cinza na figura representam os quarteirões 
+de uma parte do bairro onde moram João e seu amigo. 
+O quadrado pequeno (A), pintado em preto e localizado no canto 
+superior esquerdo de um quadrado maior, indica a casa do amigo 
+de João. João também mora em uma casa de esquina, mas na 
+extremidade nordeste de um quarteirão. Para chegar à casa de 
+seu amigo, ao sair de casa, João deve caminhar pelo quarteirão 
+onde mora na direção oeste, dobrar à direita, caminhar por três 
+quarteirões na direção norte e dobrar à esquerda. A casa de 
+seu amigo fica no segundo quarteirão a oeste.
+O quarteirão onde se encontra a casa de João é representado 
+pelo quadrado com a letra
+A	P.
+B	Q.
+C	R.
+D	S.
+E	T.
+Questão 161	
+Uma empresa produziu, em um determinado mês, 
+110 toneladas de plástico a partir de derivados de petróleo 
+e 80 toneladas a partir de plásticos reciclados. O custo para 
+reciclar uma tonelada de plástico é de R$ 500,00, que equivale 
+a 5% do custo para produzir a mesma quantidade de plástico 
+a partir de derivados de petróleo. Para o mês seguinte, a meta 
+dessa empresa é produzir a mesma quantidade de plástico que 
+foi produzida nesse mês, mas com redução de, pelo menos, 
+50% no custo de produção.
+Para que no mês seguinte a empresa atinja a meta, a quantidade 
+mínima de toneladas de plástico que devem ser produzidas a 
+partir de reciclagem deverá ser
+A	135.
+B	140.
+C	155.
+D	160.
+E	175.
+*020125AM25*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

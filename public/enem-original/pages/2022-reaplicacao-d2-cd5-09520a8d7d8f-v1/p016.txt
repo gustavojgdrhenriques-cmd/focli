@@ -1,0 +1,101 @@
+16 
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+QUESTÃO 136	
+Demografia médica é o estudo da população de 
+médicos sob vários aspectos quantitativos e qualitativos. 
+Um dos componentes desse estudo é a densidade 
+médica, a qual é obtida dividindo-se o número de médicos 
+registrados no Conselho Federal de Medicina (CFM) 
+em uma região pela respectiva quantidade de pessoas 
+da Unidade Federativa (UF) correspondente à região 
+em estudo. A tabela apresenta informações sobre cinco 
+unidades federativas, relativamente ao total de médicos 
+registrados no CFM e à população existente.
+UF
+Total de 
+médicos
+População
+(em milhar)
+Distrito Federal
+10 800
+2 650
+Minas Gerais
+40 400
+19 900
+São Paulo
+110 450 
+41 900
+Sergipe
+3 000
+2 120
+Piauí
+3 300
+3 140
+Disponível em: www.cremesp.org.br. Acesso em: 24 jun. 2015 (adaptado).
+Dentre as unidades federativas indicadas, qual apresenta 
+a maior densidade médica?
+A	
+A	 Distrito Federal.
+B	
+B	 Minas Gerais.
+C	
+C	 São Paulo.
+D	
+D	 Sergipe.
+E	
+E	 Piauí.
+ 
+QUESTÃO 137	
+As hemácias são células sanguíneas responsáveis 
+pelo 
+transporte 
+de 
+uma 
+substância 
+chamada 
+hemoglobina, a qual tem a função de levar oxigênio 
+dos pulmões para os tecidos. Hemácias normais têm 
+diâmetro médio de 7,8 x 10 -6 metros.
+GUYTON, A. C.; HALL, J. E. Tratado de fisiologia médica.
+Rio de Janeiro: Elsevier, 2006 (adaptado).
+O diâmetro médio dessas hemácias, em metros, é 
+representado pela razão 78
+d
+, em que d é igual a
+A	
+A	 10 000.
+B	
+B	 100 000.
+C	
+C	 1 000 000.
+D	
+D	 10 000 000.
+E	
+E	 100 000 000.
+QUESTÃO 138	
+Com o intuito de fazer bombons para vender, uma 
+doceira comprou uma barra de 2 kg de chocolate e 1 L de 
+creme de leite. De acordo com a receita, cada bombom 
+deverá ter exatamente 34 g de chocolate e 12 mL de 
+creme de leite.
+Respeitando 
+os 
+critérios 
+estabelecidos, 
+quantos 
+bombons a doceira poderá fazer utilizando o máximo 
+que puder os ingredientes comprados?
+A	
+A	 5
+B	
+B	 8
+C	
+C	 58
+D	
+D	 71
+E	
+E	 83
+*020125AM16*

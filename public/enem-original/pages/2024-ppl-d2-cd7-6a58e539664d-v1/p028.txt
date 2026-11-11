@@ -1,0 +1,92 @@
+QUESTÃO 166	
+A transformação entre os tipos de energia cinética 
+(Ec) e energia potencial (Ep), em sistemas conservativos, 
+é regida pela lei que afirma que a energia mecânica, dada 
+pela soma Ec + Ep, é constante ao longo do tempo. Assuma 
+que, em um sistema conservativo, a energia mecânica é de 
+12 kJ (quilojoule), sendo observado que a energia cinética 
+Ec (em quilojoule), dada em função do tempo t (em hora), 
+apresentou o comportamento descrito no gráfico.
+Pretende-se avaliar, no período de 0 a 8 horas, qual é o 
+maior valor possível de ser atingido pela energia potencial 
+Ep nesse sistema conservativo.
+O valor máximo da energia potencial, em quilojoule, é 
+igual a
+A	12.
+B	9.
+C	5.
+D	3.
+E	1.
+QUESTÃO 167	
+Visando obter créditos de carbono, uma empresa, 
+emissora de gases de efeito estufa, elabora um projeto de 
+reflorestamento em uma área desmatada. De acordo com o 
+projeto, no primeiro ano serão reflorestados 500 hectares. 
+A partir daí, a cada ano, a área total reflorestada será 
+aumentada em 50% em relação ao ano anterior.
+A expressão algébrica que representa a área total 
+reflorestada (An), em hectare, ao final de n anos é
+A	An = 500 ⋅ 0,5n−1
+B	An = 500 ⋅ 1,5n−1 
+C	An = 500 + n ⋅ 250
+D	An = 500 ⋅ (1 + 0,5n−1)
+E	An = 500 + (n − 1) ⋅ 250
+QUESTÃO 168	
+O automóvel é um bem que se desvaloriza muito 
+rapidamente, quando comparado a outros bens. Após 
+a venda, um automóvel novo já sofre uma grande 
+desvalorização. O histórico de um automóvel novo, 
+vendido por R$ 30 000,00, apresenta os seguintes 
+valores (V ) de mercado, após decorridos os períodos 
+indicados a seguir:
+•	 ao final de um ano, R$ 27 000,00;
+•	 ao final de dois anos, R$ 24 300,00;
+•	 ao final de três anos, R$ 21 870,00.
+Esses preços seguiram um modelo exponencial que 
+expressa V em função do número n de ano de uso, pela 
+relação V(n) = V0 · q n, em que V0 é o valor inicial, q é o 
+fator de desvalorização e n é o tempo, em ano, decorrido 
+após a venda.
+O valor, em milhar de real, com uma casa decimal, que 
+mais se aproxima do valor de mercado desse carro, ao 
+final de seis anos, é
+A	13,7.
+B	14,3.
+C	14,6.
+D	15,9.
+E	17,7.
+QUESTÃO 169	
+A partir de um exame clínico, ficou constatado que 
+uma pessoa encontrava-se com uma grave deficiência 
+de vitaminas X e Y. Ela foi orientada a fazer 100% de 
+reposição diária de cada vitamina. Devido à sua condição 
+socioeconômica, ela só dispõe dos alimentos Z e W para 
+suprir essa deficiência. Os alimentos Z e W custam, 
+respectivamente, R$ 3,00 e R$ 8,00 por quilo. Segue um 
+quadro com a porcentagem que cada 100 g desses dois 
+alimentos fornece de cada vitamina.
+Vitamina
+Alimento Z
+(% por 100 g)
+Alimento W
+(% por 100 g)
+X
+25
+8
+Y
+0
+16
+O valor mínimo diário, em real, que a pessoa gastará para 
+suprir suas necessidades de vitaminas X e Y, consumindo 
+os alimentos Z e W, é
+A	5,00.
+B	5,60.
+C	6,10.
+D	6,20.
+E	10,00.
+*020325AZ28*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+28
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

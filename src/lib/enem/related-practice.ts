@@ -22,6 +22,11 @@ const COMMON_WORDS = new Set([
   "ciencias",
   "natureza",
   "humanas",
+  "enem",
+  "regular",
+  "digital",
+  "reaplicacao",
+  "caderno",
 ]);
 
 function normalize(value: string) {
@@ -36,7 +41,7 @@ function terms(value: string) {
   return new Set(
     normalize(value)
       .split(/[^a-z0-9]+/)
-      .filter((word) => word.length > 3 && !COMMON_WORDS.has(word))
+      .filter((word) => word.length > 3 && !/^\d+$/.test(word) && !COMMON_WORDS.has(word))
       .map((word) => word.replace(/gens$/, "gem")),
   );
 }
@@ -45,29 +50,39 @@ function overlap(left: ReadonlySet<string>, right: ReadonlySet<string>) {
   return [...left].filter((word) => right.has(word)).length;
 }
 
-const questionTerms = new Map(
-  QUESTIONS.map((question) => [question.id, terms([question.title, question.topic].join(" "))]),
-);
+const questionTerms = new Map<string, ReadonlySet<string>>();
+
+function getQuestionTerms(question: Question) {
+  const cached = questionTerms.get(question.id);
+  if (cached) return cached;
+  const tokens = terms([question.title, question.topic].join(" "));
+  questionTerms.set(question.id, tokens);
+  return tokens;
+}
+
+function normalizePhrase(value: string) {
+  return (
+    " " +
+    normalize(value)
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim() +
+    " "
+  );
+}
 
 export function relatedPractice(question: Question) {
   const focus = terms([question.title, question.topic].join(" "));
-  const context =
-    " " +
-    normalize([question.title, question.topic, question.prompt, question.passage].join(" "))
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim() +
-    " ";
+  const topic = question.topic ? normalize(question.topic) : "";
+  const context = normalizePhrase(
+    [question.title, question.topic, question.prompt, question.passage].join(" "),
+  );
   const similar = QUESTIONS.filter(
     (candidate) => candidate.id !== question.id && candidate.area === question.area,
   )
     .map((candidate) => {
-      const sameTopic = Boolean(
-        question.topic &&
-        candidate.topic &&
-        normalize(question.topic) === normalize(candidate.topic),
-      );
+      const sameTopic = Boolean(topic && candidate.topic && topic === normalize(candidate.topic));
       const sameSubject = Boolean(question.subject && candidate.subject === question.subject);
-      const hits = overlap(focus, questionTerms.get(candidate.id) ?? new Set());
+      const hits = overlap(focus, getQuestionTerms(candidate));
       return {
         candidate,
         score:
@@ -84,24 +99,33 @@ export function relatedPractice(question: Question) {
   const ranked = externalPractice
     .filter((item) => item.area === question.area)
     .map((item) => {
-      const hits = item.keywords.filter((word) =>
-        context.includes(" " + normalize(word) + " "),
-      ).length;
+      const hits = item.keywords.filter((word) => context.includes(normalizePhrase(word))).length;
       const sameSubject = item.subject === question.subject;
       return {
         item,
-        score: hits * 3 + Number(sameSubject) * 5,
+        sameSubject,
+        score: hits,
         match:
           hits > 0 && sameSubject ? "Por assunto" : sameSubject ? "Mesma matéria" : "Mesma área",
       };
     })
-    .sort((left, right) => right.score - left.score);
+    .sort(
+      (left, right) =>
+        Number(right.sameSubject) - Number(left.sameSubject) || right.score - left.score,
+    );
+  const subjectMatches = ranked.filter(({ sameSubject }) => sameSubject);
+  const pool = subjectMatches.length >= 2 ? subjectMatches : ranked;
+  const picks = [
+    pool.find(({ item }) => item.kind === "concurso"),
+    pool.find(({ item }) => item.kind !== "concurso"),
+  ].filter((item) => item !== undefined);
+  const exactSubject = subjectMatches[0];
+  const external =
+    subjectMatches.length === 1 && exactSubject
+      ? [exactSubject, ...picks.filter((pick) => pick !== exactSubject)]
+      : picks.length >= 2
+        ? picks
+        : pool.slice(0, 2);
 
-  return {
-    questions: similar,
-    external: [
-      ranked.find(({ item }) => item.kind === "concurso"),
-      ranked.find(({ item }) => item.kind !== "concurso"),
-    ].filter((item) => item !== undefined),
-  };
+  return { questions: similar, external };
 }

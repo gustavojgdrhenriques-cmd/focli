@@ -1,0 +1,44 @@
+MATEMÁTICA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+20
+Questão 147	
+Em um jogo digital, há três personagens: um herói e dois 
+vilões. A programação é feita de tal forma que o herói sempre 
+será atacado pelo vilão que estiver mais próximo dele. Uma das 
+maneiras de “confundir” os vilões é movimentar o herói por 
+trajetórias que o mantenha equidistante dos vilões, gerando 
+indefinição entre eles e, com isso, não sendo atacado.
+Para a programação de uma das etapas desse jogo, 
+o programador considerou, no plano cartesiano, o quadrado 
+STUV como a região de movimentação dos personagens, onde 
+V e T representam as posições fixas dos vilões, e S, a posição 
+inicial do herói, como apresentado na figura.
+Qual é a equação da trajetória em que o herói poderá se 
+movimentar sem ser atacado?
+A	y = −3x + 20
+B	y = −3x + 16
+C	y = −3x − 20
+D	y = 3x + 16
+E	y = 3x − 16
+Questão 148	
+Uma livraria comercializa livros dos seguintes gêneros 
+literários: ficção científica, autoajuda, romance e biografia. 
+O gráfico apresenta o estoque dos livros que essa livraria tem, 
+por gênero literário e por nacionalidade do autor, bem como a 
+demanda por gênero literário, obtida por meio de uma enquete 
+feita com seus clientes habituais.
+Estoque e demanda por livros
+O gerente da livraria fará a encomenda de novos exemplares 
+somente do gênero cuja quantidade em estoque seja insuficiente 
+para atender a demanda constatada pela enquete.
+O gênero de livro do qual o gerente deverá encomendar mais 
+exemplares é
+A	ficção, pois é o que apresenta maior demanda.
+B	biografia, pois é o gênero que tem a menor demanda.
+C	autoajuda, pois a quantidade em estoque é inferior à demanda.
+D	biografia, pois é o gênero que tem a menor quantidade de 
+livros em estoque.
+E	romance, pois é o que apresenta o menor estoque de livros 
+de autores brasileiros.
+*020125AM20*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

@@ -1,0 +1,88 @@
+QUESTÃO 157	
+Uma doceira vende e entrega, em seu bairro, porções 
+de 100 g de docinhos de aniversário. Atualmente, a taxa 
+única de entrega é R$ 10,00, e o valor cobrado por uma 
+porção é R$ 25,00. Por uma estratégia de vendas, a partir 
+da próxima semana, a taxa única de entrega será R$ 15,00, 
+e um novo valor será cobrado por uma porção, de maneira 
+que o valor total a ser pago por um cliente na compra de 
+5 porções permaneça o mesmo.
+A partir da próxima semana, qual será o novo valor 
+cobrado, em real, por uma porção?
+A	12,50
+B	20,00
+C	24,00
+D	30,00
+E	37,50
+QUESTÃO 158	
+Em uma loja de defensivos agrícolas, os preços de 
+alguns produtos foram divulgados em um cartaz.
+Sabe-se que 1 litro de defensivo do Tipo A é suficiente 
+para aplicação em 0,5 hectare (ha), enquanto que 1 litro de 
+defensivo do Tipo B é suficiente para aplicação em 0,4 ha. 
+Um agricultor precisa comprar, nessa loja, uma quantidade 
+de litros de defensivo suficiente para aplicar em uma área 
+de 20 ha, além de levar uma máscara para aplicação.
+O valor mínimo, em real, a ser gasto pelo agricultor é
+A	147,00.
+B	150,00.
+C	162,50.
+D	165,75.
+E	168,00.
+QUESTÃO 159	
+Uma tubulação despeja sempre o mesmo volume de 
+água por unidade de tempo em uma caixa-d’água, o que 
+significa dizer que a vazão de água nessa tubulação é 
+constante. Na junção dessa tubulação com a caixa-d’água, 
+está instalada uma membrana de filtragem cujo objetivo é 
+filtrar eventuais impurezas presentes na água, combinado 
+a um bom fluxo de água. O fluxo (φ) de água através 
+da superfície da membrana é diretamente proporcional 
+à vazão de água na tubulação, medida em mililitro por 
+segundo, e inversamente proporcional à área da superfície 
+da membrana, medida em centímetro quadrado.
+A unidade de medida adequada para descrever o fluxo 
+(φ) de água que atravessa a superfície da membrana é
+A mL ⋅
+⋅
+s cm2
+B mL
+s
+cm2
+⋅
+C 
+mL
+cm
+s
+2 ⋅
+D cm
+s
+2 ⋅
+mL
+E
+cm
+s
+2
+mL ⋅
+QUESTÃO 160	
+Uma piscina tem capacidade de 2 500 000 litros. 
+Seu sistema de abastecimento foi regulado para ter 
+uma vazão constante de 6 000 litros de água por minuto.
+O mesmo sistema foi instalado em uma segunda 
+piscina, com capacidade de 2 750 000 litros, e regulado 
+para ter uma vazão, também constante, capaz de enchê-la 
+em um tempo 20% maior que o gasto para encher 
+a primeira piscina.
+A vazão do sistema de abastecimento da segunda piscina, 
+em litro por minuto, é
+A	8 250.
+B	7 920.
+C	6 545.
+D	5 500.
+E	5 280.
+*020325AZ22*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+22
+MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •

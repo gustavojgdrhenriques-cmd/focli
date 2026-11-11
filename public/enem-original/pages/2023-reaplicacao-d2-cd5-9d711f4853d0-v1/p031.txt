@@ -1,0 +1,120 @@
+31
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 177	
+Um funcionário de uma loja de computadores 
+misturou, por descuido, três computadores defeituosos 
+com sete computadores perfeitos que estavam no estoque. 
+Uma pequena empresa fez a compra de cinco 
+computadores nessa loja, escolhendo-os aleatoriamente 
+dentre os dez que estavam no estoque.
+Qual é a probabilidade de essa empresa ter levado, em 
+sua compra, todos os três computadores defeituosos?
+A	
+A	  1
+72
+B	
+B	  1
+12
+C	
+C	  1
+4
+D	
+D	  3
+10
+E	
+E	  3
+7
+QUESTÃO 178	
+Uma empresa fundada em 2005, ao longo dos anos 
+ganhou popularidade e aumentou consideravelmente sua 
+atuação na economia do país. Os lucros anuais e seu 
+padrão de crescimento podem ser observados na tabela.
+Ano
+Lucro
+(em milhares de reais)
+2005
+3
+2006
+5
+2007
+9
+2008
+17
+2009
+33
+...
+...
+Supondo que se tenha mantido o padrão observado na 
+tabela para os 5 anos seguintes, estima-se que o lucro total 
+dessa empresa, de 2005 a 2014, em milhar de real, foi
+A	
+A	 120.
+B	
+B	 134.
+C	
+C	 1 025.
+D	
+D	 2 056.
+E	
+E	 2 074.
+ 
+QUESTÃO 179	
+“Quanto é mil trilhões 
+Vezes infinito?”
+TOLLER, P. Oito anos. In: Paula Toller. Rio de Janeiro: Warner Music Brasil, 1998.
+O trecho da canção Oito anos, de Paula Toller, foi 
+apresentado por um professor de matemática a um grupo 
+de cinco alunos. Em seguida, o professor solicitou que 
+cada aluno apresentasse uma expressão matemática 
+que traduzisse os versos citados. Cinco respostas diferentes 
+foram dadas:
+Resposta 1: 109 × ∞
+Resposta 2: 1012 × ∅
+Resposta 3: 1012 × ∞
+Resposta 4: 1015 × ∅
+Resposta 5: 1015 × ∞
+A resposta que representa matematicamente o trecho da 
+canção é a
+A	
+A	 1.
+B	
+B	 2.
+C	
+C	 3.
+D	
+D	 4.
+E	
+E	 5.
+QUESTÃO 180	
+Uma câmara de resfriamento de um laboratório tem 
+um dispositivo que, ao ser ajustado, alterará a temperatura, 
+em grau Celsius, de um líquido ao final de cada minuto. 
+Nessa câmara, existem dois visores, o primeiro indicando 
+o quanto a temperatura do líquido deve ser diminuída ao 
+final de cada minuto, e o segundo indicando a temperatura 
+do líquido na câmara naquele instante.
+Foi iniciado um teste nessa câmara quando um líquido, 
+à temperatura de 30 °C, foi colocado em seu interior. 
+Ela estava programada no primeiro visor em 1,4 °C. 
+No final de 5 minutos, foi alterada a temperatura, e o valor 
+da mudança que aparecia no primeiro visor foi diminuído 
+em 0,5 °C. Ao final de 15 minutos do início do teste, a 
+temperatura registrada no primeiro visor foi aumentada 
+em 0,3 °C em relação à última marcação.
+Um dos objetivos desse teste é que, ao final de 
+30 minutos, a temperatura do líquido seja de 0 °C. Assim, 
+após 25 minutos relativamente ao início do teste, novo 
+ajuste deve ser feito na numeração do primeiro visor.
+Que alteração deverá ser feita na numeração do primeiro 
+visor ao final de 25 minutos do início do teste?
+A	
+A	 Aumentar 4,0 °C.
+B	
+B	 Aumentar 3,0 °C.
+C	
+C	 Aumentar 1,0 °C.
+D	
+D	 Diminuir 0,8 °C.
+E	
+E	 Diminuir 3,0 °C.
+*020125AM31*

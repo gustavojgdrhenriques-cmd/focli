@@ -1,0 +1,64 @@
+13
+CN • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 125	
+O esquema representa a etapa fotoquímica da fotossíntese. As moléculas de clorofila e os pigmentos acessórios 
+que compõem os fotossistemas I e II são excitados pela radiação luminosa. A energia dessa excitação retira elétrons das 
+moléculas de clorofila a P680, no Fotossistema II, e de clorofila a P700, no Fotossistema I. Esses elétrons são responsáveis 
+pelo mecanismo de fosforilação do ADP formando ATP e pela redução do NADP + em NADPH.
+O2 + H+
+H2O
+Complexo
+produtor
+de oxigênio
+P700
+P700*
+P680
+P680*
+Complexo
+de
+citocromo
+ADP + Pi
+ATP
+FeO
+Qa
+A0
+FeSx
+FNR
+NADP +
+NADPH
+hν
+hν
+Fotossistema II
+Fotossistema I
+Energia
+SADAVA, D. et al. Vida: a ciência da biologia. Porto Alegre: Artmed, 2009 (adaptado).
+O agente redutor primário responsável pela reposição dos elétrons perdidos no Fotossistema II é o(a)
+A	
+A	 complexo Fotossistema I.
+B	
+B	 complexo de citocromo.
+C	
+C	 molécula de água.
+D	
+D	 molécula de ADP.
+E	
+E	 radiação solar.
+QUESTÃO 126	
+Hoje em dia, não é raro encontrar sacolas plásticas preenchidas com apenas um ou dois produtos. E não só no 
+supermercado: da padaria à farmácia, o consumidor está sempre diante de uma sacola, mesmo que ela não seja tão 
+necessária assim. A cada mês, cerca de 1,5 bilhão de sacolas são consumidas no Brasil. Isso significa 50 milhões 
+por dia e 18 bilhões ao ano. Não é à toa, portanto, que o uso indiscriminado de sacolas virou um dos alvos preferidos 
+dos ambientalistas.
+Revista Sustenta, n. 1, out. 2008 (adaptado).
+Os ambientalistas consideram o uso excessivo de sacolas plásticas um risco ambiental, pois
+A	
+A	 o uso de materiais descartáveis incrementa o consumo. 
+B	
+B	 o plástico é derivado do petróleo, recurso natural escasso. 
+C	
+C	 as sacolas se transformam em lixo de difícil decomposição. 
+D	
+D	 o risco de contaminação do solo e subsolo por gases tóxicos aumenta.
+E	
+E	 o consumo de produtos industrializados é estimulado em detrimento dos artesanais.
+*020125AM13*

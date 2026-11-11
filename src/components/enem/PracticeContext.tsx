@@ -1,14 +1,22 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { keyFor, readAttempts, writeAttempts, type Attempt } from "@/lib/enem/attempts";
-import { QUESTIONS_BY_ID } from "@/lib/enem/catalog";
+
+import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 
 export type PracticeCorrection = {
+  id?: string;
+  at?: string;
   answerIndex: number;
   explanation: readonly string[] | null;
   correct: boolean;
+  optionExplanations?: OptionReasons;
 };
 
-export type PracticeSolution = { answerIndex: number; explanation: readonly string[] };
+export type PracticeSolution = {
+  answerIndex: number;
+  explanation: readonly string[];
+  optionExplanations?: OptionReasons;
+};
 
 export type PracticeRemote = {
   ready: boolean;
@@ -71,11 +79,15 @@ export function PracticeProvider({
     return () => window.removeEventListener("storage", onStorage);
   }, [owner, reload]);
 
-  function record(attempt: Attempt) {
+  function record(attempt: Attempt, requestId: string) {
     if (!ready) return false;
     try {
       const storage = window.localStorage;
-      const next = [...readAttempts(storage, owner), attempt];
+      const current = readAttempts(storage, owner);
+      const existing = current.find((row) => row.id === requestId);
+      if (existing)
+        return existing.questionId === attempt.questionId && existing.selected === attempt.selected;
+      const next = [...current, { ...attempt, id: requestId }];
       writeAttempts(storage, owner, next);
       setAttempts(next);
       return true;
@@ -96,6 +108,7 @@ export function PracticeProvider({
         error: null,
         reload: () => {},
         solution: async (questionId) => {
+          const { QUESTIONS_BY_ID } = await import("@/lib/enem/catalog");
           const question = QUESTIONS_BY_ID.get(questionId);
           if (!question) throw new Error("Questão indisponível.");
           return { answerIndex: question.answer, explanation: question.explanation };

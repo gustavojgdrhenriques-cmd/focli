@@ -1,0 +1,203 @@
+ 29
+*020125AM29*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+Questão 176
+O presidente de um time de futebol contratou, para 
+
+%
+}$
+
+
+/%	(
+Para isso, ele recebeu do departamento de futebol dois 
+quadros. 
+O primeiro quadro contém o número de gols marcados 
+por três candidatos a atacantes, nas três temporadas 
+anteriores.
+Atacantes
+2013
+(número 
+de gols)
+2014 
+(número 
+de gols)
+2015 
+(número 
+de gols)
+I
+13
+13
+24
+II
+13
+16
+22
+III
+17
+11
+20
+O segundo quadro contém o número de assistências 
+que resultaram em gol, feitas por dois candidatos a 
+
+	/%		$	>	
+%	
+
+	(
+Meios-
+-campistas
+2013 
+(número de 
+assistências)
+2014 
+(número de 
+assistências)
+2015 
+(número de
+assistências)
+IV
+11
+17
+20
+V
+7
+16
+23
+Após fazer uma análise das médias de gols de 
+cada atacante e das médias de assistências de cada 
+
+/%		K2	>	
+%	$%
+	
+
+
+
+
+
+/%	{
+de gols e assistências, respectivamente, nessas três 
+temporadas.
+ 
+ 
+  
+/%	 
+	2+	 % 
+		
+
+presidente foram, respectivamente, 
+A  I e IV.
+B  I e V.
+C  II e IV.
+D  II e V.
+E  III e IV.
+Questão 177
+ 2
+	 
+ %% 
+  
+treinam frequentemente. As distâncias percorridas por 
+
+2
+	K2
+
+	
+J		$
+2Z
+$
+quadro.
+42,8
+41,6
+41,8
+43,4
+43,4
+Um sexto atleta, que também participará da maratona, 
+pretende realizar um treino percorrendo uma distância 
+igual à média das distâncias percorridas pelos cinco 
+atletas no último treino por eles realizado.
+	$
+2Z
+$
+
+		
+	
+@2
+
+#
+?
+percorrer em seu treino é
+A  41,8.
+B  42,4.
+C  42,6.
+D  42,8.
+E  43,4.
+Questão 178
+Black Friday {  ' 
+/
+
+que consiste numa queda de preços de uma grande 
+variedade de produtos disponíveis para venda na 
+K2	
+@/P
+>	
+#
+!(	2$
+
+muitas lojas, essa prática se estende por todo esse 
+mês. Para esse período, o gerente de uma loja de 
+%	
+2
+Z	
+
+&#
+
+
+	
+	!
+2
+
+
+uma meta de vendas de computadores para um total 
+mínimo de 605 unidades. Ele considera que a média de 
+vendas de computadores dos 5 vendedores juntos neste 
+ano se manterá igual à dos últimos 5 anos, conforme 
+%
+	
+  J?( 	
+
+ 
+  %%'
+
+#
+
+!
+'
+	
+"J2(
+Vendas de computadores nos últimos 5 anos
+Quantidade de unidades 
+vendidas
+600
+525
+480
+430
+440
+400
+500
+400
+300
+200
+100
+0
+Ano
+2020
+2019
+2018
+2017
+2016
+Para que a meta da loja seja atingida, o gerente deverá 
+estipular, para cada vendedor, um aumento na média de 
+vendas de, no mínimo, quantas unidades?
+A  150
+B  121
+C  91
+D  35
+E  30

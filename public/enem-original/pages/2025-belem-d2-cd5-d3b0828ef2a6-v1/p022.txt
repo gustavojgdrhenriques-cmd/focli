@@ -1,0 +1,89 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+22
+Questão 152	
+Para as olimpíadas internas de um colégio, foram formadas 
+16 equipes, cada uma identificada por um escudo. Cada escudo 
+será dividido em 4 regiões distintas, conforme a Figura 1.
+Figura 1
+Foram escolhidas três cores para colorir as regiões de 
+todos os escudos. Em cada região, será utilizada uma única cor, 
+e o escudo de cada equipe será colorido com até três dessas 
+cores. Regiões com lado em comum não podem ter a mesma cor. 
+Não pode haver duas equipes com uma mesma configuração de 
+cores no escudo. A Figura 2 apresenta dois escudos possíveis.
+Figura 2
+Cinco responsáveis pelas olimpíadas analisaram a viabilidade 
+de se confeccionarem os escudos, e cada um formulou um 
+argumento:
+I.	
+é viável, pois há 18 escudos possíveis;
+II.	 é viável, pois há 72 escudos possíveis;
+III.	 é viável, pois há 81 escudos possíveis;
+IV.	 não é viável, pois há apenas 6 escudos possíveis;
+V.	 não é viável, pois há apenas 12 escudos possíveis.
+O argumento correto foi o
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+Questão 153	
+Um vendedor de balões para festas comprou um recipiente 
+cheio de gás hélio, no formato de cilindro circular reto com 40 cm 
+de diâmetro interno da base e 1 m de altura. Ele vai adquirir 
+balões em uma loja que só os vende em pacotes fechados, cada 
+um com 5 balões esféricos que, após enchidos com gás hélio, 
+têm 30 cm de diâmetro.
+O volume adquirido desse gás, em condições normais de 
+pressão, é igual a 12 vezes o volume do recipiente comprado. 
+No caso dos balões esféricos, o volume de gás hélio no seu 
+interior é igual à capacidade volumétrica desses balões quando 
+cheios. O vendedor pretende encher o maior número possível 
+de balões com o gás comprado.
+O número mínimo de pacotes de balões que o vendedor deve 
+comprar de forma a utilizar todo o volume de gás hélio adquirido é
+A	11.
+B	12.
+C	22.
+D	24.
+E	25.
+Questão 154	
+Um rapaz decidiu comprar um automóvel, esperando 
+revendê-lo em um ano. Baseou sua decisão de compra na 
+despesa que teria com o automóvel nesse período, em custos 
+tanto com manutenção quanto com combustível, prevendo que 
+rodaria 60 000 km com o automóvel em um ano e considerando 
+que a média do preço do litro da gasolina nesse período seria 
+de R$ 5,00. Pesquisou em diversas revendedoras e restringiu 
+sua escolha a cinco dos automóveis que havia visto. Optou por 
+comprar o que lhe desse a menor despesa, de acordo com os 
+dados que obteve, apresentados no quadro.
+Automóvel
+Média de 
+rendimento (km/L)
+Previsão do custo anual 
+com manutenção (R$)
+I
+10
+22 000,00
+II
+12
+16 000,00
+III
+15
+18 000,00
+IV
+15
+19 000,00
+V
+20
+24 500,00
+O rapaz comprou o automóvel
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+*020525AM22*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

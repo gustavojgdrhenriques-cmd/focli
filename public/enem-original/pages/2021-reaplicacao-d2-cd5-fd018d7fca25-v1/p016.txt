@@ -1,0 +1,101 @@
+16 
+*020125AM16*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+Questão 141
+Um inseto percorreu sobre a superfície de um objeto, 
+em formato de um prisma reto ABCDEFGH, com base 
+retangular, uma trajetória poligonal, com vértices nos 
+pontos: A/X/Y/G/F/E/X/G/E, na ordem em que 
+foram apresentados.
+A
+D
+C
+Y
+G
+F
+H
+E
+X
+B
+¶ 
+
+		? 
+%
+	
+  %"
+' J2 
+trajeto percorrido pelo inseto sobre o plano determinado 
+pela base do prisma.
+ 
+%
+	
+'  %"
+' J2  "
+
+percorrido pelo inseto é 
+A  
+A
+B
+C
+D
+B  
+A
+B
+C
+D
+C  
+A
+B
+C
+D
+D  
+A
+B
+C
+E  
+A
+B
+C
+Questão 142
+ ' 
+	 	
+   
+	
+' 
+Rua 1 com a Avenida A. Ela está hospedada em um hotel 
+na Rua 3, posicionado a exatos 40 metros de distância 
+#
+$	%#
+
+
+'
+à Avenida B. 
+No mapa está representado um plano cartesiano cujo 
+eixo das abscissas coincide com a Avenida A e o das 
+ordenadas, com a Rua 1, sendo a origem (0, 0) o local 
+onde se encontra estacionado o veículo. Os quarteirões 
+formados pelos cruzamentos dessas vias formam 
+quadrados de lados medindo 100 m.
+Avenida C
+Rua 1
+Rua 2
+Carro
+x (m)
+y (m)
+0
+0
+Rua 3
+Avenida A
+Avenida B
+ 
+  % 
+ 
+%
+	
+  22Y' 
+hotel é
+A   60.
+B  40.
+C  0.
+D  40.
+E  60.

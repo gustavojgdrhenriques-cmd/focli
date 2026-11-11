@@ -1,0 +1,74 @@
+ 17
+*020125AM17*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+Questão 143
+Um brinquedo muito comum em parques de 
+#
+	
+	{!2'(		
+
+!2'
+2
+
+
++$
+	?
+
+uso. Cada uma das correntes que o sustenta tem medida 
+do comprimento, em metro, indicada por x. A estrutura do 
+balanço é feita com barras de ferro, nas dimensões, em 
+
+$P
+J(
+0,5 m
+3 m
+2 m
+3 m
+x
+Nessas condições, o valor, em metro, de x é igual a
+A  
+2  0,5
+B  1,5
+C  
+8  0,5
+D  
+10  0,5
+E  
+8
+Questão 144
+Uma indústria recortou uma placa de metal no 
+formato triangular ABC, conforme Figura 1, com lados 
+18, 14 e 12 cm.
+Posteriormente, a peça triangular ABC foi dobrada, 
+de tal maneira que o vértice B	!
+	
+J
+
+AC, e o segmento DE%2
+22AC, conforme 
+Figura 2.
+A
+C
+B
+Figura 1
+A
+C
+D
+E
+B
+Figura 2
+!
+/	
+
+$4J$J2 é menor que 
+o ângulo CÂB e este é menor que o ângulo ABˆ C, e que 
+os cortes e dobraduras foram executados corretamente 
+pelas máquinas.
+Nessas condições, qual é o valor  da soma dos 
+comprimentos, em centímetro, dos segmentos DB, BE e 
+EC?
+A  19
+B  20
+C  21
+D  23
+E  24

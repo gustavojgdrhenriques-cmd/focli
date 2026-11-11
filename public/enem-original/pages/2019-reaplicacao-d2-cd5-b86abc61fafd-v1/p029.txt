@@ -1,0 +1,113 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 29
+Questão 171	
+O quadro apresenta a relação dos jogadores que 
+fizeram parte da seleção brasileira de voleibol masculino 
+nas Olimpíadas de 2012, em Londres, e suas respectivas 
+alturas, em metro.
+Nome
+Altura (m)
+Bruninho
+1,90
+Dante
+2,01
+Giba
+1,92
+Leandro Vissoto
+2,11
+Lucas
+2,09
+Murilo
+1,90
+Ricardinho
+1,91
+Rodrigão
+2,05
+Serginho
+1,84
+Sidão
+2,03
+Thiago Alves
+1,94
+Wallace
+1,98
+Disponível em: www.cbv.com.br. Acesso em: 31 jul. 2012 (adaptado).
+A mediana das alturas, em metro, desses jogadores é
+A	 1,90.
+B	 1,91.
+C	 1,96.
+D	 1,97.
+E	 1,98.
+Questão 172	
+A unidade de medida utilizada para anunciar o 
+tamanho das telas de televisores no Brasil é a polegada, 
+que corresponde a 2,54 cm. Diferentemente do que muitos 
+imaginam, dizer que a tela de uma TV tem X polegadas 
+significa que a diagonal do retângulo que representa sua 
+tela mede X polegadas, conforme ilustração.
+A
+C
+X
+O administrador de um museu recebeu uma TV 
+convencional de 20 polegadas, que tem como razão 
+do comprimento (C) pela altura (A) a proporção 4 : 3, e 
+precisa calcular o comprimento (C) dessa TV a fim de 
+colocá-la em uma estante para exposição.
+A tela dessa TV tem medida do comprimento C, em 
+centímetro, igual a
+A	 12,00.
+B	 16,00.
+C	 30,48.
+D	 40,64.
+E	 50,80.
+Questão 173	
+Uma locadora possui disponíveis 120 veículos da 
+categoria que um cliente pretende locar. Desses, 20% 
+são da cor branca, 40% são da cor cinza, 16 veículos 
+são da cor vermelha e o restante, de outras cores. 
+O cliente não gosta da cor vermelha e ficaria contente 
+com qualquer outra cor, mas o sistema de controle 
+disponibiliza os veículos sem levar em conta a escolha 
+da cor pelo cliente.
+Disponibilizando aleatoriamente, qual é a probabilidade 
+de o cliente ficar contente com a cor do veículo?
+A
+16
+120
+B
+32
+120
+C
+72
+120
+D
+101
+120
+E
+104
+120
+Questão 174	
+Um vidraceiro é contratado para colocar uma porta 
+de vidro que escorregará em uma canaleta de largura 
+interna igual a 1,45 cm, como mostra a figura.
+Largura
+interna
+Espessura
+de vidro
+O vidraceiro precisa de uma placa de vidro de maior 
+espessura possível, tal que deixe uma folga total de 
+pelo menos 0,2 cm, para que o vidro possa escorregar 
+na canaleta, e no máximo 0,5 cm para que o vidro não 
+fique batendo com a interferência do vento após a 
+instalação. Para conseguir essa placa de vidro, esse 
+vidraceiro foi até uma loja e lá encontrou placas de vidro 
+com espessuras iguais a: 0,75 cm; 0,95 cm; 1,05 cm; 
+1,20 cm; 1,40 cm.
+Para atender às restrições especificadas, o vidraceiro 
+deverá comprar a placa de espessura, em centímetro, 
+igual a
+A	 0,75.
+B	 0,95.
+C	 1,05.
+D	 1,20.
+E	 1,40.
+*DO0525AM29*

@@ -29,14 +29,16 @@ export type SavedAttempt = z.infer<typeof savedAttemptSchema>;
 export type StudySnapshot = z.infer<typeof studySnapshotSchema>;
 export type Correction = z.infer<typeof correctionSchema>;
 
+const accountPracticeDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Fortaleza",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 export function practiceDay(date = new Date(), source: "account" | "browser" = "browser"): string {
   if (source === "account") {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Fortaleza",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(date);
+    const parts = accountPracticeDate.formatToParts(date);
     const part = (name: string) => parts.find((value) => value.type === name)?.value;
     return `${part("year")}-${part("month")}-${part("day")}`;
   }

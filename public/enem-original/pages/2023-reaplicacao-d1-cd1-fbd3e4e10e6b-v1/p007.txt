@@ -1,0 +1,124 @@
+7
+LC • 1º DIA • CADERNO 1 • AZUL • 2ª APLICAÇÃO
+QUESTÃO 09	
+É vantajoso que as crianças possam entender 
+o funcionamento por trás da tecnologia que está 
+presente em diversos aspectos da vida cotidiana, 
+aproveitando a curiosidade infantil como impulso inicial. 
+A computação ajuda a desenvolver o raciocínio, a melhorar 
+a comunicação e a trabalhar a capacidade de resolver 
+problemas. Os computadores executam tarefas por meio 
+de comandos dados em uma programação. Essa, por sua 
+vez, é feita com linguagens próprias, que funcionam como 
+uma espécie de “idioma”, por meio do qual o programador 
+se comunica com as máquinas.
+Porém, mais do que dominar essas linguagens, 
+o programador precisa empregar a lógica computacional. 
+O programador precisa expressar em seu código as 
+condições e seus efeitos, como “se acontecer A, faça 
+B, a não ser que haja X, então faça C”. A escrita de um 
+algoritmo é repleta de condições interconectadas, do tipo 
+“se”, “então”, “senão”, “ou”, “até que”, “enquanto” etc. Por 
+isso, para programar, é necessário compreender esse 
+tipo de raciocínio. Para as crianças, isso é tarefa fácil; 
+afinal elas têm uma capacidade incrível de assimilar 
+informações novas.
+Disponível em: https://catracalivre.com.br. Acesso em: 25 nov. 2021.
+Esse texto promove uma reflexão sobre o ensino de 
+programação na infância. A defesa da proposta está 
+ancorada na caracterização da programação com base 
+na sua
+A	
+A	 conexão com aspectos lúdicos da infância.
+B	
+B	 autonomia em relação ao raciocínio lógico.
+C	
+C	 presença crescente no dia a dia das pessoas.
+D	
+D	 similaridade com o funcionamento das línguas.
+E	
+E	 capacidade de inovação na resolução de tarefas. 
+QUESTÃO 10	
+Que Stendhal confessasse haver escrito um de seus 
+livros para cem leitores, coisa é que admira e consterna. 
+O que não admira, nem provavelmente consternará, é se 
+este outro livro não tiver os cem leitores de Stendhal, 
+nem cinquenta, nem vinte, e quando muito, dez. Dez? 
+Talvez cinco. Trata-se, na verdade, de uma obra difusa, 
+na qual eu, Brás Cubas, se adotei a forma livre de um 
+Sterne, ou de um Xavier de Maistre, não sei se lhe meti 
+algumas rabugens de pessimismo. Pode ser. Obra de 
+finado. Escrevia-a com a pena da galhofa e a tinta da 
+melancolia, e não é difícil antever o que poderá sair desse 
+conúbio. Acresce que a gente grave achará no livro umas 
+aparências de puro romance, ao passo que a gente frívola 
+não achará nele o seu romance usual; ei-lo aí fica privado 
+da estima dos graves e do amor dos frívolos, que são as 
+duas colunas máximas da opinião.
+ASSIS, M. Memórias póstumas de Brás Cubas. Disponível em: www.dominiopublico.gov.br. 
+Acesso em: 8 ago. 2015.
+No fragmento transcrito da dedicatória “Ao leitor”, em 
+Memórias póstumas de Brás Cubas, o autor serve-se da 
+figura do narrador-defunto para
+A	
+A	 desqualificar o gênero romance, forma literária à qual 
+Machado de Assis pouco se dedicou.
+B	
+B	 ressaltar a inverossimilhança dos fatos narrados, 
+confrontados com a realidade da burguesia carioca 
+do século XIX.
+C	
+C	 criticar a sociedade burguesa brasileira da época, 
+valendo-se do uso da terceira pessoa e do ponto de 
+vista distanciado.
+D	
+D	 sobrepor a “tinta da melancolia” ao aspecto humorístico, 
+de modo a valorizar o tom sóbrio e a temática realista 
+típicos do romance burguês brasileiro.
+E	
+E	 fazer intromissões na narrativa, introduzindo pausas 
+no relato durante as quais estabelece com o leitor um 
+diálogo de tom sarcástico e provocativo.
+QUESTÃO 11	
+A solidão nas cidades grandes é muito mais um sinal da 
+precariedade do sentido da comunidade e da convivência, 
+é mais um problema sociocultural do que de escolha individual.
+Certamente ela reflete a impossibilidade de retornar 
+às florestas, como um dia fez Henry Thoreau. As florestas 
+estão em extinção, assim como, curiosamente, a ideia de 
+humanidade. Resta fugir para a moderna caverna na selva 
+de pedra — sem querer reeditar lugares-comuns — que 
+é a casa de cada um.
+A solidão é, assim, a categoria política que expressa 
+a nostalgia de uma vivência de si mesmo. Ela é, por isso, 
+a tentativa de preservar a subjetividade e a intimidade 
+consigo mesmo que não tem lugar no contexto de relações 
+sociais transformadas em mercadorias baratas.
+A sociedade da antipolítica precisa tratar a solidão 
+como uma pena e um mal-estar quando não consegue 
+olhar para a miséria da vez: o fetiche da hiperconectividade, 
+que ilude que não somos sozinhos.
+TIBURI, M. Disponível em: http://revistacult.uol.com.br. Acesso em: 7 out. 2011.
+Marcia Tiburi trata de um tema relevante para a sociedade 
+moderna: a convivência interpessoal e a hiperconectividade 
+vivenciada no ciberespaço. O texto classifica-se, quanto 
+ao gênero textual, como artigo de opinião, porque
+A	
+A	 busca resolver a causa da perda de sentido ocorrida 
+na convivência interpessoal.
+B	
+B	 procura definir a solidão como uma epidemia que está 
+além das doenças humanas.
+C	
+C	 tenta explicar o comportamento do homem 
+contemporâneo tendo como padrão o homem das 
+cavernas.
+D	
+D	 objetiva expressar o ponto de vista de que o 
+mal-estar provocado na sociedade decorre da 
+hiperconectividade.
+E	
+E	 procura discutir os desejos dos antipolíticos que 
+destroem a intimidade na tentativa de preservar a 
+subjetividade.
+*010175AZ7*

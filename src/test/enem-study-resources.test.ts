@@ -27,6 +27,28 @@ it("offers HTTPS study resources for each ENEM subject and filters by subject an
   ).toEqual([]);
 });
 
+it("offers page-level source exercises and answer links for every ENEM subject", () => {
+  for (const area of AREAS) {
+    for (const subject of SUBJECTS[area]) {
+      const exercises = filterStudyMaterials({ area, subject, query: "questao externa" });
+      expect(exercises.length, subject).toBeGreaterThan(0);
+      for (const exercise of exercises) {
+        expect(new URL(exercise.url).hash, exercise.title).toMatch(/^#page=\d+$/);
+        expect(exercise.answerUrl, exercise.title).toMatch(/^https:\/\//);
+      }
+    }
+  }
+  const history = QUESTIONS_BY_ID.get("2024-regular-d1-cd4-46");
+  if (!history) throw new Error("Expected reference question");
+  const social = { ...history, subject: "Sociologia", title: "Movimentos sociais" };
+  const related = relatedPractice(social);
+  expect(related.external.map(({ item }) => item.subject)).toEqual(["Sociologia", "Sociologia"]);
+  expect(related.external[0]?.item.id).toBe("fgv-sead-ap-2022-sociologia-q59");
+  expect(related.external[0]?.item.answerUrl).toContain(
+    "seadap2022_gabarito_definitivo.pdf#page=19",
+  );
+});
+
 it("recommends different ENEM questions and chooses relevant concurso and preparation sources", () => {
   const math = QUESTIONS_BY_ID.get("2024-regular-d2-cd7-140");
   const english = QUESTIONS_BY_ID.get("2022-digital-d1-cd1-en-4-en");

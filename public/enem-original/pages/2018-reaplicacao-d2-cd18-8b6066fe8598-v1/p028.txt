@@ -1,0 +1,175 @@
+QUESTÃO 169	
+Um projétil é lançado por um canhão e atinge o solo 
+a uma distância de 150 metros do ponto de partida. Ele 
+percorre uma trajetória parabólica, e a altura máxima que 
+atinge em relação ao solo é de 25 metros.
+Admita um sistema de coordenadas xy em que 
+no eixo vertical y está representada a altura e no eixo 
+horizontal x está representada a distância, ambas em 
+metro. Considere que o canhão está no ponto (150; 0) 
+e que o projétil atinge o solo no ponto (0; 0) do plano xy.
+A equação da parábola que representa a trajetória descrita 
+pelo projétil é
+A	 y = 150x − x2
+B	 y = 3 750x − 25x2
+C	 75y = 300x − 2x2
+D	 125y = 450x − 3x2
+E	 225y = 150x − x2
+QUESTÃO 170	
+Um brinquedo chamado pula-pula, quando visto de 
+cima, consiste de uma cama elástica com contorno em 
+formato de um hexágono regular.
+A
+B
+L
+O
+r
+Se a área do círculo inscrito no hexágono é 3π metros 
+quadrados, então a área do hexágono, em metro 
+quadrado, é
+A	 9
+B	 6 3
+C	 9 2
+D	 12
+E	 12 3
+QUESTÃO 171	
+Em certa página de um livro foi anotada uma 
+senha. Para se descobrir qual é a página, dispõe-se 
+da informação de que a soma dos quadrados dos três 
+números correspondentes à página da senha, à página 
+anterior e à página posterior é igual a um certo número k 
+que será informado posteriormente.
+Denotando por n o número da página da senha, qual é a 
+expressão que relaciona n e k?
+A	 3n2 − 4n = k − 2
+B	 3n2 + 4n = k − 2
+C	 3n2 = k + 2
+D	 3n2 = k − 2
+E	 3n2 = k
+QUESTÃO 172	
+Um automóvel pode ser abastecido com os 
+combustíveis A ou B e tem capacidade para armazenar 
+T litro. O quadro indica os preços e mostra o rendimento 
+desse automóvel, por litro, quando abastecido com esses 
+combustíveis.
+Combustível
+Preço (R$)
+Rendimento
+A
+PA
+18 km/L
+B
+PB
+12 km/L
+O dono desse automóvel estabelece duas estratégias 
+de viagem. Em ambas ele irá abastecer duas vezes. O 
+primeiro abastecimento é feito a partir do tanque vazio 
+e o reabastecimento é feito quando o tanque esvaziar 
+novamente.
+1ª estratégia de viagem: abastecer meio tanque com 
+o combustível A e depois abastecer um quarto de tanque 
+com o combustível B.
+2ª estratégia de viagem: abastecer meio tanque com 
+o combustível B e depois abastecer um quarto de tanque 
+com o combustível A.
+O custo (C) da estratégia que possibilita percorrer a maior 
+distância é
+A	  C
+T
+P
+T
+P
+A
+B
+= 
+
+
+⋅
++ 
+
+
+⋅
+2
+4
+B	  C
+T
+P
+T
+P
+A
+B
+= 
+
+
+⋅
++
++ 
+
+
+⋅
+⋅
+2
+18
+4
+12
+C	  C
+T
+P
+T
+P
+A
+B
+= 
+
+
+⋅
++
++ 
+
+
+⋅
+⋅
+2
+15
+4
+15
+D	  C
+T
+P
+T
+P
+B
+B
+= 
+
+
+⋅
++ 
+
+
+⋅
+2
+4
+E	  C
+T
+P
+T
+P
+B
+A
+= 
+
+
+⋅
+⋅
++ 
+
+
+⋅
+⋅
+2
+12
+4
+18
+MT - 2º dia | Caderno 18 - CINZA - Página 28
+*DO1825CI28*

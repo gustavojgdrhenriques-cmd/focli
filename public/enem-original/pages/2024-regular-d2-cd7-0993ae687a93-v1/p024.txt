@@ -1,0 +1,65 @@
+QUESTÃO 162	
+Uma imobiliária iniciou uma campanha de divulgação 
+para promover a venda de apartamentos que podem ser 
+pagos em 100 parcelas mensais. O valor da primeira delas 
+é fixado no momento da compra, com o pagamento dessa 
+primeira parcela. A partir da segunda parcela, o valor é 
+determinado pela aplicação de um acréscimo percentual 
+fixo ao valor da parcela anterior. Como atrativo, a imobiliária 
+fará o pagamento de todas as parcelas correspondentes 
+ao mês de aniversário do comprador.
+Um cliente, que faz aniversário no mês de maio, 
+decidiu comprar um desses apartamentos por meio do 
+financiamento oferecido pela imobiliária, e pretende escolher 
+o mês mais adequado para realizar essa compra, de modo 
+que o valor total dos pagamentos seja o menor possível.
+Qual é o mês que esse cliente deverá escolher para 
+realizar a compra do apartamento?
+A	Fevereiro.
+B	Abril.
+C	Maio.
+D	Junho.
+E	Agosto.
+QUESTÃO 163	
+Um sistema de polias circulares e correias é um dos 
+mecanismos responsáveis pela transmissão de movimento 
+em máquinas rotativas. O manual de um motor traz uma 
+figura representando um sistema composto por duas polias 
+e uma correia de transmissão, tensionada e perfeitamente 
+ajustada sobre as polias, de modo a não apresentar folgas 
+nos contatos com as polias. Considere que as partes 
+dessa correia que não ficam em contato com as polias são 
+representadas por segmentos de reta tangentes às polias.
+Para substituição dessa correia, é necessária a 
+especificação de seu comprimento.
+Considere 3 como valor aproximado para π.
+A medida do comprimento dessa correia, em centímetro, é
+A	54.
+B	60.
+C	66.
+D	68.
+E	72.
+QUESTÃO 164	
+A prefeitura de uma cidade planeja construir três postos 
+de saúde. Esses postos devem ser construídos em locais 
+equidistantes entre si e de forma que as distâncias desses 
+três postos ao hospital dessa cidade sejam iguais. Foram 
+conseguidos três locais para a construção dos postos de 
+saúde que apresentam as características desejadas, e 
+que distam 10 km entre si, conforme o esquema, no qual o 
+ponto H representa o local onde está construído o hospital; 
+os pontos P1, P2 e P3, os postos de saúde; e esses quatro 
+pontos estão em um mesmo plano.
+A distância, em quilômetro, entre o hospital e cada um dos 
+postos de saúde, é um valor entre
+A	2 e 3.
+B	4 e 5.
+C	5 e 6.
+D	7 e 8.
+E	8 e 9.
+*020325AZ24*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+24
+MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •

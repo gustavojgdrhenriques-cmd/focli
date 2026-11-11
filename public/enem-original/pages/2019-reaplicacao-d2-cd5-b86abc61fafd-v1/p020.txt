@@ -1,0 +1,235 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 20
+Questão 145	
+Os movimentos ondulatórios (periódicos) são 
+representados por equações do tipo 
+
+
+
+Asen wt
+ , 
+que apresentam parâmetros com significados físicos 
+importantes, tais como a frequência w
+T
+ 2 , em que T 
+é o período; A é a amplitude ou deslocamento máximo; 
+θ  é o ângulo de fase 0
+2
+
+
+
+
+w
+, que mede o 
+deslocamento no eixo horizontal em relação à origem no 
+instante inicial do movimento.
+O gráfico representa um movimento periódico, 
+P = P(t), em centímetro, em que P é a posição da 
+cabeça do pistão do motor de um carro em um 
+instante t, conforme ilustra a figura.
+A expressão algébrica que representa a posição P(t), 
+da cabeça do pistão, em função do tempo t é
+A
+P t
+sen
+t
+( ) 
+
+
+4
+2
+B
+P t
+sen
+t
+( )  
+
+
+4
+2
+C
+P t
+sen
+t
+( )  
+
+
+4
+4
+D
+P t
+sen
+t
+( ) 
+
+
+
+
+
+4
+2
+4
+
+E
+P t
+sen
+t
+( ) 
+
+
+
+
+
+4
+4
+4
+
+Questão 146	
+A conta de telefone de uma loja foi, nesse mês, de 
+R$ 200,00. O valor da assinatura mensal, já incluso 
+na conta, é de R$ 40,00, o qual dá direito a realizar 
+uma quantidade ilimitada de ligações locais para 
+telefones fixos. As ligações para celulares são tarifadas 
+separadamente. Nessa loja, são feitas somente ligações 
+locais, tanto para telefones fixos quanto para celulares. 
+Para reduzir os custos, o gerente planeja, para o próximo 
+mês, uma conta de telefone com valor de R$ 80,00.
+Para que esse planejamento se cumpra, a redução 
+percentual com gastos em ligações para celulares nessa 
+loja deverá ser de
+A	 25%
+B	 40%
+C	 50%
+D	 60%
+E	 75%
+Questão 147	
+Uma equipe de cientistas decidiu iniciar uma cultura 
+com exemplares de uma bactéria, em uma lâmina, a fim 
+de determinar o comportamento dessa população. Após 
+alguns dias, os cientistas verificaram os seguintes fatos:
+•	 a cultura cresceu e ocupou uma área com o 
+formato de um círculo;
+•	 o raio do círculo formado pela cultura de bactérias 
+aumentou 10% a cada dia;
+•	 a concentração na cultura era de 1 000 bactérias 
+por 
+milímetro 
+quadrado 
+e 
+não 
+mudou 
+significativamente com o tempo.
+Considere que r representa o raio do círculo no 
+primeiro dia, Q a quantidade de bactérias nessa cultura 
+no decorrer do tempo e d o número de dias transcorridos.
+Qual é a expressão que representa Q em função de r e d ?
+A
+Q
+r
+d
+
+
+
+
+
+
+10
+1 1
+3
+1
+2
+,
+
+B
+Q
+r
+d
+
+
+
+
+
+
+10
+1 1
+3
+1
+2
+,
+
+C
+Q
+d
+r
+
+
+ 
+
+
+10
+1 1
+1
+3
+2
+,
+
+D
+Q
+r
+d
+
+
+
+
+
+2 10
+1 1
+3
+1
+,
+
+E
+Q
+d
+r
+
+
+
+
+
+ 
+2 10
+1 1
+1
+3
+,
+
+P
+4
+3
+2
+1
+−1
+−2
+−3
+− 4
+0
+π
+π
+2
+π
+3
+2
+π
+2
+π
+5
+2
+π
+3
+π
+7
+2
+π
+4
+t
+*DO0525AM20*

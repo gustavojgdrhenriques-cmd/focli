@@ -1,0 +1,112 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 27
+Questão 169	
+Um mestre de obras deseja fazer uma laje com 
+espessura de 5 cm utilizando concreto usinado, 
+conforme as dimensões do projeto dadas na figura. 
+O concreto para fazer a laje será fornecido por uma 
+usina que utiliza caminhões com capacidades máximas 
+de 2 m3, 5 m3 e 10 m3 de concreto.
+8 m
+1 m
+3 m
+2 m
+3 m
+5 m
+14 m
+Qual a menor quantidade de caminhões, utilizando suas 
+capacidades máximas, que o mestre de obras deverá 
+pedir à usina de concreto para fazer a laje?
+A	 Dez caminhões com capacidade máxima de 10 m3.
+B	 Cinco caminhões com capacidade máxima de 10 m3.
+C	 Um caminhão com capacidade máxima de 5 m3.
+D	 Dez caminhões com capacidade máxima de 2 m3.
+E	 Um caminhão com capacidade máxima de 2 m3.
+Questão 170	
+O álcool é um depressor do sistema nervoso central 
+e age diretamente em diversos órgãos. A concentração 
+de álcool no sangue pode ser entendida como a razão 
+entre a quantidade q de álcool ingerido, medida em 
+grama, e o volume de sangue, em litro, presente no 
+organismo do indivíduo. Em geral, considera-se que 
+esse volume corresponda ao valor numérico dado 
+por 8% da massa corporal m desse indivíduo, medida 
+em quilograma.
+De acordo com a Associação Médica Americana, 
+uma concentração alcoólica superior a 0,4 grama por 
+litro de sangue é capaz de trazer prejuízos à saúde do 
+indivíduo.
+Disponível em: http://cisa.org.br. Acesso em: 1 dez. 2018 (adaptado).
+A expressão relacionando q e m que representa a 
+concentração alcoólica prejudicial à saúde do indivíduo, 
+de acordo com a Associação Médica Americana, é
+A
+q
+m
+0 8
+0 4
+,
+,
+>
+B
+0 4
+0 8
+,
+,
+m
+q
+>
+C
+q
+m
+0 4
+0 8
+,
+,
+>
+D
+0 08
+0 4
+,
+,
+m
+q
+>
+E
+q
+m
+0 08
+0 4
+,
+,
+>
+Questão 171	
+Construir figuras de diversos tipos, apenas 
+dobrando e cortando papel, sem cola e sem tesoura, é 
+a arte do origami (ori = dobrar; kami = papel), que tem 
+um significado altamente simbólico no Japão. A base 
+do origami é o conhecimento do mundo por base do 
+tato. Uma jovem resolveu construir um cisne usando 
+a técnica do origami, utilizando uma folha de papel de 
+18 cm por 12 cm. Assim, começou por dobrar a folha 
+conforme a figura.
+Após essa primeira dobradura, a medida do segmento 
+AE é
+A
+2 22 cm.
+B
+6 3 cm.
+C
+12 cm.
+D
+6 5 cm.
+E
+12 2 cm.
+A
+E
+C
+B
+18 cm
+12 cm
+D
+12 cm
+*DO0525AM27*

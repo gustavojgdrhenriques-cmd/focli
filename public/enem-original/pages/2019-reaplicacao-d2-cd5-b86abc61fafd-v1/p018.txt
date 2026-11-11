@@ -1,0 +1,82 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 18
+Questão 138	
+Um asteroide batizado de 2013-TV135 passou 
+a aproximadamente 6,7 × 106 quilômetros da Terra. 
+A presença do objeto espacial nas proximidades 
+da Terra foi detectada por astrônomos ucranianos, 
+que alertaram para uma possível volta do asteroide 
+em 2032.
+Disponível em: www1.folha.uol.com.br. Acesso em: 30 out. 2013.
+O valor posicional do algarismo 7, presente na notação 
+científica da distância, em quilômetro, entre o asteroide 
+e a Terra, corresponde a
+A	 7 décimos de quilômetro.
+B	 7 centenas de quilômetros.
+C	 7 dezenas de milhar de quilômetros.
+D	 7 centenas de milhar de quilômetros.
+E	 7 unidades de milhão de quilômetros.
+Questão 139	
+A ingestão de sódio no Brasil, que já é normalmente 
+alta, tende a atingir os mais elevados índices no 
+inverno, quando cresce o consumo de alimentos 
+calóricos e condimentados. Mas, o sal não é um vilão, 
+ele pode e deve ser consumido diariamente, salvo 
+algumas restrições. Para uma pessoa saudável, o 
+consumo máximo de sal de cozinha (cloreto de sódio) 
+não deve ultrapassar 6 g diárias ou 2,4 g de sódio, 
+considerando que o sal de cozinha é composto por 
+40% de sódio e 60% de cloro.
+Disponível em: http://depoisdos25.com. 
+Acesso em: 31 jul. 2012 (adaptado).
+Considere uma pessoa saudável que, no decorrer de 
+30 dias, consuma 450 g de sal de cozinha. 
+O seu consumo médio diário excede ao consumo 
+máximo recomendado diariamente em
+A	 150%
+B	 250%
+C	 275%
+D	 525%
+E	 625%
+Questão 140	
+Uma pessoa comprou um aparelho sem fio para 
+transmitir músicas a partir do seu computador para o 
+rádio de seu quarto. Esse aparelho possui quatro chaves 
+seletoras e cada uma pode estar na posição 0 ou 1. 
+Cada escolha das posições dessas chaves corresponde 
+a uma frequência diferente de transmissão.
+A quantidade de frequências diferentes que esse 
+aparelho pode transmitir é determinada por
+A	 6.
+B	 8.
+C	 12.
+D	 16.
+E	 24.
+Questão 141	
+Um gerente decidiu fazer um estudo financeiro da 
+empresa onde trabalha analisando as receitas anuais 
+dos três últimos anos. Tais receitas são apresentadas 
+no quadro.
+Ano
+Receita (bilhão de reais)
+I
+2,2 
+II
+4,2 
+III
+7,4 
+Estes dados serão utilizados para projetar a receita 
+mínima esperada para o ano atual (ano IV), pois a 
+receita esperada para o ano IV é obtida em função das 
+variações das receitas anuais anteriores, utilizando a 
+seguinte regra: a variação do ano IV para o ano III será 
+igual à variação do ano III para o II adicionada à média 
+aritmética entre essa variação e a variação do ano II 
+para o I.
+O valor da receita mínima esperada, em bilhão de reais, 
+será de
+A	 10,0.
+B	 12,0.
+C	 13,2.
+D	 16,8.
+E	 20,6.
+*DO0525AM18*

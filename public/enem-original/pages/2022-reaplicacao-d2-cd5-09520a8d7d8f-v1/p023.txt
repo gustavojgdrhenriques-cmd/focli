@@ -1,0 +1,132 @@
+ 23
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 153	
+A classificação de um país no quadro de medalhas 
+olímpicas deve-se primeiro ao número de medalhas de 
+ouro que o país conquistou. Em caso de empate no 
+número de medalhas de ouro, passa a ser considerado 
+o número de medalhas de prata e, por fim, o de 
+medalhas de bronze. O quadro de medalhas a seguir 
+apresenta os países classificados do 9º ao 11º lugar 
+nas Olimpíadas de Londres, realizadas em 2012.
+Ouro
+Prata
+Bronze
+9º Hungria
+8
+4
+5
+10º Austrália
+7
+16
+12
+11º Japão
+7
+14
+17
+Nessa olimpíada, o Brasil obteve 3 medalhas de ouro, 
+5 de prata e 9 de bronze, classificando-se em 22º lugar 
+no quadro geral de medalhas.
+Disponível em: http://olimpiadas.uol.com.br. Acesso em: 28 fev. 2013 (adaptado).
+Supondo que o número de medalhas dos demais 
+países permaneça inalterado, qual o número mínimo de 
+medalhas que o Brasil deveria ter ganhado a mais nas 
+Olimpíadas de Londres a fim de ficar exatamente na 
+10ª posição?
+A	
+A	 22
+B	
+B	 19
+C	
+C	 17
+D	
+D	 16
+E	
+E	 14
+QUESTÃO 154	
+A associação de comerciantes varejistas de uma 
+cidade, a fim de incrementar as vendas para o Natal, 
+decidiu promover um fim de semana de descontos e 
+promoções, no qual produtos e serviços estariam  com 
+valores reduzidos. Antes do período promocional, um 
+celular custava R$ 300,00 e teve seu preço reajustado, 
+passando a custar R$ 315,00. Durante o fim de semana 
+de descontos e promoções, o preço desse celular recebeu 
+um desconto de 20%.
+O desconto dado no preço do celular, em porcentagem, 
+com base no valor dele anteriormente ao aumento sofrido 
+antes da promoção, foi de
+A	
+A	 15,24%
+B	
+B	 16,00%
+C	
+C	 19,04%
+D	
+D	 21,00%
+E	
+E	 25,00%
+QUESTÃO 155	
+Uma indústria planeja produzir caixa-d’água, em 
+formato cilíndrico, com 1 m de altura, capaz de armazenar 
+0,4 m³ de água.
+A medida do raio da base dessa caixa-d’água, em metro, 
+deve ser
+A	
+A	 0 2
+,
+π
+B	
+B	 0 4
+,
+π
+C	
+C	
+0 2
+,
+π
+D	
+D	
+0 4
+,
+π
+E	
+E	
+1 2
+,
+π
+QUESTÃO 156	
+Sete países americanos, Argentina, Brasil, Canadá, 
+Chile, Estados Unidos, Paraguai e Uruguai; e sete países 
+europeus, Portugal, Espanha, França, Inglaterra, Itália, 
+Alemanha e Suíça, decidem criar uma comissão com 
+representantes de oito desses países, objetivando criar 
+políticas de incentivo e regulação do turismo entre eles. 
+Na hipótese de criação da comissão, serão escolhidos 
+aleatoriamente quatro representantes de países das 
+Américas e quatro representantes de países europeus, 
+não podendo estar na comissão dois representantes de 
+um mesmo país.
+Qual é a probabilidade de o Brasil e a França pertencerem 
+a essa comissão?
+A	
+A	
+1
+182
+B	
+B	
+1
+49
+C	
+C	 1
+4
+D	
+D	
+1
+13
+E	
+E	 16
+49
+ 
+*020125AM23*

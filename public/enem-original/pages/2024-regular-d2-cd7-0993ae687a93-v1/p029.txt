@@ -1,0 +1,47 @@
+QUESTÃO 173	
+Uma empresa tem 400 funcionários, distribuídos em 
+três setores: administrativo, logística e produção. O gráfico 
+apresenta a distribuição quantitativa desses funcionários, 
+por setor e por faixa etária.
+Uma viagem de férias será sorteada entre esses 
+funcionários, de forma que todos terão igual probabilidade 
+de serem sorteados.
+A maior probabilidade é que o funcionário sorteado esteja 
+na faixa etária
+A	entre 25 e 45 anos, pois é a faixa etária com maior 
+quantidade de funcionários.
+B	entre 25 e 45 anos, pois é a única faixa etária cujas 
+porcentagens são maiores do que as porcentagens 
+mínimas de cada setor.
+C	até 25 anos, pois é a única faixa etária cujos percentuais 
+associados aos setores aumentam com o aumento da 
+quantidade de funcionários por setor.
+D	até 25 anos, pois é a faixa etária que apresenta maior 
+quantidade de funcionários no setor de produção, 
+que é o setor que emprega metade dos funcionários 
+dessa empresa.
+E	a partir de 45 anos, pois a soma das porcentagens 
+associadas a essa faixa etária é 110%, que é maior do 
+que as respectivas somas associadas às outras faixas 
+etárias, que são 105% e 85%.
+QUESTÃO 174	
+Em um jogo virtual para celular, um personagem pode 
+percorrer trajetórias retilíneas voando ou se deslocando ao 
+longo de paredes. Considere que o personagem descreve 
+a trajetória ABCDEF, em que os pontos A, D e E estão em 
+um plano paralelo ao que contém os pontos B e C, sendo 
+esses dois planos ortogonais ao plano da base que contém 
+o ponto F, conforme a figura.
+A projeção ortogonal, sobre o plano da base, da trajetória 
+ABCDEF descrita pelo personagem é
+A	
+B	
+C	
+D	
+E	
+*020325AZ29*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+29
+• MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL

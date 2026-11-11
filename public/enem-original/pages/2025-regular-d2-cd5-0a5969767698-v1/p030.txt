@@ -1,0 +1,72 @@
+MATEMÁTICA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+30
+Questão 174	
+Uma caixa de descarga, acoplada a um vaso sanitário, tem 
+a forma de paralelepípedo reto retângulo cujas dimensões 
+internas da base são 2,5 dm e 1,5 dm. Nessa caixa há uma boia 
+que interrompe o abastecimento quando a altura da coluna de 
+água atinge 2 dm, conforme a figura.
+A cada acionamento da descarga, todo o volume de 
+água contida na caixa é despejado no vaso. Para reduzir o 
+volume de água despejado a cada acionamento, uma pessoa 
+colocará, no interior dessa caixa, garrafas de 300 mL, cheias 
+de areia e tampadas, de modo a ficarem submersas quando 
+o abastecimento for interrompido.
+Para garantir o funcionamento eficiente, o mínimo de água 
+despejada a cada acionamento deve ser de 5 L.
+A quantidade máxima de garrafas que serão colocadas nessa 
+caixa, garantindo um funcionamento eficiente, é igual a
+A	10.
+B	8.
+C	4.
+D	3.
+E	2.
+Questão 175	
+Um confeiteiro passou a produzir tortas em formato de 
+cilindro circular reto, com raio da base variando entre 12 cm e 
+16 cm e altura de 6 cm. Essas tortas deverão ser embaladas em 
+caixas com formato de prisma reto de base quadrada, de modo 
+que seja possível acomodar a torta em seu interior e ainda restar 
+pelo menos 1 cm de distância entre a torta e as superfícies internas 
+da caixa, lateral e superior. Ele dispõe, originalmente, de caixas 
+no formato pretendido, cujas dimensões internas são 14 cm de 
+comprimento do lado da base e 7 cm de altura, que não atendem 
+às suas necessidades. Portanto, ele comprará novas caixas, com 
+o mesmo formato das caixas originais, mas com comprimento do 
+lado da base maior, que sejam adequadas para embalar todos 
+os tipos de torta que produz.
+A aresta da base das novas caixas deve ser, no mínimo, quantos 
+centímetros maior do que a das caixas originais?
+A	4
+B	12
+C	16
+D	18
+E	20
+Questão 176	
+Um empresário utiliza máquinas cuja pressão interna P, 
+em atmosfera, depende do tempo contínuo de utilização t, em 
+hora, e de um parâmetro positivo K, que define o modelo da 
+máquina, segundo a expressão:
+P = 4 ⋅ log[−K ⋅ (t + 1) ⋅ (t − 19)]
+O fabricante dessas máquinas recomenda ao usuário 
+que a pressão interna desse tipo de máquina não ultrapasse 
+10 atmosferas durante seu funcionamento.
+O empresário pretende comprar novas máquinas desse 
+tipo que deverão funcionar, diariamente, por um período 
+contínuo de 10 horas. Para isso, precisa definir o modelo de 
+máquina a ser adquirida escolhendo o maior valor possível 
+do parâmetro K, atendendo à recomendação do fabricante.
+O maior valor a ser escolhido para K é
+A	100,5
+B	108
+C	10
+84
+2 5,
+D	10
+99
+2 5,
+E	25 × 10−2
+ 
+*020125AM30*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
