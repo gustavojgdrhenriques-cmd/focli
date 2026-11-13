@@ -106,6 +106,21 @@ describe("server-owned payment policy", () => {
       return_url: "https://focli.com.br/premium",
     });
   });
+  it("rejects new live Stripe checkout after Cakto cutover and keeps management open", async () => {
+    vi.stubEnv("CAKTO_CHECKOUT_ENABLED", "true");
+    mock.environment = "live";
+    expect(await invoke(createCheckoutSession, { priceId: "premium_monthly" })).toHaveProperty(
+      "error",
+    );
+    expect(mock.prepare).not.toHaveBeenCalled();
+    expect(await invoke(createPortalSession, {})).toHaveProperty("url");
+    expect(mock.portal).toHaveBeenCalledOnce();
+    mock.environment = "sandbox";
+    expect(await invoke(createCheckoutSession, { priceId: "premium_monthly" })).toHaveProperty(
+      "clientSecret",
+    );
+    expect(mock.prepare).toHaveBeenCalledOnce();
+  });
   it.each([
     { environment: "live" },
     { returnUrl: "https://attacker.invalid" },

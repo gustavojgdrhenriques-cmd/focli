@@ -51,9 +51,13 @@ function Plans() {
               ? "Seu acesso ao Caderno de Erros está ativo."
               : "Nesta versão, o acesso Plus usa sua assinatura ativa do Focli."}
           </p>
-          {hasPlus && (
+          {hasPlus ? (
             <Link to="/caderno-de-erros" className="enem-button enem-button-inverse">
               Abrir caderno →
+            </Link>
+          ) : (
+            <Link to="/premium" className="enem-button enem-button-inverse">
+              Ver assinatura →
             </Link>
           )}
         </section>

@@ -27,6 +27,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       const config = await context.supabase.rpc("premium_environment");
       if (config.error) return { error: "Não foi possível verificar o ambiente de pagamento." };
       const environment = paymentEnvironment(config.data);
+      if (environment === "live") {
+        const { isCaktoCheckoutEnabled } = await import("./cakto-config.server");
+        if (isCaktoCheckoutEnabled())
+          return { error: "Escolha um dos planos disponíveis na página Premium para assinar." };
+      }
       const returnUrl = paymentReturnUrl("checkout", environment);
       const { checkoutReservations } = await import("./checkout-reservation.server");
       return await prepareCheckout(
