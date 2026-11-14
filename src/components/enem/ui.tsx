@@ -56,9 +56,10 @@ export function SourceLinks({
   question: Question;
   includeKey?: boolean;
 }) {
-  const verifiedPages = (pages as Record<string, number[]>)[question.id];
+  const verifiedPages = (pages.pages as Record<string, number[]>)[question.id];
   const firstPage = verifiedPages?.[0] ?? question.page;
-  const source = question.exam.split("#")[0];
+  const source =
+    (pages.sourceOverrides as Record<string, string>)[question.id] ?? question.exam.split("#")[0];
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
       <a
