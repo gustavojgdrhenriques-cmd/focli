@@ -1808,5 +1808,105 @@
       "Três pratos a R$ 20 somariam R$ 60. Com os sucos e a taxa, a conta subiria para R$ 84,15.",
       "O preço do prato deve vir do subtotal sem a taxa e sem os sucos. Três pratos a R$ 24,20 por si só já somariam R$ 72,60, deixando apenas R$ 2,40 do subtotal para as bebidas."
     ]
+  },
+  "2022-digital-d2-cd5-152": {
+    "answerIndex": 2,
+    "reasons": [
+      "35/64 deixa de contar parte das sequências favoráveis. Depois da primeira vitória, basta vencer ao menos três dos seis jogos possíveis.",
+      "40/64 é duas sequências a menos que a contagem de C(6,3) + C(6,4) + C(6,5) + C(6,6). É preciso incluir também a sequência de seis vitórias.",
+      "Complete mentalmente os seis jogos restantes, mesmo se a série acabar antes. Das 64 sequências equiprováveis, 20 têm três vitórias do primeiro vencedor, 15 têm quatro, 6 têm cinco e 1 tem seis. São 42 de 64.",
+      "Os casos favoráveis já são todos os que têm ao menos três vitórias. Incluir mais duas sequências contaria casos com menos de três vitórias nos seis jogos restantes.",
+      "Ter duas vitórias adicionais não basta, pois o time teria três no total. Apenas as sequências com três ou mais vitórias nos seis jogos restantes contam."
+    ]
+  },
+  "2022-digital-d2-cd5-157": {
+    "answerIndex": 1,
+    "reasons": [
+      "Sete modelos, dois motores e oito conjuntos de acessórios dão 112 configurações por cor. Com oito cores seriam 896, abaixo de mil.",
+      "Cada acessório tem duas possibilidades, incluído ou não, formando 2³ = 8 conjuntos. Há 7 × 2 × 8 = 112 configurações por cor. Como 112 × 8 = 896 e 112 × 9 = 1.008, nove cores são suficientes e mínimas.",
+      "Onze cores dariam 1.232 combinações, mas nove já dão mais de mil.",
+      "Com dezoito cores haveria 2.016 combinações. O menor inteiro que torna 112c maior que 1.000 é nove.",
+      "Vinte e quatro cores dão 2.688 configurações. A exigência é superar mil com o menor número de cores."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-145": {
+    "answerIndex": 0,
+    "reasons": [
+      "Calcule população dividida pela área. Malta tem 400.000 ÷ 300 ≈ 1.333 habitantes por km². Brasil, México, Namíbia e Norfolk ficam perto de 22,2, 60, 2,4 e 52,6. A maior densidade é a de Malta.",
+      "O Brasil tem a maior população da lista, mas ela ocupa a maior área. A razão é cerca de 22,2 habitantes por km², bem inferior à de Malta.",
+      "O México chega a 60 habitantes por km². Malta supera 1.300, pois sua população está concentrada numa área muito menor.",
+      "A Namíbia tem cerca de 2,4 habitantes por km². Dividir pela área revela que é a menor densidade entre as opções.",
+      "Norfolk tem a menor área, mas também a menor população. O quociente é cerca de 52,6, bem menor que o de Malta."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-148": {
+    "answerIndex": 1,
+    "reasons": [
+      "O volume-alvo é 7,2 L. Oito garrafas de 1 L custariam R$ 15,92, acima do custo de cinco garrafas de 1,5 L.",
+      "São necessários 2 × 6 × 0,6 = 7,2 L. Para as garrafas de 1, 1,5, 2, 2,5 e 3 L, as quantidades mínimas são 8, 5, 4, 3 e 3. Os custos ficam em R$ 15,92, R$ 10,95, R$ 11,56, R$ 11,07 e R$ 13,17. O menor total é o de 1,5 L.",
+      "Quatro garrafas de 2 L atendem à meta de volume, mas custam R$ 11,56. As de 1,5 L atendem à meta por R$ 10,95.",
+      "Três garrafas de 2,5 L custam R$ 11,07. Para os mesmos 7,5 L, cinco de 1,5 L custam R$ 10,95.",
+      "Duas garrafas de 3 L não atingem 7,2 L. Três custam R$ 13,17, mais que cinco de 1,5 L."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-149": {
+    "answerIndex": 2,
+    "reasons": [
+      "11.960 corresponde aos 12.000 inscritos antes da prorrogação menos as 40 vagas. Também há 4.000 novos candidatos.",
+      "Depois que a razão aumentou em 100 candidatos por vaga, os 4.000 novos inscritos implicam 40 vagas, não 30. O total final é 16.000 inscritos.",
+      "A diferença entre as razões é 100 candidatos por vaga. Divida 4.000 por 100 para obter 40 vagas. Ao fim houve 400 × 40 = 16.000 candidatos, dos quais 40 passaram. Logo, 15.960 foram reprovados.",
+      "Subtrair 30 dos 16.000 candidatos deixa 15.970, mas há 40 vagas, correspondentes aos 4.000 novos candidatos divididos pelo aumento de 100 candidatos por vaga.",
+      "Ao multiplicar 400 por 40 já se obtém o total final de inscritos. Acrescentar mais 4.000 contaria os novos inscritos duas vezes."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-151": {
+    "answerIndex": 0,
+    "reasons": [
+      "O total da compra é 3T1 + T2 + 2T3. Para as lojas 1 a 5, obtêm-se R$ 784, R$ 790, R$ 788, R$ 794 e R$ 790. Como são sempre seis galões, a menor média é a da loja 1.",
+      "A loja 2 tem a T1 mais barata, mas as duas unidades de T3 custam R$ 428. O total fica em R$ 790, seis reais acima da loja 1.",
+      "A loja 3 tem a T2 mais barata. Ponderando as três tintas pelas quantidades, o total chega a R$ 788, quatro reais acima da loja 1.",
+      "Na loja 4, as três unidades de T1 custam R$ 264. Com R$ 132 em T2 e R$ 398 em T3, o total dá R$ 794.",
+      "T1 custa R$ 270 para três galões. Com T2 e T3, o total na loja 5 chega a R$ 790."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-152": {
+    "answerIndex": 4,
+    "reasons": [
+      "A redução de R$ 0,80 por kg pouparia R$ 0,64 nos 4/5 kg de amendoim. O açúcar ficou apenas R$ 0,04 mais caro por receita.",
+      "Descontar R$ 0,25 por kg de amendoim poupava R$ 0,20, cinco vezes o aumento de custo do açúcar na receita.",
+      "R$ 9,80 reduziria o preço por kg de amendoim em R$ 0,20, igual ao aumento por kg do açúcar. Porém as quantidades são diferentes e a economia real seria de R$ 0,16.",
+      "R$ 9,84 economizaria R$ 0,128 nos 4/5 kg de amendoim. Basta economizar os R$ 0,04 a mais gastos com açúcar.",
+      "O aumento do açúcar na receita é (1/5) × R$ 0,20 = R$ 0,04. Para economizar esse valor nos 4/5 kg de amendoim, o preço por kg deve cair R$ 0,04 ÷ (4/5) = R$ 0,05, chegando a R$ 9,95."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-153": {
+    "answerIndex": 1,
+    "reasons": [
+      "No alvejante a marca B custa R$ 3/9 ≈ R$ 0,33 por litro, menos que R$ 4,50/12 = R$ 0,375 da A. No detergente também convém A, não B.",
+      "Compare preço dividido pelo rendimento. Sabão: 2,00 contra 2,04, vence A. Alvejante: 0,375 contra cerca de 0,333, vence B. Amaciante: 0,64 contra 0,83, vence A. Detergente: 0,53 contra 0,55, vence A. A sequência é A, B, A, A.",
+      "No sabão a marca B é mais barata no frasco, mas por litro diluído custa R$ 2,04, contra R$ 2 da A. No amaciante a marca A também tem menor custo por litro.",
+      "B só vence no alvejante. Comparar os custos por litro diluído mostra que A rende mais por real nos outros três casos.",
+      "Alvejante, amaciante e detergente estão corretos nessa sequência. Falta trocar o sabão para A, pois R$ 6 divididos por 3 L são menos que R$ 5,10 divididos por 2,5 L."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-155": {
+    "answerIndex": 1,
+    "reasons": [
+      "Há um único fator de tempo no denominador: um minuto vale 60 segundos, de modo que o fator deve conter 60⁻¹.",
+      "Cada centímetro equivale a 10⁻² m. Cada minuto contém 60 segundos. Logo, 1 cm/min = (10⁻²/60) m/s, dando o fator 10⁻² × 60⁻¹.",
+      "Multiplicar por 60 converteria o tempo no sentido inverso. A distância percorrida em um segundo é a sexagésima parte da distância em um minuto.",
+      "10⁻³ m equivale a um milímetro. Para centímetros, a conversão usa 10⁻² m.",
+      "Essa opção usa a conversão do milímetro e multiplica por 60. A conversão de centímetros usa 10⁻², e a mudança de minutos para segundos divide por 60."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-162": {
+    "answerIndex": 1,
+    "reasons": [
+      "40 é o sexto valor da lista ordenada. Com 12 valores, é preciso fazer a média também com o sétimo.",
+      "Ordenando, obtém-se 20, 25, 30, 35, 35, 40, 45, 50, 55, 60, 65 e 70. Os termos nas posições 6 e 7 são 40 e 45. A mediana é (40 + 45)/2 = 42,5.",
+      "45 é o sétimo valor, mas, para um número par de dados, convém fazer a média dos dois centrais.",
+      "47,5 é a média de 45 e 50. Esses valores ocupam as posições 7 e 8. O centro está entre as posições 6 e 7.",
+      "50 é o oitavo valor da lista ordenada. Ele já está depois dos dois valores centrais."
+    ]
   }
 }
