@@ -1,14 +1,20 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { keyFor, readAttempts, writeAttempts, type Attempt } from "@/lib/enem/attempts";
 import { QUESTIONS_BY_ID } from "@/lib/enem/catalog";
+import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 
 export type PracticeCorrection = {
   answerIndex: number;
   explanation: readonly string[] | null;
   correct: boolean;
+  optionExplanations?: OptionReasons;
 };
 
-export type PracticeSolution = { answerIndex: number; explanation: readonly string[] };
+export type PracticeSolution = {
+  answerIndex: number;
+  explanation: readonly string[];
+  optionExplanations?: OptionReasons;
+};
 
 export type PracticeRemote = {
   ready: boolean;

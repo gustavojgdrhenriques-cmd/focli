@@ -10,6 +10,7 @@ import {
   QUESTIONS,
   QUESTIONS_BY_ID,
   filterQuestions,
+  hasReviewedExplanation,
   origin,
   type Filters,
 } from "@/lib/enem/catalog";
@@ -371,9 +372,7 @@ export function Bank({
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <Chip>{question.subject ?? question.area}</Chip>
                   {!question.prompt && <Chip>Enunciado no PDF</Chip>}
-                  {(question.hasExplanation ?? question.explanation.length > 0) && (
-                    <Chip>Comentada</Chip>
-                  )}
+                  {hasReviewedExplanation(question) && <Chip>Comentada</Chip>}
                   <Chip>{attempt ? "Respondida" : "Não respondida"}</Chip>
                 </div>
               </div>
@@ -595,7 +594,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
                       >
                         {open
                           ? "Fechar"
-                          : (question.hasExplanation ?? question.explanation.length > 0)
+                          : hasReviewedExplanation(question)
                             ? "Ver explicação"
                             : "Ver gabarito"}
                       </button>

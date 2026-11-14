@@ -1,4 +1,5 @@
 import publicQuestions from "./public-catalog.json";
+import feedbackIds from "./option-feedback-index.json";
 
 export const AREAS = [
   "Matemática",
@@ -39,6 +40,15 @@ export interface Question {
   hasExplanation?: boolean;
   exam: string;
   key: string;
+}
+
+const reviewedIds = new Set(feedbackIds);
+export function hasReviewedExplanation(question: Question) {
+  return (
+    reviewedIds.has(question.id) ||
+    Boolean(question.hasExplanation) ||
+    question.explanation.length > 0
+  );
 }
 
 export const QUESTIONS = publicQuestions as unknown as readonly Question[];
@@ -97,8 +107,7 @@ const searchIndex = new Map(
 export function filterQuestions(filters: Filters, questions = QUESTIONS) {
   const query = normalized(filters.query);
   return questions.filter((question) => {
-    if (filters.commented && !(question.hasExplanation ?? question.explanation.length > 0))
-      return false;
+    if (filters.commented && !hasReviewedExplanation(question)) return false;
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
     if (filters.year && String(question.year) !== filters.year) return false;
