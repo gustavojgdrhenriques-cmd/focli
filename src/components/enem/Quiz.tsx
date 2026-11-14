@@ -58,7 +58,7 @@ export function Quiz({
 
   const answerIndex = correction?.answerIndex ?? question.answer;
   const solution = correction
-    ? { answerIndex: correction.answerIndex, explanation: correction.explanation }
+    ? correction
     : source === "account" && !hasPlus
       ? { answerIndex, explanation: null }
       : undefined;

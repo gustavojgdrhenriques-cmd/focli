@@ -1,7 +1,15 @@
+import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 import { Link } from "@tanstack/react-router";
 import { Check, NotebookPen, X } from "lucide-react";
 import type { ReactNode } from "react";
-import { APPLICATIONS, AREAS, SUBJECTS, type Filters, type Question } from "@/lib/enem/catalog";
+import {
+  APPLICATIONS,
+  AREAS,
+  SUBJECTS,
+  hasReviewedExplanation,
+  type Filters,
+  type Question,
+} from "@/lib/enem/catalog";
 
 export function EnemBrand() {
   return (
@@ -61,6 +69,8 @@ export function SourceLinks({
   );
 }
 
+const letter = (index: number) => String.fromCharCode(65 + index);
+
 export function Solution({
   question,
   selected,
@@ -68,18 +78,25 @@ export function Solution({
 }: {
   question: Question;
   selected: number;
-  correction?: { answerIndex: number; explanation: readonly string[] | null } | undefined;
+  correction?:
+    | {
+        answerIndex: number;
+        explanation: readonly string[] | null;
+        optionExplanations?: OptionReasons;
+      }
+    | undefined;
 }) {
   const answerIndex = correction?.answerIndex ?? question.answer;
   const explanation = correction
     ? correction.explanation
-    : question.hasExplanation && question.explanation.length === 0
+    : hasReviewedExplanation(question) && question.explanation.length === 0
       ? null
       : question.explanation;
+  const reasons = correction?.optionExplanations;
   return (
     <section
       className="enem-card space-y-3 p-5 sm:p-6"
-      aria-label={explanation?.length ? "Explicação da questão" : "Gabarito da questão"}
+      aria-label={reasons || explanation?.length ? "Explicação da questão" : "Gabarito da questão"}
     >
       <Chip>
         {selected === answerIndex ? <Check size={14} aria-hidden /> : <X size={14} aria-hidden />}
@@ -89,13 +106,41 @@ export function Solution({
         Gabarito {String.fromCharCode(65 + answerIndex)}
         {question.prompt && " · " + question.options[answerIndex]}
       </h2>
+      {reasons && (
+        <div className="space-y-4 text-sm leading-relaxed">
+          {selected !== answerIndex && reasons[selected] && (
+            <div>
+              <h3 className="font-extrabold">Por que {letter(selected)} está incorreta</h3>
+              <p>{reasons[selected]}</p>
+            </div>
+          )}
+          <div>
+            <h3 className="font-extrabold">Por que {letter(answerIndex)} está correta</h3>
+            <p>{reasons[answerIndex]}</p>
+          </div>
+          <details className="rounded-lg border p-3">
+            <summary className="cursor-pointer font-bold">Entenda as outras alternativas</summary>
+            <ul className="mt-2 space-y-2">
+              {reasons.map(
+                (reason, index) =>
+                  index !== answerIndex &&
+                  index !== selected && (
+                    <li key={index}>
+                      <strong>{letter(index)}.</strong> {reason}
+                    </li>
+                  ),
+              )}
+            </ul>
+          </details>
+        </div>
+      )}
       {explanation?.length ? (
         <ol className="list-decimal space-y-2 pl-5 leading-relaxed text-muted-foreground">
           {explanation.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
-      ) : explanation === null ? (
+      ) : reasons ? null : explanation === null && hasReviewedExplanation(question) ? (
         <p className="text-sm text-muted-foreground">
           Consulte explicações e refaça questões com o Focli Plus.
         </p>

@@ -67,7 +67,11 @@ export const enemSubmitAttempt = createServerFn({ method: "POST" })
       return {
         error: "Não foi possível confirmar esta tentativa. Tente novamente com a mesma resposta.",
       };
-    return { correction: parsed.data };
+    const correction = parsed.data;
+    if (!correction.hasPlus) return { correction };
+    const { getOptionReasons } = await import("./enem/option-feedback.server");
+    const optionExplanations = getOptionReasons(correction.questionId, correction.answerIndex);
+    return { correction: optionExplanations ? { ...correction, optionExplanations } : correction };
   });
 
 export const enemStudySolution = createServerFn({ method: "POST" })
@@ -88,5 +92,8 @@ export const enemStudySolution = createServerFn({ method: "POST" })
     const parsed = solutionSchema.safeParse(result.data);
     if (!parsed.success || parsed.data.questionId !== data.questionId)
       return { error: "Não foi possível confirmar a explicação. Tente novamente." };
-    return { solution: parsed.data };
+    const solution = parsed.data;
+    const { getOptionReasons } = await import("./enem/option-feedback.server");
+    const optionExplanations = getOptionReasons(solution.questionId, solution.answerIndex);
+    return { solution: optionExplanations ? { ...solution, optionExplanations } : solution };
   });
