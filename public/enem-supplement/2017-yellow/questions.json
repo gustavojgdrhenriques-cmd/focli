@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "enem-2017-regular-d1-cd2-q013",
+      "year": 2017,
+      "application": "Regular",
+      "day": 1,
+      "booklet": "Caderno 2 amarelo",
+      "area": "Linguagens",
+      "subject": "Literatura",
+      "topic": "Foco narrativo",
+      "number": 13,
+      "sourcePage": 8,
+      "stem": "Garcia tinha-se chegado ao cadáver, levantara o lenço e contemplara por alguns instantes as feições defuntas. Depois, como se a morte espiritualizasse tudo, inclinou-se e beijou-a na testa. Foi nesse momento que Fortunato chegou à porta. Estacou assombrado; não podia ser o beijo da amizade, podia ser o epílogo de um livro adúltero [...].\n\nEntretanto, Garcia inclinou-se ainda para beijar outra vez o cadáver, mas então não pôde mais. O beijo rebentou em soluços, e os olhos não puderam conter as lágrimas, que vieram em borbotões, lágrimas de amor calado, e irremediável desespero. Fortunato, à porta, onde ficara, saboreou tranquilo essa explosão de dor moral que foi longa, muito longa, deliciosamente longa.\n\nASSIS, M. A causa secreta. Disponível em: www.dominiopublico.gov.br. Acesso em: 9 out. 2015.\n\nNo fragmento, o narrador adota um ponto de vista que acompanha a perspectiva de Fortunato. O que singulariza esse procedimento narrativo é o registro do(a)",
+      "options": [
+        "indignação face à suspeita do adultério da esposa.",
+        "tristeza compartilhada pela perda da mulher amada.",
+        "espanto diante da demonstração de afeto de Garcia.",
+        "prazer da personagem em relação ao sofrimento alheio.",
+        "superação do ciúme pela comoção decorrente da morte."
+      ],
+      "answer": "D",
+      "explanation": "O narrador acompanha o modo como Fortunato observa a cena. Garcia está consumido pelo luto, mas Fortunato encara a dor alheia como fonte de prazer. Os verbos e advérbios usados no desfecho revelam essa reação cruel e dão sentido à oposição entre as duas personagens.",
+      "optionFeedback": {
+        "A": "Fortunato chega a cogitar um adultério, mas a cena não o mostra indignado. O desfecho destaca o gosto dele pelo sofrimento.",
+        "B": "Garcia sofre pela perda. Fortunato observa o sofrimento com prazer, sem dividir a tristeza.",
+        "C": "O espanto ocorre na chegada de Fortunato e é passageiro. O ponto de vista ganha relevo pelo prazer que ele sente ao acompanhar os soluços.",
+        "D": "A observação da angústia de Garcia é apresentada como algo que Fortunato saboreia. Esse contraste caracteriza a perspectiva da personagem.",
+        "E": "O final não descreve comoção pela morte. O que prende a atenção de Fortunato é o desespero de Garcia."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/68354e24-fce6-4f84-8e71-82a90d9d3229/download#page=8",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/aafa2a97-ddff-40a4-8087-caf416569f50/download#page=1",
+        "examSha256": "172f4f5b0cfb040cb189da2667b234639ee80f4f53c8ff39f75ea5555751f26e",
+        "keySha256": "11a1d59ee86f5c4ba5b9e323a320b58a916c6a6f62fb292abbe3726e488326cd",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "title": "A causa secreta",
+          "author": "Machado de Assis",
+          "rights": "domínio público no Brasil",
+          "proof": [
+            "https://machado.mec.gov.br/",
+            "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d1-cd2-q016",
+      "year": 2017,
+      "application": "Regular",
+      "day": 1,
+      "booklet": "Caderno 2 amarelo",
+      "area": "Linguagens",
+      "subject": "Português",
+      "topic": "Progressão temática",
+      "number": 16,
+      "sourcePage": 8,
+      "stem": "Essas moças tinham o vezo de afirmar o contrário do que desejavam. Notei a singularidade quando principiaram a elogiar o meu paletó cor de macaco. Examinavam-no sérias, achavam o pano e os aviamentos de qualidade superior, o feitio admirável. Envaideci-me: nunca havia reparado em tais vantagens. Mas os gabos se prolongaram, trouxeram-me desconfiança. Percebi afinal que elas zombavam e não me susceptibilizei. Longe disso: achei curiosa aquela maneira de falar pelo avesso, diferente das grosserias a que me habituara. Em geral me diziam com franqueza que a roupa não me assentava no corpo, sobrava nos sovacos.\n\nRAMOS, G. Infância. Rio de Janeiro: Record, 1994.\n\nPor meio de recursos linguísticos, os textos mobilizam estratégias para introduzir e retomar ideias, promovendo a progressão do tema. No fragmento transcrito, um novo aspecto do tema é introduzido pela expressão",
+      "options": [
+        "“a singularidade”.",
+        "“tais vantagens”.",
+        "“os gabos”.",
+        "“Longe disso”.",
+        "“Em geral”."
+      ],
+      "answer": "D",
+      "explanation": "O narrador diz que não se ofendeu com a zombaria. Em seguida, a expressão ‘Longe disso’ vai além da negação e introduz a reação oposta: ele achou curioso o modo indireto de falar. Esse deslocamento faz a ideia avançar de uma reação que não aconteceu para a reação efetiva.",
+      "optionFeedback": {
+        "A": "Retoma o hábito das moças de dizer o contrário do que queriam, apresentado na frase inicial.",
+        "B": "Recupera as qualidades que as moças acabaram de atribuir ao paletó.",
+        "C": "‘Gabos’ nomeia os elogios já narrados. A palavra os retoma, embora a continuidade da frase conte o que aconteceu depois.",
+        "D": "A expressão introduz a reação contrária à ofensa esperada: a curiosidade com a forma indireta da zombaria.",
+        "E": "A expressão indica frequência e enquadra o contraste com o modo habitual de criticar a roupa. Não é o marcador que introduz a nova reação do narrador."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/68354e24-fce6-4f84-8e71-82a90d9d3229/download#page=8",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/aafa2a97-ddff-40a4-8087-caf416569f50/download#page=1",
+        "examSha256": "172f4f5b0cfb040cb189da2667b234639ee80f4f53c8ff39f75ea5555751f26e",
+        "keySha256": "11a1d59ee86f5c4ba5b9e323a320b58a916c6a6f62fb292abbe3726e488326cd",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "title": "Infância",
+          "author": "Graciliano Ramos",
+          "rights": "domínio público no Brasil desde 2024",
+          "proof": [
+            "https://prefeitura.sp.gov.br/web/cultura/w/133-anos-de-graciliano-ramos-5-obras-para-voc%C3%AA-conhecer-a-ess%C3%AAncia-liter%C3%A1ria-do-escritor-que-faz-anivers%C3%A1rio-nesta-segunda-27-",
+            "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d1-cd2-q065",
+      "year": 2017,
+      "application": "Regular",
+      "day": 1,
+      "booklet": "Caderno 2 amarelo",
+      "area": "Ciências Humanas",
+      "subject": "História",
+      "topic": "Tiradentes e memória republicana",
+      "number": 65,
+      "sourcePage": 25,
+      "stem": "O instituto popular, de acordo com o exame da razão, fez da figura do alferes Xavier o principal dos inconfidentes, e colocou os seus parceiros a meia ração de glória. Merecem, decerto, a nossa estima aqueles outros; eram patriotas. Mas o que se ofereceu a carregar com os pecadores de Israel, o que chorou de alegria quando viu comutada a pena de morte dos seus companheiros, pena que só ia ser executada nele, o enforcado, o esquartejado, o decapitado, esse tem de receber o prêmio na proporção do martírio, e ganhar por todos, visto que pagou por todos.\n\nASSIS, M. Gazeta de Notícias, n. 114, 24 abr. 1892.\n\nNo processo de transição para a República, a narrativa machadiana sobre a Inconfidência Mineira associa",
+      "options": [
+        "redenção cristã e cultura cívica.",
+        "veneração aos santos e radicalismo militar.",
+        "apologia aos protestantes e culto ufanista.",
+        "tradição messiânica e tendência regionalista.",
+        "representação eclesiástica e dogmatismo ideológico."
+      ],
+      "answer": "A",
+      "explanation": "Machado mobiliza a imagem cristã do sacrifício: a morte de Tiradentes, poupados os companheiros, é descrita como um martírio por todos. A República, por sua vez, o consagra como herói político e patriótico. A narrativa liga esse simbolismo religioso à construção cívica da memória da Inconfidência.",
+      "optionFeedback": {
+        "A": "Capta os dois planos do texto: o sacrifício que remete à redenção cristã e o reconhecimento cívico de Tiradentes.",
+        "B": "O alferes tinha um posto militar, mas a narrativa não propõe uma ação militar radical. Tampouco trata da veneração litúrgica de santos.",
+        "C": "A imagem do martírio não sustenta uma defesa do protestantismo. O foco cívico é a consagração do inconfidente pelo sacrifício.",
+        "D": "O sacrifício remete ao imaginário cristão, mas Tiradentes é exaltado como referência cívica nacional. A origem mineira não faz da narrativa uma defesa do regionalismo.",
+        "E": "A analogia cristã é um recurso narrativo. O texto não descreve a ação da Igreja nem impõe uma doutrina ideológica."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/68354e24-fce6-4f84-8e71-82a90d9d3229/download#page=25",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/aafa2a97-ddff-40a4-8087-caf416569f50/download#page=1",
+        "examSha256": "172f4f5b0cfb040cb189da2667b234639ee80f4f53c8ff39f75ea5555751f26e",
+        "keySha256": "11a1d59ee86f5c4ba5b9e323a320b58a916c6a6f62fb292abbe3726e488326cd",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "title": "Crônica da Gazeta de Notícias, n. 114, 24 de abril de 1892",
+          "author": "Machado de Assis",
+          "rights": "domínio público no Brasil",
+          "proof": [
+            "https://machado.mec.gov.br/",
+            "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d1-cd2-q090",
+      "year": 2017,
+      "application": "Regular",
+      "day": 1,
+      "booklet": "Caderno 2 amarelo",
+      "area": "Ciências Humanas",
+      "subject": "Geografia",
+      "topic": "Território e povos indígenas",
+      "number": 90,
+      "sourcePage": 31,
+      "stem": "Art. 231. São reconhecidos aos índios sua organização social, costumes, línguas, crenças e tradições, e os direitos originários sobre as terras que tradicionalmente ocupam, competindo à União demarcá-las, proteger e fazer respeitar todos os seus bens.\n\nBRASIL. Constituição da República Federativa do Brasil de 1988. Disponível em: www.planalto.gov.br. Acesso em: 27 abr. 2017.\n\nA persistência das reivindicações relativas à aplicação desse preceito normativo tem em vista a vinculação histórica fundamental entre",
+      "options": [
+        "etnia e miscigenação racial.",
+        "sociedade e igualdade jurídica.",
+        "espaço e sobrevivência cultural.",
+        "progresso e educação ambiental.",
+        "bem-estar e modernização econômica."
+      ],
+      "answer": "C",
+      "explanation": "O artigo 231 reconhece simultaneamente as formas de organização, línguas, crenças e tradições indígenas e a ocupação de seus territórios. A demarcação protege o espaço no qual essas relações e práticas são transmitidas e recriadas. Por isso, as reivindicações territoriais são também reivindicações pela continuidade cultural.",
+      "optionFeedback": {
+        "A": "O dispositivo reconhece direitos territoriais e identidades indígenas. Ele não vincula esses direitos à miscigenação.",
+        "B": "A igualdade jurídica é um princípio geral, mas não identifica o vínculo específico entre o território tradicional e a vida cultural descrita no artigo.",
+        "C": "O território dá base material e social para a reprodução de práticas, saberes e modos de vida. Esse é o vínculo reivindicado.",
+        "D": "A conservação ambiental pode se relacionar à ocupação tradicional, mas o trecho não faz da educação ambiental a razão do direito à terra.",
+        "E": "O artigo garante direitos originários. A garantia não depende de um programa de modernização econômica."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/68354e24-fce6-4f84-8e71-82a90d9d3229/download#page=31",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/aafa2a97-ddff-40a4-8087-caf416569f50/download#page=1",
+        "examSha256": "172f4f5b0cfb040cb189da2667b234639ee80f4f53c8ff39f75ea5555751f26e",
+        "keySha256": "11a1d59ee86f5c4ba5b9e323a320b58a916c6a6f62fb292abbe3726e488326cd",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "title": "Constituição da República Federativa do Brasil de 1988, art. 231",
+          "author": "Brasil",
+          "rights": "texto de ato oficial (art. 8º, IV, Lei nº 9.610/1998)",
+          "proof": [
+            "https://www4.planalto.gov.br/legislacao/legis-federal/constituicao",
+            "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html"
+          ]
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q091",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Ciências da Natureza",
+      "subject": "Química",
+      "topic": "Espectro de emissão",
+      "number": 91,
+      "sourcePage": 2,
+      "stem": "Um fato corriqueiro ao se cozinhar arroz é o derramamento de parte da água de cozimento sobre a chama azul do fogo, mudando-a para uma chama amarela. Essa mudança de cor pode suscitar interpretações diversas, relacionadas às substâncias presentes na água de cozimento. Além do sal de cozinha (NaCl), nela se encontram carboidratos, proteínas e sais minerais.\n\nCientificamente, sabe-se que essa mudança de cor da chama ocorre pela",
+      "options": [
+        "reação do gás de cozinha com o sal, volatilizando gás cloro.",
+        "emissão de fótons pelo sódio, excitado por causa da chama.",
+        "produção de derivado amarelo, pela reação com o carboidrato.",
+        "reação do gás de cozinha com a água, formando gás hidrogênio.",
+        "excitação das moléculas de proteínas, com formação de luz amarela."
+      ],
+      "answer": "B",
+      "explanation": "O calor da chama leva átomos de sódio a estados eletrônicos excitados. Ao voltarem a estados de menor energia, eles emitem fótons em comprimentos de onda característicos, próximos de 589 nm. Essa emissão intensa faz a chama parecer amarela, um resultado clássico do teste de chama para sódio.",
+      "optionFeedback": {
+        "A": "É a emissão do sódio que muda a cor da chama. Não há evidência de liberação de cloro pelo mecanismo descrito.",
+        "B": "A energia da chama excita o sódio. A emissão de luz na volta a estados de menor energia produz o amarelo característico.",
+        "C": "Um derivado de carboidrato não explica a emissão espectral típica do sódio, e não é necessário supor sua formação.",
+        "D": "O enunciado não estabelece um processo de produção de hidrogênio, que tampouco explicaria a cor específica observada.",
+        "E": "O amarelo não é assinatura de proteínas excitadas. A presença de sódio no sal explica essa observação."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=2",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q092",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Ciências da Natureza",
+      "subject": "Biologia",
+      "topic": "Filogenia e classificação",
+      "number": 92,
+      "sourcePage": 2,
+      "stem": "A classificação biológica proposta por Whittaker permite distinguir cinco grandes linhas evolutivas utilizando, como critérios de classificação, a organização celular e o modo de nutrição. Woese e seus colaboradores, com base na comparação das sequências que codificam o RNA ribossômico dos seres vivos, estabeleceram relações de ancestralidade entre os grupos e concluíram que os procariontes do reino Monera não eram um grupo coeso do ponto de vista evolutivo. Quadro: Whittaker (1969), cinco reinos — Monera, Protista, Fungi, Plantae e Animalia. Woese (1990), três domínios — Archaea, Eubacteria e Eukarya.\n\nA diferença básica nas classificações citadas é que a mais recente se baseia fundamentalmente em",
+      "options": [
+        "tipos de células.",
+        "aspectos ecológicos.",
+        "relações filogenéticas.",
+        "propriedades fisiológicas.",
+        "características morfológicas."
+      ],
+      "answer": "C",
+      "explanation": "Woese e colaboradores compararam sequências associadas ao RNA ribossômico para inferir ancestralidade comum. A diferença molecular entre Archaea e Eubacteria mostrou que classificar todos os procariontes como Monera não representava bem a história evolutiva. O critério decisivo do sistema mais recente é o parentesco filogenético.",
+      "optionFeedback": {
+        "A": "A ausência de núcleo é compartilhada pelos dois domínios procarióticos e, portanto, não basta para distingui-los.",
+        "B": "Ambiente e modo de vida não são o critério molecular usado para inferir o parentesco nesse sistema.",
+        "C": "A comparação de sequências permite reconstruir relações de ancestralidade. São essas relações que fundamentam a nova classificação.",
+        "D": "Propriedades fisiológicas podem distinguir organismos, mas o critério apresentado é a história evolutiva inferida de sequências.",
+        "E": "Forma e estrutura visíveis não fornecem a base principal aqui. A evidência usada foi molecular."
+      },
+      "images": [
+        {
+          "path": "images/enem-2017-regular-d2-cd5-q092.webp",
+          "alt": "Na classificação de Whittaker, Monera reúne os procariontes. Na de Woese, esse conjunto corresponde aos domínios Archaea e Eubacteria. Protista, Fungi, Plantae e Animalia correspondem a Eukarya.",
+          "width": 585,
+          "height": 390
+        }
+      ],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=2",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q093",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Ciências da Natureza",
+      "subject": "Física",
+      "topic": "Força e gráfico de desaceleração",
+      "number": 93,
+      "sourcePage": 2,
+      "stem": "Em uma colisão frontal entre dois automóveis, a força que o cinto de segurança exerce sobre o tórax e abdômen do motorista pode causar lesões graves nos órgãos internos. Pensando na segurança do seu produto, um fabricante de automóveis realizou testes em cinco modelos diferentes de cinto. Os testes simularam uma colisão de 0,30 segundo de duração, e os bonecos que representavam os ocupantes foram equipados com acelerômetros. Esse equipamento registra o módulo da desaceleração do boneco em função do tempo.\n\nOs parâmetros como massa dos bonecos, dimensões dos cintos e velocidade imediatamente antes e após o impacto foram os mesmos para todos os testes. O resultado final obtido está no gráfico de aceleração por tempo. [Gráfico de aceleração por tempo]\n\nQual modelo de cinto oferece menor risco de lesão interna ao motorista?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "B",
+      "explanation": "Pela segunda lei de Newton, F = m × a. Como as massas são iguais, comparar os picos de desaceleração equivale a comparar os picos de força sobre o corpo. O cinto 2 tem a menor desaceleração máxima, de cerca de 65 m/s². O impulso total ser compatível com a mesma variação de velocidade não obriga os picos a serem iguais.",
+      "optionFeedback": {
+        "A": "A curva 1 chega a aproximadamente 150 m/s². Esse pico corresponde a uma força maior que a do cinto 2.",
+        "B": "A curva 2 tem o menor máximo, em torno de 65 m/s². Isso reduz a força máxima sobre o ocupante.",
+        "C": "A curva 3 sobe a cerca de 190 m/s². O pico estreito ainda é alto, e a duração do pico não elimina a força máxima.",
+        "D": "A curva 4 tem um pico menor que os de 1, 3 e 5, mas ultrapassa o máximo da curva 2.",
+        "E": "A curva 5 atinge cerca de 170 m/s². O pico tardio continua sendo bem maior que o do cinto 2."
+      },
+      "images": [
+        {
+          "path": "images/enem-2017-regular-d2-cd5-q093.webp",
+          "alt": "Gráfico de aceleração pelo tempo durante 0,30 s. Picos aproximados em m/s²: cinto 1, 150; cinto 2, 65; cinto 3, 190; cinto 4, 85; cinto 5, 170.",
+          "width": 741,
+          "height": 450
+        }
+      ],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=2",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q140",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Princípio multiplicativo",
+      "number": 140,
+      "sourcePage": 17,
+      "stem": "Uma empresa construirá sua página na internet e espera atrair um público de aproximadamente um milhão de clientes. Para acessar essa página, será necessária uma senha com formato a ser definido pela empresa. Existem cinco opções de formato oferecidas pelo programador, descritas no quadro, em que “L” e “D” representam, respectivamente, letra maiúscula e dígito.\n\nOpção | Formato\nI | LDDDDD\nII | DDDDDD\nIII | LLDDDD\nIV | DDDDD\nV | LLLDD\n\nAs letras do alfabeto, entre as 26 possíveis, bem como os dígitos, entre os 10 possíveis, podem se repetir em qualquer das opções.\n\nA empresa quer escolher uma opção de formato cujo número de senhas distintas possíveis seja superior ao número esperado de clientes, mas que esse número não seja superior ao dobro do número esperado de clientes.\n\nA opção que mais se adequa às condições da empresa é",
+      "options": [
+        "I.",
+        "II.",
+        "III.",
+        "IV.",
+        "V."
+      ],
+      "answer": "E",
+      "explanation": "Cada posição de letra tem 26 possibilidades e cada posição de dígito tem 10. Como a repetição é permitida, multiplique as possibilidades de cada posição. O formato V produz 26³ × 10² = 1.757.600 senhas. Esse total é maior que um milhão e não passa de dois milhões.",
+      "optionFeedback": {
+        "A": "I tem 26 × 10⁵ = 2.600.000 possibilidades, acima do limite de dois milhões.",
+        "B": "II tem 10⁶ = 1.000.000 possibilidades. A empresa exige um total estritamente maior que esse valor.",
+        "C": "III tem 26² × 10⁴ = 6.760.000 possibilidades, acima do dobro do público estimado.",
+        "D": "IV tem 10⁵ = 100.000 possibilidades, insuficientes para o público estimado.",
+        "E": "V tem 26³ × 10² = 1.757.600 possibilidades, dentro da faixa exigida."
+      },
+      "images": [
+        {
+          "path": "images/enem-2017-regular-d2-cd5-q140.webp",
+          "alt": "Tabela de formatos. I: LDDDDD. II: DDDDDD. III: LLDDDD. IV: DDDDD. V: LLLDD.",
+          "width": 747,
+          "height": 300
+        }
+      ],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=17",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q141",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Combinações de dois elementos",
+      "number": 141,
+      "sourcePage": 17,
+      "stem": "Como não são adeptos da prática de esportes, um grupo de amigos resolveu fazer um torneio de futebol utilizando videogame. Decidiram que cada jogador joga uma única vez com cada um dos outros jogadores. O campeão será aquele que conseguir o maior número de pontos. Observaram que o número de partidas jogadas depende do número de jogadores, como mostra o quadro:\n\nQuantidade de jogadores | 2 | 3 | 4 | 5 | 6 | 7\nNúmero de partidas | 1 | 3 | 6 | 10 | 15 | 21\n\nSe a quantidade de jogadores for 8, quantas partidas serão realizadas?",
+      "options": [
+        "64",
+        "56",
+        "49",
+        "36",
+        "28"
+      ],
+      "answer": "E",
+      "explanation": "Com 8 jogadores, cada um tem 7 possíveis adversários. O produto 8 × 7 conta a mesma partida duas vezes, uma para cada jogador envolvido. Divida por 2 para obter 28 partidas. A tabela confirma: passar de 7 a 8 jogadores acrescenta 7 partidas às 21 já previstas.",
+      "optionFeedback": {
+        "A": "8 × 8 inclui o próprio jogador como adversário e conta a ordem das duplas.",
+        "B": "8 × 7 exclui jogos contra si próprio, mas conta as partidas das duas perspectivas. É preciso dividir por 2.",
+        "C": "7 × 7 não segue a formação de duplas de um grupo de oito. Cada jogador tem sete adversários, mas o grupo tem oito jogadores.",
+        "D": "36 corresponde, por exemplo, à quantidade de duplas entre nove pessoas. O torneio tem oito, e só o novo jogador acrescenta sete confrontos.",
+        "E": "28 conta cada par uma vez: (8 × 7) ÷ 2. Também resulta de 21 + 7, pela última coluna da tabela."
+      },
+      "images": [
+        {
+          "path": "images/enem-2017-regular-d2-cd5-q141.webp",
+          "alt": "Tabela. De 2 a 7 jogadores, os totais de partidas são 1, 3, 6, 10, 15 e 21, respectivamente.",
+          "width": 756,
+          "height": 201
+        }
+      ],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=17",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q142",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Probabilidade total",
+      "number": 142,
+      "sourcePage": 17,
+      "stem": "Um morador de uma região metropolitana tem 50% de probabilidade de atrasar-se para o trabalho quando chove na região; caso não chova, sua probabilidade de atraso é de 25%. Para um determinado dia, o serviço de meteorologia estima em 30% a probabilidade da ocorrência de chuva nessa região.\n\nQual é a probabilidade de esse morador se atrasar para o serviço no dia para o qual foi dada a estimativa de chuva?",
+      "options": [
+        "0,075",
+        "0,150",
+        "0,325",
+        "0,600",
+        "0,800"
+      ],
+      "answer": "C",
+      "explanation": "Separe dois casos incompatíveis, chuva e ausência de chuva. O atraso com chuva tem probabilidade 0,30 × 0,50 = 0,150. O atraso sem chuva tem probabilidade 0,70 × 0,25 = 0,175. Os dois casos abrangem todos os atrasos possíveis naquele dia, então some os produtos: 0,325, ou 32,5%.",
+      "optionFeedback": {
+        "A": "0,075 é 0,30 × 0,25. Esse produto combina a chance de chuva com a probabilidade de atraso na condição oposta.",
+        "B": "0,150 inclui só os dias de chuva em que há atraso. Faltam os dias sem chuva em que o morador também pode atrasar.",
+        "C": "O valor soma as duas contribuições: 0,150 em caso de chuva e 0,175 quando não chove.",
+        "D": "0,600 não resulta de ponderar as taxas de 25% e 50% pelas respectivas probabilidades climáticas. Uma média ponderada dessas taxas fica entre 25% e 50%.",
+        "E": "0,800 pode surgir ao somar 0,30 com 0,50, mas esses números representam eventos diferentes e não são parcelas complementares do atraso."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=17",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q143",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Taxas constantes",
+      "number": 143,
+      "sourcePage": 17,
+      "stem": "Às 17 h 15 min começa uma forte chuva, que cai com intensidade constante. Uma piscina em forma de um paralelepípedo retângulo, que se encontrava inicialmente vazia, começa a acumular a água da chuva e, às 18 horas, o nível da água em seu interior alcança 20 cm de altura. Nesse instante, é aberto o registro que libera o escoamento da água por um ralo localizado no fundo dessa piscina, cuja vazão é constante. Às 18 h 40 min a chuva cessa e, nesse exato instante, o nível da água na piscina baixou para 15 cm.\n\nO instante em que a água dessa piscina terminar de escoar completamente está compreendido entre",
+      "options": [
+        "19 h 30 min e 20 h 10 min.",
+        "19 h 20 min e 19 h 30 min.",
+        "19 h 10 min e 19 h 20 min.",
+        "19 h e 19 h 10 min.",
+        "18 h 40 min e 19 h."
+      ],
+      "answer": "D",
+      "explanation": "Enquanto só chove, a altura aumenta a 20/45 = 4/9 cm/min. Com chuva e ralo aberto, o nível cai 5 cm em 40 min, taxa líquida de −1/8 cm/min. O ralo sozinho retira 4/9 + 1/8 = 41/72 cm/min. Depois das 18 h 40 min, retirar 15 cm leva 1080/41 ≈ 26,3 min. A água termina de escoar por volta das 19 h 06 min.",
+      "optionFeedback": {
+        "A": "A espera seria de 50 minutos ou mais. A vazão do ralo sozinho esgota os 15 cm em cerca de 26 minutos.",
+        "B": "Essa faixa exigiria que o escoamento continuasse por pelo menos 40 minutos depois da chuva, mais do que indica a taxa calculada.",
+        "C": "Essa faixa começa 30 minutos após a chuva, quando a piscina já estaria vazia.",
+        "D": "A partir de 18 h 40 min, os cerca de 26 minutos calculados levam a 19 h 06 min. Esse instante pertence à faixa D.",
+        "E": "Até as 19 h transcorrem apenas 20 minutos, insuficientes para remover os 15 cm restantes."
+      },
+      "images": [],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=17",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    },
+    {
+      "id": "enem-2017-regular-d2-cd5-q146",
+      "year": 2017,
+      "application": "Regular",
+      "day": 2,
+      "booklet": "Caderno 5 amarelo",
+      "area": "Matemática",
+      "subject": "Matemática",
+      "topic": "Seno e intensidade luminosa",
+      "number": 146,
+      "sourcePage": 18,
+      "stem": "Raios de luz solar estão atingindo a superfície de um lago formando um ângulo x com a sua superfície, conforme indica a figura.\n\nEm determinadas condições, pode-se supor que a intensidade luminosa desses raios, na superfície do lago, seja dada aproximadamente por I(x) = k · sen(x), sendo k uma constante, e supondo-se que x está entre 0° e 90°.\n\nQuando x = 30º, a intensidade luminosa se reduz a qual percentual de seu valor máximo?",
+      "options": [
+        "33%",
+        "50%",
+        "57%",
+        "70%",
+        "86%"
+      ],
+      "answer": "B",
+      "explanation": "No intervalo de 0° a 90°, o seno atinge seu máximo, 1, em 90°. Portanto, a intensidade máxima é k. Como sen(30°) = 1/2, a intensidade pedida vale k/2, isto é, 50% da máxima.",
+      "optionFeedback": {
+        "A": "Dividir o ângulo de 30° por 90° dá cerca de 33%, mas a intensidade varia com o seno do ângulo, e não proporcionalmente ao próprio ângulo.",
+        "B": "O seno de 30° é 1/2. A intensidade cai para metade do valor máximo, obtido quando o seno vale 1.",
+        "C": "57% é próximo de tg(30°), mas a expressão do problema usa seno.",
+        "D": "70% aproxima o seno de 45°, um ângulo diferente de 30°.",
+        "E": "86% aproxima o cosseno de 30° ou o seno de 60°. O ângulo foi medido com a superfície, e a expressão pede sen(30°)."
+      },
+      "images": [
+        {
+          "path": "images/enem-2017-regular-d2-cd5-q146.webp",
+          "alt": "Raios solares atingem a superfície horizontal do lago. O ângulo x é indicado entre o raio inclinado e a superfície.",
+          "width": 669,
+          "height": 264
+        }
+      ],
+      "source": {
+        "examUrl": "https://riep.inep.gov.br/bitstreams/d98168a5-c580-423b-a0c0-df55cb79c8af/download#page=18",
+        "keyUrl": "https://riep.inep.gov.br/bitstreams/f46699fc-5303-49c5-af88-5922e55189b9/download#page=1",
+        "examSha256": "456cc94ca81dea02cc89a15d2e8a253f70e5b049e99d875025dd8dba5c2460eb",
+        "keySha256": "dacfe250f717843d4d0df7044af1b82b92016c8c73f4f7996d9a612a3b1bf1e1",
+        "publisherPage": "https://riep.inep.gov.br/items/b5864dda-379f-4593-97f5-7676c2c646cb/full",
+        "licenseUrl": "https://riep.inep.gov.br/server/api/core/bitstreams/ecd4afbf-c136-4d2a-adf3-79af0d70b0a9/content",
+        "license": "CC-BY-4.0",
+        "attribution": "Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)",
+        "changes": "Transcrição do enunciado e das alternativas. Figuras recortadas do PDF quando presentes. Explicações novas do Focli.",
+        "stimulus": {
+          "rights": "Material do caderno licenciado pelo Inep. O item não indica fonte de terceiros."
+        }
+      }
+    }
+  ]
+}
