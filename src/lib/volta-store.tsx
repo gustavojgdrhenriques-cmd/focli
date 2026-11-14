@@ -335,6 +335,21 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void refreshPremium();
   }, [refreshPremium]);
+  const { ready: studyReady, hasPlus: studyHasPlus, reload: reloadStudyAccess } = enemPractice;
+  const previousPremium = useRef({ epoch, isPremium });
+  useEffect(() => {
+    const previous = previousPremium.current;
+    previousPremium.current = { epoch, isPremium };
+    if (
+      uid &&
+      previous.epoch === epoch &&
+      previous.isPremium !== isPremium &&
+      studyReady &&
+      studyHasPlus !== isPremium
+    ) {
+      void reloadStudyAccess();
+    }
+  }, [uid, epoch, isPremium, studyReady, studyHasPlus, reloadStudyAccess]);
   const refreshDocuments = useCallback(async () => {
     if (
       !uid ||

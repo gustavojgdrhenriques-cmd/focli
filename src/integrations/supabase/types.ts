@@ -387,6 +387,24 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      apply_cakto_order: {
+        Args: {
+          p_callback?: string;
+          p_environment: string;
+          p_event_at: string;
+          p_offer_id: string;
+          p_order_created_at: string;
+          p_order_id: string;
+          p_paid_from?: string;
+          p_paid_until?: string;
+          p_payment_state: string;
+          p_product_id: string;
+          p_subscription_id: string;
+          p_subscription_period: number | null;
+        };
+        Returns: string;
+      };
+      cakto_membership_status: { Args: never; Returns: Json };
       enem_study_snapshot: {
         Args: Record<PropertyKey, never>;
         Returns: Json;
@@ -429,6 +447,10 @@ export type Database = {
         Returns: Json;
       };
       premium_environment: { Args: never; Returns: string };
+      reserve_cakto_checkout: {
+        Args: { p_offer_id: string; p_plan: string; p_product_id: string; p_user_id: string };
+        Returns: string | null;
+      };
     };
     Enums: {
       [_ in never]: never;
