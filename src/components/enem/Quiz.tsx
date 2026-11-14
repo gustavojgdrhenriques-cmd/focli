@@ -72,6 +72,7 @@ export function Quiz({
     };
   }, []);
   const [hintOpen, setHintOpen] = useState(false);
+  const [originalOptions, setOriginalOptions] = useState<Question["options"] | null>(null);
   const [requestAttempt, setRequestAttempt] = useState<Parameters<typeof record>[0] | null>(() =>
     initialSelected === undefined
       ? null
@@ -256,7 +257,7 @@ export function Quiz({
           }}
         >
           <EnemHeading label={origin(question)} title={question.title} />
-          <OriginalQuestion question={question} />
+          <OriginalQuestion question={question} onOptions={setOriginalOptions} />
           {question.prompt && (
             <details className="rounded-xl border p-4">
               <summary className="cursor-pointer text-sm font-bold">
@@ -309,16 +310,18 @@ export function Quiz({
               {disabledReason}
             </p>
           )}
-          <p className="text-xs text-muted-foreground">
-            Marque a letra correspondente na prova original. Os textos das alternativas, quando
-            presentes, são resumos de estudo.
-          </p>
+          {!originalOptions && (
+            <p className="text-xs text-muted-foreground">
+              Marque a letra correspondente na prova original. Os textos das alternativas, quando
+              presentes, são resumos de estudo.
+            </p>
+          )}
           <fieldset
             className="space-y-2.5"
             disabled={result !== null || choicesLocked || Boolean(disabledReason)}
           >
             <legend className="sr-only">Escolha uma alternativa</legend>
-            {question.options.map((option, index) => {
+            {(originalOptions ?? question.options).map((option, index) => {
               const chosen = (result ?? selected) === index;
               const state =
                 result !== null && index === answerIndex
@@ -330,7 +333,7 @@ export function Quiz({
                       : "default";
               return (
                 <label
-                  key={option}
+                  key={index}
                   data-state={state}
                   className="enem-option flex min-h-12 flex-wrap items-center gap-2.5 px-3 py-2.5 has-[input:enabled]:cursor-pointer"
                 >
@@ -344,7 +347,7 @@ export function Quiz({
                   <span className="rounded-md bg-muted px-2 py-1 text-sm font-bold">
                     {String.fromCharCode(65 + index)}
                   </span>
-                  <span className="min-w-0 flex-1">{option}</span>
+                  <span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{option}</span>
                   {state === "correct" && (
                     <Chip>
                       <Check size={14} aria-hidden /> Gabarito

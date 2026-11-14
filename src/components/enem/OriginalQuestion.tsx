@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import type { Question } from "@/lib/enem/catalog";
+import { OriginalQuestionText, useOriginalQuestionText } from "./OriginalQuestionText";
 
 const pageSchema = z.object({
   page: z.number().int().positive(),
@@ -29,7 +30,13 @@ type Manifest = z.infer<typeof manifestSchema>;
 // No page images or transcript text enter the searchable catalog bundle.
 const manifestCache = new Map<string, Manifest>();
 
-export function OriginalQuestion({ question }: { question: Question }) {
+export function OriginalQuestion({
+  question,
+  onOptions,
+}: {
+  question: Question;
+  onOptions: (options: Question["options"] | null) => void;
+}) {
   const [loaded, setLoaded] = useState<{ id: string; manifest: Manifest } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
@@ -67,6 +74,14 @@ export function OriginalQuestion({ question }: { question: Question }) {
   }, [question.id, question.number, revision]);
   const manifest = loaded?.id === question.id ? loaded.manifest : null;
   const page = manifest?.pages[pageIndex];
+  const isolated = useOriginalQuestionText({
+    id: question.id,
+    sourceSha256: manifest?.source.sha256,
+    pageImage: manifest?.pages[0]?.image,
+  });
+  useEffect(() => {
+    onOptions(isolated?.options ?? null);
+  }, [isolated, onOptions]);
   useEffect(() => {
     if (!textOpen || !page?.transcriptUrl) return;
     const controller = new AbortController();
@@ -103,26 +118,8 @@ export function OriginalQuestion({ question }: { question: Question }) {
   if (!manifest || !page) return <p role="status">Carregando texto e imagens originais…</p>;
   const transcript =
     page.transcript ?? (text && text.url === page.transcriptUrl ? text.value : null);
-  return (
-    <section aria-label="Texto e imagens originais do Inep" className="min-w-0 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold">
-          Original do Inep · página {page.page}
-          {manifest.language === "en"
-            ? " · Inglês"
-            : manifest.language === "es"
-              ? " · Espanhol"
-              : ""}
-        </p>
-        <a
-          className="enem-source text-xs"
-          href={manifest.source.url + "#page=" + page.page}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Ver PDF ↗
-        </a>
-      </div>
+  const originalPage = (
+    <>
       <p className="text-xs leading-relaxed text-muted-foreground">
         A página completa preserva o texto, as figuras e os trechos compartilhados. Localize a
         questão {question.number}
@@ -168,6 +165,46 @@ export function OriginalQuestion({ question }: { question: Question }) {
         />
       </a>
       <p className="text-xs text-muted-foreground">Toque na página para ampliar.</p>
+    </>
+  );
+  return (
+    <section aria-label="Texto e imagens originais do Inep" className="min-w-0 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold">
+          Original do Inep · página {page.page}
+          {manifest.language === "en"
+            ? " · Inglês"
+            : manifest.language === "es"
+              ? " · Espanhol"
+              : ""}
+        </p>
+        <a
+          className="enem-source text-xs"
+          href={manifest.source.url + "#page=" + page.page}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Ver PDF ↗
+        </a>
+      </div>
+      {isolated && (
+        <OriginalQuestionText
+          item={isolated}
+          pages={manifest.pages}
+          language={manifest.language}
+          number={question.number}
+        />
+      )}
+      {isolated?.regions?.length ? (
+        <details className="rounded-xl border p-3">
+          <summary className="cursor-pointer text-sm font-bold">
+            Ver página completa da prova
+          </summary>
+          <div className="space-y-3 pt-3">{originalPage}</div>
+        </details>
+      ) : (
+        <div className="space-y-3">{originalPage}</div>
+      )}
       <details
         open={textOpen}
         onToggle={(event) => setTextOpen(event.currentTarget.open)}

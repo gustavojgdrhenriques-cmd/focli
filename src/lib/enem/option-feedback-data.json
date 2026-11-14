@@ -738,5 +738,1075 @@
       "60% é o terceiro valor depois de ordenar as seis medidas. Com uma quantidade par de valores, é preciso fazer a média dele com o quarto, 64%.",
       "Em ordem crescente, as medidas são 46%, 54%, 60%, 64%, 64% e 66%. A mediana é a média dos dois valores centrais, (60% + 64%) ÷ 2 = 62%."
     ]
+  },
+  "2024-regular-d2-cd7-136": {
+    "answerIndex": 0,
+    "reasons": [
+      "A imagem precisa ter 0,100 mm. Dividindo esse valor por 0,007 mm, obtém-se uma ampliação total mínima de aproximadamente 14,29. A ocular de 10× e a objetiva de 2× dão 20×, o menor valor disponível que passa do mínimo.",
+      "A objetiva de 10× dá ampliação total de 100×. A imagem seria visível, mas uma objetiva de 2× já basta.",
+      "A objetiva de 15× dá ampliação total de 150×. É suficiente, mas excede a ampliação que já se consegue com a objetiva de 2×.",
+      "Com ampliação total de 11×, a imagem mede 77 μm. O mínimo para observá-la é 100 μm.",
+      "A ampliação total seria 14×, o que dá 98 μm. Mesmo próxima do limite, a imagem ficaria abaixo dos 100 μm."
+    ]
+  },
+  "2024-regular-d2-cd7-138": {
+    "answerIndex": 1,
+    "reasons": [
+      "O resultado de 11.520 seria 16 × 720, mas há 5 × 4 = 20 pares ordenados de algarismos distintos. O zero pode ser o primeiro caractere da senha.",
+      "Há 5 opções para o primeiro algarismo e 4 para o segundo. As dez letras permitem 10 × 9 × 8 sequências sem repetição. O produto 5 × 4 × 10 × 9 × 8 vale 14.400.",
+      "18.000 é o produto de 5² por 10 × 9 × 8. A potência 5² admite que o segundo algarismo repita o primeiro.",
+      "Há apenas 20 pares ordenados de algarismos e 720 trios ordenados de letras distintos, de modo que 312.000 excede o total permitido.",
+      "Depois de escolher duas letras diferentes, restam oito para a última posição. Com 20 pares de algarismos e 720 trios de letras, o total fica muito abaixo de 390.000."
+    ]
+  },
+  "2024-regular-d2-cd7-142": {
+    "answerIndex": 0,
+    "reasons": [
+      "A primeira etapa já tem três figuras. A quantidade dobra da segunda até a 20ª etapa, o que dá 19 duplicações e um total de 3 × 2¹⁹.",
+      "O expoente 20 contaria uma duplicação a mais. A primeira etapa é o ponto de partida, com três figuras.",
+      "O expoente 21 aplicaria duas duplicações além das 19 feitas depois da primeira etapa.",
+      "A regra dobra o conjunto completo. Ela não manda retirar uma figura do total e tampouco exige 20 duplicações.",
+      "As três figuras iniciais permanecem na mensagem. Subtraí-las depois de 20 duplicações não reproduz a regra."
+    ]
+  },
+  "2024-regular-d2-cd7-143": {
+    "answerIndex": 3,
+    "reasons": [
+      "Com gasto médio de R$ 19,50, sobrariam R$ 5.850 de lucro com bebidas e petiscos. Somados aos R$ 1.400 dos ingressos acima do custo, seriam R$ 7.250.",
+      "Com R$ 28,80 por pessoa, 60% do gasto total renderiam R$ 8.640. O lucro do show seria R$ 10.040, abaixo da meta.",
+      "Com R$ 34 por pessoa, 60% de R$ 17.000 seriam R$ 10.200. Acrescentando R$ 1.400 dos ingressos, o lucro seria R$ 11.600.",
+      "A previsão era de 300 meias. Com o aumento de 50%, são 450 meias e 50 inteiras, gerando R$ 35.750. Após o custo, sobram R$ 1.400. Os R$ 15.600 restantes devem corresponder a 60% do gasto de 500 pessoas. Logo, cada uma precisa gastar R$ 52.",
+      "Com gasto de R$ 68,70 por pessoa, a parcela de lucro com consumo seria R$ 20.610. O lucro total chegaria a R$ 22.010, acima do valor pedido."
+    ]
+  },
+  "2024-regular-d2-cd7-144": {
+    "answerIndex": 3,
+    "reasons": [
+      "Um cone termina em um vértice. Neste caso, cada base positiva do trapézio gera um círculo com raio diferente de zero.",
+      "O cilindro tem duas bases circulares de mesmo raio. As duas bases de comprimentos diferentes do trapézio geram raios diferentes.",
+      "Uma pirâmide tem faces planas e base poligonal. Girar o segmento em torno da vareta produz seções circulares.",
+      "As duas bases do trapézio geram círculos de raios diferentes, e o lado oblíquo gera a superfície lateral cônica. As duas extremidades têm raio positivo, formando um tronco de cone.",
+      "O tronco de pirâmide tem bases poligonais e faces laterais planas. A rotação completa cria bases circulares."
+    ]
+  },
+  "2024-regular-d2-cd7-145": {
+    "answerIndex": 3,
+    "reasons": [
+      "A redução de área não se obtém somando medidas lineares. Os lados encolheram 5 m e 7 m, e as áreas precisam ser calculadas por multiplicação.",
+      "5 × 7 = 35 m² representa apenas o produto das reduções nos dois lados. O campo perdido inclui faixas que se estendem ao longo de suas antigas dimensões.",
+      "555 m² é metade da diferença de áreas. A fórmula para cada campo retangular é comprimento × largura, sem dividir por dois.",
+      "A área inicial era 110 × 75 = 8.250 m². A área após a obra passou a 105 × 68 = 7.140 m². A subtração dá 1.110 m².",
+      "Somar as faixas 110 × 7 e 75 × 5 dá 1.145 m², mas conta duas vezes o retângulo de 5 × 7 m. Retirando a sobreposição de 35 m², a diferença fica em 1.110 m²."
+    ]
+  },
+  "2024-regular-d2-cd7-150": {
+    "answerIndex": 2,
+    "reasons": [
+      "São precisas 12 colunas de diâmetro 10 cm para os vãos não ultrapassarem 15 cm. Elas custam R$ 720, mais que a loja III.",
+      "Para diâmetro 20 cm, 8 colunas cobrem no máximo 8 × 20 + 9 × 15 = 295 cm. São necessárias 9, por R$ 630.",
+      "Com n colunas de raio r, há n + 1 vãos. Logo, 2rn + 15(n + 1) deve alcançar 300 cm. Os menores números de colunas para I a V são 12, 9, 8, 7 e 6. Os custos são R$ 720, R$ 630, R$ 600, R$ 630 e R$ 720. A loja III é a mais barata.",
+      "São necessárias 7 colunas de 30 cm de diâmetro. O custo de 7 × R$ 90 é R$ 630, acima dos R$ 600 da III.",
+      "Cinco colunas de 40 cm chegam a 290 cm contando os vãos máximos. São necessárias seis, por R$ 720."
+    ]
+  },
+  "2024-regular-d2-cd7-151": {
+    "answerIndex": 4,
+    "reasons": [
+      "O cálculo precisa dividir a área por 200² e converter 1 m² em 10.000 cm². Usar 100 na conversão deixa o resultado cem vezes menor.",
+      "8,36 é o resultado de 1.672 ÷ 200. Esse divisor corresponde à escala de comprimento, enquanto a área varia pelo quadrado da escala.",
+      "41,80 cm² corresponde a um décimo da área correta. Converter 0,0418 m² exige multiplicar por 10.000.",
+      "A conversão de 1 m² para 10.000 cm² vale em ambas as dimensões da área. Com escala linear 1 : 200, o resultado precisa ser 418 cm².",
+      "A escala de área é 1 : 200². Dividindo 1.672 por 40.000, obtém-se 0,0418 m². Cada metro quadrado tem 10.000 cm², logo a maquete tem 418 cm²."
+    ]
+  },
+  "2024-regular-d2-cd7-153": {
+    "answerIndex": 3,
+    "reasons": [
+      "Multiplicar por 100 transforma um número decimal em sua expressão percentual. Para voltar de 135,25% ao decimal, a operação é a divisão.",
+      "135,25% significa 135,25 dividido por 100. Retirar apenas o sinal de porcentagem altera a quantidade representada.",
+      "13,525 resulta de dividir por 10. A porcentagem indica divisão por 100.",
+      "Divida 135,25 por 100. A vírgula se desloca duas casas para a esquerda, resultando em 1,3525.",
+      "0,13525 representa 13,525%. A taxa pedida é dez vezes maior."
+    ]
+  },
+  "2024-regular-d2-cd7-154": {
+    "answerIndex": 2,
+    "reasons": [
+      "13 minutos é o tempo que mais se repete. A média aritmética também precisa considerar os outros três contratos.",
+      "Somando os seis tempos, obtém-se 119 minutos. Uma média de 15 exigiria que o total fosse 6 × 15 = 90 minutos.",
+      "O total é 36 + 17 + 27 + 13 + 13 + 13 = 119 minutos. Divida por 6 para obter 19,833... e arredonde para uma casa decimal: 19,8 minutos.",
+      "O resultado 19,833... arredondado para um minuto inteiro seria 20, mas a questão pede uma casa decimal.",
+      "Uma média de 23,3 minutos teria soma próxima de 139,8. A soma dos seis valores dados é de 119 minutos."
+    ]
+  },
+  "2024-regular-d2-cd7-155": {
+    "answerIndex": 4,
+    "reasons": [
+      "O setor I tem área 3 × 20² × 15/360 = 50 m². Ele custa menos, mas não alcança 70 m².",
+      "O setor II cobre 121 m² e atende à cobertura mínima. Por cobrir mais área que o setor V, é mais caro.",
+      "O setor III cobre 3 × 12² × 40/360 = 48 m², abaixo dos 70 m² exigidos.",
+      "O setor IV cobre 128 m². É suficiente, mas tem área e preço maiores que o V.",
+      "Use (ângulo/360°) × πr² para calcular cada setor. As áreas I a V são 50, 121, 48, 128 e 75 m². O V cobre mais de 70 m² e tem a menor área entre os elegíveis."
+    ]
+  },
+  "2024-regular-d2-cd7-156": {
+    "answerIndex": 1,
+    "reasons": [
+      "F já representa a tarifa fixa. Multiplicar F por 2 duplica a cobrança inicial de R$ 2.",
+      "A tarifa fixa é R$ 2. O tempo custa 0,26T reais e a distância 1,40D reais. Somando as três parcelas, obtém-se 2,00 + 0,26T + 1,40D.",
+      "Somar D diretamente implicaria cobrar R$ 1 por quilômetro. A taxa dada é R$ 1,40 por quilômetro.",
+      "As duas parcelas variáveis estão corretas, mas falta incluir a tarifa inicial de R$ 2.",
+      "Minutos e quilômetros não são valores em reais. T e D devem ser multiplicados pelas respectivas tarifas antes da soma."
+    ]
+  },
+  "2024-regular-d2-cd7-157": {
+    "answerIndex": 2,
+    "reasons": [
+      "Cinco porções de R$ 12,50 e a taxa de R$ 15 dariam R$ 77,50. O pedido original custa R$ 135.",
+      "Com R$ 20 por porção, o pedido passaria a R$ 115. O aumento de R$ 5 na entrega deve ser distribuído entre as cinco porções.",
+      "O total original é 5 × 25 + 10 = R$ 135. Com entrega de R$ 15, sobram R$ 120 para as cinco porções. Cada uma deve custar R$ 24.",
+      "Se o preço unitário subisse para R$ 30, o total ficaria em R$ 165. A taxa de entrega aumenta, então o preço unitário precisa cair para compensá-la.",
+      "Cinco porções de R$ 37,50 já custam R$ 187,50, acima do total original mesmo antes da entrega."
+    ]
+  },
+  "2024-regular-d2-cd7-159": {
+    "answerIndex": 2,
+    "reasons": [
+      "O tempo já está no denominador da vazão, e a área também deve ficar no denominador. Colocar ambos no numerador altera a dependência física.",
+      "Multiplicar a vazão por cm² faria o fluxo aumentar conforme a área aumenta. O enunciado estabelece a dependência inversa.",
+      "A vazão está em mL/s. Divida essa unidade pela área em cm², obtendo (mL/s)/cm² = mL/(s × cm²).",
+      "Essa unidade é a inversa de mL/(s × cm²). Ela corresponderia a dividir área pela vazão.",
+      "A área deve ficar no denominador e o volume no numerador. Aqui essas duas unidades aparecem nas posições contrárias."
+    ]
+  },
+  "2024-regular-d2-cd7-160": {
+    "answerIndex": 3,
+    "reasons": [
+      "A alteração da capacidade multiplica o volume por 1,10, mas a alteração do tempo multiplica o denominador por 1,20. A vazão precisa diminuir, enquanto 8.250 L/min aumentaria a vazão.",
+      "7.920 L/min é 6.000 × 1,10 × 1,20. O fator do tempo precisa dividir o cálculo, pois vazão é volume dividido por tempo.",
+      "Se a vazão fosse 6.545 L/min, a piscina maior encheria em aproximadamente 420 minutos. O tempo exigido é de 500 minutos.",
+      "A primeira piscina leva 2.500.000 ÷ 6.000 minutos. Aumentando esse tempo em 20%, o novo tempo é de 500 minutos. A nova vazão é 2.750.000 ÷ 500 = 5.500 L/min.",
+      "Com 5.280 L/min, o enchimento levaria cerca de 521 minutos. Isso excede os 500 minutos especificados."
+    ]
+  },
+  "2024-regular-d2-cd7-162": {
+    "answerIndex": 0,
+    "reasons": [
+      "Se comprar em fevereiro, os meses de maio correspondem às parcelas 4, 16, ..., 100. São nove parcelas perdoadas. Cada uma é maior que a correspondente de uma compra em abril ou maio, e começar em junho ou agosto dá só oito descontos em parcelas mais baixas.",
+      "Em abril, as parcelas perdoadas são a 2ª, a 14ª, ..., a 98ª. São nove, mas todas vencem duas posições antes das parcelas que seriam pagas pela imobiliária se a compra ocorresse em fevereiro.",
+      "Começar no mês do aniversário perdoa as parcelas 1, 13, ..., 97. As nove parcelas seriam de menor valor que as parcelas 4, 16, ..., 100 pagas na opção fevereiro.",
+      "A compra em junho só recebe o primeiro desconto na 12ª parcela e o último na 96ª, em um total de oito. Fevereiro dá nove e inclui a 100ª.",
+      "Começar em agosto dá desconto na 10ª, 22ª, ..., 94ª parcela. São oito descontos, e o último tem valor menor que a 100ª parcela de fevereiro."
+    ]
+  },
+  "2024-regular-d2-cd7-164": {
+    "answerIndex": 2,
+    "reasons": [
+      "Os postos formam um triângulo equilátero de lado 10 km. A distância ao centro não é um quarto do lado. Ela mede 10/√3 km.",
+      "5 km é a distância do ponto médio de um lado aos seus vértices. Esse ponto não fica a 5 km do terceiro vértice.",
+      "O hospital é o circuncentro de um triângulo equilátero. A altura mede 5√3 km e a distância do centro a cada vértice é 2/3 da altura, isto é, 10/√3 ≈ 5,77 km.",
+      "A distância de 7 a 8 km é maior que o raio do círculo que passa pelos três postos, que vale aproximadamente 5,77 km.",
+      "A altura do triângulo mede cerca de 8,66 km, mas vai de um posto ao lado oposto. O hospital fica a dois terços dessa altura a partir de um vértice."
+    ]
+  },
+  "2024-regular-d2-cd7-166": {
+    "answerIndex": 4,
+    "reasons": [
+      "As reduções de população e área não se somam nem se multiplicam diretamente. A densidade é uma razão, então se divide 1/2 por 3/4.",
+      "Apenas a população foi reduzida à metade. Como a área também diminuiu, a densidade não cai pelo mesmo fator que a população.",
+      "3/4 é o fator da área. Para a densidade, ele divide a razão obtida com o fator da população.",
+      "3/2 é o inverso do fator correto. Corresponde a dividir 3/4, a área relativa, por 1/2, a população relativa.",
+      "Escreva d(Q) = (P(R)/2)/(3A(R)/4). A razão (1/2)/(3/4) é 2/3, portanto d(Q) = (2/3)d(R)."
+    ]
+  },
+  "2024-regular-d2-cd7-167": {
+    "answerIndex": 3,
+    "reasons": [
+      "As partes inteiras das medidas diferem em uma polegada, e 5/6 ainda é maior que 1/2. Por isso, a diferença é superior a uma polegada.",
+      "0,5 polegada é apenas o valor da parte fracionária da primeira tela, sem fazer a subtração entre as medidas completas.",
+      "1 polegada conta apenas a diferença das partes inteiras. Ainda é necessário acrescentar 5/6 − 1/2 = 1/3 de polegada.",
+      "Faça (4 − 3) + (5/6 − 1/2) = 1 + (5/6 − 3/6) = 1 + 1/3. O decimal 1,333... arredondado a uma casa fica em 1,3.",
+      "Somar 5/6 à diferença de 1 polegada sem subtrair 1/2 já dá um resultado próximo de 1,8. A fração da tela menor também deve ser subtraída."
+    ]
+  },
+  "2024-regular-d2-cd7-170": {
+    "answerIndex": 2,
+    "reasons": [
+      "Como E₂ é maior que E₁, log₁₀(E₂/E₁) é positivo e a magnitude 2 deve superar 6,9.",
+      "6,2 corresponde aproximadamente a subtrair 2/3 de 6,9. Isso inverte a razão de energias, pois E₂/E₁ vale 10.",
+      "O segundo terremoto libera dez vezes a energia do primeiro. Logo, log₁₀(10) = 1, e M₂ = 6,9 + 2/3 = 7,566... Arredondado, dá 7,6.",
+      "8,2 acrescenta cerca de 1,3 à magnitude. O acréscimo correto é apenas 2/3, pois o logaritmo de 10 na base 10 vale 1.",
+      "8,4 exige um acréscimo de 1,5, que é 3/2. A expressão usa o coeficiente 2/3, não seu inverso."
+    ]
+  },
+  "2024-regular-d2-cd7-171": {
+    "answerIndex": 0,
+    "reasons": [
+      "Divida o hexágono em seis triângulos equiláteros de lado k/6. A área é 6 × (√3/4)(k/6)² = k²√3/24. Esse coeficiente supera os de k²/16 do quadrado e k²√3/36 do triângulo.",
+      "A expressão 3k²√3/2 seria adequada se k fosse o lado do hexágono. Como é todo o perímetro, o lado mede k/6.",
+      "O quadrado tem área k²/16, mas seu coeficiente é menor que √3/24, que é o do hexágono.",
+      "Com lado k/3, o triângulo realmente tem área k²√3/36. O hexágono de igual perímetro ocupa uma área maior.",
+      "A fórmula k²√3/4 toma k como lado do triângulo. Com perímetro k, cada lado mede k/3."
+    ]
+  },
+  "2024-regular-d2-cd7-172": {
+    "answerIndex": 3,
+    "reasons": [
+      "A câmera I cobre de 0 a 1.800 m. Os ônibus se encontram depois que o primeiro percorre 5.625 m.",
+      "A câmera II termina em 4.500 m, pois cobre até metade do percurso. O primeiro ônibus percorre mais da metade por ser mais rápido.",
+      "A câmera III cobre do metro 4.500 ao 5.400. O encontro fica 225 m depois do seu limite.",
+      "A soma das velocidades é 400 m/min, então o encontro ocorre após 9.000 ÷ 400 = 22,5 minutos. O primeiro ônibus percorre 250 × 22,5 = 5.625 m, no trecho de 5.400 a 6.300 m da câmera IV.",
+      "A câmera V começa em 6.300 m, correspondentes a 70% do percurso. O encontro acontece antes, a 5.625 m do terminal 1."
+    ]
+  },
+  "2024-regular-d2-cd7-175": {
+    "answerIndex": 3,
+    "reasons": [
+      "O volume usa πr²h, mas a medida da folha não é o raio. Ela é a circunferência 2πr e deve ser dividida por 2π antes de elevar ao quadrado.",
+      "Nenhuma orientação produz volume proporcional a π. Como o raio é C/(2π), o volume é C²h/(4π).",
+      "Falta o fator 4 no denominador. Usando a circunferência de 20 cm e a altura de 10 cm, a conta é 20² × 10/(4π).",
+      "Se C = 20 cm e h = 10 cm, o volume é C²h/(4π) = 1.000/π cm³. Se C = 10 cm e h = 20 cm, o volume é 500/π cm³. A maior capacidade é 1.000/π cm³.",
+      "500/π cm³ é a capacidade da orientação com circunferência de 10 cm e altura de 20 cm. Colocar o lado maior em torno da base duplica o volume."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-94": {
+    "answerIndex": 0,
+    "reasons": [
+      "O zinco tem potencial padrão de redução mais negativo que o ferro, −0,76 V contra −0,44 V. Assim, oxida-se preferencialmente como ânodo de sacrifício, fornece elétrons ao aço e protege o ferro.",
+      "O cobre tem potencial de redução +0,34 V, maior que o do ferro. Em contato elétrico com os dois metais expostos ao meio corrosivo, o ferro se oxida mais facilmente que o cobre.",
+      "O níquel tem potencial de redução −0,25 V. Ele é mais positivo que o valor do ferro e, por isso, o níquel não é o metal que se oxida preferencialmente para proteger o tanque.",
+      "−0,40 V é ligeiramente maior que −0,44 V. Mesmo com valores próximos, o cádmio não tem a tendência de oxidação maior que a do ferro exigida para atuar como ânodo de sacrifício.",
+      "O mercúrio tem o maior potencial de redução dentre as opções, +0,86 V. Essa tendência à redução deixa o ferro como o metal mais propenso a se oxidar quando comparados os dois."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-95": {
+    "answerIndex": 2,
+    "reasons": [
+      "Uma razão 1/200 exigiria que a corrente total se dividisse entre 200 lâmpadas independentes em paralelo. Nesse arranjo, retirar uma lâmpada não apagaria as outras nove.",
+      "Uma divisão em 100 ramos iguais resultaria em dois elementos por ramo. A retirada de uma lâmpada interrompe um grupo de dez, o que indica somente 20 ramos.",
+      "Retirar uma lâmpada apaga um grupo de dez, que está em série. Há 200/10 = 20 grupos iguais ligados em paralelo. A corrente de uma lâmpada é a corrente do seu grupo, igual a 1/20 da corrente total.",
+      "Dez é o número de lâmpadas que compartilham a mesma corrente em um ramo em série. A razão com a corrente total depende da quantidade de ramos em paralelo, que é vinte.",
+      "Uma razão igual a 1 ocorreria em um único ramo em série. Se fosse esse o circuito, a retirada de qualquer lâmpada apagaria as outras 199."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-97": {
+    "answerIndex": 3,
+    "reasons": [
+      "Hábitat é o local em que a gralha vive. A lista apresenta recursos que ela usa e relações com outros organismos, e não a localização onde é encontrada.",
+      "O ecótopo descreve uma unidade espacial do ambiente, identificada por suas características ecológicas. A dieta informa como a ave usa os recursos da comunidade.",
+      "O nível trófico indica uma posição numa cadeia alimentar. A dieta da gralha inclui produtores e animais, portanto ela pode ocupar posições diferentes. A pergunta pede o termo mais amplo que descreve seus recursos e interações.",
+      "O nicho ecológico reúne o modo de vida, os recursos usados e as relações de uma espécie com o ambiente. Informar o que a gralha come descreve a parte alimentar desse nicho.",
+      "Um ecossistema inclui diversas comunidades, luz, água, solo e as interações entre esses componentes. O trecho caracteriza um hábito de uma espécie, sem descrever toda essa unidade."
+    ]
+  },
+  "2020-reaplicacao-d2-cd7-119": {
+    "answerIndex": 1,
+    "reasons": [
+      "Em uma restinga, solo arenoso e exposição intensa favorecem adaptações para reduzir perda de água. Cutícula fina, estômatos superiores e aerênquima abundante são um conjunto mais coerente com folhas flutuantes.",
+      "Nas folhas flutuantes, estômatos na face superior ficam em contato com o ar. O aerênquima favorece a flutuação e a circulação de gases. A abundância de água também combina com cutícula fina e tecidos vasculares menos desenvolvidos.",
+      "Plantas do Cerrado frequentemente enfrentam períodos secos além do fogo. A cutícula fina e os estômatos superiores não reduzem a perda de água, e o aerênquima desenvolvido favorece a vida em água.",
+      "Uma floresta úmida pode fornecer muita água, mas isso não explica especialmente o aerênquima desenvolvido e as aberturas concentradas na face voltada para o ar. A combinação indica folhas que flutuam.",
+      "Um afloramento com pouco solo e muita luz tende a impor falta de água. Esperam-se adaptações de economia hídrica, diferentes das que aumentam a flutuação, como o abundante aerênquima."
+    ]
+  },
+  "2024-regular-d2-cd7-92": {
+    "answerIndex": 2,
+    "reasons": [
+      "A redução de uma molécula de O₂ consome apenas 4 elétrons, enquanto a oxidação de um acetato libera 8. Além disso, a carga total dessa equação seria −1 à esquerda e +3 à direita.",
+      "A reação global é obtida somando as semirreações nos sentidos fornecidos. Colocar CO₂ nos reagentes e acetato nos produtos inverte a oxidação do acetato.",
+      "Multiplique a redução do O₂ por 2 para consumir os 8 elétrons liberados na oxidação. Ao somar as equações, cancele os 8 elétrons, 7 dos 8 H⁺ e 2 das 4 H₂O. O resultado é CH₃COO⁻ + H⁺ + 2 O₂ → 2 CO₂ + 2 H₂O.",
+      "O O₂ é consumido na semirreação de redução e deve ficar entre os reagentes. Esta proposta também acumula 15 H⁺ no lado dos produtos com carga −1 nos reagentes.",
+      "O acetato é oxidado e o CO₂ é produto dessa transformação. A alternativa os coloca nos lados opostos e ainda não conserva a carga total."
+    ]
+  },
+  "2024-regular-d2-cd7-96": {
+    "answerIndex": 2,
+    "reasons": [
+      "Um peso perto do topo deslocaria ainda mais o centro de massa para cima. Corrigir o desvio exige uma componente vertical para baixo.",
+      "A posição 2 corrige parte do deslocamento para a direita, mas está acima do centro geométrico. Nesse ponto, o peso reforça o desvio vertical para cima.",
+      "O novo centro de massa é uma média ponderada da posição do centro atual e da posição do peso. Para que essa média coincida com o centro geométrico, o peso deve ficar na mesma reta, do lado oposto ao desvio: abaixo e à esquerda, na posição 3.",
+      "A posição 4 adicionaria massa principalmente na direção vertical. Ela não está na continuação oposta da reta entre os dois centros e não elimina as duas componentes do desvio.",
+      "A posição 5 fica na direção do deslocamento original. Acrescentar massa nesse lado intensificaria o desequilíbrio para cima e para a direita."
+    ]
+  },
+  "2024-regular-d2-cd7-100": {
+    "answerIndex": 2,
+    "reasons": [
+      "A convergência real dos raios está reconhecida, mas 5 cm não é a diferença entre as duas alturas dadas. É preciso somar as distâncias de cada ponto ao plano comum.",
+      "A imagem é mesmo real. Porém, 3,8 cm é somente a distância do objeto ou da abertura ao plano central, e o deslocamento vai de um lado do plano ao outro.",
+      "O objeto está perto do foco do espelho superior, que devolve os raios aproximadamente paralelos. O espelho inferior então os dirige para seu foco, na abertura superior. A convergência de raios produz uma imagem real, a 3,8 + 3,8 = 7,6 cm do objeto.",
+      "Os 7,6 cm correspondem à distância correta. A imagem, entretanto, é alcançada pelos próprios raios refletidos. Uma imagem virtual apareceria somente no prolongamento dos raios.",
+      "O tipo virtual não condiz com a convergência de raios na abertura. Os 3,8 cm representam ainda apenas metade da separação vertical indicada."
+    ]
+  },
+  "2024-regular-d2-cd7-103": {
+    "answerIndex": 4,
+    "reasons": [
+      "A difusão é um espalhamento microscópico. O que leva o calor até o reservatório é o escoamento de água, com a subida da água aquecida e a descida da mais fria.",
+      "A absorção descreve a captação de energia solar pelo coletor. Entre o coletor e o reservatório, a energia já absorvida é transportada pela água em movimento.",
+      "A condução é transferência por interações locais na matéria, sem um fluxo macroscópico necessário. Na situação descrita, a própria água quente viaja até o reservatório.",
+      "A irradiação permite que a radiação solar alcance o coletor. Ela não explica a circulação de água que leva a energia até o reservatório.",
+      "A água aquecida torna-se menos densa e sobe ao reservatório. A água mais fria, mais densa, desce aos coletores. O transporte de calor por essa circulação do fluido é a convecção."
+    ]
+  },
+  "2024-regular-d2-cd7-105": {
+    "answerIndex": 3,
+    "reasons": [
+      "O tecido ósseo é rico em matriz mineral e colágeno. O critério indicado no enunciado é a afinidade com lipídios, não com os minerais do osso.",
+      "O tecido nervoso contém lipídios, mas não é o principal depósito de gordura do corpo. A afinidade desses poluentes apolares favorece sua deposição onde há ampla reserva lipídica.",
+      "O tecido epitelial reveste superfícies e pode ser uma via de contato com contaminantes. Esse papel não o torna o principal reservatório de poluentes solúveis em gordura.",
+      "Os poluentes descritos são apolares e têm afinidade pela gordura. O tecido adiposo contém grandes reservas de lipídios e, portanto, favorece o acúmulo dessas substâncias persistentes.",
+      "O sangue pode transportar contaminantes, inclusive ligados a proteínas ou lipoproteínas. O plasma é predominantemente aquoso e o sangue não funciona como a reserva de gordura em que ocorre o acúmulo esperado."
+    ]
+  },
+  "2024-regular-d2-cd7-108": {
+    "answerIndex": 1,
+    "reasons": [
+      "A rotação de culturas é a alternância de espécies cultivadas ao longo dos ciclos agrícolas. Aqui, a mudança envolve toda a estrutura da comunidade e as condições do ambiente em várias etapas.",
+      "A sucessão ecológica é uma mudança gradual na composição e na estrutura de uma comunidade. A introdução planejada de grupos vegetais imita essa substituição e o aumento de complexidade ao longo do tempo.",
+      "A coevolução exige mudanças hereditárias recíprocas em duas ou mais espécies que exercem pressões seletivas entre si. Introduzir espécies em etapas não demonstra esse processo evolutivo.",
+      "A seleção natural altera a frequência de características hereditárias em uma população ao longo das gerações. O enunciado descreve a formação de uma comunidade por etapas de estabelecimento.",
+      "A convergência adaptativa ocorre quando linhagens diferentes desenvolvem características semelhantes sob pressões parecidas. A transformação agroflorestal descrita é uma mudança na comunidade, sem evidência desse ganho de semelhança."
+    ]
+  },
+  "2024-regular-d2-cd7-112": {
+    "answerIndex": 1,
+    "reasons": [
+      "Um pai não daltônico transmite o X com alelo normal a todas as filhas. Mesmo que uma filha receba o alelo recessivo da mãe, ela será portadora, e não daltônica.",
+      "Com XᴺXᵈ na mãe e XᴺY no pai, as filhas recebem Xᴺ do pai e podem ser XᴺXᴺ ou XᴺXᵈ. Os filhos recebem Y do pai e podem ser XᴺY ou XᵈY, ou seja, não daltônicos ou daltônicos.",
+      "Não é certo que as duas possibilidades para filhas sejam de portadoras. A mãe também pode passar seu X normal. Pelo mesmo motivo, ela pode passar seu X recessivo a um filho, que então será daltônico.",
+      "A mãe pode transmitir o X recessivo a uma filha, tornando-a portadora, e pode transmitir o X normal a um filho. Por isso, nem todas as filhas estão livres do alelo e nem todos os filhos são daltônicos.",
+      "Com o X normal do pai, nenhuma filha pode reunir os dois alelos recessivos necessários para o quadro. Um filho pode manifestar o daltonismo se receber o X recessivo materno."
+    ]
+  },
+  "2024-regular-d2-cd7-115": {
+    "answerIndex": 2,
+    "reasons": [
+      "Vacúolos contráteis controlam o excesso de água e vacúolos digestivos participam da digestão intracelular. Essas funções não abrem e retraem os pseudópodes que mudam a forma da ameba.",
+      "Mitocôndrias fornecem ATP a vários processos. O componente que determina diretamente a remodelação da forma e os movimentos é a rede de filamentos de actina.",
+      "Os microfilamentos de actina do citoesqueleto se reorganizam e empurram ou retraem a borda celular. A formação de pseudópodes muda a forma, gera adesão ao substrato e permite o deslocamento da ameba.",
+      "O material genético codifica proteínas e regula sua produção. Ele não é a estrutura mecânica que se rearranja a cada projeção e retração de um pseudópode.",
+      "A membrana plasmática acompanha as mudanças de contorno e delimita a célula. A força e a organização das projeções móveis vêm principalmente do citoesqueleto de actina."
+    ]
+  },
+  "2024-regular-d2-cd7-117": {
+    "answerIndex": 4,
+    "reasons": [
+      "O fato de a espécie ter sido introduzida em outro país é contexto da observação. A vocalização tem uma função na comunicação entre os animais, que não depende de sinalizar sua origem.",
+      "O enunciado não associa o canto a substâncias poluentes. No contexto descrito, o chamado funciona como um sinal reprodutivo.",
+      "Uma população maior pode produzir mais canto audível, mas o chamado individual não é um aviso de superpopulação. É uma forma de comunicação ligada à reprodução.",
+      "Pererecas comem insetos, mas a vocalização descrita funciona na comunicação com indivíduos da própria espécie. Sua função é atrair uma parceira, não uma presa.",
+      "Em muitos anfíbios, os machos vocalizam durante a atividade reprodutiva. O canto permite que fêmeas da mesma espécie os localizem para o acasalamento."
+    ]
+  },
+  "2024-regular-d2-cd7-119": {
+    "answerIndex": 1,
+    "reasons": [
+      "Os dois lados longos já consomem 40 min. Restariam apenas 2 min para os 800 m dos lados curtos, mas só o trecho feito a favor da corrente leva 400/80 = 5 min.",
+      "Nos lados longos, o nadador usa 30 m/min de sua velocidade para anular a corrente. A componente ao longo do lado é √(50² − 30²) = 40 m/min. Os dois lados somam 1 600/40 = 40 min. Nos trechos curtos, os tempos são 400/80 = 5 min e 400/20 = 20 min. O total é 65 min.",
+      "Com os 40 min nos lados longos, um total de 72 min reservaria 32 min aos lados curtos. Suas velocidades são 80 e 20 m/min, o que dá 5 + 20 = 25 min nesses lados.",
+      "Subtrair 30 m/min dos 50 m/min em todos os lados trataria a corrente como contrária em todo o trajeto. Isso só vale no trecho curto feito contra ela.",
+      "O trecho contra a corrente é o mais lento por metro, a 20 m/min, mas tem apenas 400 m. Usar esse valor para o perímetro inteiro de 2 400 m daria 120 min e ignoraria os trechos de 40 e 80 m/min."
+    ]
+  },
+  "2024-regular-d2-cd7-121": {
+    "answerIndex": 0,
+    "reasons": [
+      "A normal é perpendicular ao piso horizontal e aponta para cima. O corpo tem tendência a deslizar para a esquerda em relação ao chão, então o atrito aponta para a direita. A soma tem as duas componentes e aponta para cima e para a direita.",
+      "Esquerda é o sentido da componente horizontal do movimento do garoto. O atrito do chão que se opõe ao deslizamento aponta para a direita, e a força normal também entra na soma.",
+      "A componente vertical para cima está correta. A componente horizontal deve apontar para a direita porque o atrito se opõe ao deslizamento para a esquerda.",
+      "Uma força vertical para cima representaria só a normal. Como há atrito ao primeiro contato, a força resultante do chão também possui componente horizontal.",
+      "A direção para a direita é a do atrito. Falta considerar a normal, que acrescenta uma componente vertical para cima."
+    ]
+  },
+  "2024-regular-d2-cd7-122": {
+    "answerIndex": 0,
+    "reasons": [
+      "Para congelar, a água precisa chegar à temperatura de solidificação e perder calor latente. Se o interior está acima dessa temperatura, o ambiente não resfria a água suficientemente. A geladeira pode manter um compartimento abaixo do ponto de congelamento.",
+      "A umidade pode influenciar a evaporação, mas não é o critério que decide se a temperatura da água chega à de solidificação nas condições dadas.",
+      "O isolamento retarda a troca de calor com o exterior. Isso ajuda a explicar como o iglu permanece mais quente, mas o que impede a água de congelar nas condições mostradas é a temperatura interna acima do ponto de solidificação.",
+      "A convecção altera a velocidade com que ocorre a troca de calor. Mesmo sem correntes de convecção, o estado da água em equilíbrio depende de estar acima ou abaixo da temperatura de solidificação para a pressão local.",
+      "O problema não indica uma pressão excepcional. À pressão atmosférica, a água pode congelar perto de 0 °C. A temperatura do interior é a explicação necessária."
+    ]
+  },
+  "2024-regular-d2-cd7-123": {
+    "answerIndex": 0,
+    "reasons": [
+      "Nos dois compostos, aparece a carboxila –C(=O)OH, uma carbonila ligada a uma hidroxila no mesmo carbono. Esse grupo define a função ácido carboxílico.",
+      "O segundo composto tem uma carbonila de cetona no anel, ligada a carbonos nos dois lados. No primeiro, a carbonila descrita integra a carboxila e não constitui cetona.",
+      "O segundo composto possui uma ligação C=C alifática. As ligações do anel benzênico do primeiro pertencem ao sistema aromático e não caracterizam uma função alceno comum aos dois.",
+      "No primeiro, o –OH ligado diretamente ao anel aromático forma um fenol. O –OH das duas carboxilas também não conta como álcool, pois está ligado ao carbono da carbonila.",
+      "O primeiro composto possui hidroxila fenólica no anel aromático. O segundo, com anel não aromático e hidroxila pertencente à carboxila, não tem a função fenol."
+    ]
+  },
+  "2024-regular-d2-cd7-125": {
+    "answerIndex": 2,
+    "reasons": [
+      "Colisões podem transferir energia entre partículas, mas não identificam a origem da emissão persistente. Na placa, a luz corresponde a transições eletrônicas no material dopado.",
+      "A cor percebida é resultado da energia dos fótons emitidos. Ela não é um processo físico que sustenta a emissão depois que a iluminação é desligada.",
+      "A iluminação inicial excita elétrons e pode deixá-los temporariamente em estados que retardam seu retorno. Ao voltarem a estados de menor energia, são emitidos fótons. Essa emissão retardada explica a fosforescência.",
+      "A fosforescência envolve os níveis eletrônicos do material e pode ser ativada pela luz ambiente. Não depende de decaimento radioativo ou mudanças na composição dos núcleos.",
+      "A reflexão devolveria luz incidente apenas enquanto ela estivesse chegando. O brilho após apagar a luz exige emissão de fótons pelo próprio material."
+    ]
+  },
+  "2024-regular-d2-cd7-128": {
+    "answerIndex": 4,
+    "reasons": [
+      "Oxidar os cátions exigiria retirar elétrons deles em uma reação química. O efeito apresentado vem do rearranjo das cargas do grafeno junto aos íons da gota, sem exigir essa reação.",
+      "Servir como barreira à passagem da água não produz, por si só, uma tensão elétrica. O efeito depende dos íons dissolvidos e da mobilidade eletrônica do grafeno.",
+      "O enunciado não descreve uma reação catalisada cuja velocidade dependa de energia de ativação. Ele indica uma interação entre cargas na interface do grafeno com a gota.",
+      "Formar um novo sólido compósito não é necessário para o efeito. Os íons podem influenciar a distribuição de cargas enquanto estão na interface entre a água e o grafeno.",
+      "Os cátions da gota atraem e reorganizam elétrons móveis do grafeno. A separação de cargas na interface cria uma diferença de potencial, que pode originar corrente quando o circuito é fechado."
+    ]
+  },
+  "2024-regular-d2-cd7-130": {
+    "answerIndex": 2,
+    "reasons": [
+      "Na compressão, o pistão reduz o volume e realiza trabalho sobre a mistura. Esse é um consumo de trabalho mecânico, não a etapa em que o gás fornece trabalho útil ao pistão.",
+      "Na etapa III, a combustão fornece energia e aumenta a pressão do gás. É na expansão seguinte que o gás em alta pressão desloca o pistão e fornece trabalho.",
+      "Na etapa IV, os gases quentes se expandem e movem o pistão contra a pressão externa. Como a expansão idealizada é adiabática, a diminuição de energia interna se converte em trabalho do gás.",
+      "A rejeição de calor libera energia para fora do sistema. A conversão desejada em trabalho do gás no pistão já ocorreu durante a expansão.",
+      "A saída dos gases é a etapa de exaustão. Ela renova o conteúdo do cilindro para outro ciclo, mas não é o curso de potência causado pela expansão após a combustão."
+    ]
+  },
+  "2024-regular-d2-cd7-133": {
+    "answerIndex": 2,
+    "reasons": [
+      "Em 1 m³ de biogás, 70% correspondem a 700 L de metano. A massa de 300 g representaria cerca de 19 mol ou 413 L de metano, menos do que os 700 L necessários.",
+      "O volume correto de metano é 700 L. Multiplicar 700/22 mol por 16 g/mol dá cerca de 509 g, não 400 g.",
+      "Dez mol de etanol são 460 g. Dividindo pela densidade, obtém-se cerca de 590 mL, equivalentes a 1 m³ de biogás. A fração de metano ocupa 700 L. Logo, a massa é (700/22) × 16 ≈ 509 g, arredondada para 510 g.",
+      "590 é o valor aproximado, em mililitros, do volume dos 10 mol de etanol. Essa grandeza não é a massa de metano e ainda é preciso aplicar a composição do biogás.",
+      "Cerca de 720 g seria a massa se os 1 000 L do biogás fossem tratados como metano puro. A composição dada é de 70%, portanto entram no cálculo somente 700 L de metano."
+    ]
+  },
+  "2024-regular-d2-cd7-134": {
+    "answerIndex": 4,
+    "reasons": [
+      "A fitoestabilização pode diminuir a mobilidade e a exposição ao contaminante. O mercúrio permanece no solo ou na região das raízes, então a estratégia não o retira da área.",
+      "Transferir o mercúrio para o ar dispersa o contaminante no ambiente e pode levá-lo a outros locais. Isso não oferece a remoção controlada exigida para evitar sua entrada na cadeia alimentar.",
+      "Enzimas podem degradar certos contaminantes orgânicos, mas mercúrio é um elemento químico. É possível alterar sua forma química, não decompor o elemento por fitodegradação.",
+      "Imobilizar o mercúrio por ação de microrganismos pode reduzir sua disponibilidade. Essa estratégia não remove o metal da área e deixa o contaminante no ambiente.",
+      "Na fitoextração, plantas captam e acumulam o mercúrio. A colheita e a destinação segura dessa biomassa retiram o metal da área e reduzem o risco de os tecidos contaminados serem consumidos."
+    ]
+  },
+  "2024-regular-d2-cd7-135": {
+    "answerIndex": 3,
+    "reasons": [
+      "Uma massa da ordem de 10⁴ t surge ao considerar a pequena fração que não foi reciclada. O enunciado pede a bauxita evitada pelos 97,4% que foram reciclados.",
+      "3,9 × 10⁵ t é aproximadamente a massa de alumínio reciclado. A economia de bauxita é cinco vezes maior, pois 50 kg de bauxita produzem apenas 10 kg de alumínio.",
+      "A relação de 5 kg de bauxita por quilograma de alumínio deve multiplicar a massa reciclada, cerca de 3,896 × 10⁵ t. A alternativa não incorpora corretamente essa proporção.",
+      "A massa reciclada foi 0,974 × 4,0 × 10⁵ = 3,896 × 10⁵ t de alumínio. Cada tonelada de alumínio produzido exigiria 5 t de bauxita. Evitou-se, portanto, extrair 1,948 × 10⁶ t, aproximadamente 1,9 × 10⁶ t.",
+      "O cálculo correto dá quase 2 milhões de toneladas de bauxita. A ordem de grandeza de 2,0 × 10⁷ t seria dez vezes superior ao resultado."
+    ]
+  },
+  "2022-digital-d2-cd5-92": {
+    "answerIndex": 0,
+    "reasons": [
+      "Nos pneus, o carro rebate: o momento muda de mv para −mu, e o módulo do impulso é m(v + u), maior que mv nos blocos. Como os tempos são iguais, a força média é maior nos pneus. Nos blocos o carro para, perdendo toda a energia cinética inicial.",
+      "Parar nos blocos altera o momento de mv para zero. Rebater nos pneus provoca uma mudança maior porque o sentido se inverte, mas deixa alguma energia cinética no carro.",
+      "A força média segue o módulo do impulso, maior no rebote. As dissipações também diferem: parar remove toda a energia cinética do carro, enquanto rebater preserva parte dela.",
+      "A força média de fato é maior nos pneus, mas o carro sai dessa colisão com velocidade não nula. Perde menos energia do que no choque em que fica parado.",
+      "A dissipação maior é nos blocos. Com o mesmo tempo de choque, porém, os pneus produzem a maior força média porque mudam também o sentido do momento do carro."
+    ]
+  },
+  "2022-digital-d2-cd5-96": {
+    "answerIndex": 4,
+    "reasons": [
+      "A difração seria significativa para uma abertura com tamanho próximo do comprimento de onda. A abertura do telhado é muito maior que o comprimento de onda visível, e o espalhamento relevante vem das interfaces da garrafa.",
+      "Na absorção, parte da energia luminosa é retida pelo material. Para iluminar o cômodo, os raios precisam atravessar o conjunto e sair em direções diferentes.",
+      "A polarização seleciona ou modifica a orientação da oscilação do campo elétrico. Isso não explica a mudança de direção dos raios que passam entre o ar, a garrafa e a água.",
+      "Na reflexão, os raios retornam ao meio de origem. Embora possa haver reflexão parcial nas interfaces, o fenômeno que espalha a luz transmitida pelo cômodo é a refração nas superfícies.",
+      "A luz muda de velocidade ao passar entre meios de índices de refração diferentes. As superfícies curvas da garrafa refratam os raios em direções diversas e espalham a luz solar que atravessa a água."
+    ]
+  },
+  "2022-digital-d2-cd5-97": {
+    "answerIndex": 1,
+    "reasons": [
+      "A coagulação desestabiliza partículas finas e facilita sua agregação em flocos. Ela prepara a água para a separação, mas não é a etapa em que a maior parte dos sólidos sai.",
+      "Na decantação, os flocos formados anteriormente se depositam sob ação da gravidade. Retira-se a água da região superior, separada do lodo que concentra a maior parte dos sólidos.",
+      "A filtração remove partículas finas que ainda restam depois da decantação. Ela é importante para o polimento da água, mas a maior massa dos sólidos já se separou antes.",
+      "A desinfecção reduz o risco de transmissão de doenças ao inativar microrganismos. A remoção física da maior parte dos sólidos ocorre na decantação.",
+      "A fluoretação ajusta a concentração de fluoreto para prevenir cáries. Ela trata da composição de substâncias dissolvidas, e não da retirada de partículas em suspensão."
+    ]
+  },
+  "2022-digital-d2-cd5-98": {
+    "answerIndex": 4,
+    "reasons": [
+      "A glicólise ocorre no citosol e produz ATP por transferência direta de fosfato. Sua síntese de ATP não requer o fluxo de prótons pela membrana mitocondrial interna.",
+      "A fermentação lática regenera NAD⁺ a partir do piruvato e sustenta a glicólise sem depender da cadeia respiratória. A alteração na membrana mitocondrial atua em outra etapa.",
+      "O ciclo do ácido cítrico oxida intermediários e produz transportadores reduzidos como NADH. Ele pode sofrer efeitos indiretos, mas não usa o gradiente de prótons para fabricar ATP pela ATP sintase.",
+      "A oxidação do piruvato forma acetil-CoA e NADH. Essa conversão ocorre antes do ponto em que a termogenina desvia prótons da ATP sintase.",
+      "Na fosforilação oxidativa, a ATP sintase normalmente usa o retorno dos prótons para produzir ATP. A termogenina abre outra via de retorno e dissipa parte do gradiente como calor, desacoplando a respiração da síntese de ATP."
+    ]
+  },
+  "2022-digital-d2-cd5-101": {
+    "answerIndex": 2,
+    "reasons": [
+      "O daltonismo decorre de alterações na percepção das cores, geralmente ligadas aos pigmentos dos cones. Maior sensibilidade dos bastonetes indica melhor detecção de pouca luz.",
+      "Enxergar fora do intervalo visível dependeria de pigmentos capazes de captar outros comprimentos de onda. O enunciado fala em responder a menor intensidade luminosa, não em ampliar a faixa espectral.",
+      "Bastonetes detectam luz em baixa intensidade. Se são mais sensíveis, geram resposta com menos fótons e melhoram a visão do animal em ambientes com pouca iluminação.",
+      "O sentido do efeito está invertido: um receptor mais sensível requer menos luz para responder. Portanto, a necessidade de iluminação tende a diminuir.",
+      "A distinção de cores em ambiente iluminado depende principalmente da variedade e do funcionamento dos cones. A maior sensibilidade dos bastonetes só permite concluir sobre a detecção de luz escassa."
+    ]
+  },
+  "2022-digital-d2-cd5-104": {
+    "answerIndex": 0,
+    "reasons": [
+      "Quando uma espécie introduzida se espalha, pode ocupar espaço e competir com plantas nativas por luz, água e nutrientes. A redução ou substituição das populações nativas diminui a diversidade local.",
+      "A competição entre animais pelo fruto seria uma interação possível, mas não é necessária para o impacto indicado. O mecanismo direto é a planta introduzida disputar recursos e espaço com a flora original.",
+      "Ampliar as relações entre os seres vivos não demonstra perda de biodiversidade. A redução ocorre quando espécies nativas perdem espaço e recursos e se tornam menos abundantes.",
+      "Uma população pode ultrapassar a capacidade de suporte por um tempo, mas não se mantém indefinidamente acima dela sob as mesmas condições. A perda de espécies nativas decorre da competição durante a invasão.",
+      "Favorecer a dispersão de sementes nativas tenderia a ajudar essas plantas a se estabelecer. Isso não explica a redução da biodiversidade pela árvore introduzida."
+    ]
+  },
+  "2022-digital-d2-cd5-105": {
+    "answerIndex": 1,
+    "reasons": [
+      "A altura de 1 m serve para calcular o tempo de queda no lançamento horizontal. Não se deve deduzir a altura máxima a partir do alcance de 3 m por uma divisão direta.",
+      "Na primeira posição, 1 = gt²/2 dá t² = 0,2 s². Como o alcance é 3 m, v² = 9/0,2 = 45 m²/s². No lançamento para cima, a velocidade chega a zero no topo, então h = v²/(2g) = 45/20 = 2,25 m acima do bocal.",
+      "A altura máxima não é a soma de 3 m horizontais com 1 m vertical. Essas medidas determinam o tempo de queda e a velocidade de saída, que então entram no cálculo da subida.",
+      "Dividir 45 m²/s² apenas por 10 m/s² daria 4,50 m. A relação cinemática no ponto mais alto é v² = 2gh, de modo que também se divide por 2.",
+      "A velocidade inicial precisa ser deduzida do alcance horizontal e do tempo de queda. Com os valores dados, v² é 45 m²/s² e não há energia inicial suficiente para alcançar 5 m acima do bocal."
+    ]
+  },
+  "2024-regular-d1-cd4-48": {
+    "answerIndex": 1,
+    "reasons": [
+      "A passagem trata dos poderes de decisão dentro do Conselho. Nem o assento permanente nem o veto demonstram que as forças armadas dos países têm a mesma capacidade.",
+      "Cinco integrantes podem bloquear resoluções, uma prerrogativa que os outros dez não possuem. Essa diferença formal de influência revela uma assimetria política entre os membros.",
+      "Um veto permite bloquear uma resolução mesmo quando há apoio de outros membros. Isso demonstra a capacidade de impedir uma decisão, não a formação de consenso entre vários polos.",
+      "O item não compara recursos militares, alianças ou posições geopolíticas. A regra do veto mostra que a capacidade institucional de decidir é distribuída de forma desigual.",
+      "O Conselho tem competências atribuídas pelos Estados, mas o veto distingue os membros permanentes dos demais. O ponto da questão é a desigualdade de poder dentro do órgão."
+    ]
+  },
+  "2024-regular-d1-cd4-51": {
+    "answerIndex": 3,
+    "reasons": [
+      "O planejamento familiar trata de decisões reprodutivas. O reconhecimento constitucional discutido na questão se refere ao patrimônio territorial e cultural das comunidades.",
+      "O reconhecimento dos quilombos valoriza práticas e identidades das próprias comunidades. A questão não descreve uma política para alterar suas crenças.",
+      "A garantia territorial é mais abrangente que um programa de construção de moradias. Ela diz respeito à permanência das comunidades e ao reconhecimento de direitos sobre terras que ocupam.",
+      "A Constituição tornou esses grupos e territórios objeto de políticas de inserção social. O reconhecimento dos direitos territoriais quilombolas no artigo 68 do ADCT é um exemplo de como o Estado passou a responder a demandas antes negligenciadas.",
+      "Uniformizar o ensino não responde ao problema da invisibilidade territorial e cultural. A inclusão reconhece particularidades dessas comunidades, em vez de impor o mesmo modelo a todas."
+    ]
+  },
+  "2024-regular-d1-cd4-65": {
+    "answerIndex": 3,
+    "reasons": [
+      "Praças podem servir ao lazer, mas o texto descreve a visibilidade de conflitos, a troca de argumentos e a negociação de interesses.",
+      "Ter uma demanda visível no espaço público permite que outros grupos tomem conhecimento dela. Isso não equivale ao monitoramento da população por uma autoridade.",
+      "A possibilidade de diálogo pode ajudar a administrar conflitos. O texto afirma, porém, que as oposições continuam existindo e não promete o fim da violência.",
+      "Quando divergências podem ser expostas, debatidas e negociadas publicamente, mais grupos podem participar das decisões coletivas. Essa participação ajuda a construir a democracia.",
+      "A passagem não menciona a criação de ocupações ou a mudança das formas de trabalho. A função destacada é política: dar espaço ao debate de questões coletivas."
+    ]
+  },
+  "2024-regular-d1-cd4-66": {
+    "answerIndex": 1,
+    "reasons": [
+      "O texto atribui a hostilidade aos senhores coloniais, não ao monarca. O imperador aparece promulgando leis que limitavam a exploração indígena.",
+      "Os colonizadores que dependiam da exploração do trabalho indígena viam Las Casas como ameaça a seus interesses. Entre os grupos que sofriam os abusos, sua atuação como defensor e denunciante explica o respeito que recebia.",
+      "A população da colônia não reagiu como um bloco. A narrativa contrapõe quem explorava os indígenas a quem sofria a exploração, sem atribuir a aprovação aos governantes locais.",
+      "A alternativa inverte os polos da reação. Os colonizadores espanhóis são apresentados como adversários de Las Casas, enquanto a posição da metrópole não é descrita como desprezo pelo bispo.",
+      "O bispo é retratado como defensor dos que sofriam a violência colonial. O texto não atribui sua popularidade aos traficantes de pessoas escravizadas."
+    ]
+  },
+  "2024-regular-d1-cd4-68": {
+    "answerIndex": 1,
+    "reasons": [
+      "A defesa de direitos sociais pode fazer parte de um movimento antirracista, mas a reivindicação específica do trecho é ampliar quem é ouvido e representado dentro da própria luta.",
+      "O texto reconhece experiências variadas dentro das comunidades negras, incluindo diferenças de gênero, sexualidade, deficiência e condições de vida. A reivindicação é integrar essa diversidade ao movimento.",
+      "O fragmento não propõe uma hierarquia entre tradições culturais. Ele critica a concentração da representação em um perfil e reivindica espaço para outros integrantes.",
+      "O texto pede o reconhecimento de pessoas negras com experiências distintas. Não apresenta uma defesa de superioridade ou dominação de um grupo sobre outro.",
+      "A centralidade de homens negros heterossexuais é exatamente o modelo que a passagem questiona. O movimento defende a presença de mais vozes dentro da luta."
+    ]
+  },
+  "2024-regular-d1-cd4-70": {
+    "answerIndex": 3,
+    "reasons": [
+      "O deslocamento por rios é descrito como meio de abastecimento e negociação. Os textos não atribuem às rotas uma função de fuga pela floresta.",
+      "Os regatões aparecem como comerciantes itinerantes. O texto não liga sua atuação à contratação de trabalhadores nos seringais.",
+      "A lista de produtos exemplifica a variedade do comércio. Não há indicação de que os regatões transmitissem fórmulas farmacêuticas às comunidades.",
+      "Ao negociar com indígenas, quilombolas, produtores e comerciantes locais, os regatões ligavam comunidades dispersas. As trocas recorrentes formavam redes de contato, abastecimento e convivência no interior amazônico.",
+      "O comércio levava mercadorias aos territórios e estabelecia contatos entre grupos. Os textos não indicam a criação de espaços recreativos como seu efeito."
+    ]
+  },
+  "2024-regular-d1-cd4-71": {
+    "answerIndex": 0,
+    "reasons": [
+      "As mães transformaram a busca por seus familiares desaparecidos em denúncia pública da repressão estatal. Os desaparecimentos forçados e os abusos da ditadura são violações de direitos humanos.",
+      "A mobilização tinha como foco o destino de pessoas desaparecidas sob a ditadura, sem limitar a denúncia à segurança de jovens de bairros periféricos.",
+      "A violência denunciada partia do aparato repressivo do Estado. A questão não se refere a agressões praticadas no espaço doméstico.",
+      "O texto não apresenta diferenças de renda ou acesso a recursos como motivo imediato do protesto. A denúncia se dirige à repressão e aos desaparecimentos.",
+      "O desrespeito a princípios democráticos caracteriza o contexto da ditadura, mas é amplo demais para identificar o problema concreto tornado público pelas mães: as violações cometidas contra pessoas e famílias."
+    ]
+  },
+  "2024-regular-d1-cd4-75": {
+    "answerIndex": 2,
+    "reasons": [
+      "A Ação Integralista Brasileira surgiu na década de 1930, depois do contexto em que os artistas defenderam o fim da escravidão. Os textos não os ligam ao integralismo.",
+      "O trecho identifica Castro Alves com o Romantismo e descreve Chiquinha Gonzaga como compositora. A ligação entre eles é uma causa política e social, não uma escola literária.",
+      "Chiquinha Gonzaga atuou em defesa do fim da escravidão, e Castro Alves denunciou a violência escravista em sua produção literária. Essas ações convergem no movimento abolicionista.",
+      "A política indigenista tem como foco os povos indígenas. Os textos tratam da luta contra a escravidão e da denúncia da violência sofrida por pessoas escravizadas.",
+      "Não há nos textos uma proposta de desenvolvimento econômico nacional. O tema que une as trajetórias é a oposição à escravidão."
+    ]
+  },
+  "2024-regular-d1-cd4-77": {
+    "answerIndex": 4,
+    "reasons": [
+      "Serviços de saúde reprodutiva podem integrar uma rede de políticas públicas, mas planejamento familiar não resolve, por si só, a exclusão social e econômica descrita.",
+      "Concentrar refugiados em espaços separados tende a reforçar a fronteira social. O problema exige acesso à sociedade que os acolhe, não isolamento.",
+      "A integração não exige abandonar línguas, referências e costumes. A uniformização pode gerar outra forma de exclusão ao condicionar o acolhimento à renúncia dessas diferenças.",
+      "Diferenciar pessoas para limitar sua participação reforça o mecanismo que separa admitidos e rejeitados. O desafio é abrir oportunidades sem discriminação.",
+      "A admissão legal precisa poder resultar em participação efetiva. Acesso ao trabalho, à educação e a serviços públicos reduz a exclusão que pode persistir depois da travessia."
+    ]
+  },
+  "2024-regular-d1-cd4-80": {
+    "answerIndex": 2,
+    "reasons": [
+      "A disponibilidade de um método contraceptivo amplia as possibilidades de controle da fecundidade, mas não permite concluir que médicos perderam seu papel de orientação ou prescrição.",
+      "O texto situa a difusão da pílula em meio a debates populacionais e à expansão farmacêutica. Não atribui à mídia estatal o desaparecimento de argumentos morais.",
+      "Um novo método de controle da fecundidade tornou mais concreta a discussão sobre decidir se e quando ter filhos. Sua difusão ampliou o debate público sobre planejamento familiar, já em curso no contexto das discussões demográficas.",
+      "O crescimento das farmacêuticas explica parte do contexto de difusão comercial. Não demonstra que a pesquisa científica passou a se concentrar no sistema privado de saúde.",
+      "A contracepção pode suscitar controvérsias religiosas, mas o texto não estabelece que as doutrinas se tornaram mais rígidas. A consequência indicada é a ampliação do debate sobre planejamento familiar."
+    ]
+  },
+  "2024-regular-d1-cd4-82": {
+    "answerIndex": 4,
+    "reasons": [
+      "Os ventos alísios têm relação com a circulação atmosférica de grande escala. Os textos relacionam a perda de árvores à redução de vapor de água disponibilizado localmente.",
+      "Menos cobertura vegetal não implica solo mais frio. A perda de sombra e de resfriamento por evapotranspiração pode aumentar o aquecimento da superfície.",
+      "Os textos apresentam um processo de reciclagem de água entre vegetação e atmosfera na Amazônia. Não indicam redução da temperatura média dos oceanos.",
+      "A mudança de cobertura pode alterar a fração de radiação refletida pelo solo, mas o processo diretamente indicado no texto envolve água liberada pelas árvores para o ar, não refletividade.",
+      "Com menos árvores, há menos evapotranspiração. A redução de vapor disponível enfraquece a formação de nuvens e chuvas convectivas quando o ar aquecido sobe e esfria."
+    ]
+  },
+  "2024-regular-d1-cd4-87": {
+    "answerIndex": 2,
+    "reasons": [
+      "A ocorrência de um dos tremores na costa não faz das planícies costeiras a sua causa. O indício central é a atividade da placa de Nazca.",
+      "Uma bacia continental é uma estrutura geológica que pode acumular sedimentos. Ela não explica a distribuição dos abalos entre o limite andino e o interior distante da placa.",
+      "A placa de Nazca mergulha sob a Sul-Americana no limite andino. A posição das localidades em relação a essa zona ajuda a entender o contraste entre a forte atividade no Chile, sua influência no oeste amazônico e os tremores geralmente menores no interior paulista.",
+      "A denudação resulta do desgaste e da remoção de material da superfície. O mecanismo indicado pelos relatos está ligado à liberação de energia no interior da Terra.",
+      "Escarpas podem caracterizar o relevo regional, mas a inclinação de uma encosta não é o fator usado neste item para explicar a diferença entre as magnitudes sísmicas."
+    ]
+  },
+  "2024-regular-d1-cd4-89": {
+    "answerIndex": 2,
+    "reasons": [
+      "A flexibilização de critérios ambientais seria uma mudança regulatória. A pergunta trata do que aconteceu com a relação cotidiana das famílias com as localidades atingidas.",
+      "A comunidade pode conservar suas lembranças e se reorganizar, mas o relato enfatiza que perder casas e referências do cotidiano abalou, em vez de consolidar, a experiência do lugar.",
+      "O deslocamento separou pessoas das casas, rotinas e lugares em que suas histórias se formaram. A perda dessas referências materiais fragilizou vínculos afetivos com o espaço vivido.",
+      "O texto não demonstra que a exploração de recursos terminou. O efeito em destaque é a ruptura produzida na vida das famílias e em seus laços com o território.",
+      "O relato enfatiza perdas e mudanças permanentes após o desastre. Não apresenta o resgate de tradições ancestrais como seu resultado."
+    ]
+  },
+  "2025-regular-d2-cd5-91": {
+    "answerIndex": 2,
+    "reasons": [
+      "A reflexão é o retorno de uma onda ao encontrar uma superfície. A lâmpada aquece a mariposa por emitir energia que atravessa o espaço e pode ser absorvida pelo inseto.",
+      "A refração descreve a mudança de velocidade e, em geral, de direção de uma onda que cruza uma interface. Ela não explica o transporte de energia térmica de uma fonte distante.",
+      "A lâmpada emite radiação eletromagnética, inclusive infravermelho. Essa radiação transporta energia mesmo no vácuo. Ao absorvê-la, a mariposa pode se aquecer sem depender de um fluido.",
+      "A dispersão ocorre quando diferentes comprimentos de onda se propagam de maneiras distintas. O aquecimento não exige separar as cores da luz emitida pela lâmpada.",
+      "A convecção exige movimento de um fluido, como o ar aquecido que sobe. O enunciado procura um mecanismo que continue possível na ausência de fluido."
+    ]
+  },
+  "2025-regular-d2-cd5-92": {
+    "answerIndex": 1,
+    "reasons": [
+      "A umidade pode influenciar a fisiologia de anfíbios. O texto, porém, identifica a origem da toxina na cadeia alimentar e não relaciona sua obtenção à umidade.",
+      "No ambiente natural, os anfíbios ingerem artrópodes que contêm substâncias tóxicas vindas de plantas. Sem essas presas na alimentação do cativeiro, os sapinhos deixam de receber e acumular a toxina.",
+      "Uma adaptação evolutiva exigiria mudanças hereditárias ao longo de gerações. A ausência de toxicidade em animais criados sem a dieta natural já se explica pela falta dos compostos alimentares.",
+      "Mudar padrões de atividade ou de defesa não explica a ausência da substância por si só. O vínculo direto apresentado no texto é a ausência das presas que fornecem o veneno.",
+      "O texto não descreve diferenças genéticas entre grupos. Mesmo animais capturados no ambiente natural perdem toxicidade nas condições artificiais, o que aponta para a dieta."
+    ]
+  },
+  "2025-regular-d2-cd5-93": {
+    "answerIndex": 3,
+    "reasons": [
+      "O antígeno é a substância reconhecida pelo sistema imune. A ligação capaz de neutralizar o vírus é realizada pelos anticorpos produzidos contra ele.",
+      "A aglutinação pode resultar de anticorpos que se ligam a várias partículas. O antígeno da vacina funciona como estímulo para produzir a resposta, e não como o agente que aglutina.",
+      "A aplicação de imunoglobulinas prontas seria imunização passiva. No esquema, aplica-se uma vacina com vírus inativado para que o organismo produza suas próprias defesas.",
+      "O esquema mostra a aplicação de um antígeno que conserva estruturas reconhecíveis do vírus. O sistema imune reage produzindo anticorpos específicos, proteínas que reconhecem e podem neutralizar a partícula viral.",
+      "A vacina desencadeia uma resposta específica, que inclui produção de anticorpos e formação de memória imunológica. Manter inalterada a quantidade de anticorpos prévios não descreve esse efeito."
+    ]
+  },
+  "2025-regular-d2-cd5-94": {
+    "answerIndex": 3,
+    "reasons": [
+      "O capim introduzido se espalha graças à competição intensa. O texto sugere que ele passa a ocupar espaços e recursos antes usados por plantas nativas, em vez de diversificar o conjunto de nichos.",
+      "O assoreamento envolve a deposição de sedimentos nas águas. A capacidade de competir e cobrir grandes áreas, destacada no texto, não aponta diretamente para esse processo.",
+      "A infiltração depende de condições como textura, compactação e cobertura do solo. O texto estabelece sobretudo vantagem competitiva do capim, suficiente para prever perda de espécies nativas.",
+      "A espécie invasora pode ocupar espaço e disputar luz, água e nutrientes com a vegetação local. Ao excluir parte das plantas nativas, ela reduz a diversidade vegetal do Cerrado.",
+      "O texto não descreve redução da inflamabilidade ou interrupção de queimadas. A consequência diretamente fundamentada pela rápida expansão e competição é a perda de flora nativa."
+    ]
+  },
+  "2025-regular-d2-cd5-95": {
+    "answerIndex": 2,
+    "reasons": [
+      "O Cerrado é uma savana de estação seca definida, mas há também uma estação chuvosa. A Caatinga oferece o paralelo mais próximo com as condições semiáridas e a escassez descritas.",
+      "Os Pampas são marcados por campos em clima predominantemente subtropical. Essa combinação é menos semelhante ao ambiente quente e seco descrito para o lagarto.",
+      "A Caatinga tem clima predominantemente semiárido e longos períodos secos. Entre os biomas e ambientes das opções, é o que apresenta pressões ambientais mais semelhantes às do deserto mencionado.",
+      "A restinga se desenvolve sobre solos arenosos do litoral. Embora esses solos possam drenar rapidamente, o ambiente costeiro não é o paralelo mais próximo do semiárido entre as opções.",
+      "O Pantanal é marcado por inundações periódicas e fortes variações no nível da água. Esse regime contrasta com a escassez prolongada característica do ambiente citado."
+    ]
+  },
+  "2025-regular-d2-cd5-96": {
+    "answerIndex": 3,
+    "reasons": [
+      "Água dura contém concentrações elevadas de íons como cálcio e magnésio. A condição do enunciado exige a remoção de sais dissolvidos, e não a manutenção desses íons.",
+      "Água pesada tem deutério no lugar da maior parte do hidrogênio comum. Essa diferença isotópica não é consequência da separação de sais por destilação.",
+      "Água sanitária é uma solução de hipoclorito usada principalmente para desinfecção. Ela contém solutos adicionados e não corresponde à água purificada do item.",
+      "A destilação separa a água dos sais pouco voláteis. A água evapora e o vapor é condensado em outro recipiente, enquanto os sais dissolvidos permanecem predominantemente no recipiente inicial.",
+      "Água oxigenada é uma solução que contém peróxido de hidrogênio. A retirada de sais não transforma água em peróxido nem define esse produto."
+    ]
+  },
+  "2025-regular-d2-cd5-97": {
+    "answerIndex": 0,
+    "reasons": [
+      "No escuro, a pupila dilata para deixar passar mais luz. Com a abertura maior, mais luz do flash chega ao fundo do olho e a luz refletida na região vascular pode retornar à câmera com aspecto avermelhado.",
+      "A retração diminui a abertura e limita a entrada de luz. Em baixa iluminação, a pupila está normalmente dilatada e o vermelho aparece na luz refletida, não porque a retração seleciona esse comprimento de onda.",
+      "A pupila não direciona seletivamente o vermelho aos bastonetes, e estar retraída reduziria o fluxo. O efeito fotografado depende da iluminação e da reflexão no fundo do olho.",
+      "Cones participam da visão de cor, mas o vermelho da fotografia não é uma resposta visual registrada pelo olho. Surge da luz do flash que retorna à câmera por uma pupila dilatada.",
+      "A pupila está mesmo dilatada, porém isso aumenta a abertura para a luz que chega, sem selecionar azul, verde ou vermelho para os bastonetes."
+    ]
+  },
+  "2025-regular-d2-cd5-99": {
+    "answerIndex": 0,
+    "reasons": [
+      "A lipase ácida lisossômica atua no ambiente ácido dos lisossomos, quebrando ésteres de colesterol e triglicerídeos. Quando essa enzima é deficiente, seus substratos se acumulam nessas organelas e nos tecidos.",
+      "Ribossomos fazem a síntese de proteínas. Embora sejam necessários para produzir enzimas, não são o local em que a lipase ácida degrada os lipídios citados.",
+      "Mitocôndrias produzem ATP e participam da oxidação de ácidos graxos. A etapa descrita é a hidrólise de ésteres de colesterol e triglicerídeos dentro do lisossomo.",
+      "Peroxissomos atuam em reações oxidativas, como a quebra de certos ácidos graxos. A doença citada interfere na digestão lisossômica de lipídios.",
+      "O retículo endoplasmático liso tem papel importante na síntese de lipídios. Aqui o problema envolve a falta de degradação por uma enzima que atua em lisossomos."
+    ]
+  },
+  "2025-regular-d2-cd5-100": {
+    "answerIndex": 0,
+    "reasons": [
+      "Árvores retiram CO₂ do ar na fotossíntese e usam seu carbono para construir biomassa. O crescimento das árvores pode aumentar o estoque de carbono na vegetação e no solo.",
+      "A geração eólica pode evitar emissões quando substitui a queima de combustíveis fósseis. A turbina não retira do ar o CO₂ que já foi emitido.",
+      "A energia solar pode atender ao consumo elétrico com menor necessidade de geração fóssil. Isso reduz possíveis novas emissões, mas não é uma captura direta do gás atmosférico.",
+      "Manter combustíveis fósseis no subsolo evita que seu carbono seja liberado pela queima. O mecanismo não reduz diretamente o estoque que já está no ar.",
+      "Gerar menos resíduos pode reduzir emissões da produção ou do descarte. Isso não equivale a retirar CO₂ atmosférico pelo crescimento de novo material vegetal."
+    ]
+  },
+  "2025-regular-d2-cd5-104": {
+    "answerIndex": 1,
+    "reasons": [
+      "O ponto 1 está acima do centro da tela. As setas do campo elétrico apontam para cima, mas a carga negativa do feixe faz a força apontar para baixo.",
+      "Na Figura 2, o feixe parte para a direita e cruza um campo orientado para cima. Como F = qE e q dos elétrons é negativo, a força os desvia para baixo. O ponto abaixo do centro é o 2.",
+      "O ponto 3 fica deslocado lateralmente no plano da tela. O campo da Figura 2 provoca desvio vertical, sem componente que dirija o feixe a esse ponto lateral.",
+      "O ponto 4 corresponde ao deslocamento lateral oposto ao do ponto 3. A força elétrica mostrada produz desvio na vertical, de modo que o feixe não vai a esse lado da tela.",
+      "O ponto 5 está na direção central sem desvio. O campo transversal exerce força sobre as cargas negativas e desloca o feixe para baixo antes de ele alcançar a tela."
+    ]
+  },
+  "2025-regular-d2-cd5-105": {
+    "answerIndex": 1,
+    "reasons": [
+      "A reflexão pode devolver ondas acústicas e produzir ecos. A quebra exige que as vibrações do cristal recebam energia de forma muito eficiente, o que depende da coincidência de frequências.",
+      "Quando a frequência da voz coincide com uma frequência natural da taça, ocorre ressonância. A energia se transfere com eficiência, a amplitude das vibrações do cristal aumenta e a taça pode quebrar.",
+      "A interferência envolve a superposição de ondas. A velocidade do som depende sobretudo do meio e não é o parâmetro da nota que faz a taça vibrar em ressonância.",
+      "O fenômeno é a ressonância, mas o timbre diferencia a qualidade sonora de fontes com uma mesma nota. A condição decisiva é uma componente da voz ter frequência próxima da frequência natural da taça.",
+      "Reflexão não é o mecanismo que faz a taça responder seletivamente a uma nota. A amplitude afeta a intensidade da excitação, mas a coincidência entre frequências permite a ressonância."
+    ]
+  },
+  "2025-regular-d2-cd5-106": {
+    "answerIndex": 2,
+    "reasons": [
+      "A figura do borneol mostra dez carbonos. Oxidar a hidroxila de um álcool secundário a uma cetona não corta a cadeia nem remove um carbono.",
+      "Esta fórmula mantém somente nove carbonos e propõe 17 hidrogênios. A oxidação mantém o esqueleto de dez carbonos e retira dois hidrogênios do borneol.",
+      "O borneol mostrado tem dez carbonos e fórmula C₁₀H₁₈O. Para transformar –CHOH– em –C(=O)–, saem dois hidrogênios e o mesmo oxigênio passa a integrar a carbonila. A cânfora é C₁₀H₁₆O.",
+      "A contagem de dez carbonos e dezesseis hidrogênios está correta. A função cetona provém da transformação da hidroxila em carbonila, sem acrescentar um segundo átomo de oxigênio.",
+      "Na estrutura mostrada há um único átomo de oxigênio, que é preservado na carbonila. Os 18 hidrogênios são do borneol, e dois deles são retirados ao formar a cetona."
+    ]
+  },
+  "2025-regular-d2-cd5-109": {
+    "answerIndex": 4,
+    "reasons": [
+      "Uma hidrólise envolve a quebra de uma ligação com participação de água. O esquema mostra o ácido aquecido, uma molécula orgânica menor e CO₂, sem água como reagente.",
+      "Fenilação seria introduzir um grupo fenila. O anel aromático permanece no produto e não se ganha um novo grupo fenila.",
+      "A esterificação forma uma ligação do tipo –C(=O)O– entre cadeias derivadas de um ácido e um álcool. No esquema, a carboxila desaparece e o produto permanece um fenol.",
+      "A hidrogenação acrescentaria hidrogênio, geralmente reduzindo uma ligação múltipla. A transformação mostrada preserva o anel e elimina o grupo carboxílico na forma de CO₂.",
+      "Na figura, o ácido anacárdico perde seu grupo –COOH e libera CO₂ ao ser aquecido. A remoção da carboxila, produzindo cardanol, caracteriza descarboxilação."
+    ]
+  },
+  "2025-regular-d2-cd5-110": {
+    "answerIndex": 4,
+    "reasons": [
+      "A massa de 2,00 mg corresponde ao início. A amostra perde metade do cobalto-60 remanescente a cada 5,3 anos de armazenamento.",
+      "1,00 mg restaria após uma única meia-vida. O armazenamento de 26,5 anos corresponde a cinco intervalos de 5,3 anos.",
+      "Dividir 2,00 mg por cinco daria 0,40 mg, mas a meia-vida se aplica de modo multiplicativo. A massa é reduzida pela metade cinco vezes.",
+      "Após quatro meias-vidas, restam 2,00/16 = 0,125 mg, próximos de 0,13 mg. Os 26,5 anos incluem uma quinta redução à metade.",
+      "26,5/5,3 = 5 meias-vidas. A massa restante é 2,00 × (1/2)⁵ = 2,00/32 = 0,0625 mg, portanto a opção mais próxima é 0,06 mg."
+    ]
+  },
+  "2025-regular-d2-cd5-111": {
+    "answerIndex": 1,
+    "reasons": [
+      "Bioacumulação envolve o acúmulo de substâncias, como certos contaminantes persistentes, nos tecidos. O esquema destaca sobras orgânicas usadas como fertilizante, uma fonte de nutrientes.",
+      "A etapa 4 mostra o uso das sobras como fertilizante. Com manejo adequado, evita-se lançar grandes cargas de nitrogênio e fósforo na água, onde o excesso desses nutrientes pode estimular algas e promover eutrofização.",
+      "A redução da camada de ozônio envolve processos atmosféricos com substâncias como os CFCs. A destinação das sobras do biodigestor está ligada ao controle de nutrientes no solo e na água.",
+      "A inversão térmica depende da disposição vertical das camadas de ar e pode reter poluentes. A etapa 4 evita o despejo inadequado de nutrientes, não a formação desse perfil atmosférico.",
+      "Chuva ácida é favorecida por gases como óxidos de enxofre e nitrogênio na atmosfera. O impacto evitado nesta etapa é o enriquecimento excessivo dos corpos de água com nutrientes."
+    ]
+  },
+  "2025-regular-d2-cd5-112": {
+    "answerIndex": 3,
+    "reasons": [
+      "A hemofilia é um distúrbio hereditário ligado à deficiência de fatores de coagulação. A oferta de betacaroteno não corrige essa deficiência genética.",
+      "O escorbuto está ligado à falta de vitamina C, necessária para a síntese de colágeno. O arroz dourado fornece um precursor da vitamina A.",
+      "O raquitismo se associa principalmente à deficiência de vitamina D ou a alterações no metabolismo mineral. Não é a carência que o betacaroteno procura combater.",
+      "O betacaroteno pode ser convertido em vitamina A, que fornece o retinal usado em pigmentos visuais dos bastonetes. Sua deficiência prejudica a adaptação ao escuro e pode causar cegueira noturna.",
+      "A anemia perniciosa decorre da má absorção de vitamina B₁₂, ligada à falta de fator intrínseco. O betacaroteno é precursor de vitamina A, não de B₁₂."
+    ]
+  },
+  "2025-regular-d2-cd5-114": {
+    "answerIndex": 4,
+    "reasons": [
+      "9,3 kg de nióbio correspondem a 100 mol. A reação requer 10 mol de Al para cada 6 mol de Nb, portanto são necessários mais de 100 mol de Al antes mesmo de considerar o excesso.",
+      "3,0 kg são cerca de 111 mol de Al. A própria proporção da reação pede 166,7 mol para 100 mol de Nb, quantidade já maior que a indicada.",
+      "O ajuste de 10% é um excesso, portanto deve aumentar a massa estequiométrica de 4,5 kg. Uma massa de 4,1 kg seria menor que a necessária pela equação.",
+      "4,5 kg são obtidos pela relação 100 × (10/6) × 27 g. Ainda falta acrescentar os 10% de excesso de alumínio especificados no processo.",
+      "Os 9 300 g de Nb são 100 mol. A equação exige 100 × 10/6 mol de Al, ou 4,5 kg. Com 10% de excesso, 4,5 × 1,10 = 4,95 kg, aproximadamente 5,0 kg."
+    ]
+  },
+  "2025-regular-d2-cd5-118": {
+    "answerIndex": 1,
+    "reasons": [
+      "A 5,0 m/s, os 15 cm de diâmetro do feixe correspondem a 30 ms. Porém, o corpo também tem 20 cm de espessura, que contam durante a travessia completa.",
+      "O menor intervalo ocorre para a maior velocidade da figura, 5,0 m/s, e a menor espessura, 20 cm. Do primeiro contato à saída completa, a distância é 15 + 20 = 35 cm. Então 0,35/5,0 = 0,070 s = 70 ms.",
+      "Um intervalo de 300 ms é longo demais para a situação mais rápida. A 5,0 m/s, a pessoa percorre os 35 cm da travessia em apenas 70 ms.",
+      "400 ms pode surgir de considerar só os 20 cm do corpo e uma velocidade de 0,5 m/s. O limite para garantir a detecção deve levar em conta a travessia mais rápida.",
+      "0,35/0,5 = 0,70 s corresponde ao movimento mais lento mostrado. Configurar para 700 ms poderia perder a passagem do invasor que se move a 5,0 m/s."
+    ]
+  },
+  "2025-regular-d2-cd5-120": {
+    "answerIndex": 3,
+    "reasons": [
+      "Um fundo ferromagnético facilita o acoplamento ao campo, mas simplesmente imantar o material não é o objetivo da variação do campo. O aquecimento pretendido vem de correntes induzidas no fundo.",
+      "Átomos de ferro não precisam se deslocar macroscópicamente no metal. A variação do fluxo magnético provoca movimento de cargas, e a resistência do fundo converte energia elétrica em calor.",
+      "A energia é transferida pelo acoplamento eletromagnético entre bobina e panela, sem depender de uma onda que aqueça o vidro e depois a panela. O calor é gerado no próprio metal.",
+      "A corrente alternada na bobina cria um fluxo magnético variável pelo fundo condutor da panela. Esse fluxo induz correntes elétricas no metal, que dissipa energia na forma de calor pelo efeito Joule.",
+      "A convecção de ar aquecido não explica a geração de calor diretamente na base da panela. A figura mostra a interação do campo da bobina com o fundo condutor."
+    ]
+  },
+  "2025-regular-d2-cd5-123": {
+    "answerIndex": 3,
+    "reasons": [
+      "Há dois mols de gás em cada lado da equação, pois o TiO₂ é sólido. Alterar a pressão total por compressão não favorece um lado sobre o outro pela contagem de mols gasosos.",
+      "A reação direta é endotérmica, com ΔH positivo. Diminuir a temperatura favoreceria a direção que libera calor, a reação inversa.",
+      "O O₂ é produto da reação. Aumentar sua pressão parcial tende a deslocar o equilíbrio para o lado que o consome, reduzindo o avanço para TiCl₄.",
+      "O Cl₂ está entre os reagentes. Aumentar sua pressão parcial reduz o quociente da reação em relação ao valor de equilíbrio e favorece o sentido que consome Cl₂ e forma TiCl₄.",
+      "Como o TiO₂ é sólido puro, sua atividade não depende da massa presente enquanto a fase sólida continuar no sistema. Variar essa quantidade não desloca o equilíbrio descrito."
+    ]
+  },
+  "2025-regular-d2-cd5-124": {
+    "answerIndex": 2,
+    "reasons": [
+      "Uma coluna de 0,16 m exerceria p = 1 250 × 10 × 0,16 = 2 000 Pa. Isso é somente um quinto da capacidade de 10 000 Pa.",
+      "Com 0,50 m, a pressão seria 6 250 Pa e ainda sobraria margem para empilhar. A questão pede a altura que alcança o limite de pressão da laje.",
+      "A massa da pilha é ρAh e o peso é ρAhg. Dividindo pela área A da base, p = ρgh. Assim, h = 10⁴/(1 250 × 10) = 0,80 m.",
+      "Com o dobro da altura permitida, 1,60 m, a pilha também teria o dobro da pressão limite. A densidade e a gravidade não mudam quando se duplica a altura.",
+      "Uma coluna de 8,00 m geraria 100 000 Pa, dez vezes o limite da laje. É preciso incluir g = 10 m/s² ao converter a massa por área em pressão."
+    ]
+  },
+  "2025-regular-d2-cd5-126": {
+    "answerIndex": 1,
+    "reasons": [
+      "No escurecimento, a semirreação escrita para Ag₂S é invertida porque a prata se oxida. Soma-se +0,69 V a +1,23 V. No clareamento, a redução do Ag₂S combina-se com a oxidação do alumínio.",
+      "No escurecimento, Ag é oxidada no sentido inverso ao da semirreação do Ag₂S e O₂ é reduzido: 1,23 − (−0,69) = 1,92 V. No clareamento, Ag₂S é reduzido e Al é oxidado: −0,69 − (−1,68) = 0,99 V.",
+      "Os potenciais são grandezas intensivas. Balancear os elétrons ajusta coeficientes da equação, mas não autoriza multiplicar os potenciais das semirreações.",
+      "Para escurecer, o par de redução do oxigênio deve ser combinado com o par da prata no sentido de oxidação. Para clarear, os potenciais dos pares Ag₂S/Ag e Al³⁺/Al diferem em 0,99 V.",
+      "Um valor negativo para o clareamento contraria a reação espontânea descrita. O alumínio tem potencial de redução mais baixo que o Ag₂S, por isso sua oxidação dá uma diferença de potencial positiva."
+    ]
+  },
+  "2025-regular-d2-cd5-127": {
+    "answerIndex": 1,
+    "reasons": [
+      "Nas condições dadas, são necessários cerca de 0,108 mol de gases. Uma amostra de 2,3 g de bicarbonato fornece somente cerca de 0,070 mol de gases com rendimento de 80%.",
+      "De pV = nRT resultam 4/(0,082 × 453) ≈ 0,108 mol de gases. Cada mol de sólido gera 3 mol de gases em condições ideais. Com rendimento de 80%, a massa é 79 × 0,108/(3 × 0,80) ≈ 3,5 g.",
+      "É preciso contar os três produtos gasosos da equação, inclusive água em fase gasosa. Com essa proporção e o rendimento, 5,9 g gerariam mais gás do que os 4,00 L indicados.",
+      "Usar 6,8 g produziria cerca de 0,207 mol de gases com o rendimento dado. O volume desejado exige somente cerca de 0,108 mol nessas condições.",
+      "Um mol de bicarbonato não gera apenas um mol de gás. O coeficiente total dos produtos gasosos é três, e mesmo após corrigir a perda de rendimento bastam cerca de 3,5 g."
+    ]
+  },
+  "2025-regular-d2-cd5-128": {
+    "answerIndex": 3,
+    "reasons": [
+      "A trajetória pedida segue para norte e para cima. Como o vento já tem componentes para sul e para baixo, orientar as componentes do avião nesses mesmos sentidos o afastaria da posição desejada.",
+      "Somar 30 km/h para leste e subtrair 20 km/h para norte e 1 km/h para cima da velocidade desejada dá componentes no sentido errado. A relação correta exige subtrair o vetor vento inteiro da velocidade em relação ao solo.",
+      "Para atingir um ponto a leste, a componente resultante em relação ao solo deve ser para leste. Os valores de 200, 200 e 10 são os módulos desejados em relação ao solo, antes da correção pelo vento.",
+      "Seis minutos são 0,1 h, então a velocidade em relação ao solo deve ser (200, 200, 10) km/h para leste, norte e cima. O vento é (30, −20, −1). Subtraindo essas componentes, a velocidade do avião em relação ao ar é (170, 220, 11).",
+      "170 km/h para leste e 11 km/h para cima já compensam o vento nesses eixos. Na direção norte, porém, é preciso acrescentar 20 km/h à meta de 200 km/h, pois o vento sopra para sul."
+    ]
+  },
+  "2025-regular-d2-cd5-130": {
+    "answerIndex": 4,
+    "reasons": [
+      "O sensor 2 tem grande inclinação, mas o sensor 1 é quase horizontal. Resistência inicial alta não significa grande variação de resistência quando a temperatura muda.",
+      "As retas dos sensores 1 e 3 têm menor inclinação do que várias das outras. A sensibilidade é dada pelo coeficiente B, e não por uma resistência alta no gráfico.",
+      "O sensor 2 é o mais inclinado. Já a reta do sensor 3 se inclina menos que a do sensor 5, que oferece maior variação de resistência por grau.",
+      "O sensor 4 varia mais que alguns dos outros. Ao comparar o ganho de resistência para a mesma variação horizontal de temperatura, a reta do sensor 5 é mais íngreme que a do sensor 4.",
+      "Em R(T) = A + BT, a sensibilidade é B = ΔR/ΔT. No gráfico, os sensores 2 e 5 têm as retas mais inclinadas e portanto mudam mais de resistência para cada grau de variação."
+    ]
+  },
+  "2025-regular-d2-cd5-132": {
+    "answerIndex": 3,
+    "reasons": [
+      "Usar mais material pode fornecer mais locais de contato, mas a diferença mostrada entre os dois carvões é estrutural. O carvão ativado oferece maior área disponível por unidade de massa.",
+      "Dureza descreve resistência a riscos ou deformações. A retenção de impurezas na figura acontece no contato com as superfícies internas dos poros.",
+      "A porosidade pode alterar a densidade aparente, mas é a área de contato criada pelos poros que explica diretamente o ganho em adsorção.",
+      "A ativação amplia a porosidade e a área de superfície interna do carvão. Como adsorver significa reter substâncias na superfície, a área maior oferece mais locais para as impurezas se fixarem.",
+      "A adsorção das impurezas não depende de conduzir corrente elétrica. A figura compara a rede de poros e a superfície em que os contaminantes se fixam."
+    ]
+  },
+  "2025-regular-d2-cd5-133": {
+    "answerIndex": 3,
+    "reasons": [
+      "Os genes do metabolismo da E. coli continuam presentes. No entanto, o organismo modificado também recebe os genes do relógio circadiano da cianobactéria.",
+      "O enunciado descreve a E. coli como não circadiana. O relógio inserido vem da cianobactéria e os genes originais do metabolismo da bactéria receptora permanecem.",
+      "A transferência descrita não substitui os genes metabólicos da E. coli pelos da cianobactéria. Transfere apenas os genes do relógio de S. elongatus para o organismo receptor.",
+      "A E. coli conserva os genes que sustentam seu metabolismo. A modificação acrescenta a ela os genes do ciclo circadiano da S. elongatus, que é a espécie doadora desses genes.",
+      "Não existem dois relógios circadianos no cenário do enunciado. A E. coli é descrita como não circadiana e recebe o conjunto de genes circadianos da outra espécie."
+    ]
+  },
+  "2025-regular-d2-cd5-134": {
+    "answerIndex": 2,
+    "reasons": [
+      "O papo é uma dilatação que pode armazenar alimento antes da digestão. Ele não produz a substância que ajuda a repelir água nas penas.",
+      "A substituição de penas pode afetar sua qualidade, mas a pergunta descreve perda de impermeabilização. A glândula uropigial fornece secreção oleosa aplicada sobre as penas.",
+      "A glândula uropigial libera uma secreção oleosa que as aves espalham nas penas. Menos secreção pode reduzir sua impermeabilidade, favorecendo encharcamento e dificultando a flutuação.",
+      "A membrana entre os dedos auxilia a propulsão durante a natação. Uma alteração nela afetaria o movimento, mas não explicaria a água penetrando entre as penas.",
+      "Cavidades em ossos pneumáticos podem contribuir para diminuir a massa do esqueleto. Elas não impermeabilizam as penas nem causam a alteração observada na plumagem."
+    ]
+  },
+  "2025-regular-d2-cd5-135": {
+    "answerIndex": 3,
+    "reasons": [
+      "A cafeteira, segunda tentativa, se soma aos 1 350 W dos aparelhos ligados permanentemente. O total de 2 250 W supera o limite de 2 200 W, impedindo concluir as quatro atividades.",
+      "A ordem das ações importa. Embora a luminária e o secador pudessem funcionar separadamente com os aparelhos fixos, o fusível já se rompe na segunda tentativa.",
+      "A segunda atividade exige 2 250 W, acima dos 110 V × 20 A = 2 200 W suportados. Apenas a impressão é completada antes de o fusível romper.",
+      "O limite é 110 × 20 = 2 200 W e os aparelhos fixos somam 250 + 1 100 = 1 350 W. A impressão leva o total a 2 010 W e funciona. A cafeteira eleva o total a 2 250 W e rompe o fusível. Assim, a estudante conclui uma atividade.",
+      "A primeira atividade acrescenta 660 W para a impressora, chegando a 2 010 W. Como esse total é inferior a 2 200 W, pelo menos a impressão é concluída."
+    ]
+  },
+  "2024-regular-d2-cd7-176": {
+    "answerIndex": 1,
+    "reasons": [
+      "R$ 7 milhões acrescentaria só 1 milhão ao valor de 2020. Entre 2014 e 2020 a reta ganha 2 milhões em seis anos.",
+      "A tendência vai de 4 milhões em 2014 a 6 milhões em 2020. O segundo intervalo, de 2020 a 2026, tem os mesmos seis anos. Some mais 2 milhões e obtenha R$ 8 milhões.",
+      "R$ 9 milhões exigiria um aumento de 3 milhões em seis anos, maior que a inclinação observada na reta.",
+      "R$ 10 milhões corresponderia a subir 4 milhões em seis anos. Na reta esse ganho leva doze anos.",
+      "A reta cresce cerca de um terço de milhão por ano. Em seis anos, acrescentá-la ao ponto de 2020 eleva a estimativa a 8 milhões, abaixo de 11 milhões."
+    ]
+  },
+  "2024-regular-d2-cd7-177": {
+    "answerIndex": 2,
+    "reasons": [
+      "R$ 2.400 é o custo de 80 unidades a R$ 30 cada. Ainda é necessário acrescentar os R$ 150 fixos.",
+      "Depois de produzir 50 unidades por R$ 1.650, as 30 unidades seguintes custam 30 × R$ 30 = R$ 900. Somar R$ 870 daria R$ 2.520, mas não corresponde à taxa unitária.",
+      "As 20 mochilas extras entre os dois primeiros pontos somam R$ 600, ou R$ 30 por mochila. O custo fixo é 1.050 − 30 × 30 = R$ 150. Para 80, o custo é 150 + 30 × 80 = R$ 2.550.",
+      "R$ 2.700 supera a função de custo em R$ 150. O custo fixo aparece uma única vez e o custo variável de 80 unidades é R$ 2.400.",
+      "Com a parcela fixa de R$ 150, R$ 2.800 deixaria R$ 2.650 para o custo variável. O valor correspondente a 80 unidades é R$ 2.400."
+    ]
+  },
+  "2024-regular-d2-cd7-179": {
+    "answerIndex": 2,
+    "reasons": [
+      "R$ 1.000 é a diferença entre os dois primeiros, que trabalharam 22 e 20 horas. A pergunta pede a maior diferença.",
+      "A diferença extrema é de sete horas, entre 22 e 15. Como cada hora corresponde a R$ 500, R$ 1.500 cobriria só três horas.",
+      "Os tempos de trabalho são 22, 20 e 15 horas, totalizando 57. O fundo é 40% de R$ 71.250, isto é, R$ 28.500. Dividindo por 57, cada hora vale R$ 500. A maior diferença é (22 − 15) × 500 = R$ 3.500.",
+      "A remuneração por hora é R$ 500 e as cargas horárias são inteiras. Portanto, R$ 3.800 não pode ser uma diferença entre esses pagamentos.",
+      "R$ 5.250 ultrapassa a maior diferença. Mesmo comparando os extremos, a diferença de sete horas só dá R$ 3.500."
+    ]
+  },
+  "2024-regular-d2-cd7-180": {
+    "answerIndex": 4,
+    "reasons": [
+      "O produto usa arranjos: escolhe médicos em sequência e conta reordenações da mesma equipe. Também contempla apenas o caso de três cardiologistas.",
+      "O produto C(7,3) × C(6,2) conta corretamente equipes com três cardiologistas. Faltam as equipes com quatro e com cinco.",
+      "Cardiologistas e neurologistas precisam ser escolhidos juntos dentro de cada caso. Somar escolhas de cada especialidade separadamente não seleciona uma equipe de cinco.",
+      "Os casos com três, quatro ou cinco cardiologistas são mutuamente exclusivos. Eles devem ser somados, e dentro de cada caso as escolhas das duas especialidades se multiplicam.",
+      "Separe por número de cardiologistas: 3, 4 e 5. Cada caso tem respectivamente 2, 1 e 0 neurologistas. Como a ordem não importa, a contagem é C(7,3)·C(6,2) + C(7,4)·C(6,1) + C(7,5)·C(6,0)."
+    ]
+  },
+  "2024-ppl-d1-cd2-48": {
+    "answerIndex": 1,
+    "reasons": [
+      "O texto apresenta a OIM, uma organização que já atua sobre migração. Sua atuação numa rede maior não se explica pela ausência de instituições.",
+      "A migração regular, o deslocamento forçado e a proteção de direitos ultrapassam fronteiras. A integração numa rede da ONU responde a esses desafios populacionais comuns.",
+      "Combater a fome pode se relacionar com condições de vida, mas os objetivos destacados no texto são voltados à mobilidade e aos direitos de quem migra.",
+      "O texto trata de deslocamento e proteção de migrantes. Ele não identifica a alfabetização como motivo para a coordenação entre países.",
+      "Conflitos podem provocar migração forçada, mas a cooperação descrita também atende aos fluxos regulares e à proteção de direitos. O texto não atribui a rede à proximidade de guerras."
+    ]
+  },
+  "2024-ppl-d1-cd2-58": {
+    "answerIndex": 3,
+    "reasons": [
+      "Localizar pessoas e destinos rapidamente tem um efeito direto sobre transporte e navegação. O texto não estabelece mudança específica nos serviços de beleza.",
+      "Encontrar um lugar pelo celular não implica reunir as opções de lazer num único local. A tecnologia descrita disponibiliza a localização para muitos usuários.",
+      "A localização pode ajudar serviços de segurança, mas qualquer usuário pode obtê-la pelo celular. Não há indicação de centralização desses serviços.",
+      "Aplicativos de transporte, navegação e entrega precisam determinar a posição do usuário e calcular rotas. O posicionamento por satélite tornou esse serviço acessível em escala.",
+      "Distribuir conteúdo de entretenimento depende de redes e plataformas de mídia, enquanto o avanço descrito é a localização em tempo real."
+    ]
+  },
+  "2024-ppl-d1-cd2-69": {
+    "answerIndex": 1,
+    "reasons": [
+      "A ação de Rosa Parks ocorreu no contexto da luta pelos direitos civis. Não reiniciou um conflito militar entre estados.",
+      "A prisão tornou a segregação visível e ajudou a mobilizar o boicote aos ônibus de Montgomery. Essa ação coletiva reforçou a organização política pela igualdade de direitos.",
+      "A proibição de assentos era uma prática de segregação racial. O efeito político pedido foi a mobilização contra essa prática, sem evidência de aumento da desigualdade econômica.",
+      "O boicote foi uma tática pacífica organizada que ajudou a pressionar pelo fim da segregação nos ônibus. O episódio demonstra seu potencial.",
+      "A reação ao episódio foi organizada no próprio país e na cidade em que ocorreu. O texto não descreve uma expulsão ou saída forçada da população."
+    ]
+  },
+  "2024-ppl-d1-cd2-78": {
+    "answerIndex": 1,
+    "reasons": [
+      "Mudanças legais acabaram institucionalizando a abolição, mas o trecho destaca a ação de pessoas que recusaram colaborar com o tráfico.",
+      "A recusa coletiva de jangadeiros em transportar pessoas escravizadas mostra como a sociedade interferiu na continuidade do tráfico. O samba valoriza a mesma participação popular na conquista da liberdade.",
+      "A atividade marítima é o contexto dos jangadeiros. O que contribuiu para a abolição foi a recusa deles em transportar pessoas escravizadas.",
+      "O episódio relata uma ação política de trabalhadores, sem atribuir seu resultado a novos cursos ou à qualificação para o trabalho.",
+      "A ação narrada partiu de jangadeiros organizados. Os dois textos destacam a iniciativa social e não uma medida liderada pelo Estado."
+    ]
+  },
+  "2024-ppl-d1-cd2-87": {
+    "answerIndex": 4,
+    "reasons": [
+      "O acervo reúne objetos, relatos e memórias de moradores. Não tem como objetivo divulgar notícias de criminalidade.",
+      "A palafita é um recurso para mostrar formas de habitar e experiências da comunidade. Trata-se de memória social, não apenas de conservar técnicas de construção.",
+      "A exposição foi construída com contribuições de moradores e representa trajetórias diversas. Ela não serve para manter uma opinião pública preexistente.",
+      "Objetos e imagens ajudam a contar histórias de moradia, trabalho e resistência. O tema não se limita a definir uma identidade artística.",
+      "O acervo dá espaço a vivências de diferentes moradores, como migrar, trabalhar e construir a própria moradia. Preservar esses registros reconhece a pluralidade da memória da Maré."
+    ]
+  },
+  "2024-ppl-d2-cd7-138": {
+    "answerIndex": 1,
+    "reasons": [
+      "Três novos funcionários requerem 3.600 BTUh adicionais. Ainda sobram 1.200 BTUh para mais uma pessoa e seu computador.",
+      "A área pede 24 × 600 = 14.400 BTUh. As quatro pessoas extras e cinco computadores exigem 5.400 BTUh. Sobram 24.600 − 19.800 = 4.800 BTUh. Cada par pessoa e computador exige 1.200, então cabem quatro pares.",
+      "Seis pessoas com computadores exigiriam 7.200 BTUh adicionais. Sobram apenas 4.800 BTUh.",
+      "Sete novos pares exigiriam 8.400 BTUh, ultrapassando a reserva de climatização.",
+      "Oito seria o resultado de dividir a reserva por 600 e contar só a pessoa ou só o computador. Cada contratação acrescenta os dois."
+    ]
+  },
+  "2024-ppl-d2-cd7-140": {
+    "answerIndex": 3,
+    "reasons": [
+      "Na opção 1 a economia é de uma unidade em nove, cerca de 11,11%. O percentual de 8,88% não usa essa razão.",
+      "11,11% é o desconto da primeira promoção. A segunda economiza uma em oito unidades, o que dá percentual maior.",
+      "12,50% é a economia de uma unidade sobre oito levadas. A opção 1 envolve nove unidades como base de comparação.",
+      "Cada oferta dá uma unidade grátis. Em nove unidades a redução é 1/9, cerca de 11,11%. Em oito a redução é 1/8, isto é, 12,50%. Logo, a opção 2 dá o maior desconto.",
+      "14,28% divide a unidade grátis pelas sete unidades pagas. O enunciado pede desconto sobre o preço de todas as oito unidades levadas."
+    ]
+  },
+  "2024-ppl-d2-cd7-146": {
+    "answerIndex": 1,
+    "reasons": [
+      "Três pratos de R$ 19,25 e os sucos totalizariam R$ 74,25 antes da taxa. Com 10%, o total ficaria abaixo de R$ 82,50.",
+      "A conta sem a taxa é 82,50 ÷ 1,10 = R$ 75. Subtraindo os R$ 16,50 dos sucos, os pratos somam R$ 58,50. Cada prato custa R$ 19,50.",
+      "R$ 19,80 por prato daria subtotal de R$ 75,90 já contando os sucos. A taxa elevaria a conta para R$ 83,49.",
+      "Três pratos a R$ 20 somariam R$ 60. Com os sucos e a taxa, a conta subiria para R$ 84,15.",
+      "O preço do prato deve vir do subtotal sem a taxa e sem os sucos. Três pratos a R$ 24,20 por si só já somariam R$ 72,60, deixando apenas R$ 2,40 do subtotal para as bebidas."
+    ]
   }
 }
