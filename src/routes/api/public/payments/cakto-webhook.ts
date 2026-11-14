@@ -9,7 +9,7 @@ const applyOrder: ApplyCaktoOrder = async (notice, days) => {
     : undefined;
   const { data, error } = await supabaseAdmin
     .rpc("apply_cakto_order", {
-      p_environment: "live", // Cakto has no sandbox; synthetic tests use an isolated database.
+      p_environment: "live", // This webhook is paired with the production Cakto connection.
       p_product_id: notice.productId,
       p_offer_id: notice.offerId,
       p_subscription_id: notice.subscriptionId,

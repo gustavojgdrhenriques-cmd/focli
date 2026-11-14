@@ -30,7 +30,5 @@ $cakto_restore_guard$;
 
 -- Restore the exact legacy body and settings, retaining the original owner.
 CREATE OR REPLACE FUNCTION public.has_premium_access() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT EXISTS (SELECT 1 FROM public.subscriptions WHERE user_id = auth.uid() AND environment = public.premium_environment() AND price_id IN ('premium_monthly','premium_yearly') AND ((status IN ('active','trialing','past_due') AND (current_period_end IS NULL OR current_period_end > now())) OR (status = 'canceled' AND current_period_end > now()))) $$;
-REVOKE EXECUTE ON FUNCTION public.has_premium_access() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.has_premium_access() TO authenticated, service_role, focli_enem_executor;
 
 COMMIT;

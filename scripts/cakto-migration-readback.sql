@@ -24,11 +24,26 @@ BEGIN
       AND prosecdef AND provolatile = 's'
       AND proconfig = ARRAY['search_path=pg_catalog']
       AND prosrc LIKE '%OR public.cakto_membership_status() IS NOT NULL%'
-  ) OR has_function_privilege('anon', 'public.has_premium_access()', 'EXECUTE') OR
-     NOT has_function_privilege('authenticated', 'public.has_premium_access()', 'EXECUTE') OR
+  ) OR NOT has_function_privilege('authenticated', 'public.has_premium_access()', 'EXECUTE') OR
      NOT has_function_privilege('service_role', 'public.has_premium_access()', 'EXECUTE') OR
      NOT has_function_privilege('focli_enem_executor', 'public.has_premium_access()', 'EXECUTE') THEN
     RAISE EXCEPTION 'Premium entitlement function or existing grants changed unexpectedly';
+  END IF;
+  IF EXISTS (
+    SELECT 1
+    FROM pg_catalog.pg_proc AS function
+    CROSS JOIN LATERAL aclexplode(function.proacl) AS grant_entry
+    LEFT JOIN pg_catalog.pg_roles AS grantee ON grantee.oid = grant_entry.grantee
+    WHERE function.oid = to_regprocedure('public.has_premium_access()')
+      AND (
+        grant_entry.grantor <> function.proowner
+        OR grant_entry.privilege_type <> 'EXECUTE'
+        OR grant_entry.is_grantable
+        OR coalesce(grantee.rolname::text, '') NOT IN
+          ('postgres', 'anon', 'authenticated', 'service_role', 'focli_enem_executor')
+      )
+  ) THEN
+    RAISE EXCEPTION 'Unexpected Premium entitlement ACL';
   END IF;
   IF (
     SELECT count(*)

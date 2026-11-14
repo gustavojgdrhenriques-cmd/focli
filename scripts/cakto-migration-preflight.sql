@@ -33,11 +33,24 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Unexpected legacy Premium entitlement definition';
   END IF;
-  IF has_function_privilege('anon', 'public.has_premium_access()', 'EXECUTE') OR
-     NOT has_function_privilege('authenticated', 'public.has_premium_access()', 'EXECUTE') OR
-     NOT has_function_privilege('service_role', 'public.has_premium_access()', 'EXECUTE') OR
-     NOT has_function_privilege('focli_enem_executor', 'public.has_premium_access()', 'EXECUTE') THEN
-    RAISE EXCEPTION 'Unexpected Premium entitlement grants';
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_catalog.pg_proc AS function
+    JOIN pg_catalog.pg_roles AS owner ON owner.oid = function.proowner
+    WHERE function.oid = to_regprocedure('public.has_premium_access()')
+      AND owner.rolname = 'postgres'
+      AND ARRAY(
+        SELECT grantee.rolname::text
+        FROM aclexplode(function.proacl) AS grant_entry
+        LEFT JOIN pg_catalog.pg_roles AS grantee ON grantee.oid = grant_entry.grantee
+        WHERE grant_entry.grantor = function.proowner
+          AND grant_entry.privilege_type = 'EXECUTE'
+          AND NOT grant_entry.is_grantable
+        ORDER BY grantee.rolname::text COLLATE "C"
+      ) = ARRAY['anon','authenticated','focli_enem_executor','postgres','service_role']
+      AND (SELECT count(*) FROM aclexplode(function.proacl)) = 5
+  ) THEN
+    RAISE EXCEPTION 'Unexpected production Premium entitlement grants';
   END IF;
 END;
 $cakto_preflight$;
