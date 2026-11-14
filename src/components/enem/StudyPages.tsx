@@ -1,3 +1,4 @@
+import { SupplementalQuestions } from "./SupplementalQuestions";
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check } from "lucide-react";
@@ -259,6 +260,7 @@ export function Bank({
       >
         <BookOpen size={16} aria-hidden /> Provas e gabaritos completos
       </Link>
+      <SupplementalQuestions />
       <FilterBar
         filters={filters}
         setFilters={(next) =>
