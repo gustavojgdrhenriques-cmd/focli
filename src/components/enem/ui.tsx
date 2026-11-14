@@ -68,7 +68,7 @@ export function SourceLinks({
         target="_blank"
         rel="noreferrer"
       >
-        {firstPage ? `Abrir questão na prova oficial · p. ${firstPage} ↗` : "Abrir prova oficial ↗"}
+        {firstPage ? `Abrir prova oficial · p. ${firstPage} ↗` : "Abrir prova oficial ↗"}
       </a>
       {verifiedPages?.slice(1).map((page) => (
         <a

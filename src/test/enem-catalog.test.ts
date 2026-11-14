@@ -18,7 +18,7 @@ it("publishes the 3133 official questions without Plus explanation content and p
       application: "",
       commented: true,
     }),
-  ).toHaveLength(45);
+  ).toHaveLength(191);
   const sourceById = new Map(source.map((question) => [question.id, question]));
   for (const question of QUESTIONS) {
     const original = sourceById.get(question.id)!;
