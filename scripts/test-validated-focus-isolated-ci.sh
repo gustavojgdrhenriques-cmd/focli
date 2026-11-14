@@ -44,6 +44,7 @@ export FOCLI_ISOLATED_PG_SOCKET="$cluster_root"
 [[ $cluster_root == /tmp/focli-premium-tests.* ]] || { echo "Isolated test guard would skip PostgreSQL tests" >&2; exit 1; }
 
 node scripts/bootstrap-isolated-postgres.mjs
+"$pg_bin/psql" -X -v ON_ERROR_STOP=1 -h "$cluster_root" -p "$port" -U postgres -d focli_premium_test -f scripts/check-cakto-memberships.sql
 node scripts/test-validated-focus-upgrade.mjs
 # Run once so database suites cannot interfere with a second invocation on the
 # same cluster. Count those suites separately from this one full-suite report.
@@ -60,7 +61,7 @@ console.log(`Full suite: ${r.numPassedTests} passed, ${r.numPendingTests} skippe
 for(const suite of r.testResults.filter(t=>t.status==="failed"))
   for(const t of suite.assertionResults.filter(t=>t.status==="failed"))
     console.error(`Failed: ${suite.name}: ${t.fullName}: ${(t.failureMessages[0]??"").slice(0,3000)}`);
-if(dbPassed!==97||db.length!==97||r.numPassedTests!==356||r.numPendingTests!==0||r.numFailedTests!==0)
+if(dbPassed!==97||db.length!==97||r.numPassedTests!==r.numTotalTests||r.numPendingTests!==0||r.numFailedTests!==0)
   process.exitCode=1;
 ' "$cluster_root/full-results.json"
 test "$vitest_status" -eq 0

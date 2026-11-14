@@ -34,6 +34,7 @@ import { Route as VoltaQuestoesRouteImport } from './routes/_volta.questoes'
 import { Route as VoltaRotinaRouteImport } from './routes/_volta.rotina'
 import { Route as VoltaSimuladosRouteImport } from './routes/_volta.simulados'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicPaymentsCaktoWebhookRouteImport } from './routes/api/public/payments/cakto-webhook'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -163,6 +164,12 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsCaktoWebhookRoute =
+  ApiPublicPaymentsCaktoWebhookRouteImport.update({
+    id: '/api/public/payments/cakto-webhook',
+    path: '/api/public/payments/cakto-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/rotina': typeof VoltaRotinaRoute
   '/simulados': typeof VoltaSimuladosRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -234,6 +242,7 @@ export interface FileRoutesByTo {
   '/rotina': typeof VoltaRotinaRoute
   '/simulados': typeof VoltaSimuladosRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -265,6 +274,7 @@ export interface FileRoutesById {
   '/_volta/rotina': typeof VoltaRotinaRoute
   '/_volta/simulados': typeof VoltaSimuladosRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -296,6 +306,7 @@ export interface FileRouteTypes {
     | '/rotina'
     | '/simulados'
     | '/.lovable/oauth/consent'
+    | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/rotina'
     | '/simulados'
     | '/.lovable/oauth/consent'
+    | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -355,6 +367,7 @@ export interface FileRouteTypes {
     | '/_volta/rotina'
     | '/_volta/simulados'
     | '/.lovable/oauth/consent'
+    | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -372,6 +385,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicPaymentsCaktoWebhookRoute: typeof ApiPublicPaymentsCaktoWebhookRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -554,6 +568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/cakto-webhook': {
+      id: '/api/public/payments/cakto-webhook'
+      path: '/api/public/payments/cakto-webhook'
+      fullPath: '/api/public/payments/cakto-webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsCaktoWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -627,6 +648,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicPaymentsCaktoWebhookRoute: ApiPublicPaymentsCaktoWebhookRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
