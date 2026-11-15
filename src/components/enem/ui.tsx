@@ -1,3 +1,4 @@
+import pages from "@/lib/enem/official-page-index.json";
 import { Link } from "@tanstack/react-router";
 import { Check, NotebookPen, X } from "lucide-react";
 import type { ReactNode } from "react";
@@ -46,11 +47,31 @@ export function SourceLinks({
   question: Question;
   includeKey?: boolean;
 }) {
+  const verifiedPages = (pages.pages as Record<string, number[]>)[question.id];
+  const firstPage = verifiedPages?.[0] ?? question.page;
+  const source =
+    (pages.sourceOverrides as Record<string, string>)[question.id] ?? question.exam.split("#")[0];
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
-      <a className="enem-source" href={question.exam} target="_blank" rel="noreferrer">
-        Abrir prova oficial ↗
+      <a
+        className="enem-source"
+        href={firstPage ? `${source}#page=${firstPage}` : question.exam}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {firstPage ? `Abrir prova oficial · p. ${firstPage} ↗` : "Abrir prova oficial ↗"}
       </a>
+      {verifiedPages?.slice(1).map((page) => (
+        <a
+          key={page}
+          className="enem-source"
+          href={`${source}#page=${page}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Página {page} da prova ↗
+        </a>
+      ))}
       {includeKey && (
         <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
           Ver gabarito do Inep ↗
