@@ -38,8 +38,6 @@ const shardSchema = z.object({
 
 const shards = new Map<string, Shard>();
 
-type OriginalPage = { page: number; image: string; width: number; height: number };
-
 export function useOriginalQuestionText({
   id,
   sourceSha256,
@@ -92,54 +90,4 @@ export function useOriginalQuestionText({
     const parsed = isolatedItem.safeParse(response.shard.questions[id]);
     return parsed.success ? parsed.data : null;
   }, [id, requestKey, response]);
-}
-
-export function OriginalQuestionText({
-  item,
-  pages,
-  language,
-  number,
-}: {
-  item: Item;
-  pages: readonly OriginalPage[];
-  language?: "en" | "es" | undefined;
-  number: number;
-}) {
-  return (
-    <div className="min-w-0 space-y-4" lang={language}>
-      <p className="whitespace-pre-wrap break-words text-sm leading-relaxed sm:text-base">
-        {item.text}
-      </p>
-      {item.regions?.map((region) => {
-        const page = pages.find((entry) => entry.page === region.page);
-        if (!page) return null;
-        return (
-          <a
-            key={`${region.page}:${region.x}:${region.y}`}
-            href={page.image}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Ampliar imagem original da questão ${number}, página ${page.page}`}
-            className="relative block overflow-hidden rounded-lg border bg-white"
-            style={{ aspectRatio: `${page.width * region.width} / ${page.height * region.height}` }}
-          >
-            <img
-              src={page.image}
-              width={page.width}
-              height={page.height}
-              decoding="async"
-              loading="lazy"
-              alt={`Recorte da questão ${number} na página ${page.page}, com as figuras quando presentes.`}
-              className="absolute h-auto max-w-none"
-              style={{
-                width: `${100 / region.width}%`,
-                left: `${(-100 * region.x) / region.width}%`,
-                top: `${(-100 * region.y) / region.height}%`,
-              }}
-            />
-          </a>
-        );
-      })}
-    </div>
-  );
 }

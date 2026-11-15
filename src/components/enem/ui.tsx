@@ -66,9 +66,13 @@ export function Solution({
   question,
   selected,
   correction,
+  originalOptions,
+  showSourceLinks = true,
 }: {
   question: Question;
   selected: number;
+  originalOptions?: Question["options"] | null;
+  showSourceLinks?: boolean;
   correction?:
     | {
         answerIndex: number;
@@ -84,6 +88,9 @@ export function Solution({
       ? null
       : question.explanation;
   const reasons = correction?.optionExplanations;
+  const choice =
+    originalOptions?.[answerIndex] ??
+    (showSourceLinks && question.prompt ? question.options[answerIndex] : undefined);
   return (
     <section
       className="enem-card space-y-3 p-5 sm:p-6"
@@ -95,7 +102,7 @@ export function Solution({
       </Chip>
       <h2 className="font-display text-xl font-extrabold">
         Gabarito {String.fromCharCode(65 + answerIndex)}
-        {question.prompt && " · " + question.options[answerIndex]}
+        {choice && " · " + choice}
       </h2>
       {reasons && (
         <div className="space-y-4 text-sm leading-relaxed">
@@ -141,7 +148,7 @@ export function Solution({
           disponível.
         </p>
       )}
-      <SourceLinks question={question} />
+      {showSourceLinks && <SourceLinks question={question} />}
     </section>
   );
 }

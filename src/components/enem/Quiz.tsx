@@ -12,7 +12,7 @@ import { PracticeFeedback, usePractice, type PracticeCorrection } from "./Practi
 import { OriginalQuestion } from "./OriginalQuestion";
 import { RelatedPractice } from "./RelatedPractice";
 import { SaveQuestionButton } from "./SaveQuestionButton";
-import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
+import { Chip, EnemHeading, PlusGate, Solution } from "./ui";
 
 const FREE_LIMIT = 5;
 
@@ -312,8 +312,8 @@ export function Quiz({
           )}
           {!originalOptions && (
             <p className="text-xs text-muted-foreground">
-              Marque a letra correspondente na prova original. Os textos das alternativas, quando
-              presentes, são resumos de estudo.
+              Marque a letra correspondente à alternativa na imagem. As versões resumidas aparecem
+              apenas como apoio.
             </p>
           )}
           <fieldset
@@ -417,7 +417,13 @@ export function Quiz({
           )}
         </form>
         {result !== null ? (
-          <Solution question={question} selected={result} correction={solution} />
+          <Solution
+            question={question}
+            selected={result}
+            correction={solution}
+            originalOptions={originalOptions}
+            showSourceLinks={false}
+          />
         ) : (
           <aside className="enem-card space-y-3 p-5">
             <p className="enem-kicker">Questão oficial</p>
@@ -427,7 +433,6 @@ export function Quiz({
                 ? question.area + " · " + question.subject
                 : question.area}
             </p>
-            <SourceLinks question={question} includeKey={false} />
           </aside>
         )}
       </div>

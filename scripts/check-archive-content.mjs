@@ -40,11 +40,28 @@ for (const item of index) {
   assert.equal(shard?.sourceSha256, manifest.source.sha256, item.id);
   assert.equal(shard.version, 1);
   const text = shard.questions[item.id];
+  for (const page of manifest.contextPages ?? []) {
+    assert(
+      Number.isInteger(page.page) && page.page > 0 && page.width > 0 && page.height > 0,
+      item.id,
+    );
+    assert.equal(page.image.split("/").at(-2), dir, item.id);
+    assert.equal(
+      page.image.split("/").at(-1),
+      `p${String(page.page).padStart(3, "0")}.webp`,
+      item.id,
+    );
+    assert(existsSync(resolve(repo, "public" + page.image)), item.id);
+  }
   assert(text, item.id);
   used.add(`${key}:${item.id}`);
   if (text.textStatus === "isolated") {
     assert(text.text.trim().length > 0 && text.text.length <= 24000, item.id);
     assert.equal(text.options.length, 5, item.id);
+    const normalized = text.options.map((option) =>
+      option.normalize("NFKC").replace(/\s+/g, " ").trim(),
+    );
+    assert.equal(new Set(normalized).size, 5, item.id);
     assert(
       text.options.every((option) => typeof option === "string" && option.trim()),
       item.id,
