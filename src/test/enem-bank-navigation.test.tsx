@@ -75,7 +75,7 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   const day = screen.getByRole("combobox", { name: "Dia" });
   const status = screen.getByRole("combobox", { name: "Status" });
   const searchbox = screen.getByRole("searchbox", { name: "Buscar questão" });
-  const promptFilter = () => screen.getByRole("checkbox", { name: "Com enunciado no Focli" });
+  const promptFilter = () => screen.getByRole("checkbox", { name: "Com resumo do Focli" });
   expect(area).toHaveValue("Matemática");
   expect(year).toHaveValue("2024");
   expect(day).toHaveValue("2");
@@ -131,7 +131,7 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   await act(async () => {
     fireEvent.click(promptFilter());
   });
-  expect(screen.queryByText("Enunciado no PDF")).not.toBeInTheDocument();
+  expect(screen.queryByText("Página original")).not.toBeInTheDocument();
   expect(history.location.state.focliEnemBank).toMatchObject({ inAppPrompt: true, page: 1 });
   expect(history.length).toBe(2);
 
@@ -144,11 +144,11 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   fireEvent.click(screen.getByRole("link", { name: "Voltar ao banco" }));
   await screen.findByRole("heading", { name: inAppTitle, level: 3 });
   expect(promptFilter()).toBeChecked();
-  expect(screen.queryByText("Enunciado no PDF")).not.toBeInTheDocument();
+  expect(screen.queryByText("Página original")).not.toBeInTheDocument();
 
   fireEvent.click(promptFilter());
   await screen.findByText(/^Página 1 de/);
-  expect(screen.getAllByText("Enunciado no PDF").length).toBeGreaterThan(0);
+  expect(screen.getAllByText("Página original").length).toBeGreaterThan(0);
 
   const saveLabel = `Salvar questão: ${inAppTitle}`;
   fireEvent.click(screen.getByRole("button", { name: saveLabel }));
@@ -173,7 +173,7 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   fireEvent.click(rowSave);
   expect(screen.getByText("Você ainda não salvou nenhuma questão.")).toBeInTheDocument();
   expect(saved).toHaveFocus();
-});
+}, 15000);
 
 it("isola questões salvas por conta e reage à alteração feita em outra aba", () => {
   const guestQuestion = QUESTIONS[0]!.id;

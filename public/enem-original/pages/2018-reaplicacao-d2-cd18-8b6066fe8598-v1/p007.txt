@@ -1,0 +1,39 @@
+QUESTÃO 107	
+O elemento radioativo tório (Th) pode substituir os combustíveis fósseis e baterias. Pequenas quantidades desse 
+elemento seriam suficientes para gerar grande quantidade de energia. A partícula liberada em seu decaimento poderia 
+ser bloqueada utilizando-se uma caixa de aço inoxidável. A equação nuclear para o decaimento do 
+230
+90Th é:
+230
+90Th → 
+226
+88Ra + partícula + energia
+Considerando a equação de decaimento nuclear, a partícula que fica bloqueada na caixa de aço inoxidável é o(a)
+A	 alfa.
+B	 beta.
+C	 próton.
+D	 nêutron.
+E	 pósitron.
+QUESTÃO 108	
+A figura apresenta um processo alternativo para obtenção de etanol combustível, utilizando o bagaço e as folhas 
+da cana-de-açúcar. Suas principais etapas são identificadas com números.
+Disponível em: http://revistapesquisa.fapesp.br. Acesso em: 24 mar. 2014 (adaptado).
+Em qual etapa ocorre a síntese desse combustível?
+A	 1
+B	 2
+C	 3
+D	 4
+E	 5
+QUESTÃO 109	
+Na hidrogenação parcial de óleos vegetais, efetuada pelas indústrias alimentícias, ocorrem processos paralelos 
+que conduzem à conversão das gorduras cis em trans. Diversos estudos têm sugerido uma relação direta entre os 
+ácidos graxos trans e o aumento do risco de doenças vasculares.
+RIBEIRO, A. P. B. et al. Interesterificação química: alternativa para obtenção de gorduras zero e trans. Química Nova, n. 5, 2007 (adaptado).
+Qual tipo de reação química a indústria alimentícia deve evitar para minimizar a obtenção desses subprodutos?
+A	 Adição.
+B	 Ácido-base.
+C	 Substituição.
+D	 Oxirredução.
+E	 Isomerização.
+CN - 2º dia | Caderno 18 - CINZA - Página 7
+*DO1825CI7*

@@ -1,0 +1,76 @@
+QUESTÃO 163	
+Uma escola analisou as propostas de cinco empresas 
+para alugar uma máquina fotocopiadora que atenda à 
+demanda de 12 000 cópias mensais. Cada empresa cobra 
+um valor fixo pelo aluguel mensal da máquina, mais um 
+valor proporcional ao número de cópias realizadas, ambos 
+em real. Assim, o custo total C, do aluguel de uma máquina, 
+que atenda a uma demanda de x cópias mensais, em cada 
+uma das cinco empresas, pode ser dado pelas expressões:
+•	 empresa I: C = 500 + 0,40x;
+•	 empresa II: C = 800 + 0,50x;
+•	 empresa III: C = 2 000 + 0,20x;
+•	 empresa IV: C = 1 100 + 0,25x;
+•	 empresa V: C = 600 + 0,30x.
+A escola escolheu a empresa que apresentou a 
+proposta que fornecia o serviço necessário pelo menor 
+custo mensal.
+A empresa escolhida foi a
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+QUESTÃO 164	
+O limite recomendável de carga a ser transportada por 
+um caminhão é 10 000 kg. Ao transportar uma carga que 
+excede em 300 kg esse limite, o consumo de combustível 
+é 2% maior que o consumo observado ao transportar 
+10 000 kg.
+Em uma rodovia, o consumo de combustível desse 
+caminhão é proporcional à quilometragem percorrida, 
+quando considerada uma mesma carga transportada. 
+Sabe-se que, transportando 10 000 kg por 90 km nessa 
+rodovia, esse caminhão consome 60 litros de combustível. 
+Suponha que esse caminhão irá transportar uma carga de 
+10 300 kg por 75 km nessa rodovia.
+Quantos litros de combustível esse caminhão consumirá 
+para efetuar esse transporte?
+A	49,0
+B	50,0
+C	51,0
+D	58,8
+E	61,2
+QUESTÃO 165	
+Para estimar a quantidade de tijolos a ser usada na 
+construção de uma parede, é necessário saber como o 
+tijolo será assentado, pois a estimativa depende de qual 
+face do tijolo ficará aparente na parede.
+Em uma obra, um pedreiro deverá construir uma 
+parede, na qual haverá uma janela, ambas em formato 
+retangular, utilizando tijolos em forma de blocos de faces 
+também retangulares, com as medidas indicadas na figura 
+a seguir.
+Segundo as orientações que recebeu, a janela não 
+poderá ser tão pequena a ponto de a medida de sua área 
+equivaler à área da face aparente de 100 tijolos, e nem tão 
+grande a ponto de ocupar uma área de medida maior ou 
+igual a 1
+6
+ da medida da área da parede, na situação em 
+que não houvesse janela na parede. Despreze a espessura 
+da massa para assentar esses tijolos.
+Nessas condições, as quantidades mínima e máxima de 
+tijolos que poderão ser utilizados na construção dessa 
+parede são, respectivamente,
+A	100 e 400.
+B	100 e 2 400.
+C	2 000 e 2 300.
+D	733 e 2 396.
+E	2 500 e 2 800.
+*020325AZ27*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+27
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

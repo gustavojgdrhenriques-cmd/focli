@@ -1,0 +1,112 @@
+ 31
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 179	
+No mercado de valores, denominam-se ativos 
+diversos produtos que podem ser negociados em 
+mercados de valores (ações de uma companhia, moeda 
+estrangeira, metais preciosos, entre outros).
+Curioso para descobrir o melhor momento para 
+vender um ativo, um jovem perguntou a um corretor o que 
+fazer. Ele respondeu que sempre sugere a seus clientes 
+que verifiquem o gráfico que representa a variação, nas 
+últimas horas, do preço do ativo que lhes interessa, 
+uma vez que são de fácil leitura, pois são formados por 
+segmentos de reta. Um bom momento para vender é 
+imediatamente após o gráfico apresentar dois períodos 
+consecutivos cujos segmentos têm inclinação positiva, 
+sendo que no segundo a inclinação é maior ou igual a 
+45°. Para exemplificar, mostrou ao jovem o gráfico a 
+seguir, no qual se observa a variação do preço de um 
+ativo num período de 19 horas.
+Preço (R$)
+Tempo
+(h)
+27,90
+27,23
+23,92
+22,93
+30
+26,52
+26,01
+25,19
+23,92
+23,92
+1 2 3,5
+6
+8
+11 12
+15
+17
+19
+Em quantos períodos a variação do preço do ativo, 
+apresentada no gráfico, indicava que era um bom 
+momento para efetuar a venda?
+A	
+A	 7
+B	
+B	 4
+C	
+C	 3
+D	
+D	 2
+E	
+E	 1
+QUESTÃO 180	
+Uma cidade enfrenta racionamento no abastecimento 
+de água. Para minimizar os efeitos da falta de água para 
+seus hóspedes, o gerente de um hotel pretende substituir 
+a caixa-d’água existente por um reservatório. Sabe-se 
+que o consumo médio diário do hotel é de 10 mil litros de 
+água. Mantido o consumo médio diário, o gerente quer 
+que o novo reservatório, uma vez cheio, seja capaz de 
+suprir as necessidades do hotel por, pelo menos, 6 dias 
+completos, mesmo que não haja abastecimento de água 
+nesse período.
+O espaço de que o hotel dispõe para instalar o novo 
+reservatório tem formato retangular com largura de 5 m 
+e comprimento de 6 m. O gerente analisa cinco opções 
+disponíveis para esse reservatório.
+Reservatórios retangulares
+Reservatório
+Largura 
+(m)
+Comprimento 
+(m)
+Altura 
+(m)
+R1
+6
+6
+2
+R2
+4
+5
+2,5
+R3
+5
+6
+2
+Reservatórios cilíndricos
+Reservatório
+Raio (m)
+Altura (m)
+R4
+6
+6
+R5
+4
+5
+A opção de reservatório que atende à necessidade do 
+hotel e que cabe no espaço disponível é
+A	
+A	 R1.
+B	
+B	 R2.
+C	
+C	 R3.
+D	
+D	 R4.
+E	
+E	 R5.
+*020125AM31*

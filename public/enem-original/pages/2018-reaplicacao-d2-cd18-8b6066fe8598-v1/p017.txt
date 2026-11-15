@@ -1,0 +1,58 @@
+QUESTÃO 139	
+Na intenção de ampliar suas fatias de mercado, as operadoras de telefonia apresentam diferentes planos e 
+promoções. Uma operadora oferece três diferentes planos baseados na quantidade de minutos utilizados mensalmente, 
+apresentados no gráfico. Um casal foi à loja dessa operadora para comprar dois celulares, um para a esposa e outro 
+para o marido. Ela utiliza o telefone, em média, 30 minutos por mês, enquanto ele, em média, utiliza 90 minutos por mês.
+Com base nas informações do gráfico, qual é o plano de menor custo mensal para cada um deles?
+A	 O plano A para ambos.
+B	 O plano B para ambos.
+C	 O plano C para ambos.
+D	 O plano B para a esposa e o plano C para o marido.
+E	 O plano C para a esposa e o plano B para o marido.
+QUESTÃO 140	
+No quadro estão representadas as quantidades de certos tipos de vinho vendidos durante um ano e o lucro por 
+unidade vendida de cada um desses tipos. Para repor seu estoque, o proprietário escolherá apenas os tipos de vinho 
+em que o lucro total com sua venda foi maior do que a média entre os lucros obtidos com a venda de todos os tipos.
+Tipo de vinho
+I
+II
+III
+IV
+V
+VI
+Unidades vendidas 
+120 
+50 
+71 
+47 
+70 
+90 
+Lucro por unidade (R$) 
+6,00 
+12,00 
+10,00 
+20,00 
+5,00 
+12,00 
+Conforme condições estabelecidas, os tipos de vinhos escolhidos serão
+A	 I e VI.
+B	 IV e VI.
+C	 I, IV e VI.
+D	 II, IV e VI.
+E	 II, III, IV e VI.
+105
+90
+75
+60
+45
+30
+15
+0
+    10       20      30       40      50       60       70      80       90      100
+Conta (R$)
+Tempo (min)
+Plano A
+Plano B
+Plano C
+MT - 2º dia | Caderno 18 - CINZA - Página 17
+*DO1825CI17*

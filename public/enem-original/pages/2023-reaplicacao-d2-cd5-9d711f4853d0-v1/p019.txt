@@ -1,0 +1,107 @@
+19
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 140	
+Uma pessoa tinha um projeto para um salão de festas 
+no formato de paralelepípedo reto retângulo. Ela comprou 
+a quantidade exata de azulejos para cobrir as paredes 
+laterais, incluindo as regiões destinadas a uma porta e 
+uma janela. Os azulejos que cobririam essas regiões 
+seriam reservados para futuras substituições. Esse projeto 
+previa que o salão teria, como dimensões internas, 10 m 
+de comprimento por 6 m de largura por 2,5 m de altura.
+Em decorrência de uma mudança no projeto, o salão 
+ficará com 12 m de comprimento por 5 m de largura e as 
+mesmas dimensões para porta e janela. Como a compra 
+de azulejos já foi feita, essa pessoa ajustará a altura do 
+salão de modo que a área lateral, incluindo as regiões 
+da porta e da janela, seja equivalente à área lateral antes da 
+alteração do projeto.
+Qual é a medida, em metro, dessa nova altura, expressa 
+com duas casas decimais?
+A	
+A	 3,25
+B	
+B	 3,00
+C	
+C	 2,50
+D	
+D	 2,35
+E	
+E	 2,00
+QUESTÃO 141	
+Em radiometria, a potência radiante emitida por 
+uma fonte de radiação é diretamente proporcional à 
+quantidade de energia, em joule (J), irradiada pela fonte, 
+e inversamente proporcional ao intervalo de tempo, 
+em segundo (s), que a fonte necessita para emitir essa 
+energia. Por meio de sensores adequados, localizados 
+em diferentes distâncias da fonte, medidas em metro (m), 
+é possível medir a potência radiante por unidade de área 
+que chega àquela posição.
+A expressão que representa a unidade de medida para a 
+grandeza potência radiante por unidade de área é
+A	
+A	  J ⋅ s ⋅ m2
+B	
+B	  J ⋅ s ⋅ m
+C	
+C	  -
+V P
+
+D	
+D	  J
+s m2
+⋅
+E	
+E	  
+-
+V P
+
+ 
+QUESTÃO 142	
+A trajetória de um avião durante um voo entre duas 
+cidades ocorre dentro de áreas de controle de tráfego. 
+Durante um voo, é exigido que o avião sobrevoe pontos 
+de controle situados no solo e demarcados entre a 
+origem (O) e o destino (D) da aeronave. Assim, embora a 
+trajetória do avião ocorra num espaço tridimensional, para 
+o controlador de voo, a visualização representativa dessa 
+trajetória é dada por uma linha poligonal plana, em que 
+três pontos de controle sucessivos, nas representações, 
+devem ser não colineares.
+Disponível em: www.kaspersky.com.br. Acesso em: 21 out. 2019 (adaptado).
+As figuras apresentam algumas possibilidades dessas 
+representações, nas quais todos os pontos de controle 
+estão representados.
+D
+D
+D
+D
+D
+O
+O
+O
+O
+O
+I
+II
+III
+IV
+V
+Suponha que um avião fez um voo com origem 
+diferente do destino final e cuja representação apresente 
+três pontos de controle.
+Nesse voo, qual das figuras apresentadas é compatível 
+com as restrições estabelecidas?
+A	
+A	 I
+B	
+B	 II
+C	
+C	 III
+D	
+D	 IV
+E	
+E	 V
+ 
+*020125AM19*

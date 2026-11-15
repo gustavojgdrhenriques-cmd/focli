@@ -1,0 +1,94 @@
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ 13
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 129	
+Diferentemente da respiração aeróbica, alguns 
+microrganismos realizam processos catabólicos que 
+levam à obtenção de moléculas orgânicas de interesse 
+comercial, conforme ilustrado. O conhecimento dessas 
+vias metabólicas é importante, por exemplo, para a 
+fabricação de produtos alimentícios.
+Fermentação alcoólica
+(Levedura)
+C H O
+6
+12
+6
+(Glicose)
+2 C H O
+3
+4
+3
+(Ácido pirúvico)
+2 CO2
+2 NADH
+2 NAD+
+2 C H OH
+2
+5
+(Álcool etílico)
+Exemplo:Vinho
+Fermentação lática
+(Lactobacilos)
+C H O
+6
+12
+6
+(Glicose)
+2 C H O
+3
+4
+3
+(Ácido pirúvico)
+2 C H O
+3
+5
+3
+(Ácido lático)
+2 NADH
+2 NAD+
+Exemplo:Iogurte
+Esses processos de fermentação têm em comum a
+A	
+A	 liberação de gases.
+B	
+B	 descarboxilação do ácido.
+C	
+C	 participação de procariontes.
+D	
+D	 oxidação completa do substrato.
+E	
+E	 formação de produtos metabolizáveis.
+QUESTÃO 130	
+No circuito elétrico, estão associadas quatro 
+lâmpadas elétricas idênticas A, B, C e D. Considere a 
+fonte de tensão (V) ideal.
+A
+B
+C
+D
+V
++
+−
+Comparando-se o brilho das lâmpadas, se a lâmpada A 
+queimar, de modo que não possa conduzir corrente elétrica, 
+observa-se que
+A	
+A	 as lâmpadas B e D apagam-se, e C permanece acesa 
+com o mesmo brilho.
+B	
+B	 a lâmpada B apaga-se, a C permanece acesa com 
+mesmo brilho e D permanece apagada.
+C	
+C	 a lâmpada B apaga-se, a C permanece acesa com 
+maior brilho e D permanece acesa com o mesmo 
+brilho.
+D	
+D	 a lâmpada B apaga-se, a C permanece acesa com 
+o mesmo brilho e D permanece acesa com maior 
+brilho.
+E	
+E	 as lâmpadas C e D permanecem acesas com o 
+mesmo brilho e B permanece acesa com maior 
+brilho.
+*020125AM13*

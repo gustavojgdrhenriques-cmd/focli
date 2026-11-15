@@ -1,0 +1,89 @@
+QUESTÃO 155	
+Uma empresa com 425 funcionários resolve sortear, 
+numa festa comemorativa, uma bicicleta entre os 
+funcionários que têm filhos. Dos seus 425 funcionários, 
+68 não têm filhos, 153 têm um filho, 119 têm dois filhos e 
+o restante tem mais de dois filhos. Cartões, com um único 
+número impresso, serão distribuídos a funcionários que 
+têm, pelo menos, um filho. Cada funcionário receberá, no 
+máximo, um desses cartões.
+A probabilidade de a bicicleta ser sorteada para um 
+funcionário que tenha exatamente dois filhos é
+A	 357
+425
+B	 238
+425
+C	 119
+425
+D	 119
+357
+E	
+1
+119
+QUESTÃO 156	
+O processo de truncamento de um octaedro regular 
+consiste em retirar, a partir de cada vértice, uma pirâmide 
+obtida pelo seccionamento desse poliedro por um plano, 
+conforme a figura.
+Não há interseção entre duas dessas secções.
+Disponível em: www.matematicasvisuales.com. 
+Acesso em: 21 out. 2019 (adaptado).
+Qual é a quantidade de vértices do octaedro truncado?
+A	6
+B	8
+C	14
+D	24
+E	30
+QUESTÃO 157	
+Uma fábrica de produtos químicos utiliza, para 
+armazenar a sua produção, recipientes na forma de cilindros 
+circulares retos, com 1 metro de altura e raio externo da 
+base igual a 25 cm. Para facilitar o transporte desse tipo 
+de recipiente, cada um deles será colocado dentro de uma 
+caixa, na forma de paralelepípedo retangular reto de base 
+quadrada, e com a mesma altura do cilindro. A empresa 
+deseja construir a menor caixa possível em que possa 
+colocar cada cilindro.
+De acordo com o texto, a medida interna do lado da base 
+da caixa, em centímetro, a ser construída será igual a
+A	25.
+B	35.
+C	39.
+D	50.
+E	157.
+QUESTÃO 158	
+No Brasil, o valor mensal pago na conta de energia 
+elétrica pode ser calculado pela fórmula: [consumo de 
+energia (kWh) × valor da tarifa (R$/kWh)] + Cosip, sendo 
+Cosip a Contribuição ao Sistema de Iluminação Pública, 
+cujo valor é definido pelo município.
+Em um estado brasileiro que utiliza essa forma de 
+cálculo da conta de energia elétrica, o valor da tarifa é 
+estipulado conforme as seguintes faixas de consumo:
+•	 até 100 kWh: R$ 0,90 por kWh;
+•	 de 101 a 200 kWh: R$ 0,90 para os 100 primeiros 
+kWh e R$ 1,00 por kWh consumido a partir daí;
+•	 acima de 200 kWh: R$ 0,90 para os 100 primeiros 
+kWh consumidos; R$ 1,00 por kWh para os 100 kWh 
+seguintes e R$ 1,20 por kWh consumido a partir daí.
+Uma pessoa desse estado percebe que já consumiu 
+180 kWh no mês atual e sabe que, em seu município, é 
+cobrada uma Cosip (única) no valor de R$ 10,00 para 
+consumo de até 200 kWh ou de R$ 12,00 para consumo 
+superior a 200 kWh. Para que a conta do mês atual não 
+ultrapasse R$ 220,00, ela decide estabelecer como meta 
+um limite de consumo a partir daquele momento até o final 
+do ciclo de faturamento.
+O limite de consumo, em kWh, que a pessoa deverá 
+estabelecer para atingir sua meta é
+A	30.
+B	35.
+C	40.
+D	42.
+E	50.
+*020325AZ25*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+25
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

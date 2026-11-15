@@ -32,6 +32,7 @@ import { Route as VoltaProgressoRouteImport } from './routes/_volta.progresso'
 import { Route as VoltaProgressoEnemRouteImport } from './routes/_volta.progresso-enem'
 import { Route as VoltaQuestoesRouteImport } from './routes/_volta.questoes'
 import { Route as VoltaRotinaRouteImport } from './routes/_volta.rotina'
+import { Route as VoltaSimuladosRouteImport } from './routes/_volta.simulados'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsCaktoWebhookRouteImport } from './routes/api/public/payments/cakto-webhook'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -153,6 +154,11 @@ const VoltaRotinaRoute = VoltaRotinaRouteImport.update({
   path: '/rotina',
   getParentRoute: () => VoltaRoute,
 } as any)
+const VoltaSimuladosRoute = VoltaSimuladosRouteImport.update({
+  id: '/simulados',
+  path: '/simulados',
+  getParentRoute: () => VoltaRoute,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/progresso-enem': typeof VoltaProgressoEnemRoute
   '/questoes': typeof VoltaQuestoesRoute
   '/rotina': typeof VoltaRotinaRoute
+  '/simulados': typeof VoltaSimuladosRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/progresso-enem': typeof VoltaProgressoEnemRoute
   '/questoes': typeof VoltaQuestoesRoute
   '/rotina': typeof VoltaRotinaRoute
+  '/simulados': typeof VoltaSimuladosRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/_volta/progresso-enem': typeof VoltaProgressoEnemRoute
   '/_volta/questoes': typeof VoltaQuestoesRoute
   '/_volta/rotina': typeof VoltaRotinaRoute
+  '/_volta/simulados': typeof VoltaSimuladosRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -295,6 +304,7 @@ export interface FileRouteTypes {
     | '/progresso-enem'
     | '/questoes'
     | '/rotina'
+    | '/simulados'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -324,6 +334,7 @@ export interface FileRouteTypes {
     | '/progresso-enem'
     | '/questoes'
     | '/rotina'
+    | '/simulados'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -354,6 +365,7 @@ export interface FileRouteTypes {
     | '/_volta/progresso-enem'
     | '/_volta/questoes'
     | '/_volta/rotina'
+    | '/_volta/simulados'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -542,6 +554,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoltaRotinaRouteImport
       parentRoute: typeof VoltaRoute
     }
+    '/_volta/simulados': {
+      id: '/_volta/simulados'
+      path: '/simulados'
+      fullPath: '/simulados'
+      preLoaderRoute: typeof VoltaSimuladosRouteImport
+      parentRoute: typeof VoltaRoute
+    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
@@ -594,6 +613,7 @@ interface VoltaRouteChildren {
   VoltaProgressoEnemRoute: typeof VoltaProgressoEnemRoute
   VoltaQuestoesRoute: typeof VoltaQuestoesRoute
   VoltaRotinaRoute: typeof VoltaRotinaRoute
+  VoltaSimuladosRoute: typeof VoltaSimuladosRoute
 }
 
 const VoltaRouteChildren: VoltaRouteChildren = {
@@ -610,6 +630,7 @@ const VoltaRouteChildren: VoltaRouteChildren = {
   VoltaProgressoEnemRoute: VoltaProgressoEnemRoute,
   VoltaQuestoesRoute: VoltaQuestoesRoute,
   VoltaRotinaRoute: VoltaRotinaRoute,
+  VoltaSimuladosRoute: VoltaSimuladosRoute,
 }
 
 const VoltaRouteWithChildren = VoltaRoute._addFileChildren(VoltaRouteChildren)

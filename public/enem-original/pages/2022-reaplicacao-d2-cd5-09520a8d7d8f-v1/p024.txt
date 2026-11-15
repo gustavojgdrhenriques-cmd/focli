@@ -1,0 +1,151 @@
+24 
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 157	
+Um clube está sendo reformado e deve ter algumas 
+paredes e partes do teto repintadas. São, no total, 
+560 m2 de parede e 260 m2 de teto. Segundo orientações 
+técnicas, um entre três tipos diferentes de tinta deve ser 
+usado para pintar as paredes (tipos I, II e III), e um entre 
+outros dois tipos pode ser utilizado na pintura do teto 
+(tipos X e Y). As características dos diferentes produtos 
+são apresentadas a seguir:
+•	 tipo I: vendido em embalagem com 10 L, por 
+R$ 180,00 cada. O conteúdo permite pintar uma 
+área de 220 m2;
+•	 tipo II: vendido em embalagem com 20 L, por 
+R$ 350,00 cada. O conteúdo permite pintar uma 
+área de 450 m2;
+•	 tipo III: vendido em embalagem com 25 L, por 
+R$ 650,00 cada. O conteúdo permite pintar uma 
+área de 550 m2;
+•	 tipo X: vendido em embalagem com 4 L, por 
+R$ 70,00 cada. O conteúdo permite pintar uma 
+área de 80 m2;
+•	 tipo Y: vendido em embalagem com 5 L, por 
+R$ 85,00 cada. O conteúdo permite pintar uma 
+área de 90 m2.
+Pretende-se gastar a menor quantia possível, em 
+real, com essa pintura.
+As tintas que devem ser escolhidas para uso nas paredes 
+e teto do clube, respectivamente, são as de tipos
+A	
+A	 I e X.
+B	
+B	 I e Y.
+C	
+C	 II e X.
+D	
+D	 II e Y.
+E	
+E	 III e Y.
+QUESTÃO 158	
+Toda a iluminação de um escritório é feita utilizando-se 
+40 lâmpadas incandescentes que produzem 600 lúmens 
+(lúmen = unidade de energia luminosa) cada. O gerente 
+planeja reestruturar o sistema de iluminação desse 
+escritório, utilizando somente lâmpadas fluorescentes 
+que produzem 1 600 lúmens, para aumentar a quantidade 
+de energia luminosa em 50%.
+Para alcançar seu objetivo, a quantidade mínima de 
+lâmpadas fluorescentes que o gerente desse escritório 
+deverá instalar é
+A	
+A	 10.
+B	
+B	 14.
+C	
+C	 15.
+D	
+D	 16.
+E	
+E	 23.
+QUESTÃO 159	
+Uma escola realizou uma pesquisa entre todos os 
+seus estudantes e constatou que três em cada dez deles 
+estão matriculados em algum curso extracurricular de 
+língua estrangeira.
+Em relação ao número total de estudantes dessa escola, 
+qual porcentagem representa o número de alunos 
+matriculados em algum curso extracurricular de língua 
+estrangeira?
+A	
+A	 0,3%
+B	
+B	 0,33%
+C	
+C	 3%
+D	
+D	 30%
+E	
+E	 33%
+QUESTÃO 160	
+A trajetória de uma pessoa que pula de um andaime 
+até o chão é descrita por uma função y = f (x), sendo x e y 
+medidos em metro, conforme mostra a figura.
+0,0
+0,5
+1,0
+1,5
+1,5
+2,0
+2,0
+2,5
+3,0
+0,5
+1,0
+1,0
+y (metro)
+f (x) = ax2 + bx + c
+x (metro)
+Seja D o domínio da função f (x), como definida na 
+figura.
+Para que a situação representada na figura seja real, o 
+domínio dessa função deve ser igual a
+A	
+A	
+x2
+ , sendo x2 a raiz positiva de f (x).
+B	
+B	
+x
+x
+x
+
+
+0
+2
+
+
+
+, sendo x2 a raiz positiva de f (x).
+C	
+C	
+x
+x
+x
+x
+
+
+
+1
+2
+
+
+
+, sendo x1 e x2 raízes de f (x), com 
+x1 < x2 .
+D	
+D	
+x
+x
+
+
+
+
+0
+
+.
+E	
+E	 x ∈.
+*020125AM24*

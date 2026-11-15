@@ -1,0 +1,81 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+9
+Questão 113	
+Em sua maioria, os equipamentos eletrônicos domésticos 
+demandam baixa potência elétrica em corrente contínua. 
+Para alimentá-los, uma fonte externa ou embutida transforma 
+a corrente alternada em corrente contínua de baixa tensão. 
+Entretanto, cada equipamento tem suas especificidades, e muitas 
+vezes não é possível simplesmente trocar essas fontes sem levar 
+em conta a tensão, a corrente ou a potência elétrica de saída.
+Considere um equipamento de resistência elétrica RC que 
+funciona corretamente apenas em um dado valor de tensão. 
+Porém, a única fonte de alimentação disponível fornece uma 
+tensão 20% superior à tensão recomendada. Para adaptar essa 
+fonte ao aparelho, a associação de um resistor de proteção RP
+ , 
+de potência adequada, se faz necessária.
+A configuração adequada do circuito e o valor do resistor de 
+proteção, em relação ao valor da resistência do equipamento, são:
+A	
+B	
+C	
+D	
+E	
+Questão 114	
+O Brasil é o maior produtor mundial de nióbio (massa 
+molar = 93 g mol−1), metal utilizado na fabricação de 
+vários tipos de aço: automotivos, estruturais e inoxidáveis. 
+O processo utilizado na produção do nióbio é a redução 
+aluminotérmica de Nb2O5 com excesso de 10% de Al (massa 
+molar = 27 g mol−1), em relação à quantidade estequiométrica 
+da reação, representada pela equação química:
+3 Nb2O5 (s) + 10 Al (s) → 6 Nb (s) + 5 Al2O3 (s)
+Uma engenheira metalúrgica estimou a massa de alumínio 
+necessária para produzir 9,3 kg de nióbio, nas condições descritas, 
+para a produção de um lote de peças de aço encomendado por 
+uma indústria, considerando um rendimento de 100%.
+Disponível em: www.cbmm.com.br. Acesso em: 17 out. 2015 (adaptado).
+A massa de alumínio, em quilograma, estimada pela engenheira 
+é mais próxima de
+A	2,7 kg.
+B	3,0 kg.
+C	4,1 kg.
+D	4,5 kg.
+E	5,0 kg.
+Questão 115	
+O nível sonoro, em decibel (dB), é calculado pela expressão:
+n
+I
+I
+
+
+
+
+
+
+
+10
+10
+0
+ log
+Uma conversa normal entre duas pessoas gera sons de 
+níveis sonoros entre 50 e 60 dB, enquanto pessoas gritando 
+podem gerar sons de níveis superiores a 100 dB. Supondo que, 
+no centro de um estádio de futebol, foram realizadas medidas 
+para avaliar o ruído médio de uma pessoa gritando a palavra 
+“gol” em diferentes posições das arquibancadas. O valor médio 
+obtido, considerando um grande número de medidas, foi de 
+100 dB. Com esse dado, estimou-se o ruído sonoro produzido por 
+10 000 pessoas, distribuídas aleatoriamente nas arquibancadas, 
+enquanto gritavam, simultaneamente, a palavra “gol”.
+O valor médio estimado para o ruído produzido por essas 
+pessoas, na posição central desse estádio hipotético, foi de
+A	60 dB.
+B	104 dB.
+C	140 dB.
+D	400 dB.
+E	800 dB.
+*020125AM9*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

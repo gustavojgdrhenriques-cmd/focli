@@ -1,0 +1,99 @@
+QUESTÃO 146	
+A quantidade x de peças, em milhar, produzidas e o 
+faturamento y, em milhar de real, de uma empresa estão 
+representados nos gráficos, ambos em função do número t 
+de horas trabalhadas por seus funcionários.
+x
+60
+20
+0
+1
+3
+t
+y
+8
+4
+0
+1
+2
+t
+O número de peças que devem ser produzidas para se 
+obter um faturamento de R$ 10 000,00 é
+A	 2 000.
+B	 2 500.
+C	 40 000.
+D	 50 000.
+E	 200 000.
+QUESTÃO 147	
+Uma pessoa tem massa corporal de 167 kg. Sob 
+orientação de um nutricionista, submeteu-se a um regime 
+alimentar, em que se projeta que a perda de quilos mensais 
+seja inferior a 5 kg. Após iniciar o regime, observou-se, 
+nos três primeiros meses, uma perda de 4 kg por mês, 
+e nos quatro meses seguintes, uma perda mensal de 
+3 kg. Daí em diante, segundo as recomendações do 
+nutricionista, deveria haver uma perda mensal fixa em 
+cada um dos meses subsequentes, objetivando alcançar 
+a massa corporal de 71 kg ao final do regime.
+Segundo as projeções e recomendações do nutricionista, 
+para alcançar seu objetivo, a duração mínima, em mês, 
+que essa pessoa deverá manter o seu regime será de
+A	 15.
+B	 20.
+C	 21.
+D	 22.
+E	 25.
+QUESTÃO 148	
+Em 2012, o PNUD Brasil, o Ipea e a Fundação João 
+Pinheiro assumiram o desafio de adaptar a metodologia 
+do Índice de Desenvolvimento Humano (IDH) global para 
+calcular o Índice de Desenvolvimento Humano Municipal 
+(IDHM) dos 5 565 municípios brasileiros com base nos 
+dados do Censo Demográfico de 2010. Também se 
+recalculou o IDHM, pela metodologia adotada, para os 
+anos de 1990 e 2000, para permitir a comparabilidade 
+temporal e espacial entre os municípios.
+No quadro são apresentados os dados de cinco 
+cidades brasileiras.
+Município
+IDHM - 1990 IDHM - 2000 IDHM - 2010
+São Caetano do Sul (SP)
+0,77
+0,77
+0,92
+Águas de São Pedro (SP)
+0,67
+0,76
+0,85
+Florianópolis (SC)
+0,65
+0,80
+0,80
+Balneário Camboriú (SC)
+0,79
+0,79
+0,79
+Vitória (ES)
+0,73
+0,78
+0,77
+Disponível em: http://atlasbrasil.org.br. Acesso em: 26 abr. 2014 (adaptado).
+Uma 
+ONG 
+decide 
+fazer 
+um 
+trabalho 
+de 
+acompanhamento com a cidade que teve a menor média 
+aritmética dos IDHM das três últimas décadas dentre as 
+cinco cidades analisadas.
+Com base nos dados fornecidos, qual foi o município 
+escolhido pela ONG?
+A	 Florianópolis.
+B	 Águas de São Pedro.
+C	 Balneário Camboriú.
+D	 São Caetano do Sul.
+E	 Vitória.
+MT - 2º dia | Caderno 18 - CINZA - Página 20
+*DO1825CI20*

@@ -1,0 +1,81 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+17
+Questão 139 
+Uma escultura metálica é composta por uma esfera de 
+raio 5 cm e um pedestal em forma de paralelepípedo reto 
+retângulo. O pedestal tem 15 cm de altura e sua base tem forma 
+de quadrado, com lados de medida 8 cm. A fixação da esfera 
+se dá no ponto de interseção das diagonais da face quadrada 
+do pedestal, sendo esse o ponto de tangência entre os dois 
+sólidos que compõem a escultura. O museu responsável pela 
+guarda da escultura deverá transportá-la para um outro local e 
+pretende acondicioná-la em uma caixa perfeitamente ajustada 
+às dimensões da escultura. No estoque do museu, existem cinco 
+tipos de caixa, todos com tampa e em formato de paralelepípedo 
+reto retângulo com estas dimensões:
+• caixa 1: 8 cm × 8 cm × 25 cm;
+• caixa 2: 13 cm × 13 cm × 20 cm;
+• caixa 3: 10 cm × 10 cm × 20 cm;
+• caixa 4: 10 cm × 10 cm × 25 cm;
+• caixa 5: 13 cm × 13 cm × 25 cm.
+A caixa a ser escolhida, para embalar a escultura nas condições 
+pretendidas, é a
+A 1.
+B 2.
+C 3.
+D 4.
+E 5.
+Questão 140 
+Um laboratório precisa comprar lâminas de vidro com 
+espessura de 2 mm. No entanto, no mercado estão disponíveis 
+apenas 5 tipos de lâminas de vidro, com as seguintes 
+especificações de espessura:
+• tipo I: 1,97 mm;
+• tipo II: 2,10 mm;
+• tipo III: 1,098 mm;
+• tipo IV: 2,06 mm;
+• tipo V: 2,025 mm.
+Como nenhum dos 5 tipos de lâminas possui 2 mm de 
+espessura, então, o laboratório irá adquirir o tipo cuja espessura 
+seja a mais próxima de 2 mm.
+Nessas condições, o tipo de lâmina que será adquirido é
+A I.
+B II.
+C III.
+D IV.
+E V.
+Questão 141 
+Em uma palestra, um veterinário apresentou a evolução 
+do rebanho bovino de dois produtores que possuem, cada 
+um, 100 bovinos. O produtor 1 utiliza o procedimento de 
+inseminação artificial, enquanto o produtor 2 não utiliza esse 
+procedimento, sendo p1(t) e p2(t) os números de animais dos 
+rebanhos desses dois produtores, respectivamente, depois de 
+t semanas. Ambos os rebanhos apresentaram crescimento 
+linear, conforme representado no gráfico.
+Para comparar o crescimento populacional desses dois 
+rebanhos, o veterinário calculou a razão entre as taxas de variação 
+das funções que descrevem a evolução do número de animais do 
+rebanho do produtor 1 e do rebanho do produtor 2, nessa ordem.
+O valor dessa razão calculada é
+A 20
+B 15
+C 25
+3
+D 22
+7
+E 5
+4
+Questão 142 
+Um tipo de bactéria se reproduz rapidamente, formando 
+uma colônia com dois trilhões e quatrocentos e cinquenta 
+bilhões de bactérias.
+Em notação científica, o número de bactérias dessa colônia é
+A 2,45 × 106.
+B 2,45 × 107.
+C 2,45 × 109.
+D 2,45 × 1012.
+E 2,45 × 1015.
+*020625CI17*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

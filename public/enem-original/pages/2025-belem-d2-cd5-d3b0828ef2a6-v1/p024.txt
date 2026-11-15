@@ -1,0 +1,100 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+24
+Questão 156	
+O índice de massa corporal (IMC) é uma medida internacional 
+usada para determinar se uma pessoa está com a massa corporal 
+ideal. No cálculo do IMC, são utilizadas a massa corporal da 
+pessoa, em quilograma, e a sua altura, em metro. O valor do 
+IMC é dado pela razão entre a massa do indivíduo pelo quadrado 
+de sua altura.
+A unidade de medida do IMC é
+A	kg ⋅ m-2
+B	kg ⋅ m-1
+C	kg ⋅ m2
+D	m ⋅ kg-1
+E	m2 ⋅ kg-1
+Questão 157	
+Em 2011, um tsunami atingiu os reatores da usina nuclear 
+de Fukushima, no Japão, liberando radiação para o meio 
+ambiente e provocando um dos maiores acidentes radioativos 
+da história. Inicialmente, foi delimitada uma área de isolamento 
+correspondente a um círculo com raio de 30 km, centrado no 
+local do acidente radioativo.
+Disponível em: https://noticias.uol.com.br. 
+Acesso em: 24 abr. 2024 (adaptado).
+Considere que, para aumentar a margem de segurança, 
+o raio do círculo da área de isolamento foi ampliado para 40 km, 
+mantendo-se o mesmo centro.
+Use 3 como valor aproximado para π.
+O aumento da medida da área de isolamento, em quilômetro 
+quadrado, foi de
+A	300.
+B	2 100.
+C	4 800.
+D	7 500.
+E	14 700.
+Questão 158	
+O proprietário de um terreno plano, em formato de 
+quadrado e com área medindo 360 000 m2, solicitou a um 
+topógrafo que representasse esse terreno em um mapa cuja 
+escala é 1 : 2 500. Porém, nesse mapa, alguns detalhes do 
+terreno ficaram imperceptíveis. Com isso, foi desenhado um 
+novo mapa, com escala de 1 : 1 600.
+Qual é a medida, em metro, arredondada para duas casas 
+decimais, do aumento do segmento que representa o lado do 
+terreno, quando se compara o mapa novo com o mapa original?
+A	0,02
+B	0,05
+C	0,07
+D	0,14
+E	0,67
+Questão 159	
+Na área da computação, bit é a unidade de medida básica 
+que deu origem ao byte, formado por 8 bits. Essas unidades 
+deram origem a outras duas unidades de medida de taxa de 
+transferência de informações, sendo estas o megabit por 
+segundo (Mbps) e o megabyte por segundo (MB/s), em que 
+1 MB/s representa 8 Mbps. Um consumidor, sabendo que as 
+empresas de acesso à internet divulgam seus serviços usando 
+essas taxas, pretende contratar a empresa com maior taxa de 
+transferência de informações ao custo mais baixo, encontrando 
+na sua pesquisa dois anúncios:
+•	Empresa X: internet de 50 megabits (50 Mbps) por apenas 
+R$ 50,00;
+•	Empresa Y: internet de 50 megabytes (50 MB/s) por apenas 
+R$ 100,00.
+Para o consumidor obter o que pretende, deve escolher a 
+empresa
+A	X, pois a taxa de transferência de informações é 8 vezes a da 
+empresa Y, e o custo por MB/s é 1/16 do custo da concorrente.
+B	X, pois a taxa de transferência de informações é 8 vezes a 
+da empresa Y, e o custo por MB/s é a metade do custo da 
+concorrente.
+C	X, pois as taxas de transferência de informações são iguais 
+e esta empresa é a que apresenta o menor custo por Mbps.
+D	Y, pois a taxa de transferência de informações é 8 vezes a da 
+empresa X, e o custo por Mbps é 1/4 do custo da concorrente.
+E	Y, pois a taxa de transferência de informações é 8 vezes a da 
+empresa X, e o custo por Mbps é 1/8 do custo da concorrente.
+Questão 160	
+A escassez de água em todo o planeta indica que a 
+preservação desse recurso deve ser praticada e disseminada em 
+todos os países, independentemente da reserva que possuem. 
+Disponível em: www.gentequeeduca.org.br. Acesso em: 9 jul. 2015.
+Pensando nisso, uma empresa fornecedora de água potável 
+elaborou uma nova fórmula de cobrança visando um consumo 
+mais consciente. Residências com consumo mensal de até 
+5 m3 de água pagarão uma taxa mínima de R$ 40,00 por mês, 
+e aquelas cujo consumo mensal exceder a 5 m3 pagarão, além 
+dos R$ 40,00, mais R$ 12,00 por metro cúbico de água que 
+exceder a 5 m3.
+A representação algébrica que fornece o valor mensal V, em real, 
+cobrado pelo consumo de x m3 de água, quando x supera 5 m3, é
+A	V = 12x - 20
+B	V = 12x - 40
+C	V = 12x - 60
+D	V = 12x
+E	V = 52x
+*020525AM24*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

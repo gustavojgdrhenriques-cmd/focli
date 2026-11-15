@@ -1,0 +1,120 @@
+ 31
+*020125AM31*
+MT - 2° dia | Caderno 5 - AMARELO - 1ª Aplicação
+Questão 179
+Um segmento de reta está dividido em duas partes 
+%%'?
+
+	?%	
+%
+	
+	
+
+
+		%
+
+	?%
+outra. Essa constante de proporcionalidade é comumente 
+
+%
+	
+%
+22
+J
+JÌ$
+	
+#2Z%
+2
+	2'%	#
+'Ì2¸Ì»{(
+		%>Ì2, as potências superiores 
+
+Ì%
+	
+
+@%
+			PaÌ»b, em que a e b 
+	
+	%	#	$%
+	
+do no quadro.
+Ì2
+Ì3
+Ì4
+Ì5
+Ì6
+Ì7
+Ì + 1
+2Ì + 1
+3Ì + 2
+5Ì + 3
+8Ì + 5
+…
+%>Ì7, escrita na forma aÌ»b (a e b	
+	
+positivos), é
+A  &Ì»
+B  ¼Ì + 2
+C Ì + 6
+D  11Ì»¼
+E  13Ì»³
+Questão 180
+O Atomium, representado na imagem, é um 
+dos principais pontos turísticos de Bruxelas. Ele foi 
+	G
+{&³%%
+J
+
+@%	'
+mundial depois da Segunda Guerra Mundial, a Feira 
+Mundial de Bruxelas.
+/	
+ 
+  
+	 
+?2 	G 
+formato de um cubo. Essa estrutura está apoiada por um 
+dos vértices sobre uma base paralela ao plano do solo, 
+e a diagonal do cubo, contendo esse vértice, é ortogonal 
+ao plano da base. Centradas nos vértices desse cubo, 
+foram construídas oito esferas metálicas, e uma outra 
+
+	P
+P	G
+%
+
+	
+'	
+J	!(	
+	P
+		!
+	#Z
+		
+interligadas segundo suas arestas, e a esfera central se 
+conecta a elas pelas diagonais do cubo.
+	 
+			 
+2J'
+	 	 P
+	 % !	
+cilíndricos que possuem escadas em seu interior, 
+permitindo o deslocamento de pessoas pela parte 
+interna da estrutura. Na diagonal ortogonal à base, o 
+deslocamento é feito por um elevador, que permite o 
+deslocamento entre as esferas da base e a esfera do 
+ponto mais alto, passando pela esfera central.
+Considere um visitante que se deslocou pelo interior 
+do Atomium sempre em linha reta e seguindo o menor 
+trajeto entre dois vértices, passando por todas as arestas 
+e todas as diagonais do cubo.
+Disponível em: http://trupedatrip.com. Acesso em: 25 out. 2019.
+ %"
+' J2 	!
+  %2  	2  "
+
+percorrido por esse visitante é representada por
+A
+D
+B
+E
+C

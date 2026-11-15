@@ -43,6 +43,8 @@ export interface Question {
 }
 
 const reviewedIds = new Set(feedbackIds);
+export const REVIEWED_OPTION_COUNT = reviewedIds.size;
+
 export function hasReviewedExplanation(question: Question) {
   return (
     reviewedIds.has(question.id) ||
@@ -87,10 +89,12 @@ export type Filters = {
   commented?: boolean;
 };
 
-const searchIndex = new Map(
-  QUESTIONS.map((question) => [
-    question.id,
-    normalized(
+// Build text only when a search is made, not while loading every study route.
+const searchIndex = new Map<string, string>();
+function searchText(question: Question) {
+  let text = searchIndex.get(question.id);
+  if (text === undefined) {
+    text = normalized(
       [
         question.title,
         question.area,
@@ -100,9 +104,11 @@ const searchIndex = new Map(
         question.prompt,
         origin(question),
       ].join(" "),
-    ),
-  ]),
-);
+    );
+    searchIndex.set(question.id, text);
+  }
+  return text;
+}
 
 export function filterQuestions(filters: Filters, questions = QUESTIONS) {
   const query = normalized(filters.query);
@@ -113,6 +119,6 @@ export function filterQuestions(filters: Filters, questions = QUESTIONS) {
     if (filters.year && String(question.year) !== filters.year) return false;
     if (filters.application && !question.applications.some((app) => app === filters.application))
       return false;
-    return !query || Boolean(searchIndex.get(question.id)?.includes(query));
+    return !query || searchText(question).includes(query);
   });
 }

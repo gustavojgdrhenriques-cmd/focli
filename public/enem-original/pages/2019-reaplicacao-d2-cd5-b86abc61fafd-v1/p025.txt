@@ -1,0 +1,121 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 25
+Questão 159	
+Uma empresa, investindo na segurança, contrata 
+uma firma para instalar mais uma câmera de segurança 
+no teto de uma sala. Para iniciar o serviço, o representante 
+da empresa informa ao instalador que nessa sala já 
+estão instaladas duas câmeras e, a terceira, deverá ser 
+colocada de maneira a ficar equidistante destas. Além 
+disso, ele apresenta outras duas informações:
+(i) um esboço em um sistema de coordenadas 
+cartesianas, do teto da sala, onde estão inseridas 
+as posições das câmeras 1 e 2, conforme 
+a figura.
+(ii) 
+y
+x
+Largura da sala (m)
+Câmera 2
+Câmera 1
+Comprimento da sala (m)
+4
+3
+2
+1
+1
+0
+2
+3
+4
+cinco relações entre as coordenadas (x ; y) da 
+posição onde a câmera 3 deverá ser instalada.
+R1:
+y = x
+R2:
+y = − 3x + 5
+R3:
+y = − 3x + 10
+R4:
+y
+x
+
+
+1
+3
+5
+3
+R5:
+y
+x
+
+
+1
+3
+1
+10
+O instalador, após analisar as informações e as 
+cinco relações, faz a opção correta dentre as relações 
+apresentadas para instalar a terceira câmera.
+A relação escolhida pelo instalador foi a
+A	 R1.
+B	 R2.
+C	 R3.
+D	 R4.
+E	 R5.
+Questão 160	
+No trapézio isósceles mostrado na figura a seguir, 
+M é o ponto médio do segmento BC, e os pontos P e Q são 
+obtidos dividindo o segmento AD em três partes iguais.
+A
+B
+M
+C
+P
+Q
+D
+Pelos pontos B, M, C, P e Q são traçados segmentos 
+de reta, determinando cinco triângulos internos ao 
+trapézio, conforme a figura.
+A razão entre BC  e AD  que determina áreas iguais 
+para os cinco triângulos mostrados na figura é
+A
+1
+3
+B
+2
+3
+C
+2
+5
+D
+3
+5
+E
+5
+6
+Questão 161	
+Em um município foi realizado um levantamento 
+relativo ao número de médicos, obtendo-se os dados:
+Ano
+Médicos
+1980
+137
+1985
+162
+1995
+212
+2010
+287
+Tendo em vista a crescente demanda por atendimento 
+médico na rede de saúde pública, pretende-se 
+promover a expansão, a longo prazo, do número de 
+médicos desse município, seguindo o comportamento 
+de crescimento linear no período observado no quadro.
+Qual a previsão do número de médicos nesse município 
+para o ano 2040?
+A	 387 
+B	 424 
+C	 437 
+D	 574 
+E	 711
+*DO0525AM25*

@@ -1,0 +1,87 @@
+CN - 2° dia | Caderno 7 - AZUL - Página 3
+*020725AZ3*
+2ª aplicação
+Questão 93          
+A pentano-5-lactama é uma amida cíclica que tem 
+aplicações na síntese de fármacos e pode ser obtida pela 
+desidratação intramolecular, entre os grupos funcionais 
+de ácido carboxílico e amina primária, provenientes de um 
+composto de cadeia alifática, saturada, normal e homogênea.
+Pentano-5-lactama
+O composto que, em condições apropriadas, dá origem a 
+essa amida cíclica é
+A 	 CH3NHCH2CH2CH2CO2H.
+B 	 HOCH=CHCH2CH2CONH2.
+C 	 CH2(NH2)CH2CH=CHCO2H.
+D 	 CH2(NH2)CH2CH2CH2CO2H.
+E 	 CH2(NH2)CH(CH3)CH2CO2H.
+Questão 94          
+Os tanques de armazenamento de gasolina podem, 
+com o tempo, sofrer processos oxidativos, resultando na 
+contaminação do combustível e do solo à sua volta. Uma 
+forma de evitar tais problemas econômicos e ambientais é 
+utilizar preferencialmente metais de sacrifício, protegendo 
+os tanques de armazenamento.
+Suponha que seja necessário usar um metal de 
+sacrifício em um tanque de aço (liga de ferro-carbono). 
+Considere as semirreações de redução e seus respectivos 
+potenciais padrão.
+Semirreação
+E° (V)
+Fe2+ + 2 e− → Fe
+−0,44
+Zn2+ + 2 e− → Zn
+−0,76
+Cu2+ + 2 e− → Cu
++0,34
+Ni2+ + 2 e− → Ni
+−0,25
+Cd2+ + 2 e− → Cd
+−0,40
+Hg2+ + 2 e− → Hg
++0,86
+Dos metais citados, o que garantirá proteção ao tanque 
+de aço é o
+A 	 zinco.
+B 	 cobre.
+C 	 níquel.
+D 	 cádmio.
+E 	 mercúrio.
+Questão 95          
+Um cordão de 200 pequenas lâmpadas é utilizado 
+em árvores de Natal. Uma pessoa verifica que, ao retirar 
+somente uma lâmpada de qualquer posição, outras nove 
+não acendem mais, porém as demais 190 lâmpadas 
+permanecem em pleno funcionamento. Com base nessa 
+informação, ela tenta identificar a estrutura do circuito 
+e a relação entre os valores das quantidades físicas 
+envolvidas, entre as quais a razão entre as intensidades 
+da corrente elétrica em uma das lâmpadas e da corrente 
+elétrica total no cordão com as 200 lâmpadas ligadas.
+O valor dessa razão é igual a
+A 	 1/200.
+B 	 1/100.
+C 	 1/20.
+D 	 1/10.
+E 	 1.
+Questão 96          
+Usando pressões extremamente altas, equivalentes 
+às encontradas nas profundezas da Terra ou em um 
+planeta gigante, cientistas criaram um novo cristal 
+capaz de armazenar quantidades enormes de energia. 
+Utilizando-se um aparato chamado bigorna de diamante, 
+um cristal de difluoreto de xenônio (XeF2) foi pressionado, 
+gerando um novo cristal com estrutura supercompacta e 
+enorme quantidade de energia acumulada.
+Inovação tecnológica. Disponível em: www.inovacaotecnologica.com.br. 
+Acesso em: 7 jul. 2010 (adaptado).
+Embora as condições citadas sejam diferentes do 
+cotidiano, o processo de acumulação de energia descrito 
+é análogo ao da energia
+A 	 armazenada em um carrinho de montanha-russa 
+durante o trajeto.
+B 	 armazenada na água do reservatório de uma 
+usina hidrelétrica.
+C 	 liberada na queima de um palito de fósforo.
+D 	 gerada nos reatores das usinas nucleares.
+E 	 acumulada em uma mola comprimida.

@@ -1,0 +1,74 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS
+Questões de 91 a 135
+QUESTÃO 91	
+Muitas pessoas ainda se espantam com o fato de um 
+passageiro sair ileso de um acidente de carro enquanto 
+o veículo onde estava teve perda total. Essas pessoas 
+talvez considerem, equivocadamente, que os carros mais 
+seguros são os que têm as estruturas mais rígidas, ou seja, 
+estruturas, que durante uma colisão, apresentam menor 
+deformação. Na verdade, o que ocorre é o contrário. Por isso, 
+a partir de 1958, passaram a ser produzidos carros com partes 
+que se deformam facilmente.
+DAY, C. Crumple Zones. Disponível em: https://pubs.aip.org. 
+Acesso em: 2 jul. 2024 (adaptado).
+Assim, além dos cintos de segurança e dos airbags, 
+os carros modernos passaram a contar com o dispositivo 
+de segurança conhecido como crumple zone (região 
+deformável, em inglês), conforme a figura.
+Momentum and Car safety. GCSE Physics Revision. 
+Disponível em: www.shalom-education.com. 
+Acesso em: 5 jul. 2024 (adaptado).
+Considerando o carro, seus ocupantes e o muro da figura 
+como um sistema isolado, o crumple zone aumenta a 
+segurança dos passageiros porque, durante uma colisão, 
+a deformação da estrutura do carro
+A	aciona os airbags do veículo.
+B	absorve a energia cinética do sistema.
+C	consome a quantidade de movimento do sistema.
+D	cria uma barreira de proteção para seus ocupantes.
+E	diminui a velocidade do centro de massa do sistema.
+QUESTÃO 92	
+Células a combustível microbianas (CCM) são capazes 
+de gerar eletricidade a partir de águas residuárias urbanas e 
+agroindustriais. As CCM são compostas de duas câmaras. 
+Numa delas, onde ocorre o tratamento da matéria orgânica, 
+as bactérias eletrogênicas crescem formando um biofilme 
+e se alimentam dos poluentes presentes no efluente. Ao se 
+alimentarem, essas bactérias geram uma corrente elétrica 
+que percorre o material sobre o qual elas formaram o biofilme. 
+Um fio condutor externo possibilita a migração dessa corrente 
+para uma segunda câmara, promovendo uma reação química. 
+A figura esquematiza uma CCM e as reações envolvidas.
+CH3COO− (aq) + 2 H2O (I) → 2 CO2 (g) + 7 H+ (aq) + 8 e−
+4 H+ (aq) + O2 (g) + 4 e− → 2 H2O (I)
+QUINTO, A. C. Biobaterias geram eletricidade a partir de 
+esgoto sanitário e efluentes agroindustriais. Disponível em: 
+https://jornal.usp.br. Acesso em: 1 dez. 2021 (adaptado).
+Qual das equações representa a reação global que ocorre 
+durante o funcionamento dessa CCM?
+A	CH3COO− (aq) + O2 (g) → 2 CO2 (g) + 3 H+ (aq)
+B	CO2 (g) + O2 (g) + H+ (aq) → H2O (l) + CH3COO− (aq)
+C	CH3COO− (aq) + H+ (aq) + 2 O2 (g) → 2 CO2 (g) + 2 H2O (l)
+D	CH3COO− (aq) + 6 H2O (l) → 2 CO2 (g) + 2 O2 (g) + 15 H+ (aq)
+E	2 CO2 (g) + 11 H+ (aq) + O2 (g) → CH3COO− (aq) + 4 H2O (l)
+QUESTÃO 93	
+No senso comum, considera-se, ainda hoje, que 
+compostos orgânicos são substâncias presentes nos seres 
+vivos. Na Química, a expressão “compostos orgânicos” tem 
+um uso histórico de mais de 200 anos, adquirindo diferentes 
+conotações ao longo do desenvolvimento dessa ciência. 
+Atualmente, atribui-se a essa expressão outro significado.
+A concepção científica atual define esses compostos 
+como substâncias
+A	benéficas à saúde humana.
+B	capazes de serem biodegradadas.
+C	formadas a partir de gás carbônico.
+D	produzidas sem o uso de agrotóxicos.
+E	contendo carbono como elemento principal.
+*020325AZ2*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •
+2

@@ -1,0 +1,110 @@
+CN - 2º dia | Caderno 5 - AMARELO - Página  13
+Questão 119	
+Na busca por ouro, os garimpeiros se confundem 
+facilmente entre o ouro verdadeiro e o chamado ouro 
+de tolo, que tem em sua composição 90% de um 
+minério chamado pirita (FeS2). Apesar do engano, a 
+pirita não é descartada, pois é utilizada na produção do 
+ácido sulfúrico, que ocorre com rendimento global de 
+90%, conforme as equações químicas apresentadas. 
+Considere as massas molares: FeS2 (120 
+g
+mol),
+O2 (32 
+g
+mol), Fe2O3 (160 
+g
+mol), SO2 (64 
+g
+mol), 
+SO3 (80 
+g
+mol), H2O (18 
+g
+mol), H2SO4 (98 
+g
+mol).
+4 FeS2 + 11 O2 → 2 Fe2O3 + 8 SO2
+2 SO2 + O2 → 2 SO3
+SO3 + H2O → H2SO4
+Qual é o valor mais próximo da massa de ácido sulfúrico, 
+em quilograma, que será produzida a partir de 2,0 kg de 
+ouro de tolo?
+A	 0,33
+B	 0,41
+C	 2,6
+D	 2,9
+E	 3,3
+Questão 120	
+O etanol é um combustível renovável obtido da 
+cana-de-açúcar e é menos poluente do que os 
+combustíveis fósseis, como a gasolina e o diesel. O etanol 
+tem densidade 0,8 g
+cm3 , massa molar 46 g
+mol  e calor de 
+combustão aproximado de −1 300 kJ
+mol . Com o grande 
+aumento da frota de veículos, tem sido incentivada a 
+produção de carros bicombustíveis econômicos, que 
+são capazes de render até 20 km
+L  em rodovias, para 
+diminuir a emissão de poluentes atmosféricos.
+O valor correspondente à energia consumida para que 
+o motorista de um carro econômico, movido a álcool, 
+percorra 400 km na condição de máximo rendimento é 
+mais próximo de
+A	 565 MJ.
+B	 452 MJ.
+C	 520 kJ.
+D	 390 kJ.
+E	 348 kJ.
+Questão 121	
+A principal explicação para a grande variedade 
+de espécies na Amazônia é a teoria do refúgio. 
+Nos últimos 100 000 anos, o planeta sofreu vários 
+períodos de glaciação, em que as florestas enfrentaram 
+fases de seca. Dessa forma, as matas expandiram-se e 
+depois reduziram-se. Nos períodos de seca prolongados, 
+cada núcleo de floresta ficava isolado do outro. Então, 
+os grupos de animais dessas áreas isoladas passaram 
+por processos de diferenciação genética, muitas vezes 
+se transformando em espécies ou subespécies diferentes 
+das originais e das que ficaram em outros refúgios.
+Disponível em: http://ambientes.ambientebrasil.com.br. 
+Acesso em: 22 abr. 2015.
+O principal processo evolutivo relacionado ao texto é a
+A	 anagênese.
+B	 coevolução.
+C	 evolução alopátrica.
+D	 evolução simpátrica.
+E	 convergência adaptativa.
+Questão 122	
+O gás hidrogênio é considerado um ótimo 
+combustível — o único produto da combustão 
+desse gás é o vapor de água, como mostrado na 
+equação química.
+2 H2 (g) + O2 (g) → 2 H2O (g)
+Um cilindro contém 1 kg de hidrogênio e todo 
+esse gás foi queimado. Nessa reação, são rompidas e 
+formadas ligações químicas que envolvem as energias 
+listadas no quadro.
+Ligação química
+Energia de ligação
+ ( kJ
+mol)
+H−H
+437 
+H−O
+463 
+O=O
+494 
+Massas molares ( g
+mol): H2 = 2; O2 = 32; H2O = 18.
+Qual é a variação da entalpia, em quilojoule, da reação 
+de combustão do hidrogênio contido no cilindro?
+A	 −242 000
+B	 −121 000
+C	 −2 500
+D	 +110 500
+E	 +234 000
+*DO0525AM13*

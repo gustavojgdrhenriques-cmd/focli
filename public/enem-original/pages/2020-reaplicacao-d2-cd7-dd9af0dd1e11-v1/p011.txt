@@ -1,0 +1,100 @@
+CN - 2° dia | Caderno 7 - AZUL - Página 11
+*020725AZ11*
+2ª aplicação
+Questão 126          
+Há algumas décadas, surgiu no mercado um 
+medicamento que provocava perda de peso por inibir a 
+ação da lipase, enzima que atua no intestino na digestão 
+de gorduras. Um pesquisador, com o objetivo de avaliar 
+a eficácia do medicamento, decidiu medir nos pacientes 
+a quantidade de gordura nas fezes e de triglicerídeos 
+(um dos produtos da digestão das gorduras) no sangue. 
+Mantendo sempre a mesma dieta nos pacientes, fez as 
+medidas antes e depois da administração do medicamento. 
+A figura apresenta cinco resultados possíveis.
+Gordura nas fezes antes
+Gordura nas fezes depois
+Triglicerídeos no sangue antes
+Triglicerídeos no sangue depois
+1
+2
+3
+4
+5
+O efeito esperado do medicamento está representado no 
+resultado
+A 	 1.
+B 	 2.
+C 	 3.
+D 	 4.
+E 	 5.
+Questão 127          
+Alguns modelos mais modernos de fones de ouvido 
+têm um recurso, denominado “cancelador de ruídos 
+ativo”, constituído de um circuito eletrônico que gera um 
+sinal sonoro semelhante ao sinal externo (ruído), exceto 
+pela sua fase oposta.
+Qual fenômeno físico é responsável pela diminuição do 
+ruído nesses fones de ouvido?
+A 	 Difração.
+B 	 Reflexão.
+C 	 Refração.
+D 	 Interferência.
+E 	 Efeito Doppler.
+Questão 128          
+Nos chuveiros elétricos, a água entra em contato com 
+uma resistência aquecida por efeito Joule. A potência 
+dissipada pelo aparelho varia em função da tensão à qual 
+está ligado e do valor da resistência elétrica escolhida 
+com a chave seletora. No quadro estão indicados valores 
+de tensão e as possíveis resistências para cinco modelos 
+de chuveiro. Nesse quadro, o valor das resistências é 
+medido a partir da extremidade esquerda.
+Chuveiro
+A
+127 V
+5,0 Ω
+6,2 Ω
+8,0 Ω
+17,3 Ω
+10,0 Ω
+12,1 Ω
+10,5 Ω
+24,2 Ω
+23,0 Ω
+3,2 Ω
+127 V
+220 V
+220 V
+220 V
+B
+C
+D
+E
+Tensão
+Posição de seleção da resistência elétrica
+Qual chuveiro apresenta a maior potência elétrica?
+A 	 A
+B 	 B
+C 	 C
+D 	 D
+E 	 E
+Questão 129          
+Nas estradas brasileiras existem vários aparelhos 
+com a finalidade de medir a velocidade dos veículos. 
+Em uma rodovia, cuja velocidade máxima permitida é de 
+80 km h−1, um carro percorre a distância de 50 cm entre 
+os dois sensores no tempo de 20 ms. De acordo com 
+a Resolução n. 396, do Conselho Nacional de Trânsito, 
+para vias com velocidade de até 100 km h−1, a velocidade 
+medida pelo aparelho tem a tolerância de +7 km h−1 além 
+da velocidade máxima permitida na via. Considere que 
+a velocidade final registrada do carro é o valor medido 
+descontado o valor da tolerância do aparelho.
+Nesse caso, qual foi a velocidade final registrada pelo 
+aparelho?
+A 	 38 km h−1
+B 	 65 km h−1
+C 	 83 km h−1
+D 	 90 km h−1
+E 	 97 km h−1

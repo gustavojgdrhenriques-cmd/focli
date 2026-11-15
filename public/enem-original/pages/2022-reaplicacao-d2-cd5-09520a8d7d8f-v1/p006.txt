@@ -1,0 +1,128 @@
+6 
+CN - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 103	
+As usinas nucleares utilizam o princípio da fissão 
+nuclear para gerar energia elétrica. Dentro do reator, 
+nêutrons colidem com átomos de urânio, que se dividem 
+em dois novos átomos, liberando de dois a três nêutrons 
+do núcleo, em uma reação em cadeia. Esse processo 
+libera muito calor, que é utilizado para gerar energia. 
+Porém, é necessário um sistema de arrefecimento para 
+evitar uma explosão. Para isso, a água captada de fontes 
+naturais circula em um sistema fechado e depois volta 
+para o meio ambiente.
+Caso esse sistema não ocorra de maneira adequada, 
+será gerado um impacto negativo porque
+A	
+A	 produzirá gases tóxicos.
+B	
+B	 diminuirá a reserva hídrica local.
+C	
+C	 aquecerá os ecossistemas aquáticos.
+D	
+D	 aumentará a disponibilidade de nutrientes.
+E	
+E	 permitirá a contaminação por microrganismos.
+QUESTÃO 104	
+Com o objetivo de revestir o piso de uma rampa de 
+acesso para cadeiras de rodas, determina-se que, sob a 
+aplicação de uma força motora de até 200 N, não ocorra 
+deslizamento dos pneus em relação à superfície de 
+contato. Considera-se que a força normal que atua sobre 
+o conjunto cadeira e cadeirante é de 800 N.
+O quadro a seguir indica alguns materiais, seus 
+respectivos coeficientes de atrito estático com a borracha 
+dos pneus e seus custos referentes ao metro quadrado 
+instalado. Cada cifrão ($) indica uma unidade monetária 
+genérica.
+Revestimento
+Coefi ciente de 
+atrito
+Custo do m2 
+instalado
+Cimento
+0,20
+$
+Mármore
+0,30
+$$$$$
+Madeira
+0,35
+$$
+Carpete
+0,45
+$$$$
+Lona
+0,55
+$$$
+Qual revestimento apresenta o menor custo, além de 
+garantir que cadeiras de rodas passem pela rampa sem 
+risco de escorregamento?
+A	
+A	 Cimento.
+B	
+B	 Mármore.
+C	
+C	 Madeira.
+D	
+D	 Carpete.
+E	
+E	 Lona.
+QUESTÃO 105	
+Os airbags de segurança dos automóveis são 
+acionados com o impacto, que envia um sinal elétrico 
+para o dispositivo e inicia a reação explosiva do trinitreto 
+de sódio (NaN3), produzindo sódio metálico e nitrogênio 
+molecular, conforme a equação:
+2 NaN3 (s) → 2 Na (s) + 3 N2 (g)
+O gás produzido tem função de inflar o airbag. Esse tipo 
+de dispositivo contém, aproximadamente, 100 g de NaN3.
+Considere: PV = nRT; P = 1 atm; T = 25 °C; 
+R = 0,0821 L atm
+K mol
+⋅
+⋅
+; 0 °C = 273 K 
+Massas molares: NaN3 = 65 g
+mol
+; N2 = 28 g
+mol
+; Na = 23 g
+mol
+Nesse dispositivo, o volume de gás produzido, em litro, é
+A	
+A	 4,7.
+B	
+B	 9,4.
+C	
+C	 18,8.
+D	
+D	 56,5.
+E	
+E	 113,0.
+QUESTÃO 106	
+Uma prática que os brasileiros costumam realizar é 
+a degustação de doces em compotas. O conhecimento 
+popular indica que não é aceitável deixar o mesmo 
+talher usado na degustação e levado à boca dentro 
+da compoteira aberta, em contato com o doce. Essa 
+indicação se deve ao fato de que o doce, no pensamento 
+popular, poderá azedar. 
+Essa prática popular encontra respaldo no pensamento 
+científico, uma vez que o doce realmente poderá azedar 
+em razão da
+A	
+A	 oxidação do doce pelo contato com o ar.
+B	
+B	 contaminação por microrganismos, que irão fermentá-lo.
+C	
+C	 ação das enzimas salivares que foram transferidas 
+para o doce após a degustação.
+D	
+D	 evaporação dos conservantes que mantêm a solução 
+da compota em equilíbrio químico.
+E	
+E	 degradação dos componentes doces da compota em 
+reação com compostos químicos do talher.
+*020125AM6*

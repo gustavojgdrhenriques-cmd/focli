@@ -1,8 +1,8 @@
 import pages from "@/lib/enem/official-page-index.json";
-import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 import { Link } from "@tanstack/react-router";
 import { Check, NotebookPen, X } from "lucide-react";
 import type { ReactNode } from "react";
+import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 import {
   APPLICATIONS,
   AREAS,
@@ -11,15 +11,6 @@ import {
   type Filters,
   type Question,
 } from "@/lib/enem/catalog";
-
-export function EnemBrand() {
-  return (
-    <span className="inline-flex items-baseline gap-0.5 font-display text-[30px] font-extrabold leading-none tracking-[-0.075em]">
-      focli
-      <span className="size-[0.24em] rounded-full bg-current" aria-hidden />
-    </span>
-  );
-}
 
 export function EnemHeading({
   label,
@@ -96,9 +87,13 @@ export function Solution({
   question,
   selected,
   correction,
+  originalOptions,
+  showSourceLinks = true,
 }: {
   question: Question;
   selected: number;
+  originalOptions?: Question["options"] | null;
+  showSourceLinks?: boolean;
   correction?:
     | {
         answerIndex: number;
@@ -114,6 +109,9 @@ export function Solution({
       ? null
       : question.explanation;
   const reasons = correction?.optionExplanations;
+  const choice =
+    originalOptions?.[answerIndex] ??
+    (showSourceLinks && question.prompt ? question.options[answerIndex] : undefined);
   return (
     <section
       className="enem-card space-y-3 p-5 sm:p-6"
@@ -125,7 +123,7 @@ export function Solution({
       </Chip>
       <h2 className="font-display text-xl font-extrabold">
         Gabarito {String.fromCharCode(65 + answerIndex)}
-        {question.prompt && " · " + question.options[answerIndex]}
+        {choice && " · " + choice}
       </h2>
       {reasons && (
         <div className="space-y-4 text-sm leading-relaxed">
@@ -171,7 +169,7 @@ export function Solution({
           disponível.
         </p>
       )}
-      <SourceLinks question={question} />
+      {showSourceLinks && <SourceLinks question={question} />}
     </section>
   );
 }

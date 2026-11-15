@@ -1,0 +1,96 @@
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 20
+*020725AZ20*
+Questão 151          
+Um síndico precisa pintar os muros, portões e calçamento de um edifício. Os pintores solicitaram três galões 
+de tinta T1 para os muros, um galão de tinta T2 para os portões e dois galões de tinta T3 para o calçamento. Ele 
+pesquisou o preço das tintas em cinco lojas diferentes, obtendo os seguintes valores, em real.
+Loja
+T1
+T2
+T3
+ 1 
+82,00
+134,00
+202,00
+ 2 
+80,00
+122,00
+214,00
+ 3 
+85,00
+115,00
+209,00
+ 4 
+88,00
+132,00
+199,00
+ 5 
+90,00
+116,00
+202,00
+ 
+O síndico irá comprar as tintas numa única loja, escolhendo aquela em que o valor total da compra resulte no 
+menor preço médio por galão.
+Com base nessas informações, a loja escolhida será
+A	 1.
+B	 2.
+C 	 3.
+D 	 4.
+E 	 5.
+Questão 152          
+A fim de reforçar o orçamento familiar, uma dona de casa começou a produzir doces para revender. Cada receita é 
+composta de 4
+5 de quilograma de amendoim e 1
+5 de quilograma de açúcar.
+O quilograma de amendoim custa R$ 10,00 e o do açúcar, R$ 2,00. Porém, o açúcar teve um aumento e o 
+quilograma passou a custar R$ 2,20. Para manter o mesmo custo com a produção de uma receita, essa dona de casa 
+terá que negociar um desconto com o fornecedor de amendoim.
+Nas condições estabelecidas, o novo valor do quilograma de amendoim deverá ser igual a
+A 	 R$ 9,20.
+B 	 R$ 9,75.
+C 	 R$ 9,80.
+D 	 R$ 9,84.
+E 	 R$ 9,95.
+Questão 153          
+Uma pesquisa de mercado sobre produtos de higiene e limpeza apresentou o comparativo entre duas marcas, A 
+e B. Esses produtos são concentrados e, para sua utilização, é necessária sua diluição em água.
+O quadro apresenta a comparação em relação ao preço dos produtos de cada marca e ao rendimento de 
+cada produto em litro.
+Produtos
+Preço
+Marca A
+Preço
+Marca B
+Rendimento
+Marca A
+Rendimento
+Marca B
+Sabão líquido concentrado (1 L)
+R$ 6,00
+R$ 5,10
+3 L
+2,5 L
+Alvejante concentrado (1 L)
+R$ 4,50
+R$ 3,00
+12 L
+9 L
+Amaciante concentrado (1 L)
+R$ 4,50
+R$ 5,00
+7 L
+6 L
+Detergente concentrado (1 L)
+R$ 1,60
+R$ 2,20
+3 L
+4 L
+Um consumidor pretende comprar um litro de cada produto e para isso escolherá a marca com o menor custo em 
+relação ao rendimento.
+Nessas condições, as marcas dos quatro produtos adquiridos pelo consumidor, na ordem apresentada na tabela, são
+A 	 A, A, A, B.
+B 	 A, B, A, A.
+C	 B, B, B, A.
+D 	 B, B, B, B.
+E 	 B, B, A, A.

@@ -1,0 +1,111 @@
+CN - 2° dia | Caderno 7 - AZUL - Página 10
+*020725AZ10*
+2ª aplicação
+Questão 122          
+Em um manual de instruções de uma geladeira, 
+constam as seguintes recomendações:
+•	 Mantenha a porta de seu refrigerador aberta 
+apenas o tempo necessário;
+•	 É importante não obstruir a circulação do ar com a 
+má distribuição dos alimentos nas prateleiras;
+•	 Deixe um espaço de, no mínimo, 5 cm entre a parte 
+traseira do produto (dissipador serpentinado) e a 
+parede.
+Com base nos princípios da termodinâmica, as justificativas 
+para essas recomendações são, respectivamente:
+A 	 Reduzir a saída de frio do refrigerador para o ambiente, 
+garantir a transmissão do frio entre os alimentos na 
+prateleira e permitir a troca de calor entre o dissipador 
+de calor e o ambiente.
+B 	 Reduzir a saída de frio do refrigerador para o 
+ambiente, garantir a convecção do ar interno, garantir 
+o isolamento térmico entre a parte interna e a externa.
+C 	 Reduzir o fluxo de calor do ambiente para a parte interna 
+do refrigerador, garantir a convecção do ar interno e 
+permitir a troca de calor entre o dissipador e o ambiente.
+D 	 Reduzir o fluxo de calor do ambiente para a parte 
+interna do refrigerador, garantir a transmissão do frio 
+entre os alimentos na prateleira e permitir a troca de 
+calor entre o dissipador e o ambiente.
+E 	 Reduzir o fluxo de calor do ambiente para a parte 
+interna do refrigerador, garantir a convecção do ar 
+interno e garantir o isolamento térmico entre as partes 
+interna e externa.
+Questão 123          
+Os impactos ambientais das usinas hidrelétricas 
+são 
+motivo 
+de 
+polêmica 
+nas 
+discussões 
+sobre 
+desenvolvimento 
+sustentável. 
+Embora 
+usualmente 
+relacionadas ao conceito de “energia limpa” ou associadas 
+à ideia de “sustentabilidade”, essas usinas podem causar 
+vários problemas ambientais. Destaca-se a proliferação 
+de determinadas espécies aquáticas em relação a outras, 
+ocasionando a perda de diversidade das comunidades de 
+peixes (ictiofauna) do local.
+ Disponível em: http://ciencia.hsw.com.br. Acesso em: 25 mar. 2013 (adaptado).
+Em um primeiro momento, as mudanças na composição 
+dessas comunidades devem-se
+A 	 às alterações nos hábitats causadas pela construção 
+das barragens.
+B 	 à poluição das águas por substâncias liberadas no 
+funcionamento da usina.
+C 	 ao aumento da concentração de CO2 na água 
+produzido pelo represamento do rio.
+D 	 às emissões de gases de efeito estufa pela 
+decomposição da matéria orgânica submersa.
+E 	 aos impactos nas margens da barragem em função 
+da pressão exercida pela água represada.
+Questão 124          
+Os acidentes de trânsito são causados geralmente por 
+excesso de velocidade. Em zonas urbanas no Brasil, o 
+limite de velocidade normalmente adotado é de 60 km  h−1. 
+Uma alternativa para diminuir o número de acidentes 
+seria reduzir esse limite de velocidade. Considere uma 
+pista seca em bom estado, onde um carro é capaz de 
+frear com uma desaceleração constante de 5 m  s−2 e 
+que o limite de velocidade reduza de 60 km  h−1 para 
+50 km  h−1.
+Nessas condições, a distância necessária para a 
+frenagem desde a velocidade limite até a parada completa 
+do veículo será reduzida em um valor mais próximo de
+A 	 1 m.
+B 	 9 m.
+C 	 15 m.
+D 	 19 m.
+E 	 38 m.
+Questão 125          
+O termo “atenuação natural” é usado para descrever 
+a remediação passiva do solo e envolve a ocorrência de 
+diversos processos de origem natural. Alguns desses 
+processos destroem fisicamente os contaminantes, 
+outros transferem os contaminantes de um local para 
+outro ou os retêm. Considere cinco propostas em estudo 
+para descontaminar um solo, todas caracterizadas como 
+“atenuação natural”. 
+Proposta
+Processo
+I
+Diluição
+II
+Adsorção
+III
+Dispersão
+IV
+Volatilização
+V
+Biodegradação
+Qual dessas propostas apresenta a vantagem de destruir 
+os contaminantes de interesse?
+A 	 I.
+B 	 II.
+C 	 III.
+D 	 IV.
+E 	 V.

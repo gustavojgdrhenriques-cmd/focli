@@ -1,0 +1,38 @@
+QUESTÃO 165	
+Isometria é uma transformação geométrica que, aplicada a uma figura, mantém as distâncias entre pontos. Duas das 
+transformações isométricas são a reflexão e a rotação. A reflexão ocorre por meio de uma reta chamada eixo. Esse eixo 
+funciona como um espelho, a imagem refletida é o resultado da transformação. A rotação é o “giro” de uma figura ao redor de 
+um ponto chamado centro de rotação. A figura sofreu cinco transformações isométricas, nessa ordem:
+y
+x
+A
+1ª) Reflexão no eixo x;
+2ª) Rotação de 90 graus no sentido anti-horário, com centro de rotação no ponto A;
+3ª) Reflexão no eixo y;
+4ª) Rotação de 45 graus no sentido horário, com centro de rotação no ponto A;
+5ª) Reflexão no eixo x.
+Disponível em: www.pucsp.br. Acesso em: 2 ago. 2012.
+Qual a posição final da figura?
+A	  
+A
+D
+A
+B	  
+A
+E
+A
+C	  
+A
+QUESTÃO 166	
+Um vaso decorativo quebrou e os donos vão encomendar outro para ser pintado com as mesmas características. 
+Eles enviam uma foto do vaso na escala 1 : 5 (em relação ao objeto original) para um artista. Para ver melhor os 
+detalhes do vaso o artista solicita uma cópia impressa da foto com dimensões triplicadas em relação às dimensões da 
+foto original. Na cópia impressa, o vaso quebrado tem uma altura de 30 centímetros.
+Qual é a altura real, em centímetros, do vaso quebrado?
+A	 2
+B	 18
+C	 50
+D	 60
+E	 90
+MT - 2º dia | Caderno 18 - CINZA - Página 26
+*DO1825CI26*

@@ -1,0 +1,132 @@
+24 
+*020125AM24*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+Questão 160
+Os preços médios da gasolina, etanol e diesel 
+sofreram variações que foram registradas pela Agência 
+Nacional de Petróleo, Gás Natural e Biocombustíveis 
+(ANP), para a gasolina, em seis datas compreendidas no 
+período entre 15 de outubro de 2015 e 13 de janeiro de 
+}$P
+J?(
+Preço da gasolina
+Valor médio por litro (R$)
+3/dez.
+5/nov.
+15/out.
+3,8
+3,6
+3,691
+3,676
+3,773
+3,755
+Data
+9/dez. 30/dez. 13/jan./16
+3,655
+3,654
+Disponível em: www.sistemasaltograndense.com. Acesso em: 30 nov. 2017 (adaptado).
+	
+/	
+ 	 
+#2	  %
+G  #2
+	
+P	  J?$   
+$ 
+ #2
+absoluto do preço da gasolina, ocorreu no intervalo de
+A  15/out. a 5/nov.
+B  5/nov. a 3/dez.
+C  3/dez. a 9/dez.
+D  9/dez. a 30/dez.
+E  30/dez. a 13/jan./16.
+Questão 161
+O rendimento de um carro bicombustível (abastecido 
+com álcool ou gasolina), popularmente conhecido como 
+
+@$!	
+?22{
+
+
+ !	
+  J	2$ P
+  J?$
+que apresenta o rendimento médio dos carros populares.
+km
+13
+9
+0
+1
+L
+Álcool
+Gasolina
+%+ 
+   P
+Y  #J
+$ "
+%
+	 P 
+   ¢$ 
+   %%2 
+@$
+tendo abastecido o carro nos primeiros 559 km com 
+gasolina e, no restante do percurso, com álcool. 
+	
+
+ 
+  
+  !	
+
+ 
+havia mais combustível no tanque.
+Qual o valor mais próximo do rendimento médio do carro 
+ao concluir todo o percurso de 1 009 km?
+A  9,90 km/L
+B  10,43 km/L
+C  10,84 km/L
+D  11,00 km/L
+E  12,11 km/L
+Questão 162
+Considere que o modelo matemático utilizado no 
+estudo da velocidade V$
+%G2
+
+escoando em um tubo, seja diretamente proporcional à 
+diferença dos quadrados do raio R	
+'	#
+	2
+do tubo e da distância x%G2
+	
+'
+que a contém. Isto é, V(x)  2(2  
+2), em que K é uma 
+constante positiva.
+O valor de x$
+P'
+R, para que a velocidade de 
+escoamento de uma partícula seja máxima é de
+A  0.
+B  R.
+C  2R.
+D  KR.
+E  22.
+Questão 163
+A massa de um tanque de combustível depende:
+I. da quantidade de combustível nesse tanque;
+II. do tipo de combustível que se utiliza no momento;
+III. da massa do tanque quando está vazio.
+!
+/	
+ 
+  
+ 
+ 		 J2   ¢J
+quando está cheio de gasolina, 37 kg quando está cheio 
+de etanol e que a densidade da gasolina é sete oitavos da 
+densidade do etanol.
+Qual é a massa, em quilograma, do tanque vazio?
+A  1,0
+B  3,5
+C  4,0
+D  5,0
+E  9,0

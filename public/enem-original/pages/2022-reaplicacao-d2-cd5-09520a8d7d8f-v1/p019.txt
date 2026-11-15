@@ -1,0 +1,132 @@
+ 19
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 143	
+Uma indústria de sucos utiliza uma embalagem no 
+formato de prisma reto de base quadrada, com aresta da 
+base de medida a e altura de medida h, ambas de mesma 
+unidade de medida, como representado na figura.
+SUCO
+a
+a
+h
+Deseja-se criar uma linha de produção para 
+uma nova embalagem de igual formato, mas que 
+deverá ter uma capacidade igual ao triplo da atual. 
+A altura da nova embalagem será igual a 4
+3  da altura 
+da embalagem atual. As arestas da base da nova 
+embalagem serão denominadas de x.
+Qual a relação de dependência entre a medida x da 
+nova aresta da base e a medida a da aresta atual?
+A	
+A	 x = a
+B	
+B	 x = 3a
+C	
+C	 x = 9a
+D	
+D	 x = 3
+2
+a
+E	
+E	 x = a 3
+ 
+QUESTÃO 144	
+Num restaurante, a última sexta-feira do mês é o 
+Dia da Solidariedade: as gorjetas arrecadadas nesse dia 
+serão distribuídas, igualmente, entre todos os garçons 
+que estiverem trabalhando nessa data. Para um maior 
+controle, o administrador do restaurante organiza uma 
+tabela das gorjetas arrecadadas por cada garçom; 
+assim, ele pode distribuir corretamente os valores a cada 
+um deles. O quadro de certo Dia da Solidariedade é 
+apresentado a seguir.
+Garçom
+Total de gorjetas recebidas (R$)
+A
+17,00
+B
+24,00
+C
+Folga
+D
+17,00
+E
+20,00
+F
+Folga
+G
+16,00
+H
+27,00
+I
+18,00
+J
+21,00
+Quanto cada garçom recebeu do total das gorjetas nesse 
+Dia da Solidariedade?
+A	
+A	 R$ 16,00
+B	
+B	 R$ 17,00
+C	
+C	 R$ 18,00
+D	
+D	 R$ 19,00
+E	
+E	 R$ 20,00
+QUESTÃO 145	
+O chocolate é um dos alimentos mais apreciados 
+e desejados do mundo. Uma loja especializada nesse 
+produto oferece uma promoção para os bombons, que 
+custam R$ 2,00 cada. Cada cliente tem x% de desconto 
+na compra de x bombons. A promoção é válida para a 
+compra de até 40 bombons, ou seja, 40% é o desconto 
+máximo possível. Queremos escrever uma expressão 
+para V em função de x, com x ≤40 .
+Qual é a expressão do valor V, em reais, na compra de x 
+bombons da promoção, por cliente?
+A	
+A	 V
+x
+= 1
+50
+2
+B	
+B	 V
+x
+
+
+2
+1
+50
+C	
+C	 V
+x
+x
+
+
+2
+1
+50
+2
+D	
+D	 V
+x
+x
+
+
+1
+100
+2
+E	
+E	 V
+x
+x
+
+
+2
+1
+100
+*020125AM19*

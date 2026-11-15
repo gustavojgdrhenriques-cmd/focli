@@ -1,0 +1,146 @@
+29
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 171	
+O síndico de um condomínio contratou uma empresa 
+para verificar a qualidade da água dos cinco reservatórios 
+que alimentam esses edifícios. A empresa utiliza um 
+teste que fornece o valor de um parâmetro, expresso em 
+pontos que variam de 0 a 100, que indicam a qualidade da 
+água, sendo o valor 0 associado à péssima qualidade e 
+100 associado à ótima qualidade da água. Quando esse 
+parâmetro assume um valor a partir de 50 pontos, a água 
+é considerada de qualidade adequada.
+Para os reservatórios I, II, III e IV, esse parâmetro 
+assumiu, respectivamente, os valores 64, 53, 63 e 64 
+nesse tipo de teste. Já no reservatório V, esse parâmetro 
+foi de 20 pontos, reprovando a qualidade da água. Com 
+isso, a água desse reservatório será tratada de modo a 
+aumentar sua qualidade.
+O síndico pretende que o parâmetro de qualidade da 
+água do reservatório V aumente o suficiente para que a 
+média dos parâmetros de qualidade da água dos cinco 
+reservatórios seja, no mínimo, igual a 60 pontos.
+A quantidade mínima de pontos que o parâmetro da 
+qualidade da água do reservatório V deve aumentar é
+A	
+A	 36.
+B	
+B	 40.
+C	
+C	 41.
+D	
+D	 43.
+E	
+E	 44.
+QUESTÃO 172	
+Após uma reforma, um clube decide comprar duchas 
+para serem instaladas no vestiário. O tipo de ducha 
+escolhida, segundo o fabricante, tem probabilidade igual a 
+1
+10  de apresentar funcionamento irregular. O administrador 
+do clube planeja adquirir uma certa quantidade dessas 
+duchas, de forma que a probabilidade de que pelo menos 
+uma das duchas adquiridas apresente funcionamento 
+regular seja igual a, no mínimo, 99
+100
+.
+A quantidade mínima de duchas que deverá ser adquirida 
+para atender ao planejamento desse administrador é
+A	
+A	 2.
+B	
+B	 8.
+C	
+C	 9.
+D	
+D	 10.
+E	
+E	 11.
+ 
+QUESTÃO 173	
+Na modelagem e no estudo de fenômenos 
+periódicos, em geral, os modelos associados fazem uso 
+de funções trigonométricas. Nesse sentido, considere 
+um experimento, realizado em laboratório, em que uma 
+planta foi colocada em uma estufa, onde a temperatura 
+é controlável. O experimento consiste em observar 
+alterações nas características dessa planta ao ser 
+submetida a variações de temperatura. Durante 24 horas, 
+a temperatura T(x) da estufa variou de acordo 
+com a função T(x) = 20 - 10sen  
+
+
+
+
+x
+4
+, em que x 
+ 
+é medido em hora, variando no intervalo 0 ≤ x ≤ 24.
+Durante esse experimento, quantas vezes a temperatura 
+na estufa atingiu o seu valor mínimo?
+A	
+A	 1
+B	
+B	 3
+C	
+C	 4
+D	
+D	 5
+E	
+E	 7
+QUESTÃO 174	
+A nota final de um estudante em uma disciplina é dada 
+pela mediana das notas de suas quatro provas.
+Cinco estudantes dessa disciplina obtiveram as notas 
+apresentadas no quadro.
+Estudante
+Prova 1
+Prova 2
+Prova 3
+Prova 4
+I
+85
+45
+90
+45
+II
+80
+70
+70
+75
+III
+75
+75
+75
+55
+IV
+85
+35
+35
+90
+V
+60
+70
+70
+75
+O professor dessa disciplina pediu a cada estudante 
+que calculasse sua nota final e lhe apresentasse o resultado 
+obtido. Os resultados informados pelos estudantes foram:
+•	 estudante I: 77;
+•	 estudante II: 70;
+•	 estudante III: 70;
+•	 estudante IV: 60;
+•	 estudante V: 70.
+Qual(is) estudante(s) acertou(aram) sua nota final?
+A	
+A	 I
+B	
+B	 III
+C	
+C	 II e III
+D	
+D	 II e V
+E	
+E	 IV e V
+*020125AM29*

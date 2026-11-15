@@ -39,6 +39,10 @@ jobs:
           git diff --exit-code -- package.json bun.lock
       - name: Verify generated ENEM catalog
         run: bun scripts/generate-enem-catalog.ts --check
+      - name: Verify ENEM original assets and reviewed answers
+        run: |
+          node scripts/check-enem-originals.mjs
+          node scripts/check-archive-content.mjs
       - name: TypeScript
         run: node node_modules/typescript/bin/tsc --noEmit
       - name: Build

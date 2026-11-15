@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ClipboardList, RefreshCw } from "lucide-react";
 import { DuelsPanel } from "@/components/arena/DuelsPanel";
 import { EnrollmentPanel } from "@/components/arena/EnrollmentPanel";
 import { FriendsPanel } from "@/components/arena/FriendsPanel";
@@ -109,7 +109,43 @@ function ArenaPageBody() {
       )}
 
       {section === "inicio" && (
-        <OverviewPanel userId={userId} displayName={name} onNavigate={goTo} />
+        <>
+          <section className="enem-card flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
+            <div className="min-w-0 space-y-1">
+              <h2 className="flex items-center gap-2 font-display text-lg font-extrabold">
+                <ClipboardList size={19} aria-hidden />
+                Treino pessoal para o ENEM
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Escolha matérias e pratique com um simulado no seu ritmo.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/questoes"
+                search={{ sessao: "missao" }}
+                className="enem-button enem-button-secondary"
+              >
+                Praticar missão do dia
+              </Link>
+              <Link to="/simulados" className="enem-button enem-button-secondary">
+                Montar simulado <ArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
+          </section>
+          {isAccount && (
+            <button
+              type="button"
+              className="enem-button enem-button-secondary"
+              disabled={overview.loading}
+              onClick={overview.reload}
+            >
+              <RefreshCw size={16} aria-hidden />
+              {overview.loading ? "Atualizando Arena…" : "Atualizar Arena"}
+            </button>
+          )}
+          <OverviewPanel userId={userId} displayName={name} onNavigate={goTo} />
+        </>
       )}
       {section === "ranking" && <RankingsPanel userId={userId} displayName={name} />}
       {section === "ligas" && <LeaguesPanel userId={userId} />}

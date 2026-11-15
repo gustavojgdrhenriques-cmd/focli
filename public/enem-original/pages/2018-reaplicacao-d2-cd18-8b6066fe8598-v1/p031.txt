@@ -1,0 +1,114 @@
+QUESTÃO 179	
+A resistência elétrica R de um condutor homogêneo 
+é inversamente proporcional à área S de sua seção 
+transversal.
+raio
+Condutor homogêneo
+Seção 
+transversal
+Disponível em: http://efisica.if.usp.br. Acesso em: 2 ago. 2012.
+O gráfico que representa a variação da resistência R do 
+condutor em função da área S de sua seção transversal é
+A	  
+R
+S
+B	  
+R
+S
+C	  
+R
+S
+D	  
+R
+S
+E	  
+R
+S
+QUESTÃO 180	
+Na música, usam-se sinais gráficos chamados figuras 
+de duração para indicar por quanto tempo se deve emitir 
+determinado som.
+As figuras de duração usadas atualmente são: 
+semibreve, mínima, semínima, colcheia, semicolcheia, 
+fusa e semifusa.
+Essas figuras não possuem um valor (tempo) fixo. Elas 
+são proporcionais entre si. A duração de tempo de uma 
+semibreve é equivalente à de duas mínimas, a duração 
+de uma mínima é equivalente à de duas semínimas, a 
+duração de uma semínima equivale à de duas colcheias 
+e assim por diante, seguindo a ordem dada.
+Considere que a semibreve tem a duração de tempo 
+de uma unidade.
+Semibreve
+Mínima
+Semínima
+Colcheia Semicolcheia
+Fusa
+Semifusa
+Disponível em: www.portaledumusicalcp2.mus.br. Acesso em: 11 nov. 2013 (adaptado).
+A sequência que indica a duração de tempo de uma 
+mínima, de uma semínima, de uma colcheia, de uma 
+semicolcheia, de uma fusa e de uma semifusa é
+A
+2 4 8 16 32 64
+, , ,
+,
+,
+B
+1 2 4 8 16 32
+, , , ,
+,
+C
+1 1
+2
+1
+4
+1
+8
+1
+16
+1
+32
+,
+,
+,
+,
+,
+D
+1
+2
+3
+4
+7
+8
+15
+16
+31
+32
+63
+64
+,
+,
+,
+,
+,
+E
+1
+2
+1
+4
+1
+8
+1
+16
+1
+32
+1
+64
+,
+,
+,
+,
+,
+MT - 2º dia | Caderno 18 - CINZA - Página 31
+*DO1825CI31*

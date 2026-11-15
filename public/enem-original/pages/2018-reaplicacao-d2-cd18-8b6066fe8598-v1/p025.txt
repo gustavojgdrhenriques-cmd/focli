@@ -1,0 +1,103 @@
+QUESTÃO 161	
+O quadro apresenta os dados da pescaria de uma 
+espécie de peixe realizada ao final de um dia de pesca, 
+em lagos diferentes.
+Lago (L)
+Número 
+de barcos 
+utilizados (B)
+Número de 
+horas de 
+pesca (H)
+Quantidade 
+pescada
+(C, em kg)
+I
+5
+5
+250
+II
+6
+10
+300
+III
+4
+5
+180
+IV
+3
+7
+215
+V
+3
+10
+220
+Considere que a medida do esforço de pesca (E) seja 
+dada pela função E = 2 ⋅ 10−7 ⋅ B ⋅ H. A captura (quantidade 
+pescada C) e a população de peixes P(L) dessa espécie 
+no lago L, no início desse dia de pescaria, relacionam-se 
+pela fórmula C = E ⋅ P(L).
+Em qual lago a população de peixes dessa espécie era 
+maior no início do dia?
+A	 I
+B	 II
+C	 III
+D	 IV
+E	 V
+QUESTÃO 162	
+Em uma corrida de dez voltas disputada por dois 
+carros antigos, A e B, o carro A completou as dez 
+voltas antes que o carro B completasse a oitava volta. 
+Sabe-se que durante toda a corrida os dois carros 
+mantiveram velocidades constantes iguais a 18 m/s 
+e 14 m/s. Sabe-se também que o carro B gastaria 
+288 segundos para completar oito voltas.
+A distância, em metro, que o carro B percorreu do início 
+da corrida até o momento em que o carro A completou a 
+décima volta foi mais próxima de
+A	 6 480.
+B	 5 184.
+C	 5 040.
+D	 4 032.
+E	 3 920.
+QUESTÃO 163	
+Visando atingir metas econômicas previamente 
+estabelecidas, é comum no final do mês algumas 
+lojas colocarem certos produtos em promoção. 
+Uma determinada loja de departamentos colocou 
+em oferta os seguintes produtos: televisão, sofá e 
+estante. Na compra da televisão mais o sofá, o cliente 
+pagaria R$ 3 800,00. Se ele levasse o sofá mais 
+a estante, pagaria R$ 3 400,00. A televisão mais a 
+estante sairiam por R$ 4 200,00. Um cliente resolveu 
+levar duas televisões e um sofá que estavam na 
+promoção, conseguindo ainda mais 5% de desconto 
+pelo pagamento à vista.
+O valor total, em real, pago pelo cliente foi de
+A	 3 610,00.
+B	 5 035,00.
+C	 5 415,00.
+D	 5 795,00.
+E	 6 100,00.
+QUESTÃO 164	
+Uma senhora acaba de fazer uma ultrassonografia e 
+descobre que está grávida de quadrigêmeos.
+Qual é a probabilidade de nascerem dois meninos e duas 
+meninas?
+A
+1
+16
+B
+3
+16
+C
+1
+4
+D
+3
+8
+E
+1
+2
+MT - 2º dia | Caderno 18 - CINZA - Página 25
+*DO1825CI25*

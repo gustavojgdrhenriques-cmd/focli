@@ -1,0 +1,50 @@
+QUESTÃO 124	
+Ao dimensionar circuitos elétricos residenciais, é recomendado utilizar adequadamente bitolas dos fios condutores 
+e disjuntores, de acordo com a intensidade de corrente elétrica demandada. Esse procedimento é recomendado 
+para evitar acidentes na rede elétrica. No quadro é especificada a associação para três circuitos distintos de uma 
+residência, relacionando tensão no circuito, bitolas de fios condutores e a intensidade de corrente elétrica máxima 
+suportada pelo disjuntor.
+Dimensionamento ― Circuito residencial
+Identificação
+Tensão
+(volt)
+Bitola do fio
+(mm2)
+Disjuntor
+máximo (A)
+Equipamento a 
+ser ligado (W)
+Circuito 1
+110
+2,5
+20
+4 200
+Circuito 2
+220
+2,5
+20
+4 200
+Circuito 3
+220
+6,0
+35
+6 600
+Com base no dimensionamento do circuito residencial, em qual(is) do(s) circuito(s) o(s) equipamento(s) é(estão) 
+ligado(s) adequadamente?
+A	 Apenas no Circuito 1.
+B	 Apenas no Circuito 2.
+C	 Apenas no Circuito 3.
+D	 Apenas nos Circuitos 1 e 2.
+E	 Apenas nos Circuitos 2 e 3.
+QUESTÃO 125	
+O monóxido de carbono (CO) é um gás extremamente tóxico. Ele interfere no processo respiratório dos 
+vertebrados, pois se o CO estiver presente no ar, haverá no sangue uma “competição” entre o CO e o O2.
+Infelizmente, grande parte da população convive diariamente com a presença desse gás, uma vez que ele é 
+produzido em grandes quantidades
+A	 nas queimadas em matas e florestas.
+B	 na decomposição da matéria orgânica nos “lixões” urbanos.
+C	 no abdômen de animais ruminantes criados em sistemas de confinamento.
+D	 no processo de combustão incompleta de combustíveis fósseis.
+E	 nas chaminés das indústrias que utilizam madeira de reflorestamento como combustível.
+CN - 2º dia | Caderno 18 - CINZA - Página 12
+*DO1825CI12*

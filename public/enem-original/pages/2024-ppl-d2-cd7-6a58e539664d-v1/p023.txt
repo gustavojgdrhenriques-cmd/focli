@@ -1,0 +1,42 @@
+QUESTÃO 151	
+Na construção de um avião de papel, uma criança dobrou uma folha retangular sobrepondo o lado DC ao lado AB. 
+Assim, ela obteve dois novos retângulos, sendo um deles o retângulo DCNM, conforme a figura 1. Em seguida, ela fez 
+uma nova dobradura, mantendo N fixo e sobrepondo o lado CN, de DCNM, a um segmento de MN. Essa sobreposição 
+determinou um ponto P em MN e também um ponto Q em DC, conforme a figura 2.
+Considerando as classificações quanto à medida dos ângulos e à medida dos lados, o triângulo NPQ é
+A	acutângulo e escaleno.
+B	acutângulo e isósceles não equilátero.
+C	acutângulo e equilátero.
+D	retângulo e escaleno.
+E	retângulo e isósceles não equilátero.
+QUESTÃO 152	
+A pressão sonora (P), medida em newton por metro quadrado (N/m²), e o nível dessa pressão sonora (n), medido 
+em decibel (dB), se relacionam mediante a expressão
+n
+P
+P
+
+
+
+
+
+
+
+20
+0
+log
+,
+sendo P0 = 2 × 10–5 N/m2 uma constante, denominada limiar de percepção do ouvido humano.
+Durante uma fiscalização, foi medido, por um decibelímetro, que o ruído proveniente de um carro, com seu som 
+automotivo ligado, atingiu um nível de pressão sonora de 80 dB.
+A pressão sonora, em newton por metro quadrado, proveniente desse ruído foi igual a
+A	8 × 10−5
+B	5 × 10−2
+C	2 × 10−1
+D	1 × 103
+E	2 × 109
+*020325AZ23*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+23
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

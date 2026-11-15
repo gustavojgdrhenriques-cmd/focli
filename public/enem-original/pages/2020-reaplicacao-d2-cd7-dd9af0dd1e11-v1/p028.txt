@@ -1,0 +1,90 @@
+*020725AZ28*
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 28
+Questão 170          
+Um motorista fez uma viagem de 100 km partindo 
+da cidade A até a cidade B. Nos primeiros 30 km, a 
+velocidade média na qual esse motorista viajou foi de 
+90 km/h. No segundo trecho, de 40 km, a velocidade 
+média foi de 80 km/h. Suponha que a viagem foi realizada 
+em 1 h 30 min.
+A velocidade média do motorista, em quilômetro por hora, 
+no último trecho da viagem foi de
+A 	 45.
+B 	 67.
+C 	 77.
+D 	 85.
+E 	 113.
+Questão 171          
+A taxa de mortalidade infantil vem decaindo a 
+cada ano no Brasil. O gráfico, gerado a partir de 
+dados do IBGE, apresenta a evolução da taxa de 
+mortalidade infantil (número de óbitos para cada 
+1 000 nascidos vivos) de crianças com até 5 anos, no 
+Brasil, no período de 2000 a 2011.  
+40
+30
+20
+10
+0
+2000
+2009
+2011
+Óbitos por 1 000 nascidos vivos
+30,1
+22,5
+18,7
+Considere que, para os próximos anos, o 
+decréscimo anual médio do número de óbitos para 
+cada 1 000 nascidos vivos registrado, no período de 
+2009 a 2011, será mantido.
+A partir das informações fornecidas, a taxa de mortalidade 
+infantil de crianças com até 5 anos tornar-se-á inferior a 
+10 no período de
+A 	 2011 a 2012.
+B 	 2012 a 2013.
+C 	 2013 a 2014.
+D 	 2015 a 2016.
+E 	 2017 a 2018.
+Questão 172          
+Um estudante, morador da cidade de Contagem, 
+ouviu dizer que nessa cidade existem ruas que formam 
+um hexágono regular. Ao pesquisar em um sítio de 
+mapas, verificou que o fato é verídico, como mostra a figura.
+Disponível em: www.google.com. Acesso em: 7 dez. 2017 (adaptado).
+Ele observou que o mapa apresentado na tela do 
+computador estava na escala 1 : 20 000. Nesse instante, 
+mediu o comprimento de um dos segmentos que formam 
+os lados desse hexágono, encontrando 5 cm.
+Se esse estudante resolver dar uma volta completa pelas 
+ruas que formam esse hexágono, ele percorrerá, em 
+quilômetro,
+A 	 1.
+B 	 4.
+C 	 6.
+D 	 20.
+E 	 24.
+Questão 173          
+A prefeitura de uma cidade está renovando os 
+canteiros de flores de suas praças. Entre as possíveis 
+variedades que poderiam ser plantadas, foram escolhidas 
+cinco: amor-perfeito, cravina, petúnia, margarida e lírio. 
+Em cada um dos canteiros, todos com composições 
+diferentes, serão utilizadas somente três variedades 
+distintas, não importando como elas serão dispostas.
+Um funcionário deve determinar os trios de variedades 
+de flores que irão compor cada canteiro.
+De acordo com o disposto, a quantidade de trios possíveis 
+é dada por
+A  5	
+ 
+B  5 ∙3
+C  
+5!
+5 −3 !
+D  
+5!
+5 −3 !2!
+E  
+5!
+5 −3 !3!

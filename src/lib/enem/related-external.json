@@ -9,7 +9,8 @@
     "provider": "FGV Conhecimento · IBGE",
     "kind": "concurso",
     "url": "https://conhecimento.fgv.br/sites/default/files/concursos/recenseador_-_caderno_tipo_01_-_internet_0.pdf#page=3",
-    "description": "Questão 12 da seleção pública para recenseador. Calcule a taxa de desconto a partir do preço inicial e do preço pago."
+    "description": "Questão 12 do caderno tipo 1 da seleção pública para recenseador. Calcule a taxa de desconto a partir do preço inicial e do preço pago.",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/ibge2021_gabarito_definitivo_rec.pdf#page=1"
   },
   {
     "id": "fgv-ibge-recenseador-2022-q02",
@@ -30,7 +31,8 @@
     "provider": "FGV Conhecimento · IBGE",
     "kind": "concurso",
     "url": "https://conhecimento.fgv.br/sites/default/files/concursos/recenseador_-_caderno_tipo_01_-_internet_0.pdf#page=2",
-    "description": "Questão 2 da seleção pública para recenseador. Interprete o que uma fala bem-humorada deixa implícito."
+    "description": "Questão 2 do caderno tipo 1 da seleção pública para recenseador. Interprete o que uma fala bem-humorada deixa implícito.",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/ibge2021_gabarito_definitivo_rec.pdf#page=1"
   },
   {
     "id": "fgv-see-mg-2023-biologia-q41",
@@ -53,7 +55,8 @@
     "provider": "FGV Conhecimento · SEE/MG",
     "kind": "concurso",
     "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns102-professor-de-educacao-basica-peb-biologia-e-cienciascns102-tipo-1.pdf#page=8",
-    "description": "Questão 41 da prova de Biologia e Ciências. Compare as fases do ciclo reprodutivo em diferentes grupos vegetais."
+    "description": "Questão 41 do caderno tipo 1 de Biologia e Ciências. Compare as fases do ciclo reprodutivo em diferentes grupos vegetais.",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seplag-mg-gabarito-definitivo-22.10_451668415486461.pdf"
   },
   {
     "id": "fgv-see-mg-2023-fisica-q39",
@@ -74,7 +77,8 @@
     "provider": "FGV Conhecimento · SEE/MG",
     "kind": "concurso",
     "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns106-professor-de-educacao-basica-peb-fisicacns106-tipo-1.pdf#page=7",
-    "description": "Questão 39 da prova de Física. Relacione a posição de uma fonte e sua imagem para obter a distância focal."
+    "description": "Questão 39 do caderno tipo 1 de Física. Relacione a posição de uma fonte e sua imagem para obter a distância focal.",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seplag-mg-gabarito-definitivo-22.10_451668415486461.pdf"
   },
   {
     "id": "fgv-see-mg-2023-geografia-q50",
@@ -95,7 +99,8 @@
     "provider": "FGV Conhecimento · SEE/MG",
     "kind": "concurso",
     "url": "https://conhecimento.fgv.br/sites/default/files/concursos/cns107-professor-de-educacao-basica-peb-geografiacns107-tipo-1.pdf#page=10",
-    "description": "Questão 50 da prova de Geografia. Diferencie o que as projeções equivalentes, azimutais e conformes preservam."
+    "description": "Questão 50 do caderno tipo 1 de Geografia. Diferencie o que as projeções equivalentes, azimutais e conformes preservam.",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seplag-mg-gabarito-definitivo-22.10_451668415486461.pdf"
   },
   {
     "id": "sas-revisao-fuvest-2026-q04",
@@ -119,7 +124,8 @@
     "provider": "SAS Educação",
     "kind": "lista",
     "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=5",
-    "description": "Questão 4 da lista Revisão Final Fuvest 2026. Identifique o papel de um conector na leitura em inglês; a lista traz resolução."
+    "description": "Questão 4 da lista Revisão Final Fuvest 2026. Identifique o papel de um conector na leitura em inglês; a lista traz resolução.",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=26"
   },
   {
     "id": "sas-revisao-fuvest-2026-q20",
@@ -140,7 +146,8 @@
     "provider": "SAS Educação",
     "kind": "lista",
     "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=16",
-    "description": "Questão 20 da lista Revisão Final Fuvest 2026. Aplique refração e reflexão interna ao funcionamento de uma tela sensível ao toque."
+    "description": "Questão 20 da lista Revisão Final Fuvest 2026. Aplique refração e reflexão interna ao funcionamento de uma tela sensível ao toque.",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=31"
   },
   {
     "id": "objetivo-enem-aberto-2025-dia1-q76",
@@ -163,7 +170,8 @@
     "provider": "Curso Objetivo",
     "kind": "simulado",
     "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=46",
-    "description": "Questão 76 do Simulado Aberto ENEM. Leia o cartograma da baía na página 46 e continue na página 47 para avaliar uma medida de saneamento."
+    "description": "Questão 76 do Simulado Aberto ENEM. Leia o cartograma da baía na página 46 e continue na página 47 para avaliar uma medida de saneamento.",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf"
   },
   {
     "id": "objetivo-enem-aberto-2025-dia1-q77",
@@ -184,7 +192,8 @@
     "provider": "Curso Objetivo",
     "kind": "simulado",
     "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=47",
-    "description": "Questão 77 do Simulado Aberto ENEM. Compare posições filosóficas sobre a relação entre a mente e o corpo."
+    "description": "Questão 77 do Simulado Aberto ENEM. Compare posições filosóficas sobre a relação entre a mente e o corpo.",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf"
   },
   {
     "id": "objetivo-enem-aberto-2025-dia2-q144",
@@ -205,6 +214,319 @@
     "provider": "Curso Objetivo",
     "kind": "simulado",
     "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-2dia-04052025-Azul.pdf#page=22",
-    "description": "Questão 144 do Simulado Aberto ENEM. Leia porcentagens em um gráfico e estime um valor intermediário supondo variação linear."
+    "description": "Questão 144 do Simulado Aberto ENEM. Leia porcentagens em um gráfico e estime um valor intermediário supondo variação linear.",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-2dia-04052025.pdf"
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q01-es",
+    "title": "Argumentação em espanhol sobre as Malvinas",
+    "area": "Linguagens",
+    "subject": "Espanhol",
+    "topic": "Leitura em espanhol",
+    "keywords": ["espanhol", "argumentação", "soberania", "malvinas", "opinião"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=5",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf",
+    "description": "Questão 1 do caderno amarelo do Simulado Aberto ENEM de 2025, opção espanhol. Identifique o argumento usado para defender uma posição sobre as ilhas."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q26",
+    "title": "Modernismo na pintura de Tarsila do Amaral",
+    "area": "Linguagens",
+    "subject": "Artes",
+    "topic": "Modernismo brasileiro",
+    "keywords": ["modernismo", "arte", "artes", "pintura", "tarsila", "carnaval", "cubismo"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=19",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf",
+    "description": "Questão 26 do caderno amarelo do Simulado Aberto ENEM de 2025. Compare o quadro Carnaval em Madureira com um texto sobre sua origem."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q41",
+    "title": "Acesso ao esporte na escola",
+    "area": "Linguagens",
+    "subject": "Educação Física",
+    "topic": "Atividade física e inclusão",
+    "keywords": [
+      "esporte",
+      "esportes",
+      "atividade física",
+      "escola",
+      "inclusão",
+      "vulnerabilidade"
+    ],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=28",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf",
+    "description": "Questão 41 do caderno amarelo do Simulado Aberto ENEM de 2025. Relacione a oferta de práticas esportivas à realidade de estudantes em situação de vulnerabilidade."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q42",
+    "title": "Imagens sensoriais em Cruz e Sousa",
+    "area": "Linguagens",
+    "subject": "Literatura",
+    "topic": "Simbolismo",
+    "keywords": ["simbolismo", "sinestesia", "soneto", "poesia", "poema", "cruz e sousa"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=29",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf",
+    "description": "Questão 42 do caderno amarelo do Simulado Aberto ENEM de 2025. Analise a construção das imagens sensoriais em um soneto simbolista."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q50",
+    "title": "O positivismo de Auguste Comte",
+    "area": "Ciências Humanas",
+    "subject": "Sociologia",
+    "topic": "Positivismo",
+    "keywords": ["comte", "positivismo", "sociologia", "coesão", "sociedade"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=34",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf",
+    "description": "Questão 50 do caderno amarelo do Simulado Aberto ENEM de 2025. Reconheça como os primeiros positivistas explicavam a organização social."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia1-q58",
+    "title": "Arte e poder na América pré-colombiana",
+    "area": "Ciências Humanas",
+    "subject": "História",
+    "topic": "América pré-colombiana",
+    "keywords": [
+      "mesoamérica",
+      "américa",
+      "politeísmo",
+      "teocracia",
+      "religião",
+      "mural",
+      "pré-colombiana"
+    ],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-1dia-17082025-Amarela.pdf#page=37",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-1dia-17082025.pdf",
+    "description": "Questão 58 do caderno amarelo do Simulado Aberto ENEM de 2025. Interprete um mural mesoamericano como fonte histórica sobre religião e poder."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia2-q124",
+    "title": "Estrutura do DNA",
+    "area": "Ciências da Natureza",
+    "subject": "Biologia",
+    "topic": "Genética molecular",
+    "keywords": ["dna", "rna", "genética", "base nitrogenada", "timina", "nucleotídeos"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-2dia-04052025-Azul.pdf#page=16",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-2dia-04052025.pdf",
+    "description": "Questão 124 do caderno azul do Simulado Aberto ENEM de 2025. Reconheça uma característica do DNA a partir da representação de sua estrutura."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia2-q125",
+    "title": "Estequiometria da ferrugem",
+    "area": "Ciências da Natureza",
+    "subject": "Química",
+    "topic": "Estequiometria e oxidação",
+    "keywords": ["estequiometria", "oxidação", "ferrugem", "ferro", "massa molar", "reação"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-2dia-04052025-Azul.pdf#page=17",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-2dia-04052025.pdf",
+    "description": "Questão 125 do caderno azul do Simulado Aberto ENEM de 2025. Use a equação de oxidação do ferro para calcular a massa de ferrugem formada."
+  },
+  {
+    "id": "objetivo-enem-aberto-2025-dia2-q173",
+    "title": "Custo fixo, variável e função afim",
+    "area": "Matemática",
+    "subject": "Matemática",
+    "topic": "Função afim",
+    "keywords": ["função afim", "função", "linear", "custo fixo", "custo variável", "tabela"],
+    "provider": "Curso Objetivo",
+    "kind": "simulado",
+    "url": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/prova-simulado-enem-2dia-04052025-Azul.pdf#page=32",
+    "answerUrl": "https://www.curso-objetivo.br/vestibular/assets/download/simulados/resolucao-simulado-enem-2dia-04052025.pdf",
+    "description": "Questão 173 do caderno azul do Simulado Aberto ENEM de 2025. Use uma tabela de produção para prever o custo total de outro pedido."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q01",
+    "title": "Vocabulário em um poema de Manuel Bandeira",
+    "area": "Linguagens",
+    "subject": "Literatura",
+    "topic": "Leitura de poesia",
+    "keywords": ["poema", "poesia", "vocabulário", "manuel bandeira", "modernismo"],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=2",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=26",
+    "description": "Questão 1 da lista Revisão Final Fuvest 2026. Interprete palavras do poema Consoada pelo contexto."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q12",
+    "title": "Herbivoria e seleção em plantas",
+    "area": "Ciências da Natureza",
+    "subject": "Biologia",
+    "topic": "Interações ecológicas",
+    "keywords": [
+      "ecologia",
+      "herbivoria",
+      "plantas",
+      "defesa química",
+      "seleção natural",
+      "população"
+    ],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=10",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=29",
+    "description": "Questão 12 da lista Revisão Final Fuvest 2026. Compare populações de uma planta em ambientes urbanos e florestais."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q13",
+    "title": "Equilíbrio térmico de gases ideais",
+    "area": "Ciências da Natureza",
+    "subject": "Física",
+    "topic": "Termodinâmica",
+    "keywords": [
+      "termodinâmica",
+      "gás ideal",
+      "gases",
+      "temperatura",
+      "energia interna",
+      "equilíbrio térmico"
+    ],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=11",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=29",
+    "description": "Questão 13 da lista Revisão Final Fuvest 2026. Aplique a conservação da energia para encontrar a temperatura após a mistura de gases."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q15",
+    "title": "Distância de ligação e energia de interação",
+    "area": "Ciências da Natureza",
+    "subject": "Química",
+    "topic": "Interações moleculares",
+    "keywords": ["ligação", "interação", "energia", "moléculas", "so3", "gráfico"],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=13",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=29",
+    "description": "Questão 15 da lista Revisão Final Fuvest 2026. Compare distâncias de ligação e energias de interação a partir de um gráfico."
+  },
+  {
+    "id": "sas-revisao-fuvest-2026-q16",
+    "title": "Agricultura familiar no Censo Agropecuário",
+    "area": "Ciências Humanas",
+    "subject": "Geografia",
+    "topic": "Estrutura agrária",
+    "keywords": [
+      "agricultura",
+      "agricultura familiar",
+      "censo",
+      "terra",
+      "fundiária",
+      "rural",
+      "agronegócio"
+    ],
+    "provider": "SAS Educação",
+    "kind": "lista",
+    "url": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=14",
+    "answerUrl": "https://prod-assets-saseducacao.s3.amazonaws.com/public/2025-10/Revis%C3%A3o%20Final%20Fuvest%20-%20SAS%20Educa%C3%A7%C3%A3o%20%281%29.pdf?VersionId=m6MXHWTbojr5x.x25AlzmFgIZJH6c3b4#page=29",
+    "description": "Questão 16 da lista Revisão Final Fuvest 2026. Identifique um modelo de produção agrícola com base em dados do IBGE."
+  },
+  {
+    "id": "fgv-sead-ap-2022-filosofia-q45",
+    "title": "O papel do filósofo no governo de Platão",
+    "area": "Ciências Humanas",
+    "subject": "Filosofia",
+    "topic": "Filosofia política",
+    "keywords": ["platão", "filosofia", "política", "sofistas", "justiça", "conhecimento"],
+    "provider": "FGV Conhecimento · SEAD/AP",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/professor_filosofiacns007_tipo_1.pdf#page=10",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seadap2022_gabarito_definitivo.pdf#page=8",
+    "description": "Questão 45 do caderno tipo 1 do concurso de 2022. Relacione uma proposta política de Platão à sua concepção de conhecimento."
+  },
+  {
+    "id": "fgv-sead-ap-2022-historia-q55",
+    "title": "A política dos governadores na Primeira República",
+    "area": "Ciências Humanas",
+    "subject": "História",
+    "topic": "Primeira República",
+    "keywords": [
+      "república",
+      "primeira república",
+      "campos sales",
+      "oligarquia",
+      "governadores",
+      "federalismo"
+    ],
+    "provider": "FGV Conhecimento · SEAD/AP",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/professor_historiacns010_tipo_1_0.pdf#page=15",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seadap2022_gabarito_definitivo.pdf#page=11",
+    "description": "Questão 55 do caderno tipo 1 do concurso de 2022. Avalie o pacto político entre o governo federal e as elites estaduais."
+  },
+  {
+    "id": "fgv-sead-ap-2022-quimica-q60",
+    "title": "Composição de um composto pela massa molar",
+    "area": "Ciências da Natureza",
+    "subject": "Química",
+    "topic": "Fórmula molecular",
+    "keywords": [
+      "massa molar",
+      "massa",
+      "carbono",
+      "fórmula molecular",
+      "composição",
+      "estequiometria"
+    ],
+    "provider": "FGV Conhecimento · SEAD/AP",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/professor_quimicacns017_tipo_1.pdf#page=14",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seadap2022_gabarito_definitivo.pdf#page=18",
+    "description": "Questão 60 do caderno tipo 1 do concurso de 2022. Calcule a quantidade de átomos de carbono por molécula com dados de uma amostra."
+  },
+  {
+    "id": "fgv-sead-ap-2022-sociologia-q59",
+    "title": "Características dos movimentos sociais",
+    "area": "Ciências Humanas",
+    "subject": "Sociologia",
+    "topic": "Movimentos sociais",
+    "keywords": [
+      "movimento",
+      "movimento social",
+      "movimentos sociais",
+      "mobilização",
+      "participação",
+      "demandas"
+    ],
+    "provider": "FGV Conhecimento · SEAD/AP",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/professor_sociologiacns018_tipo_1.pdf#page=15",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seadap2022_gabarito_definitivo.pdf#page=19",
+    "description": "Questão 59 do caderno tipo 1 do concurso de 2022. Diferencie um movimento social de outras formas de ação coletiva."
+  },
+  {
+    "id": "fgv-sead-ap-2022-espanhol-q53",
+    "title": "Leitura de artigo acadêmico em espanhol",
+    "area": "Linguagens",
+    "subject": "Espanhol",
+    "topic": "Gêneros textuais",
+    "keywords": [
+      "espanhol",
+      "artigo acadêmico",
+      "pesquisa",
+      "desinformação",
+      "leitura",
+      "gênero textual"
+    ],
+    "provider": "FGV Conhecimento · SEAD/AP",
+    "kind": "concurso",
+    "url": "https://conhecimento.fgv.br/sites/default/files/concursos/professor_lingua_espanholacns012_tipo_1.pdf#page=15",
+    "answerUrl": "https://conhecimento.fgv.br/sites/default/files/concursos/seadap2022_gabarito_definitivo.pdf#page=13",
+    "description": "Questão 53 do caderno tipo 1 do concurso de 2022. Leia o texto sobre desinformação e continue na página 16 para identificar uma característica do gênero."
   }
 ]

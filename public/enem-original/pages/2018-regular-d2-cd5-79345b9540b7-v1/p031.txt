@@ -1,0 +1,78 @@
+07GLD_&DGHUQR$0$5(/23iJLQD
+QUESTÃO 179
+A figura mostra uma praça circular que contém 
+um chafariz em seu centro e, em seu entorno, um 
+passeio. Os círculos que definem a praça e o chafariz 
+VmRFRQFrQWULFRV
+Praça
+Chafariz
+P
+a
+s
+s
+e
+i
+o
+P
+a
+s
+s
+e
+i
+o
+P
+a
+s
+s
+e
+i
+o
+P
+a
+s
+s
+e
+i
+o
+O passeio terá seu piso revestido com ladrilhos. Sem 
+condições de calcular os raios, pois o chafariz está cheio, 
+XP HQJHQKHLUR IH] D VHJXLQWH PHGLomR HVWLFRX XPD
+trena tangente ao chafariz, medindo a distância entre 
+dois pontos A e BFRQIRUPHD¿JXUD&RPLVVRREWHYHD
+medida do segmento de reta AB: 16 m.
+16 m
+A
+B
+Dispondo apenas dessa medida, o engenheiro 
+calculou corretamente a medida da área do passeio, em 
+metro quadrado.
+A medida encontrada pelo engenheiro foi
+A S
+B 8S
+C S
+D S
+E S
+QUESTÃO 180
+Um designer de jogos planeja um jogo que faz uso 
+GHXPWDEXOHLURGHGLPHQVmRn u n, com n tQRTXDO
+cada jogador, na sua vez, coloca uma peça sobre uma 
+das casas vazias do tabuleiro. Quando uma peça é 
+SRVLFLRQDGDDUHJLmRIRUPDGDSHODVFDVDVTXHHVWmRQD
+mesma linha ou coluna dessa peça é chamada de zona 
+GHFRPEDWHGHVVDSHoD1D¿JXUDHVWiLOXVWUDGDD]RQD
+de combate de uma peça colocada em uma das casas de 
+XPWDEXOHLURGHGLPHQVmRu 8.
+O tabuleiro deve ser dimensionado de forma que a 
+probabilidade de se posicionar a segunda peça 
+DOHDWRULDPHQWH VHJXLQGR D UHJUD GR MRJR H HVWD ¿FDU
+sobre a zona de combate da primeira, seja inferior a 1
+5
+.
+$ GLPHQVmR PtQLPD TXH R designer deve adotar para 
+esse tabuleiro é
+A u
+B 6 u 6.
+C 9 u 9.
+D 10 u 10.
+E 11 u 11.
+*DO0525AM31*

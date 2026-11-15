@@ -1,0 +1,93 @@
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 6 ▪ CINZA
+7
+Questão 109 
+No processo de mosturação da cerveja, as enzimas presentes 
+no malte degradam o amido antes da etapa de fermentação. 
+A alfa-amilase atua entre 67 °C e 72 °C, degradando o malte 
+em carboidratos de cadeia curta, e a beta-amilase, entre 
+55 °C e 65 °C, degradando-o em carboidratos de cadeia 
+longa. Em uma etapa posterior, na fermentação alcoólica, 
+as leveduras utilizam carboidratos de cadeias com até três 
+átomos de carbono, preferencialmente.
+PALMER, J. J. How to Brew: Everything You Need to Know to Brew Beer Right 
+the First Time. Boulder: Brewers Publications, 2006 (adaptado).
+Uma mosturação realizada a 68 °C resultará em um produto 
+final com maior
+A amargor.
+B densidade.
+C viscosidade.
+D teor alcoólico.
+E teor de açúcares.
+Questão 110 
+O calor não flui espontaneamente de uma fonte fria para 
+uma fonte quente, mas, em um refrigerador, às custas da 
+realização de trabalho externo sobre um gás, isso é possível. 
+Na operação de um refrigerador, um compressor realiza trabalho 
+sobre um gás por um processo cíclico, no qual o gás transporta 
+calor de uma fonte fria para um reservatório mais quente. 
+A qualidade de um refrigerador se mede pelo coeficiente de 
+performance (COP), dado por:
+COP 
+
+T
+T
+T
+1
+2
+1
+(
+)
+, em que T2 é a temperatura absoluta do 
+gás em contato com o reservatório quente que vai receber o 
+calor da fonte fria, e T1 é a temperatura absoluta do gás em 
+contato com a fonte fria.
+Suponha o funcionamento de um refrigerador doméstico 
+(freezer) que apresenta um COP de 5,0 e a temperatura da fonte 
+fria igual a T1 = −10 °C.
+A temperatura do gás no dissipador de calor, em kelvin, será 
+mais próxima de
+A 658 K.
+B 316 K.
+C 261 K.
+D 53 K.
+E −12 K.
+Questão 111 
+A fotografia de corpos celestes a partir da Terra pode 
+ser feita com um telescópio instalado sobre um suporte de 
+guiagem. Esse suporte é composto por um sistema mecânico que 
+é utilizado para compensar o movimento de rotação da Terra, 
+ao manter o telescópio apontado para um “ponto fixo” no céu. 
+Um estudante de física, em Brasília (latitude 16° Sul), adquiriu 
+um telescópio e um suporte de guiagem. Como experimento, ele 
+usou o telescópio para estimar a velocidade linear de rotação 
+da Terra na sua latitude. Para realizar os cálculos, ele utilizou o 
+esboço a seguir e considerou p = 3 e cos (16°) = 0,9.
+A velocidade linear, em quilômetro por hora, obtida pelo 
+estudante é
+A 720 km/h.
+B 800 km/h.
+C 1 440 km/h.
+D 1 600 km/h.
+E 2 880 km/h.
+Questão 112 
+O Brasil produz em média 30 bilhões de litros de etanol 
+por ano. Para cada litro de álcool produzido, são gerados, 
+aproximadamente, 10 litros de vinhaça, resíduo rico em sais 
+minerais e em matéria orgânica. Esse resíduo pode ser utilizado 
+para a produção do óleo de microalgas para fabricação de 
+biodiesel. A cada mil litros de vinhaça, são produzidos cerca 
+de 2,8 L de óleo, prontos para produzir biodiesel. A proporção 
+entre a massa do óleo consumida e a do biodiesel produzida é 
+praticamente 1 : 1. Considere a densidade do óleo igual a 0,9 kg/L.
+Disponível em: https://revistapesquisa.fapesp.br. 
+ Acesso em: 2 dez. 2021 (adaptado).
+Se toda a vinhaça produzida anualmente no Brasil fosse utilizada 
+na produção de biodiesel, a massa obtida seria mais próxima de
+A 3,0 × 1011 kg.
+B 8,4 × 108 kg.
+C 7,6 × 108 kg.
+D 8,4 × 107 kg.
+E 7,6 × 107 kg.
+*020625CI7*
+eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeN2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025
+eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeN2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025eNeM2025

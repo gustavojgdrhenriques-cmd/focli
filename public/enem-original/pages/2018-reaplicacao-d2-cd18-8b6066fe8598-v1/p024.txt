@@ -1,0 +1,81 @@
+QUESTÃO 159	
+No final de uma matéria sobre sorte e azar publicada 
+em uma revista, o leitor tem a opção de realizar um teste 
+no qual ele deve responder a dez perguntas sobre cinco 
+temas, sendo cinco sobre sorte e cinco sobre azar. Para 
+cada pergunta, o leitor marca apenas uma alternativa 
+dentre as seis opções de respostas, sendo que a 
+alternativa escolhida está associada a uma nota entre os 
+valores 1, 3, 5, 7, 8 e 9.
+Um leitor respondeu ao teste, obtendo as notas de 
+sorte e de azar para as perguntas e representou-as no 
+Quadro 1.
+Quadro 1
+Tema 1
+Tema 2
+Tema 3
+Tema 4
+Tema 5
+Sorte
+1
+3
+9
+7
+7
+Azar
+8
+5
+5
+5
+9
+O resultado do teste x é calculado como sendo a 
+diferença entre as médias aritméticas das notas de sorte 
+e de azar, nessa ordem. A classificação desse resultado é 
+dada de acordo com o Quadro 2.
+Quadro 2
+Resultado
+Você é muito azarado
+x ≤ −4
+Você é azarado
+−4 < x < −1
+Você está na média
+−1 ≤ x ≤ 1
+Você é sortudo
+1 < x < 4
+Você é muito sortudo
+x ≥ 4
+SANTI, A.; KIST, C. Sorte: manual de instruções. Superinteressante, ago. 2012 (adaptado).
+De acordo com os dados apresentados, a classificação 
+do resultado do teste desse leitor é
+A	 “Você é azarado”.
+B	 “Você é sortudo”.
+C	 “Você é muito azarado”.
+D	 “Você é muito sortudo”.
+E	 “Você está na média”.
+QUESTÃO 160	
+Uma empresa especializada em embalagem de 
+papelão recebeu uma encomenda para fabricar caixas 
+para um determinado modelo de televisor, como o da 
+figura.
+A embalagem deve deixar uma folga de 5 cm em 
+cada uma das dimensões. Esta folga será utilizada para 
+proteger a televisão com isopor. O papelão utilizado na 
+confecção das caixas possui uma espessura de 0,5 cm.
+A empresa possui 5 protótipos de caixa de papelão, 
+na forma de um paralelepípedo reto-retângulo, cujas 
+medidas externas: comprimento, altura e largura, em 
+centímetro, são respectivamente iguais a:
+Caixa 1: 68,0 × 50,0 × 18,5
+Caixa 2: 68,5 × 50,5 × 19,0
+Caixa 3: 72,5 × 54,5 × 23,0
+Caixa 4: 73,0 × 55,0 × 23,5
+Caixa 5: 73,5 × 55,5 × 24,0
+O modelo de caixa de papelão que atende exatamente as 
+medidas das dimensões especificadas é a
+A	 caixa 1. 
+B	 caixa 2. 
+C	 caixa 3. 
+D	 caixa 4. 
+E	 caixa 5.
+MT - 2º dia | Caderno 18 - CINZA - Página 24
+*DO1825CI24*

@@ -1,0 +1,112 @@
+30 
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 175	
+O gerente de uma loja de roupas resolveu avaliar o 
+desempenho dos seus vendedores, registrando o total 
+de vendas em reais V que cada um deles realizou em 
+um mês. De acordo com o valor de V, o desempenho do 
+vendedor recebeu uma classificação, conforme a seguir:
+•	 N1: se V for maior que 20 000;
+•	 N2: se V ∈ ]10 000, 20 000];
+•	 N3: se V ∈ ]7 000, 10 000];
+•	 N4: se V ∈ ]4 000, 7 000];
+•	 N5: se V ∈ [0, 4 000].
+No último mês, a funcionária Valéria vendeu 
+R$ 10 000,00 em roupas, enquanto Bianca vendeu 35% 
+a menos que sua colega.
+ As classificações que Valéria e Bianca receberam foram, 
+respectivamente, 
+A	
+A	 N2 e N3.
+B	
+B	 N2 e N4.
+C	
+C	 N2 e N5.
+D	
+D	 N3 e N4.
+E	
+E	 N3 e N5.
+QUESTÃO 176	
+Os países anglófonos, como a Inglaterra, o Canadá, a 
+Austrália e outros, são países que utilizam dois sistemas 
+de unidades para a identificação de distâncias: o Sistema 
+Internacional, com o quilômetro (km), e o CGS, com a 
+milha (mi). Nas rodovias canadenses, por exemplo, as 
+placas de sinalização de distâncias apresentam dois 
+valores, um em km e outro em mi, com esta última 
+equivalente a aproximadamente 1 610 metros.
+Um 
+turista 
+brasileiro, 
+habituado 
+ao 
+Sistema 
+Internacional, em viagem por uma dessas rodovias, 
+verifica em dado momento uma placa indicando a 
+distância até a cidade a que ele se destina, onde está 
+escrito 50 mi e XX km, com o valor da distância em 
+quilômetro ilegível.
+Qual o valor, desprezando as casas decimais, que 
+deveria estar escrito na placa, para identificar a 
+distância XX, em quilômetro, até a cidade destino?
+A	
+A	 8
+B	
+B	 31
+C	
+C	 80
+D	
+D	 310
+E	
+E	 805
+QUESTÃO 177	
+Três amigos realizaram uma viagem de carro entre 
+duas cidades, num tempo total de 31 horas. Para não 
+fazer paradas, revezaram na direção, de forma que cada 
+um deles dirigisse um terço da quilometragem total. 
+O primeiro, mais prudente, dirigiu a uma velocidade 
+média de 75 quilômetros por hora; o segundo, a uma 
+velocidade média de 90 quilômetros por hora; e o último, 
+mais apressado, dirigiu a uma velocidade média de 
+100 quilômetros por hora.
+A distância percorrida por eles, em quilômetros, foi de
+A	
+A	 900.
+B	
+B	 2 700.
+C	
+C	 2 738.
+D	
+D	 2 790.
+E	
+E	 8 215.
+QUESTÃO 178	
+A meta de uma concessionária de automóveis é 
+vender, pelo menos, 104 carros por mês. Sabe-se 
+que, em média, em dias em que não são oferecidos 
+descontos, são vendidos 3 carros por dia; em dias em 
+que há o desconto mínimo, são vendidos 4 carros por dia; 
+e, em dias em que há o desconto máximo, são vendidos 
+5 carros por dia.
+No mês atual, até o fim do expediente do sexto dia 
+em que a concessionária abriu, não foram oferecidos 
+descontos, tendo sido vendidos 18 carros, conforme 
+indicava a média. Ela ainda abrirá por mais 20 dias neste 
+mês.
+A menor quantidade de dias em que será necessário 
+oferecer o desconto máximo, de modo que ainda seja 
+possível a concessionária alcançar sua meta de vendas 
+para o mês, é
+A	
+A	 6.
+B	
+B	 10.
+C	
+C	 11.
+D	
+D	 13.
+E	
+E	 18.
+ 
+*020125AM30*

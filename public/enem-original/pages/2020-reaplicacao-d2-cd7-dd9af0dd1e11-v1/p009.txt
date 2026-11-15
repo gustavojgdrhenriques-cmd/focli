@@ -1,0 +1,80 @@
+CN - 2° dia | Caderno 7 - AZUL - Página 9
+*020725AZ9*
+2ª aplicação
+Questão 118          
+A agricultura de frutas cítricas requer que o valor 
+do pH do solo esteja na faixa ideal entre 5,8 e 6,0. Em 
+uma fazenda, o valor do pH do solo é 4,6. O agricultor 
+resolveu testar três produtos de correção de pH em 
+diferentes áreas da fazenda. O primeiro produto possui 
+íons sulfato e amônio, o segundo produto possui íons 
+carbonato e cálcio e o terceiro produto possui íons 
+sulfato e sódio.
+O íon que vai produzir o efeito desejado de correção no 
+valor do pH é o
+A 	 cálcio, porque sua hidrólise produz H+, que aumenta 
+a acidez.
+B 	 amônio, porque sua hidrólise produz H+, que 
+aumenta a acidez.
+C 	 sódio, porque sua hidrólise produz OH−, que aumenta 
+a alcalinidade.
+D 	 sulfato, porque sua hidrólise produz OH−, que 
+aumenta a alcalinidade.
+E 	 carbonato, porque sua hidrólise produz OH−, que 
+aumenta a alcalinidade.
+Questão 119          
+Um anatomista vegetal, examinando os tecidos de 
+uma espécie de angiosperma, evidenciou a presença de:
+I.	
+epiderme com cutícula fina;
+II.	 aerênquima bem desenvolvido;
+III.	 feixes vasculares pouco desenvolvidos;
+IV.	 estômatos na face superior das folhas.
+Em que local pode ser encontrado esse vegetal?
+A 	 Em uma restinga, ambiente com solo arenoso e alta 
+luminosidade.
+B 	 Em um ambiente aquático, onde há grande 
+disponibilidade hídrica.
+C 	 No cerrado, ambiente com solo pobre em nutrientes e 
+sujeito a queimadas.
+D 	 Em uma floresta, ambiente com boa disponibilidade 
+hídrica e rica diversidade. 
+E 	 Em um afloramento rochoso, ambiente com pouco 
+solo e muita luminosidade.
+Questão 120          
+Com a descoberta de emissões de energia do 
+rádio-226, por Marie Curie e Pierre Curie, o fenômeno 
+foi denominado radiação α (alfa) ou emissão α. 
+Posteriormente, verificou-se que a emissão α na 
+verdade são partículas correspondentes a núcleos 
+de hélio formados por dois prótons e dois nêutrons. 
+Assim, no decaimento α, um núcleo instável emite 
+partículas α, tornando-se um núcleo mais estável 
+(núcleo filho).
+Se um núcleo de rádio-226 emitir duas partículas α, o 
+número de massa do núcleo filho será
+A 	 226.
+B 	 224.
+C 	 222.
+D 	 220.
+E 	 218.
+Questão 121          
+Um agricultor deseja utilizar um motor para bombear 
+água (ρ água = 1 kg L−1) de um rio até um reservatório 
+onde existe um desnível de 30 m de altura entre o rio e o 
+reservatório, como representado na figura. Ele necessita 
+de uma vazão constante de 3 600 litros de água por hora. 
+Considere a aceleração da gravidade igual a 10 m s−2.
+Motor
+Reservatório
+Tubo
+Tubo
+Rio
+Considerando a situação apresentada e desprezando 
+efeitos de perdas mecânicas e elétricas, qual deve ser a 
+potência mínima do motor para realizar a operação?
+A 	 1,0 × 101 W
+B 	 5,0 × 101 W
+C 	 3,0 × 102 W
+D 	 3,6 × 104 W
+E 	 1,1 × 106 W

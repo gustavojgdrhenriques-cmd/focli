@@ -1,0 +1,96 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 22
+Questão 151	
+Na anestesia peridural, como a usada nos partos, 
+o médico anestesista precisa introduzir uma agulha nas 
+costas do paciente, que atravessará várias camadas de 
+tecido até chegar a uma região estreita, chamada espaço 
+epidural, que envolve a medula espinhal. A agulha é 
+usada para injetar um líquido anestésico, e a força que 
+deve ser aplicada à agulha para fazê-la avançar através 
+dos tecidos é variável.
+A figura é um gráfico do módulo F da força (em newton) 
+em função do deslocamento x da ponta da agulha 
+(em milímetro) durante uma anestesia peridural típica.
+Considere que a velocidade de penetração da agulha 
+deva ser a mesma durante a aplicação da anestesia e 
+que a força aplicada à agulha pelo médico anestesista 
+em cada ponto deve ser proporcional à resistência 
+naquele ponto.
+F (N)
+12
+6
+A
+0
+10
+20
+30
+x (mm)
+B
+C
+D
+E
+F
+G H
+I
+HALLIDAY, D.; RESNICK, R. Fundamentos de física. 
+Rio de Janeiro: LTC, 2008.
+Com base nas informações apresentadas, a maior 
+resistência à força aplicada observa-se ao longo 
+do segmento
+A	 AB.
+B	 FG.
+C	 EF.
+D	 GH.
+E	 HI.
+Questão 152	
+No 
+desenvolvimento 
+de 
+um 
+novo 
+remédio, 
+pesquisadores monitoram a quantidade Q de uma 
+substância circulando na corrente sanguínea de um 
+paciente, ao longo do tempo t. Esses pesquisadores 
+controlam o processo, observando que Q é uma função 
+quadrática de t. Os dados coletados nas duas primeiras 
+horas foram:
+t (hora)
+0
+1
+2
+Q (miligrama)
+1
+4
+6
+Para decidir se devem interromper o processo, 
+evitando riscos ao paciente, os pesquisadores querem 
+saber, antecipadamente, a quantidade da substância 
+que estará circulando na corrente sanguínea desse 
+paciente após uma hora do último dado coletado.
+Nas condições expostas, essa quantidade (em miligrama) 
+será igual a
+A	 4.
+B	 7.
+C	 8.
+D	 9.
+E	 10.
+Questão 153	
+Um jardineiro cultiva plantas ornamentais e as coloca 
+à venda quando estas atingem 30 centímetros de altura. 
+Esse jardineiro estudou o crescimento de suas plantas, 
+em função do tempo, e deduziu uma fórmula que calcula 
+a altura em função do tempo, a partir do momento em 
+que a planta brota do solo até o momento em que ela 
+atinge sua altura máxima de 40 centímetros. A fórmula é 
+h = 5·log2 (t + 1), em que t é o tempo contado em dia e 
+h, a altura da planta em centímetro.
+A partir do momento em que uma dessas plantas 
+é colocada à venda, em quanto tempo, em dia, ela 
+alcançará sua altura máxima?
+A	 63
+B	 96
+C	 128
+D	 192
+E	 255
+*DO0525AM22*

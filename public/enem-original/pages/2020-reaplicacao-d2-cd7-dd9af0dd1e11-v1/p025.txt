@@ -1,0 +1,51 @@
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 25
+*020725AZ25*
+Questão 161          
+Usando um computador construído com peças avulsas, o japonês Shigeru Kondo calculou o valor da constante 
+matemática 𝜋𝜋com precisão de 5 trilhões de dígitos. Com isso, foi quebrado o recorde anterior, de dois trilhões de 
+dígitos, estabelecido pelo francês Fabrice Bellard.
+Disponível em: www.estadao.com.br. Acesso em: 14 dez. 2012.
+A quantidade de zeros que segue o algarismo 5 na representação do número de dígitos de 𝜋𝜋calculado pelo japonês é
+A 	 3.
+B 	 6.
+C 	 9.
+D 	 12.
+E 	 15.
+Questão 162          
+O gerente de uma concessionária apresentou a seguinte tabela em uma reunião de dirigentes. Sabe-se que ao final da 
+reunião, a fim de elaborar metas e planos para o próximo ano, o administrador avaliará as vendas, com base na mediana 
+do número de automóveis vendidos no período de janeiro a dezembro.
+Mês
+Número de automóveis 
+vendidos
+Janeiro
+25
+Fevereiro
+20
+Março
+30
+Abril
+35
+Maio
+40
+Junho
+50
+Julho
+45
+Agosto
+35
+Setembro
+60
+Outubro
+55
+Novembro
+70
+Dezembro
+65
+Qual foi a mediana dos dados apresentados?
+A 	 40,0
+B 	 42,5
+C 	 45,0
+D 	 47,5
+E 	 50,0

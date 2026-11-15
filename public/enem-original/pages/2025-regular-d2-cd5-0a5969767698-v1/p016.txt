@@ -1,0 +1,96 @@
+MATEMÁTICA E SUAS TECNOLOGIAS | 2º DIA | CADERNO 5 | AMARELO
+16
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+Questão 136	
+No entorno de uma lagoa circular, cujo raio mede 1 km, 
+há um uma ciclovia. Devido aos frequentes roubos de bicicleta, 
+a prefeitura planeja alocar policiais em posições estratégicas 
+para patrulhar essa ciclovia, de forma a torná-la totalmente 
+protegida. Um ponto da ciclovia é considerado protegido se 
+houver pelo menos um policial a, no máximo, 200 m de distância 
+daquele ponto, posicionado sobre a ciclovia. A figura ilustra 
+um ponto P sobre a ciclovia, que estará protegido se houver 
+pelo menos um policial posicionado sobre a região de cor 
+cinza escuro.
+Desconsidere a largura da pista da ciclovia e utilize 3 como 
+aproximação para p.
+Nessas condições, a quantidade mínima necessária de policiais a 
+serem alocados ao longo dessa ciclovia para torná-la protegida é
+A	4.
+B	8.
+C	15.
+D	30.
+E	60.
+Questão 137	
+Em um laboratório, um recipiente contém 10 litros de 
+uma solução composta apenas pelas substâncias S1 e S2. 
+Dessa solução, 99,95% é de S1. Uma quantidade de S1 será 
+retirada dessa solução, mantendo a quantidade inicial de S2, 
+de modo que 99,90% da nova solução seja de S1.
+Qual é a quantidade de S1, em litro, que será retirada?
+A	0,0050
+B	0,0100
+C	0,5000
+D	4,9775
+E	5,0000
+Questão 138	
+Uma distribuidora de combustível possui caminhões-tanque 
+com capacidade de 30 000 litros cada. Em qualquer transporte 
+realizado por esses caminhões, um mesmo volume de combustível 
+é descartado, pois fica com muitas impurezas. Esse volume 
+descartado independe da quantidade transportada.
+Um posto de combustível encomendou 10 000 litros de 
+gasolina dessa distribuidora, que enviou 10 200 litros, considerando 
+o volume descartado no transporte. Mesmo assim, a quantidade 
+de gasolina entregue ao posto foi de 9 900 litros.
+Em um novo pedido, esse posto solicitou que fosse entregue 
+exatamente o dobro do volume de gasolina encomendado no 
+pedido anterior.
+Utilizando o mesmo caminhão da entrega anterior, qual é o volume 
+mínimo de gasolina, em litro, que a distribuidora deverá enviar para 
+garantir a entrega da quantidade encomendada nesse novo pedido?
+A	20 100
+B	20 200
+C	20 300
+D	20 400
+E	20 600
+Questão 139	
+Uma empresa de tecnologia vai padronizar a velocidade de 
+conexão de internet que oferece a seus clientes em dez cidades. 
+A direção da empresa decide que seu novo padrão de velocidade de 
+referência será a mediana dos valores das velocidades de referência 
+de conexões nessas dez cidades. Esses valores, em megabyte 
+por segundo (MB/s), são apresentados no quadro.
+Cidades
+Velocidade de referência (MB/s)
+C1
+390
+C2
+380
+C3
+320
+C4
+390
+C5
+340
+C6
+380
+C7
+390
+C8
+400
+C9
+350
+C10
+360
+A velocidade de referência, em megabyte por segundo, a ser 
+adotada por essa empresa é
+A	360.
+B	370.
+C	380.
+D	390.
+E	400.
+*020125AM16*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

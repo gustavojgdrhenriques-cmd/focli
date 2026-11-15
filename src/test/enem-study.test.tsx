@@ -10,7 +10,12 @@ import { Quiz } from "@/components/enem/Quiz";
 import { Bank, Notebook } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts } from "@/lib/enem/attempts";
 import { createBankView } from "@/lib/enem/bank-view";
-import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog";
+import {
+  DAILY_MISSION,
+  QUESTIONS,
+  QUESTIONS_BY_ID,
+  hasReviewedExplanation,
+} from "@/lib/enem/catalog";
 import { PendingAttemptConflict } from "@/lib/enem/contracts";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -78,10 +83,9 @@ describe("prática do ENEM", () => {
     const explanation = screen.getByRole("region", { name: /gabarito da questão/i });
     expect(within(explanation).getByText("Resposta incorreta")).toBeInTheDocument();
     expect(within(explanation).getByRole("heading", { name: /gabarito b/i })).toBeInTheDocument();
-    expect(within(explanation).getByRole("link", { name: /abrir prova oficial/i })).toHaveAttribute(
-      "href",
-      question.exam,
-    );
+    expect(
+      within(explanation).queryByRole("link", { name: /abrir prova oficial/i }),
+    ).not.toBeInTheDocument();
     expect(readAttempts(window.localStorage, owner)).toMatchObject([
       { questionId: question.id, selected: wrong, correct: false },
     ]);
@@ -246,10 +250,7 @@ describe("prática do ENEM", () => {
     if (!official) throw new Error("Questão 91 ausente");
     expect(official.exam).toMatch(/2022_PV_digital_D2_CD5\.pdf#page=7$/);
     const { rerender } = render(practice(<Quiz question={official} />, true));
-    expect(screen.getByRole("link", { name: /abrir prova oficial/i })).toHaveAttribute(
-      "href",
-      official.exam,
-    );
+    expect(screen.queryByRole("link", { name: /abrir prova oficial/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /gabarito do inep/i })).not.toBeInTheDocument();
     selectAnswer("Alternativa A");
     fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
@@ -305,7 +306,11 @@ describe("prática do ENEM", () => {
 
     render(practice(<BankHarness />));
     fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(screen.getByText(`334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    const reviewed = QUESTIONS.filter(hasReviewedExplanation);
+    expect(reviewed.length).toBeGreaterThan(45);
+    expect(
+      screen.getByText(`${reviewed.length} de ${QUESTIONS.length} questões`),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });

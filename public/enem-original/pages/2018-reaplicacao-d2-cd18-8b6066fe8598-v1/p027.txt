@@ -1,0 +1,114 @@
+QUESTÃO 167	
+O índice de massa corporal (IMC) de uma pessoa é 
+definido como o quociente entre a massa dessa pessoa, 
+medida em quilograma, e o quadrado da sua altura, 
+medida em metro. Esse índice é usado como parâmetro 
+para verificar se o indivíduo está ou não acima do peso 
+ideal para a sua altura. Durante o ano de 2011, uma 
+pessoa foi acompanhada por um nutricionista e passou 
+por um processo de reeducação alimentar. O gráfico 
+indica a variação mensal do IMC dessa pessoa, durante 
+o referido período. Para avaliar o sucesso do tratamento, 
+o nutricionista vai analisar as medidas estatísticas 
+referentes à variação do IMC.
+29,8
+29,5
+29,2
+28,9
+28,6
+28,3
+28,0
+27,7
+27,4
+27,1
+26,8
+26,5
+26,2
+25,9
+Jan.
+Mar.
+Abr.
+Maio
+Jun.
+Jul.
+Ago.
+Set.
+Out.
+Nov.
+Dez.
+Fev.
+Mês
+IMC
+De acordo com o gráfico, podemos concluir que a mediana 
+da variação mensal do IMC dessa pessoa é igual a
+A	 27,40.
+B	 27,55.
+C	 27,70.
+D	 28,15.
+E	 28,45.
+QUESTÃO 168	
+Uma indústria automobilística está testando um 
+novo modelo de carro. Cinquenta litros de combustível 
+são colocados no tanque desse carro, que é dirigido 
+em uma pista de testes até que todo o combustível 
+tenha sido consumido. O segmento de reta no gráfico 
+mostra o resultado desse teste, no qual a quantidade de 
+combustível no tanque é indicada no eixo y (vertical), e a 
+distância percorrida pelo automóvel é indicada no eixo x 
+(horizontal).
+50
+45
+40
+35
+30
+25
+20
+15
+10
+5
+0
+Combustível no tanque (L)
+Distância percorrida (km)
+100
+200
+300
+400
+500
+y
+x
+0
+A expressão algébrica que relaciona a quantidade de 
+combustível no tanque e a distância percorrida pelo 
+automóvel é
+A	  y
+x
+= −
++
+10
+500
+B	  y
+x
+= −
++
+10
+50
+C	  y
+x
+= −
++
+10
+500
+D	  y
+x
+=
++
+10
+50
+E	  y
+x
+=
++
+10
+500
+MT - 2º dia | Caderno 18 - CINZA - Página 27
+*DO1825CI27*

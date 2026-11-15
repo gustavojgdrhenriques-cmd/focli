@@ -1,0 +1,92 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 27
+Questão 165	
+O esquema apresenta a concentração de álcool presente em cada 200 mL de diferentes tipos de bebidas.
+Álcool
+Limites para o consumo de bebidas alcoólicas
+Bebida
+Concentração
+de álcool
+Grama
+de álcool
+Unidade
+de álcool
+Cerveja
+Vinho
+Uísque
+Vodca
+Cachaça
+10
+24
+80
+80
+80
+2,4
+1
+200 mL
+Unidades de álcool e males à saúde
+RISCO
+MULHERES
+HOMENS
+BAIXO
+Menor que 14 unidades por semana
+Menor que 21 unidades por semana
+MÉDIO
+15 a 35 unidades por semana
+22 a 50 unidades por semana
+ALTO
+Mais que 36 unidades por semana
+Mais que 51 unidades por semana
+5%
+12%
+40%
+40%
+40%
+8
+8
+8
+Disponível em: http://g1.globo.com. Acesso em: 30 jul. 2012 (adaptado).
+De acordo com as informações, indique qual o número máximo de taças de vinho, de 300 mL, que podem ser 
+consumidas, semanalmente, por uma mulher que se enquadre no grupo de médio risco.
+A	 0
+B	 4
+C	 7
+D	 9
+E	 14
+Questão 166	
+Uma empresa de transporte disponibiliza, para embalagem de encomendas, caixas de papelão no formato de 
+paralelepípedo retoretângulo, conforme dimensões no quadro.
+Modelo da caixa
+Comprimento (cm)
+Largura (cm)
+Altura (cm) 
+1 
+12 
+12 
+13 
+2 
+23 
+20 
+25 
+3 
+25 
+25 
+25 
+4 
+26 
+25 
+24 
+5 
+23 
+26 
+26 
+Para embalar uma encomenda, contendo um objeto esférico com 11 cm de raio, essa empresa adota como 
+critério a utilização da caixa, dentre os modelos disponíveis, que comporte, quando fechada e sem deformá-la, a 
+encomenda e que possua a menor área de superfície total.
+Desconsidere a espessura da caixa.
+Nessas condições, qual dos modelos apresentados deverá ser o escolhido pela empresa?
+A	 1
+B	 2
+C	 3
+D	 4
+E	 5
+*DO0525AM27*

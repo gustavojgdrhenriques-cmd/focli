@@ -1,0 +1,89 @@
+QUESTÃO 154	
+Contratos de vários serviços disponíveis na internet 
+apresentam uma quantidade excessiva de informações. 
+Isso faz com que o tempo necessário para a leitura desses 
+contratos possa ser longo.
+O quadro apresenta uma amostra do tempo considerado 
+necessário para a leitura completa do contrato de alguns 
+serviços digitais.
+Tipo de 
+serviço
+Tempo necessário para a leitura 
+completa do contrato (em minuto)
+A
+36
+B
+17
+C
+27
+D
+13
+E
+13
+F
+13
+ROMERO, L. Não li e concordo. Superinteressante, 
+n. 307, ago. 2012 (adaptado).
+O tempo médio, em minuto, necessário para a leitura 
+completa de um contrato de serviço dentre os listados 
+no quadro é, com uma casa decimal, aproximadamente,
+A	13,0.
+B	15,0.
+C	19,8.
+D	20,0.
+E	23,3.
+QUESTÃO 155	
+Um proprietário pretende instalar um sensor de 
+presença para a proteção de seu imóvel. O sensor 
+deverá detectar movimentos de objetos e pessoas numa 
+determinada região plana. A figura ilustra a vista superior 
+da área de cobertura (setor circular em azul) de um sensor 
+colocado no ponto S. Essa área depende da medida do 
+ângulo α, em grau, e do raio R, em metro.
+Ao aumentar o ângulo α ou o raio R aumenta-se a 
+área de cobertura do sensor. Entretanto, quanto maior 
+essa área, maior o preço do sensor.
+Para esse fim, há cinco tipos de sensores disponíveis 
+no mercado, cada um com as seguintes características:
+•	 tipo I: α = 15° e R = 20 m;
+•	 tipo II: α = 30° e R = 22 m;
+•	 tipo III: α = 40° e R = 12 m;
+•	 tipo IV: α = 60° e R = 16 m;
+•	 tipo V: α = 90° e R = 10 m.
+Esse proprietário pretende adquirir um desses sensores 
+que seja capaz de cobrir, no mínimo, uma área de medida 
+70 m2, com o menor preço possível.
+Use 3 como valor aproximado para π.
+O proprietário do imóvel deverá adquirir o sensor do tipo
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+QUESTÃO 156	
+O uso de aplicativos de transporte tem sido uma 
+alternativa à população que busca preços mais competitivos 
+para se locomover, principalmente nas grandes cidades. 
+As formas usadas para determinar o valor cobrado por 
+cada viagem variam de um aplicativo para outro, mas, em 
+geral, o valor V a ser pago, em real, varia em função de:
+•	 tarifa base F: valor fixo, em real, cobrado no início 
+da viagem;
+•	 tempo T: tempo, em minuto, de duração da viagem;
+•	 distância D: distância percorrida, em quilômetro.
+Um desses aplicativos cobra R$ 2,00 de valor fixo, 
+acrescido de R$ 0,26 por minuto de viagem e de R$ 1,40 
+por quilômetro rodado.
+Nessas condições, a expressão que fornece o valor V a 
+ser pago por uma viagem desse aplicativo é
+A	2,00F + 0,26T + 1,40D
+B	2,00 + 0,26T + 1,40D
+C	2,00 + 0,26T + D
+D	0,26T + 1,40D
+E	F + T + D
+*020325AZ21*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+21
+• MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL

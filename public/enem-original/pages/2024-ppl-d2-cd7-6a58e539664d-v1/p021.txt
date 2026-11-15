@@ -1,0 +1,68 @@
+QUESTÃO 147	
+Um engenheiro civil organizou duas equipes de 
+pedreiros, I e II, para a construção de um muro bastante 
+extenso. Todos os pedreiros, de ambas as equipes, 
+apresentam o mesmo rendimento por hora trabalhada 
+frente à construção planejada. A equipe I era composta 
+por 3 pedreiros, que construíram 36 metros quadrados de 
+muro, em 2 dias, trabalhando 6 horas por dia. A equipe II 
+era composta por 5 pedreiros, que trabalharam 8 horas 
+diárias, durante 6 dias.
+Quantos metros quadrados a equipe II construiu a mais 
+do que a equipe I?
+A	144
+B	180
+C	204
+D	240
+E	276
+QUESTÃO 148	
+Na primeira edição de uma Feira do Livro, a 
+organização contou com a participação de dez voluntários, 
+de mesma habilidade e experiência, que montaram cinco 
+estandes de livros em uma semana, trabalhando todos 
+os dias.
+Na segunda edição da Feira do Livro, a organização 
+dispôs de duas semanas para montar os estandes. 
+Considere que todos os novos voluntários escolhidos 
+tenham a mesma experiência, habilidade e produtividade 
+dos voluntários da primeira edição da feira e que trabalharão 
+todos os dias nessas duas semanas.
+Considere duas situações para a segunda edição:
+•	 I: o número de voluntários permanecerá o mesmo;
+•	 II: o número de estandes a serem montados 
+permanecerá o mesmo.
+Observe que o aumento no tempo de organização 
+para montar os estandes, junto a uma das duas situações 
+citadas, pode fazer o valor das outras variáveis (número 
+de voluntários e de estandes) aumentar, diminuir ou 
+permanecer igual.
+O número de estandes na situação I e o número de 
+voluntários na situação II, na segunda edição da feira, 
+comparados aos números da primeira edição, serão, 
+respectivamente,
+A	maior e maior.
+B	maior e menor.
+C	igual e igual.
+D	igual e menor.
+E	menor e menor.
+QUESTÃO 149	
+Uma escala termométrica X marca −10 °X para o ponto 
+de fusão da água e 140 °X para o seu ponto de ebulição. 
+Na escala Celsius, as temperaturas de fusão e de ebulição 
+da água são 0 °C e 100 °C, respectivamente. O gráfico que 
+expressa a relação entre essas duas escalas é uma reta.
+A figura apresenta a representação de cinco gráficos 
+(I, II, III, IV e V) num sistema de coordenadas cartesianas.
+Qual gráfico representa a relação entre as temperaturas 
+nas escalas Celsius e X?
+A	I
+B	II
+C	III
+D	IV
+E	V
+*020325AZ21*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+21
+2º DIA • CADERNO 7 • AZUL • MATEMÁTICA E SUAS TECNOLOGIAS

@@ -1,0 +1,16 @@
+/
+Questão 117 - Ciências da Natureza e suas Tecnologias
+Na figura está representado o mosaicismo em função da inativação aleatória de um
+dos cromossomos X, que ocorre em todas as mulheres sem alterações patológicas.
+Entre mulheres heterozigotas para doenças determinadas por genes recessivos ligados
+ao sexo, essa inativação tem como consequência a ocorrência de
+A
+pleiotropia.
+B
+mutação gênica.
+C
+interação gênica.
+D
+penetrância incompleta.
+E
+expressividade variável.

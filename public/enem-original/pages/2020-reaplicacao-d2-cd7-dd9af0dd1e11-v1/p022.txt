@@ -1,0 +1,70 @@
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 22
+*020725AZ22*
+Questão 156          
+Para um docente estrangeiro trabalhar no Brasil, ele necessita validar o seu diploma junto ao Ministério da 
+Educação. Num determinado ano, somente para estrangeiros que trabalharão em universidades dos estados de São 
+Paulo e Rio de Janeiro, foram validados os diplomas de 402 docentes estrangeiros. Na tabela, está representada a 
+distribuição desses docentes estrangeiros, por países de origem, para cada um dos dois estados.
+Argentina
+Espanha
+Cuba
+Portugal
+Venezuela
+Total de docentes
+São Paulo
+112
+60
+28
+9
+30
+239
+Rio de Janeiro
+29
+40
+46
+36
+12
+163
+Total
+141
+100
+74
+45
+42
+402
+A probabilidade de se escolher, aleatoriamente, um docente espanhol, sabendo-se que ele trabalha em uma 
+universidade do estado de São Paulo é
+A 
+60
+402
+B 60
+239
+C 60
+100
+D 
+100
+239
+E 279
+402
+Questão 157          
+Um vidraceiro precisa construir tampos de vidro com formatos diferentes, porém com medidas de áreas iguais. 
+Para isso, pede a um amigo que o ajude a determinar uma fórmula para o cálculo do raio R de um tampo de vidro 
+circular com área equivalente à de um tampo de vidro quadrado de lado L.
+R
+L
+A fórmula correta é
+A R
+L
+B R
+L
+2
+C R
+L2
+2
+D R
+L
+2
+E R
+L
+2

@@ -1,0 +1,53 @@
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 21
+*020725AZ21*
+Questão 154          
+Projetado pelo arquiteto Oscar Niemeyer, o Museu de Arte Contemporânea (MAC) tornou-se um dos cartões-postais 
+da cidade de Niterói (Figura 1).
+Figura 1
+Considere que a forma da cúpula do MAC seja a de um tronco de cone circular reto (Figura 2), cujo diâmetro da 
+base maior mede 50 m e 12 m é a distância entre as duas bases. A administração do museu deseja fazer uma reforma 
+revitalizando o piso de seu pátio e, para isso, precisa estimar a sua área. (Utilize 1,7 como valor aproximado para 3  
+e 3 para ). 
+Pátio
+60º
+	
+	
+	
+Figura 2
+A medida da área do pátio do museu a ser revitalizada, em metro quadrado, está no intervalo
+A	 [100, 200]
+B 	 [300, 400]
+C 	 [600, 700]
+D 	 [900, 1 000]
+E 	 [1 000, 1 100]
+Questão 155          
+Se a tartaruga, a lesma e o caramujo apostassem uma corrida, a lesma chegaria em último lugar, o penúltimo 
+colocado seria o caramujo e a primeira seria a tartaruga. Segundo o biólogo americano Branley Allan Branson, a 
+velocidade “recorde” já registrada em pesquisas, por uma lesma, é de 16,5 centímetros por minuto.
+Disponível em: http://mundoestranho.abril.com.br. Acesso em: 6 jul. 2015.
+Para uma reportagem, dispondo das velocidades recordes da tartaruga e do caramujo em metro por segundo, 
+se faz necessário saber o fator de conversão da velocidade recorde da lesma para metro por segundo para divulgar 
+uma comparação.
+Com base nas informações, o fator de conversão da velocidade recorde da lesma para metro por segundo é
+A  10
+× 60−2
+−2
+	  
+B  10
+× 60−1
+−2
+	  
+C  10
+× 60
+−2
+	
+ 
+D  10
+× 60−1
+−3
+	  
+E  10
+× 60
+−3
+	

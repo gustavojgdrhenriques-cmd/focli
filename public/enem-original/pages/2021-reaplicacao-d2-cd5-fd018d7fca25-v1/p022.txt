@@ -1,0 +1,185 @@
+22 
+*020125AM22*
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+Questão 154
+No rótulo de uma lata com 350 mL de um refrigerante, 
+é possível descobrir que o valor energético é de 
+85 kcal (quilocalorias) a cada 200 mL de refrigerante. 
+ 
+
+' 
+  	$  %
+
+
+que consumia em sua dieta 2 800 kcal por dia mudou 
+o hábito de consumir o conteúdo de 2 latas desse 
+refrigerante por dia para consumir 2 latas de suco, cujo 
+rótulo indicava um valor energético de 25 kcal por lata.
+
+2'*	
+J2$	
+
+J{
+diário do paciente diminuiu, em porcentagem, o valor 
+mais próximo de
+A  2,1
+B  4,2
+C  4,4
+D  8,8
+E  10,6
+Questão 155
+Uma operadora de telefonia oferece cinco planos de 
+serviços. Em cada plano, para cada mês, o cliente paga 
+um valor V que lhe dá direito a telefonar por M minutos 
+%2
+
+	
+	%
+('
+total das chamadas para clientes da mesma operadora 
+excede M minutos, é cobrada uma tarifa T1 por cada 
+minuto excedente nesse tipo de chamada. Além disso, 
+é cobrado um valor T2, por minuto, nas chamadas para 
+clientes de outras operadoras, independentemente do 
+P
+		
+
+			(!
+2
+apresenta o valor de V, M, T1 e T2 para cada um dos 
+cinco planos.
+V
+M
+T1
+T2
+Plano
+A
+R$ 25,00
+20 min R$ 1,50/min R$ 2,00/min
+Plano
+B
+R$ 60,00
+65 min R$ 1,00/min R$ 1,20/min
+Plano
+C
+R$ 60,00
+75 min R$ 1,00/min R$ 1,50/min
+Plano
+D
+R$ 120,00 160 min R$ 0,80/min R$ 0,90/min
+Plano
+E
+R$ 120,00 180 min R$ 0,80/min R$ 1,20/min
+Se um cliente dessa operadora planeja telefonar 
+durante 75 minutos para amigos da mesma operadora e 
+50 minutos para amigos de outras operadoras, o plano 
+
+
+2
+
+#
+?
+	2+
+$
+%J
+	${
+A  Plano A.
+B  Plano B.
+C  Plano C.
+D  Plano D.
+E  Plano E.
+Questão 156
+Um cinema tem capacidade para 180 pessoas e cobra 
+R$ 30,00 pelo ingresso inteiro e R$ 15,00 pelo ingresso 
+
+
+/
+(%'{{
+%
+			
+
+$
+		$%J
+/
+
+	
+	$#2
+inteiro. O administrador desse cinema realizou algumas 
+pesquisas com os seus frequentadores e constatou que, 
+para cada R$ 2,00 de desconto no preço inteiro e R$ 1,00 
+
+
+	%
+'
+/
+$
+
+
+frequentadores pagantes do preço inteiro aumentava em 
+}« 
+  
+ %J
+	 
+ 
+/
+ 
+# 
+
+«
+
+2'*	
+		(
+A hipótese do administrador do cinema é que esse 
+comportamento se mantenha para novos descontos, 
+ 	
+"$  %2  #2 	 
+		$ %2
+também os percentuais de aumento do número de 
+frequentadores de cada tipo. Por isso, ele decidiu criar 
+ %' %2  
+	 
+ · $ 
+%
+' 
+ 
+ 
+ · $  %
+'  
+/
+$
+#	
+
+'(
+2
+2		?	
+		%'
+P'
+
+
+'	
+J
+PI
+•  fraco: aumento até R$ 500,00;
+•  regular: aumento maior que R$ 500,00 até 
+R$ 800,00;
+•  bom: 
+aumento 
+maior 
+que 
+R$ 
+800,00 
+até 
+R$ 1 200,00;
+•  muito bom: aumento maior que R$ 1 200,00 até 
+R$ 2 000,00;
+•  ótimo: aumento maior que R$ 2 000,00.
+Caso a hipótese do administrador do cinema seja 
+$  	
+		  %' 	
+? 2		
+como
+A  fraco.
+B  regular.
+C  bom.
+D  muito bom.
+E  ótimo.

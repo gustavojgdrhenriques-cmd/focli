@@ -1,0 +1,98 @@
+2
+CN • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS
+Questões de 91 a 135
+QUESTÃO 91	
+Na última década, para melhorar a performance 
+dos motores a combustão e reduzir o consumo, a 
+indústria automobilística tem investido cada vez 
+mais no desenvolvimento dos turbocompressores. 
+O turbocompressor é formado por duas câmaras 
+distintas, chamadas caixa fria e caixa quente. No interior 
+de cada uma dessas caixas, existe um rotor e ambos são 
+interligados por um mesmo eixo. Com a caixa quente 
+instalada no coletor de escapamento, a passagem dos 
+gases faz girar o rotor. Consequentemente, gira também 
+o rotor da caixa fria, produzindo a compressão. Em alguns 
+modelos, é instalado, entre a turbina e a câmara de 
+explosão, um dispositivo denominado intercooler, que é 
+reconhecido como um dos componentes principais para 
+melhorar a performance dos motores turbo. O intercooler 
+é uma espécie de radiador ou, mais especificamente, 
+um permutador de calor. Ele é posicionado entre o turbo 
+e o coletor de admissão, tendo como uma das principais 
+vantagens a redução da temperatura do ar quente que 
+sai do turbo.
+Disponível em: www.turbocenter.com.br. Acesso em: 21 nov. 2019 (adaptado).
+O ar que sai do turbo está em alta temperatura porque
+A	
+A	 sofreu uma compressão isocórica.
+B	
+B	 sofreu uma compressão adiabática.
+C	
+C	 sofreu uma transformação isotérmica.
+D	
+D	 recebeu diretamente calor dos gases aquecidos do 
+sistema de escape.
+E	
+E	 recebeu diretamente calor do motor a combustão que 
+está em alta temperatura.
+QUESTÃO 92	
+As baterias de lítio para carros elétricos são capazes 
+de armazenar cerca de 700 Wh de energia em um volume 
+de 1 L, enquanto a combustão de 1 L de etanol hidratado 
+em um motor a combustão disponibiliza 6 300 Wh de 
+energia. Os motores a combustão têm uma eficiência 
+baixa, com apenas 30% da energia do combustível sendo 
+transformada em movimento. Já os motores elétricos 
+apresentam eficiência três vezes maior. Para estudar 
+a viabilidade de se utilizar a mesma plataforma de um 
+carro movido a álcool, com tanque de 40 L de combustível, 
+para a produção de modelos elétricos, uma equipe de 
+engenharia precisa estimar o volume da bateria de lítio 
+que corresponda, no carro elétrico, à mesma quantidade 
+energética desse carro a álcool.
+VASCONCELOS, Y. Mais energia. Pesquisa Fapesp, n. 261, nov. 2017 (adaptado).
+O volume aproximado, em litro, da bateria de lítio a ser 
+utilizada é
+A	
+A	 36.
+B	
+B	 120.
+C	
+C	 360.
+D	
+D	 400.
+E	
+E	 1 080.
+QUESTÃO 93	
+Duas pessoas saem de suas casas para se exercitarem 
+numa pista retilínea cujo comprimento é D. Elas percorrem 
+todo o percurso e, ao final dele, retornam ao ponto de 
+partida pelo mesmo caminho. A primeira delas caminha 
+com velocidade de módulo v, e a segunda corre com uma 
+velocidade de módulo 2v. As duas partem do mesmo 
+ponto, no mesmo instante.
+A distância percorrida pela segunda pessoa até o ponto 
+em que as duas se encontram pela primeira vez é
+A	
+A	 2
+3
+D .
+B	
+B	 5
+4
+D .
+C	
+C	 4
+3
+D .
+D	
+D	 5
+3
+D .
+E	
+E	 7
+4
+D .
+*020125AM2*

@@ -1,0 +1,71 @@
+MATEMÁTICA E SUAS TECNOLOGIAS
+Questões de 136 a 180
+QUESTÃO 136	
+Uma empresa de construção comprou um terreno 
+de formato retangular por R$ 700 000,00. O terreno tem 
+90 m de comprimento e 240 m de largura. O engenheiro 
+da empresa elaborou três projetos diferentes para serem 
+avaliados pela direção da construtora, da seguinte 
+maneira:
+Projeto 1: dividir o terreno em lotes iguais de 
+45 m × 10 m, sem ruas entre os lotes, e vender cada lote 
+por R$ 23 000,00;
+Projeto 2: dividir o terreno em lotes iguais de 
+20 m × 30 m, deixando entre lotes ruas de 10 m de 
+largura e 240 m de comprimento, e vender cada lote por 
+R$ 35 000,00;
+Projeto 3: dividir o terreno em lotes iguais de 
+35 m × 20 m, deixando entre lotes ruas de 20 m de 
+largura e 240 m de comprimento, e vender cada lote 
+por R$ 45 000,00.
+A direção da empresa decidiu dividir o terreno e utilizar 
+o projeto que permitirá o maior lucro, sendo que este será 
+igual ao valor obtido pela venda dos lotes, menos o valor 
+da compra do terreno.
+Nesse caso, o lucro da construtora, em real, será de
+A	 380 000,00.
+B	 404 000,00.
+C	 1 104 000,00.
+D	 1 120 000,00.
+E	 1 460 000,00.
+QUESTÃO 137	
+Uma torneira do tipo 1
+4  de volta é mais econômica, já 
+que seu registro abre e fecha bem mais rapidamente do 
+que o de uma torneira comum. A figura de uma torneira 
+do tipo 
+1
+4  de volta tem um ponto preto marcado na 
+extremidade da haste de seu registro, que se encontra 
+na posição fechado, e, para abri-lo completamente, 
+é necessário girar a haste 
+1
+4  de volta no sentido anti- 
+-horário. Considere que a haste esteja paralela ao plano 
+da parede.
+Disponível em: www.furkin.com.br. Acesso em: 13 nov. 2014.
+Qual das imagens representa a projeção ortogonal, na 
+parede, da trajetória traçada pelo ponto preto quando o 
+registro é aberto completamente?
+A	  
+B	  
+C	  
+D	  
+E	  
+QUESTÃO 138	
+Um torrefador comprou uma saca de 60 kg de café 
+especial cru (antes de torrar) por R$ 400,00. Devido à 
+perda de umidade durante o processo de torrefação, são 
+perdidos 10 kg de café por saca.
+O torrefador irá vender o café torrado em embalagens 
+de um quilograma e tem por objetivo obter um lucro de 
+200%, em relação ao valor pago, por unidade vendida.
+Que preço de venda, por unidade, este torrefador deverá 
+estabelecer para atingir o seu objetivo?
+A	 R$ 32,00
+B	 R$ 24,00
+C	 R$ 20,00
+D	 R$ 16,00
+E	 R$ 8,00
+MT - 2º dia | Caderno 18 - CINZA - Página 16
+*DO1825CI16*

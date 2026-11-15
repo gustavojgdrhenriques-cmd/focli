@@ -1,0 +1,83 @@
+QUESTÃO 141	
+De acordo com a Organização Mundial da Saúde 
+(OMS), o limite de ruído suportável para o ouvido humano 
+é de 65 decibéis. Ruídos com intensidade superior a este 
+valor começam a incomodar e causar danos ao ouvido. 
+Em razão disto, toda vez que os ruídos oriundos do 
+processo de fabricação de peças em uma fábrica 
+ultrapassam este valor, é disparado um alarme sonoro, 
+indicando que os funcionários devem colocar proteção 
+nos ouvidos. O gráfico fornece a intensidade sonora 
+registrada no último turno de trabalho dessa fábrica. Nele, 
+a variável t indica o tempo (medido em hora), e I indica a 
+intensidade sonora (medida em decibel).
+95
+I (decibel)
+65
+t1
+t3
+t4
+t5
+t6
+t7
+t (hora)
+t2
+Disponível em: www.crmariocovas.sp.gov.br. Acesso em: 24 abr. 2015 (adaptado).
+De acordo com o gráfico, quantas vezes foi necessário 
+colocar a proteção de ouvidos no último turno de trabalho?
+A	 7
+B	 6
+C	 4
+D	 3
+E	 2
+QUESTÃO 142	
+Usando a capacidade máxima de carga do caminhão 
+de uma loja de materiais de construção, é possível levar 
+60 sacos de cimento, ou 90 sacos de cal, ou 120 latas de 
+areia. No pedido de um cliente, foi solicitada a entrega de 
+15 sacos de cimento, 30 sacos de cal e a maior quantidade 
+de latas de areia que fosse possível transportar, atingindo 
+a capacidade máxima de carga do caminhão.
+Nessas condições, qual a quantidade máxima de latas de 
+areia que poderão ser enviadas ao cliente?
+A	 30
+B	 40
+C	 50
+D	 80
+E	 90
+QUESTÃO 143	
+Ao acessar uma página da internet, que trata da 
+pesquisa de assuntos de interesse juvenil, encontramos 
+a figura:
+MANGÁS
+FÉ
+LIVROS MÚSICA
+DANÇA
+NOVELAS
+ESCOLA
+AMIZADE
+PAZ
+AMOR
+ESPORTES
+TEATRO CINEMA
+RELIGIÃO
+TRABALHO
+POLÍTICA FAMÍLIA LIBERDADESEXO
+BALADASHQ
+Sabe-se que nesse tipo de comunicação visual, 
+comum em páginas da internet, o tamanho das letras 
+está diretamente associado ao número de vezes que 
+o assunto ou termo foi pesquisado ou lido naquela página. 
+Dessa forma, quanto maior o tamanho das letras de cada 
+palavra, maior será o número de vezes que esse tema 
+foi pesquisado.
+De acordo com a figura, quais são, em ordem decrescente, 
+os três assuntos que mais interessaram às pessoas que 
+acessaram a página citada?
+A	 HQ, FÉ, PAZ.
+B	 MANGÁS, FÉ, LIVROS.
+C	 MÚSICA, BALADAS, AMOR.
+D	 AMOR, MÚSICA, BALADAS.
+E	 AMOR, BALADAS, MÚSICA.
+MT - 2º dia | Caderno 18 - CINZA - Página 18
+*DO1825CI18*

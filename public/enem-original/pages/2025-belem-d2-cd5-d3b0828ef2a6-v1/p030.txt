@@ -1,0 +1,77 @@
+MATEMÁTICA E SUAS TECNOLOGIAS ▪ 2º DIA ▪ CADERNO 5 ▪ AMARELO
+30
+Questão 173	
+Um engenheiro é responsável por acompanhar o processo 
+de controle de produção de uma fábrica de parafusos. 
+Esse processo é considerado sob controle se o comprimento C 
+dos parafusos satisfizer M - 3d ≤ C ≤ M + 3d sendo M a média 
+dos comprimentos e d o desvio padrão dos comprimentos dos 
+parafusos. Na última coleta de dados em que o processo foi 
+considerado sob controle, foram obtidos M = 5,0 cm e d = 1,2 cm.
+Com a chegada de uma nova máquina, a variabilidade 
+dos comprimentos dos parafusos foi reduzida, e o processo 
+foi considerado sob controle. A média dos comprimentos 
+dos parafusos produzidos por essa nova máquina foi 5,6 cm, 
+e nenhum desses parafusos teve comprimento menor que a 
+medida mínima, nem maior que a medida máxima dos parafusos 
+produzidos pela máquina anterior.
+O desvio padrão, em centímetro, para o novo intervalo deverá 
+ser, no máximo,
+A	0,60.
+B	1,00.
+C	1,12.
+D	1,2.
+E	1,80.
+Questão 174	
+Uma vacina foi testada em um grupo formado por 
+15 mulheres e 15 homens. Em testes clínicos realizados ao 
+longo de vários anos, a vacina mostrou-se capaz de imunizar 
+80% das mulheres e 60% dos homens contra uma doença.
+Um repórter, pretendendo fazer uma entrevista com uma das 
+pessoas desse grupo, obteve uma listagem com os 30 números 
+de telefone dessas pessoas, porém sem os respectivos nomes. 
+Ele escolheu aleatoriamente um desses números e ligou para 
+agendar a entrevista.
+A probabilidade de que a pessoa para a qual o repórter telefonou 
+seja um homem ou uma pessoa que tenha adquirido imunidade 
+a essa doença com o uso da vacina é
+A	 1
+20
+B	 3
+10
+C	 7
+20
+D	 8
+10
+E	 9
+10
+Questão 175	
+Para realizar uma brincadeira, foram utilizadas 4 caixas 
+numeradas de 1 a 4 contendo, cada uma, a mesma quantidade 
+de objetos. Em cada rodada dessa brincadeira, 2 objetos da 
+Caixa 1 são transferidos para a Caixa 2; 2 dessa caixa são 
+transferidos para a Caixa 3, e 2 dessa terceira caixa são transferidos 
+para a Caixa 4. Após 3 dessas rodadas, a Caixa 4 continha 30 objetos.
+Após as 3 rodadas, quantos objetos havia na Caixa 1?
+A	12
+B	18
+C	22
+D	24
+E	36
+Questão 176	
+Um engenheiro precisa fazer uma escada conforme a imagem.
+Disponível em: http://arquitetura-interiores.blogspot.com.br. 
+Acesso em: 21 maio 2012 (adaptado).
+Uma planta inicial foi elaborada, conforme a figura a seguir, 
+usando instrumentos de medição, com as medidas de algumas 
+inclinações. As semirretas que representam os pisos superior 
+e inferior são paralelas.
+A medida, em grau, do ângulo x é
+A	146°30’
+B	147°00’
+C	147°30’
+D	148°00’
+E	150°00’
+*020525AM30*
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025
+ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEN2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025ENEM2025

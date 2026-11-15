@@ -1,0 +1,102 @@
+22
+MT • 2º DIA • CADERNO 5 • AMARELO • 2ª APLICAÇÃO
+QUESTÃO 152	
+Um equipamento monitora o volume de água que 
+passa por uma tubulação em um período de tempo. 
+Um técnico rascunhou cinco possibilidades de unidade de 
+medida para a grandeza que esse equipamento monitora.
+Nas imagens, cm significa centímetro, e s significa 
+segundo.
+cm
+s
+cm²
+s
+cm³
+s
+Rascunho I
+Rascunho II
+Rascunho III
+s
+cm³
+s
+cm²
+Rascunho IV
+Rascunho V
+O rascunho que expressa corretamente uma unidade de 
+medida para a grandeza que esse equipamento monitora 
+é o
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V.
+QUESTÃO 153	
+Uma pessoa comprou uma caixa com 25 bombons por 
+5 reais. Resolveu revendê-los de forma avulsa a um preço 
+único. Não resistindo à tentação, durante a venda, comeu 
+cinco bombons. Obteve, mesmo assim, com a venda dos 
+bombons restantes, um lucro de 20% sobre o valor pago 
+pela caixa.
+Qual foi o valor, em real, de venda de cada bombom?
+A	
+A	 0,20
+B	
+B	 0,24
+C	
+C	 0,30
+D	
+D	 0,35
+E	
+E	 0,40
+QUESTÃO 151	
+Um reservatório que abastece uma região urbana está 
+com uma quantidade V de água. Previsões meteorológicas 
+indicam que a região passará por uma escassez de 
+chuva e, por isso, as autoridades locais determinaram a 
+realização de várias medições do volume de água nesse 
+reservatório para efeito de monitoramento.
+A primeira medição indicou que o volume de água 
+reduziu-se à metade; a segunda indicou a retirada da terça 
+parte do que restou; a terceira, a retirada da quarta parte 
+do que restou; a quarta, a retirada da quinta parte do que 
+restou e assim sucessivamente nas demais medições, 
+mantendo o seguinte padrão de retirada: na n-ésima 
+medição, a retirada da (n + 1)-ésima parte do que restou.
+Considere que não houve reabastecimento de água no 
+reservatório no período em que foram feitas as medições.
+Mantendo esse padrão de retirada, as quantidades de 
+água restantes no reservatório referentes às 7ª, 8ª e 9ª 
+medições são iguais a, respectivamente,
+A	
+A	  7
+8V, 8
+9V e
+9
+10V
+B	
+B	  6
+7V, 7
+8V e 8
+9V
+C	
+C	  6
+8V, 7
+9V e 8
+10V
+D	
+D	  1
+7V, 1
+8V e 1
+9V
+E	
+E	  1
+8V, 1
+9V e 1
+10V
+ 
+*020125AM22*

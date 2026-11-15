@@ -1,0 +1,78 @@
+/
+Questão 93 - Ciências da Natureza e suas Tecnologias
+A penicilamina é um medicamento de uso oral utilizado no tratamento de várias
+doenças. Esse composto é excretado na urina, cujo pH se situa entre 5 e 7.
+A penicilamina, cuja fórmula estrutural plana está apresentada, possui três grupos
+funcionais que podem ser ionizados:
+carboxila: —COOH, cujo pK  é igual a 1,8;
+amino: —NH , que pode ser convertido em amínio (—NH
+, cujo pK  é igual a 7,9);
+tiol: —SH, cujo pK  é igual a 10,5.
+Sabe-se que pK = −log K .
+S
+H
+C
+C
+CH3
+CH3
+NH2
+H
+COOH
+Penicilamina
+Qual estrutura derivada da penicilamina é predominantemente encontrada na urina?
+a
+2
+3+
+a
+a
+a
+a
+A
+C
+C
+CH3
+CH3
+NH2
+H
+−S
+COO
+−
+B
+C
+C
+CH3
+CH3
+NH2
+H
+−S
+COOH
+C
+S
+H
+C
+C
+CH3
+CH3 H
+NH3
++
+COO
+−
+D
+C
+C
+CH3
+CH3 H
+−S
+COOH
+NH3
++
+E
+S
+H
+C
+C
+CH3
+CH3 H
+NH3
++
+COOH

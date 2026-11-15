@@ -1,0 +1,104 @@
+MT - 2º dia | Caderno 5 - AMARELO - Página 21
+Questão 148	
+Deseja-se comprar determinado produto e, após 
+uma pesquisa de preços, o produto foi encontrado em 
+5 lojas diferentes, a preços variados.
+•	 Loja 1: 20% de desconto, que equivale a R$ 720,00, 
+mais R$ 70,00 de frete;
+•	 Loja 2: 20% de desconto, que equivale a R$ 740,00, 
+mais R$ 50,00 de frete;
+•	 Loja 3: 20% de desconto, que equivale a R$ 760,00, 
+mais R$ 80,00 de frete;
+•	 Loja 4: 15% de desconto, que equivale a R$ 710,00, 
+mais R$ 10,00 de frete;
+•	 Loja 5: 15% de desconto, que equivale a R$ 690,00, 
+sem custo de frete.
+O produto foi comprado na loja que apresentou o 
+menor preço total.
+O produto foi adquirido na loja
+A	 1.
+B	 2.
+C	 3.
+D	 4.
+E	 5.
+Questão 149	
+Para a compra de um repelente eletrônico, uma 
+pessoa fez uma pesquisa nos mercados de seu bairro. 
+Cada tipo de repelente pesquisado traz escrito no rótulo 
+da embalagem as informações quanto à duração, em 
+dia, associada à quantidade de horas de utilização por 
+dia. Essas informações e o preço por unidade foram 
+representados no quadro.
+Tipo
+Duração 
+em dia
+Horas por dia 
+de utilização
+Preço  
+em real
+I
+30 
+12 
+12,00 
+II
+32 
+9 
+9,00 
+III
+40 
+10 
+10,00 
+IV
+44 
+8 
+11,00 
+V
+48 
+8 
+12,00 
+A pessoa comprará aquele que apresentar o menor 
+custo diário, quando ligado durante 8 horas por dia.
+Nessas condições, o repelente eletrônico que essa 
+pessoa comprará é do tipo
+A	 I.
+B	 II.
+C	 III.
+D	 IV.
+E	 V.
+Questão 150	
+O modelo predador-presa consiste em descrever a 
+interação entre duas espécies, sendo que uma delas 
+(presa) serve de alimento para a outra (predador). 
+A resposta funcional é a relação entre a taxa de consumo 
+de um predador e a densidade populacional de sua 
+presa. A figura mostra três respostas funcionais (f, g, h), 
+em que a variável independente representa a densidade 
+populacional da presa.
+0
+0
+0,2
+0,4
+0,6
+0,8
+1
+A
+B
+C
+D
+E
+f 
+g 
+h 
+Taxa de consumo de predador
+Densidade populacional de presa
+Disponível em: www.jornallivre.com.br. 
+Acesso em: 1 ago. 2012 (adaptado).
+Qual o maior intervalo em que a resposta funcional f(x) 
+é menor que as respostas funcionais g(x) e h(x), 
+simultaneamente?
+A	 (0 ; B)
+B	 (B ; C)
+C	 (B ; E)
+D	 (C ; D)
+E	 (C ; E)
+*DO0525AM21*

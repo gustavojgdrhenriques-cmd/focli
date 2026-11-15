@@ -1,0 +1,90 @@
+QUESTÃO 150	
+Uma sala com piso no formato retangular, com lados 
+de medidas 3 m e 6 m, será dividida em dois ambientes. 
+Para isso, serão utilizadas colunas em formato cilíndrico, 
+dispostas perpendicularmente ao piso e representadas na 
+figura pelos círculos de cor azul. Os centros desses círculos 
+estarão sobre uma reta paralela aos lados de menor medida 
+do piso da sala. Os vãos entre duas colunas e entre uma 
+coluna e a parede não poderão ser superiores a 15 cm.
+Para efetuar a compra dessas colunas, foram feitos 
+orçamentos com base em dados fornecidos por cinco lojas.
+Loja
+Raio (cm)
+Preço por 
+unidade (R$)
+I
+5
+60
+II
+10
+70
+III
+12
+75
+IV
+15
+90
+V
+20
+120
+A compra será realizada na loja cujo orçamento resulte 
+no menor valor total possível.
+A compra será realizada na loja
+A	I.
+B	II.
+C	III.
+D	IV.
+E	V.
+QUESTÃO 151	
+O arquiteto Renzo Piano exibiu a maquete da nova 
+sede do Museu Whitney de Arte Americana, um prédio 
+assimétrico que tem um vão aberto para a galeria principal, 
+cuja medida da área é 1 672 m2.
+Considere que a escala da maquete exibida é 1 : 200.
+Época, n. 682, jun. 2011 (adaptado).
+A medida da área do vão aberto nessa maquete, em 
+centímetro quadrado, é
+A	4,18.
+B	8,36.
+C	41,80.
+D	83,60.
+E	418,00.
+QUESTÃO 152	
+O gráfico apresenta o valor total de exportações e o 
+valor total de importações, ao longo de um período, em 
+bilhão de dólares. O saldo da balança comercial brasileira 
+é dado pelo valor total de exportações menos o valor total 
+de importações num mesmo período.
+Valor total de exportações e importações
+Disponível em: http://blogs.estadao.com.br. 
+Acesso em: 20 fev. 2013 (adaptado).
+Considere que os saldos da balança comercial 
+brasileira, nos três meses destacados no gráfico, sejam 
+representados por:
+•	 S1: saldo em junho de 2009;
+•	 S2: saldo em janeiro de 2010;
+•	 S3: saldo em junho de 2010.
+A ordenação dos saldos S1, S2 e S3, do maior para o menor, é
+A	S1, S3 e S2.
+B	S2, S1 e S3.
+C	S2, S3 e S1.
+D	S3, S1 e S2.
+E	S3, S2 e S1.
+QUESTÃO 153	
+Um instituto de pesquisa constatou que, nos últimos 
+dez anos, o crescimento populacional de uma cidade foi 
+de 135,25%.
+Qual é a representação decimal da taxa percentual desse 
+crescimento populacional?
+A	13 525,0
+B	135,25
+C	13,525
+D	1,3525
+E	0,13525
+*020325AZ20*
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM20E4ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024ENEM2024
+20
+MATEMÁTICA E SUAS TECNOLOGIAS • 2º DIA • CADERNO 7 • AZUL •

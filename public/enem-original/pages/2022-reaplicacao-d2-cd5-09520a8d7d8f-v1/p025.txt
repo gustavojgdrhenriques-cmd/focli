@@ -1,0 +1,106 @@
+ 25
+MT - 2° dia | Caderno 5 - AMARELO - 2ª Aplicação
+ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022 ENEM 2022
+QUESTÃO 161	
+Um curso preparatório para concursos tem duas 
+turmas, A e B. Do total de alunos, 54% estão na 
+turma A. A direção do curso decidiu pagar um bônus 
+salarial aos professores dessas turmas, de acordo com 
+a probabilidade de um aluno do curso, escolhido ao 
+acaso, ser aprovado no concurso. Foi estabelecida a 
+tabela que indica como o bônus seria definido.
+Probabilidade de aprovação (%) 
+Bônus
+0 < P < 10
+I
+10 < P < 20
+II
+20 < P < 35
+III
+35 < P < 50
+IV
+50 < P < 100
+V
+ Para calcular a probabilidade desejada, foi aplicado 
+um simulado anterior ao concurso. Nele, o percentual de 
+aprovados da turma A foi de 25%, enquanto houve uma 
+aprovação de 40% para os alunos da turma B.
+Dessa forma, os professores desse curso devem receber 
+o bônus 
+A	
+A	 I.
+B	
+B	 II.
+C	
+C	 III.
+D	
+D	 IV.
+E	
+E	 V
+QUESTÃO 162	
+Admita que um grupo musical deseja produzir 
+seu próprio CD. Para tanto, adquire um pequeno 
+equipamento para gravar CDs ao valor de R$ 252,00, 
+e vários CDs novos, sendo esses os únicos gastos 
+realizados na produção dos CDs. Sabe-se que o custo 
+total na compra do equipamento e dos CDs totalizou o 
+valor de R$ 1 008,00, e que o custo unitário de cada CD 
+novo, em real, varia de acordo com o número n de CDs 
+adquiridos, segundo o quadro.
+Número n de CDs 
+adquiridos 
+Custo unitário de cada 
+CD novo (em real)
+n < 1 000
+0,45
+1 000 < n < 2 500
+0,40
+2 500 < n
+0,35
+Nessas condições, o número de CDs adquiridos pelo 
+grupo musical é igual a
+A	
+A	 1 680.
+B	
+B	 1 890.
+C	
+C	 2 160.
+D	
+D	 2 520.
+E	
+E	 2 880.
+QUESTÃO 163	
+Um cliente vai a uma loja de materiais de revestimento 
+cerâmico para adquirir porcelanato para a substituição do 
+piso de uma sala com formato retangular, com área total 
+de 36 m2. O vendedor dessa loja lhe oferece dois projetos.
+•	 Projeto A: porcelanato quadrado, com 0,60 m de 
+lado, para ser disposto de maneira que a diagonal 
+do quadrado seja paralela ao contorno da sala. 
+Custo da caixa com 10 peças: R$ 60,00.
+•	 Projeto B: porcelanato quadrado, com 0,40 m de 
+lado, para ser disposto de maneira que os lados 
+do quadrado sejam paralelos ao contorno da sala. 
+Custo da caixa com 12 peças: R$ 40,00.
+O vendedor informa que a fábrica recomenda a 
+compra de uma quantidade adicional do número de peças 
+para eventual necessidade de cortes e para reserva. No 
+caso do projeto A, devem ser adquiridos 25% a mais, e 
+no caso do projeto B, uma quantidade 10% maior do que 
+o valor exato da área de recobrimento.
+O cliente decide, então, que irá adotar o projeto de 
+menor custo.
+O custo mínimo que o cliente deverá ter, em conformidade 
+com seu objetivo e com as informações apresentadas, 
+será de
+A	
+A	 R$ 600,00.
+B	
+B	 R$ 660,00.
+C	
+C	 R$ 720,00.
+D	
+D	 R$ 780,00.
+E	
+E	 R$ 840,00.
+*020125AM25*

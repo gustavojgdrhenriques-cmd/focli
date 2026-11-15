@@ -1,0 +1,98 @@
+*020725AZ27*
+2ª aplicação
+MT - 2° dia | Caderno 7 - AZUL - Página 27
+Questão 166          
+Um curso é oferecido aos fins de semana em três 
+cidades de um mesmo estado. Alunos matriculados 
+nesse curso são moradores de cidades diferentes. Eles 
+se deslocam para uma das três cidades onde o curso 
+é oferecido ao sábado pela manhã, pernoitam nessa 
+cidade para participar das atividades no domingo e 
+retornam às suas casas no domingo à noite. As despesas 
+com alimentação e hospedagem são custeadas pela 
+coordenação do curso. A tabela mostra essas despesas, 
+por fim de semana, registradas no ano passado.
+Cidade
+Alimentação 
+(R$)
+Hospedagem 
+(R$)
+A
+1 400
+1 800
+B
+800
+2 000
+C
+1 500
+3 500
+Para planejar as despesas para o próximo ano, a 
+coordenação precisa levar em conta um aumento de:
+•	 15% com hospedagem na cidade A;
+•	 20% com alimentação na cidade B;
+•	 5% com alimentação na cidade C.
+O aumento no orçamento das despesas com alimentação 
+e hospedagem por fim de semana do curso para este 
+ano, em porcentagem, em relação às do ano anterior, é 
+melhor aproximado por
+A	 4,6.
+B 	 13,3.
+C 	 21,8.
+D 	 23,9.
+E 	 38,6.
+Questão 167          
+Pretende-se comprar uma mesa capaz de acomodar 
+6 pessoas, de modo que, assentadas em torno da mesa, 
+cada pessoa disponha de, pelo menos, 60 cm de espaço 
+livre na borda do tampo da mesa, que deverá ter a menor 
+área possível. Na loja visitada há mesas com tampos nas 
+formas e dimensões especificadas:
+•	 Mesa I: hexágono regular, com lados medindo 60 cm;
+•	 Mesa II: retângulo, com lados medindo 130 cm e 60 cm;
+•	 Mesa III: retângulo, com lados medindo 120 cm e 60 cm;
+•	 Mesa IV: quadrado, com lados medindo 60 cm;
+•	 Mesa V: triângulo equilátero, com lados medindo 
+120 cm.
+A mesa que atende aos critérios especificados é a
+A 	 I.
+B 	 II.
+C 	 III.
+D 	 IV.
+E 	 V.
+Questão 168          
+Uma partida de futebol tem dois tempos de 45 minutos 
+cada. A duração do intervalo entre cada tempo é 
+de 15 minutos. Eventualmente, por ocasião de 
+paralisações ocorridas durante um dos tempos (como 
+comemorações de gols, atendimento a jogadores que 
+necessitem de maca), ocorre acréscimo ao tempo de 
+jogo.
+No Brasil, o segundo tempo é iniciado zerando-se o 
+cronômetro, mas em campeonatos europeus, começa 
+com o cronômetro posicionado em 45 minutos. Em uma 
+partida de um campeonato europeu, um time marcou 
+um gol aos 17 minutos e 45 segundos. A outra equipe 
+empatou o jogo aos 54 minutos e 32 segundos. O tempo 
+do intervalo foi respeitado e houve um acréscimo de 
+2 minutos ao primeiro tempo do jogo.
+O tempo transcorrido entre os dois gols foi de
+A 	 54 minutos e 47 segundos.
+B 	 53 minutos e 47 segundos.
+C 	 51 minutos e 47 segundos.
+D 	 38 minutos e 47 segundos.
+E 	 36 minutos e 47 segundos.
+Questão 169          
+Um laboratório realizou um teste para calcular 
+a velocidade de reprodução de um tipo de bactéria. 
+Para tanto, realizou um experimento para observar a 
+reprodução de uma quantidade x dessas bactérias por 
+um período de duas horas. Após esse período, constava 
+no habitáculo do experimento uma população de 189 440 
+da citada bactéria. Constatou-se, assim, que a população 
+de bactérias dobrava a cada 0,25 hora.
+A quantidade inicial de bactérias era de
+A 	 370.
+B 	 740.
+C 	 1 480.
+D 	 11 840.
+E 	 23 680.

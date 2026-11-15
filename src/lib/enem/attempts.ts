@@ -2,6 +2,7 @@ import { z } from "zod";
 import { practiceDay } from "./contracts";
 
 const attemptSchema = z.object({
+  id: z.uuid().optional(),
   questionId: z.string().min(1),
   selected: z.number().int().min(0).max(4),
   correct: z.boolean(),
