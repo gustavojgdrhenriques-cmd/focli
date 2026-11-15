@@ -305,7 +305,7 @@ describe("prática do ENEM", () => {
 
     render(practice(<BankHarness />));
     fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(screen.getByText(`191 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    expect(screen.getByText(`334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });
