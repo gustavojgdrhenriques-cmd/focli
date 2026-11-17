@@ -81,7 +81,8 @@ describe("AppShell", () => {
     expect(
       screen.getAllByRole("navigation", { name: "Navegação principal" }).length,
     ).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Jogar" })[0]).toHaveAttribute("aria-current", "page");
+    const play = screen.getAllByRole("link", { name: "Jogar" })[0];
+    expect(play).toHaveAttribute("aria-current", "page");
     expect(screen.getByText("Salvar progresso")).toBeInTheDocument();
     expect(screen.getByText("Modo visitante · salvar progresso")).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Meu mascote" }).length).toBeGreaterThan(0);

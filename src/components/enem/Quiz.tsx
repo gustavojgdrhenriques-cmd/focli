@@ -57,6 +57,7 @@ export function Quiz({
       : new Set(answeredToday.map((attempt) => attempt.questionId)).size) >= FREE_LIMIT;
 
   const answerIndex = correction?.answerIndex ?? question.answer;
+  const successMessage = onNext ? "Você acertou! +100 pontos." : "Você acertou!";
   const solution = correction
     ? correction
     : source === "account" && !hasPlus
@@ -373,9 +374,10 @@ export function Mission() {
       ? QUESTIONS.filter((question) => question.prompt && !seen.has(question.id)).slice(0, 5)
       : [];
 
+  const ids = progress.mission.map((question) => question.id).join(",");
   return (
     <MissionSession
-      key={`${progress.day}:${hasPlus}:${progress.mission.map((question) => question.id).join(",")}`}
+      key={`${progress.day}:${hasPlus}:${ids}`}
       progress={progress}
       extra={hasPlus && Boolean(extraRound)}
       startNextRound={
@@ -407,6 +409,7 @@ function MissionSession({
   const { hasPlus } = usePractice();
   const header = useRef<HTMLElement>(null);
   const current = mission.find((question) => question.id === currentId);
+  const reviewSession = hasPlus ? "revisao" : undefined;
   const misses = mission.filter((question) =>
     answered.some((attempt) => attempt.questionId === question.id && !attempt.correct),
   );
@@ -423,7 +426,7 @@ function MissionSession({
           <div>
             <p className="enem-kicker">{extra ? "Rodada extra" : "Desafio diário do ENEM"}</p>
             <p className="mt-1 text-xl font-bold">
-              {completed} de {mission.length} etapas concluídas
+              {`${completed} de ${mission.length} etapas concluídas`}
             </p>
           </div>
           <p className="flex flex-wrap items-center gap-3 text-sm font-bold" role="status">
@@ -446,7 +449,7 @@ function MissionSession({
             <ol aria-label="Resultado por etapa" className="mt-4 flex gap-2">
               {mission.map((question, index) => {
                 const attempt = answered.find((entry) => entry.questionId === question.id);
-                const status = attempt ? (attempt.correct ? "Acerto" : "Para revisar") : "Pendente";
+                const status = attempt ? (attempt.correct ? "Acerto" : "Revisar") : "Pendente";
                 return (
                   <li
                     key={question.id}
@@ -460,7 +463,7 @@ function MissionSession({
                     ) : (
                       <span aria-hidden>{index + 1}</span>
                     )}
-                    <span className="sr-only">Etapa {index + 1}: {status}</span>
+                    <span className="sr-only">{`Etapa ${index + 1} · ${status}`}</span>
                   </li>
                 );
               })}
@@ -509,7 +512,7 @@ function MissionSession({
                   <li key={question.id}>
                     <Link
                       to="/questoes"
-                      search={{ questao: question.id, sessao: hasPlus ? "revisao" : undefined }}
+                      search={{ questao: question.id, sessao: reviewSession }}
                       className="enem-link inline-flex min-h-11 items-center text-sm"
                     >
                       {question.title}
