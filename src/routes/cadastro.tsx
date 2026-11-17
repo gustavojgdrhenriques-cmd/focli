@@ -48,14 +48,7 @@ function Cadastro() {
 
   return (
     <AuthLayout>
-      {sent ? (
-        <div className="text-center">
-          <h1 className="text-3xl font-bold">Quase lá!</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Enviamos um link para <b className="break-all">{email}</b>. Abra seu e-mail para confirmar e começar.</p>
-          <Link to="/entrar" className="btn-outline mt-8 w-full py-3 text-sm">Já confirmei, quero entrar</Link>
-        </div>
-      ) : (
-        <>
+      <>
           <h1 className="text-[2rem] font-bold leading-tight">Crie sua conta</h1>
           <p className="mt-3 text-sm text-muted-foreground">Pratique com questões oficiais e acompanhe seu progresso no ENEM.</p>
           <form onSubmit={submit} className="mt-8 space-y-5">
