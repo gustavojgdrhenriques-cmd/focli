@@ -73,7 +73,6 @@ function Cadastro() {
             No modo visitante, seu progresso fica apenas neste navegador e não é transferido automaticamente para uma conta. Com uma conta, os novos avanços ficam salvos para acessar em outros aparelhos.
           </div>
         </>
-      )}
     </AuthLayout>
   );
 }
