@@ -71,6 +71,7 @@ describe("continuidade da missão diária", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(now));
     window.localStorage.clear();
+    window.sessionStorage.clear();
   });
 
   afterEach(() => {
@@ -167,6 +168,33 @@ describe("continuidade da missão diária", () => {
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Verificar resposta/ })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Jogar próxima rodada/ })).toBeInTheDocument();
+    expect(remote.record).not.toHaveBeenCalled();
+  });
+
+  it("retoma a rodada extra na mesma aba e descarta o registro de outro dia", () => {
+    const remote = account({ hasPlus: true, attempts: DAILY_MISSION.map(answered) });
+    const missionIds = new Set(DAILY_MISSION.map((question) => question.id));
+    const [firstExtra, secondExtra] = QUESTIONS.filter(
+      (question) => question.prompt && !missionIds.has(question.id),
+    );
+    const opened = render(practice(<Mission />, remote));
+    const scroll = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    fireEvent.click(screen.getByRole("button", { name: /Jogar próxima rodada/ }));
+    scroll.mockRestore();
+
+    expect(screen.getByRole("heading", { name: firstExtra!.title })).toBeInTheDocument();
+    opened.unmount();
+
+    const reopened = render(
+      practice(<Mission />, { ...remote, attempts: [...remote.attempts, answered(firstExtra!)] }),
+    );
+    expect(screen.getByRole("heading", { name: secondExtra!.title })).toBeInTheDocument();
+    expect(screen.getByText("Rodada extra")).toBeInTheDocument();
+
+    vi.setSystemTime(new Date("2026-11-09T12:00:00Z"));
+    reopened.rerender(practice(<Mission />, remote));
+    expect(screen.queryByText("Rodada extra")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: first.title })).toBeInTheDocument();
     expect(remote.record).not.toHaveBeenCalled();
   });
 
