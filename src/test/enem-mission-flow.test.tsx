@@ -85,7 +85,7 @@ describe("continuidade da missão diária", () => {
 
     expect(progress()).toHaveAttribute("value", "0");
     expect(screen.getByText("0 de 5 questões respondidas na missão")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Começar missão/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Jogar desafio diário/ })).toHaveAttribute(
       "href",
       "/questoes?sessao=missao",
     );
@@ -93,11 +93,11 @@ describe("continuidade da missão diária", () => {
     rerender(practice(<Today />, { ...remote, attempts: [answered(first), answered(third)] }));
     expect(progress()).toHaveAttribute("value", "2");
     expect(screen.getByText("2 de 5 questões respondidas na missão")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Continuar missão/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Continuar rodada/ })).toBeInTheDocument();
 
     rerender(practice(<Today />, { ...remote, attempts: DAILY_MISSION.map(answered) }));
     expect(progress()).toHaveAttribute("value", "5");
-    expect(screen.getByRole("link", { name: "Ver resumo da missão" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver resultado da rodada" })).toBeInTheDocument();
     expect(remote.record).not.toHaveBeenCalled();
   });
 
@@ -141,21 +141,20 @@ describe("continuidade da missão diária", () => {
     fireEvent.click(screen.getAllByRole("radio")[last.answer]!);
     fireEvent.click(screen.getByRole("button", { name: /Verificar resposta/ }));
 
-    expect(screen.getByText("Você acertou!")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "Missão de hoje concluída" }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText("Você acertou! +100 pontos.")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Rodada concluída!" })).not.toBeInTheDocument();
     expect(readAttempts(window.localStorage, owner)).toHaveLength(5);
 
     fireEvent.click(screen.getByRole("button", { name: /Continuar/ }));
-    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
-    expect(document.body).toHaveTextContent("5 de 5 questões da missão respondidas hoje");
-    expect(document.body).toHaveTextContent("5 acertos");
+    expect(screen.getByRole("heading", { name: "Rodada concluída!" })).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("5 de 5 etapas concluídas");
+    expect(document.body).toHaveTextContent("5 de 5 acertos · Melhor sequência de 5");
+    expect(screen.getByText("500 pontos")).toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
 
     opened.unmount();
     render(practice(<Mission />));
-    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Rodada concluída!" })).toBeInTheDocument();
     expect(readAttempts(window.localStorage, owner)).toHaveLength(5);
   });
 
@@ -163,10 +162,11 @@ describe("continuidade da missão diária", () => {
     const remote = account({ hasPlus: true, attempts: DAILY_MISSION.map(answered) });
     render(practice(<Mission />, remote));
 
-    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
-    expect(document.body).toHaveTextContent("5 de 5 questões da missão respondidas hoje");
+    expect(screen.getByRole("heading", { name: "Rodada concluída!" })).toBeInTheDocument();
+    expect(document.body).toHaveTextContent("5 de 5 etapas concluídas");
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Verificar resposta/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Jogar próxima rodada/ })).toBeInTheDocument();
     expect(remote.record).not.toHaveBeenCalled();
   });
 
@@ -176,7 +176,7 @@ describe("continuidade da missão diária", () => {
     const remote = account({ attempts: outside.map(answered) });
     const { rerender } = render(practice(<Today />, remote));
 
-    expect(screen.getByRole("link", { name: "Ver prática de hoje" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver resultado de hoje" })).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Progresso da missão diária" })).toHaveAttribute(
       "value",
       "0",
@@ -184,9 +184,7 @@ describe("continuidade da missão diária", () => {
 
     rerender(practice(<Mission />, remote));
     expect(screen.getByRole("heading", { name: "Limite de hoje atingido" })).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "Missão de hoje concluída" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Rodada concluída!" })).not.toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     expect(remote.record).not.toHaveBeenCalled();
   });

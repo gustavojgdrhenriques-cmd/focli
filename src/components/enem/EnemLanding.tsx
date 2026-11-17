@@ -115,8 +115,7 @@ export function EnemLanding() {
                 <em className="font-serif font-normal">Uma rodada de cada vez.</em>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--enem-muted)] sm:mt-6 sm:text-lg">
-                Jogue com questões que já caíram no ENEM, faça combos de acertos e descubra o que
-                vale revisar antes da prova.
+                Jogue com questões oficiais, faça combos de acertos e revise seus erros.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <button

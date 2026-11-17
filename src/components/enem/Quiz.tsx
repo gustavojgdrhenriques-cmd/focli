@@ -436,28 +436,36 @@ function MissionSession({
           </p>
         </div>
         {mission.length > 0 && (
-          <ol aria-label="Resultado por etapa" className="mt-4 flex gap-2">
-            {mission.map((question, index) => {
-              const attempt = answered.find((entry) => entry.questionId === question.id);
-              const status = attempt ? (attempt.correct ? "Acerto" : "Para revisar") : "Pendente";
-              return (
-                <li
-                  key={question.id}
-                  aria-current={question.id === currentId ? "step" : undefined}
-                  className="flex min-h-8 min-w-0 flex-1 items-center justify-center rounded-md border border-white/35 text-sm font-bold aria-[current=step]:border-white"
-                >
-                  {attempt?.correct ? (
-                    <Check size={16} aria-hidden />
-                  ) : attempt ? (
-                    <X size={16} aria-hidden />
-                  ) : (
-                    <span aria-hidden>{index + 1}</span>
-                  )}
-                  <span className="sr-only">Etapa {index + 1}: {status}</span>
-                </li>
-              );
-            })}
-          </ol>
+          <div>
+            <progress
+              className="sr-only"
+              value={completed}
+              max={mission.length}
+              aria-label="Progresso da missão diária"
+            />
+            <ol aria-label="Resultado por etapa" className="mt-4 flex gap-2">
+              {mission.map((question, index) => {
+                const attempt = answered.find((entry) => entry.questionId === question.id);
+                const status = attempt ? (attempt.correct ? "Acerto" : "Para revisar") : "Pendente";
+                return (
+                  <li
+                    key={question.id}
+                    aria-current={question.id === currentId ? "step" : undefined}
+                    className="flex min-h-8 min-w-0 flex-1 items-center justify-center rounded-md border border-white/35 text-sm font-bold aria-[current=step]:border-white"
+                  >
+                    {attempt?.correct ? (
+                      <Check size={16} aria-hidden />
+                    ) : attempt ? (
+                      <X size={16} aria-hidden />
+                    ) : (
+                      <span aria-hidden>{index + 1}</span>
+                    )}
+                    <span className="sr-only">Etapa {index + 1}: {status}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         )}
       </section>
 
