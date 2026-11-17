@@ -3,9 +3,9 @@ import { EnemLanding } from "@/components/enem/EnemLanding";
 import { HOME_FAQ } from "@/lib/faq";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 
-const TITLE = "Questões do ENEM para praticar todo dia — Focli";
+const TITLE = "Estude jogando com questões do ENEM — Focli";
 const DESCRIPTION =
-  "Pratique questões oficiais do ENEM, veja o gabarito após responder e acompanhe seu progresso. Comece grátis com até 5 questões por dia.";
+  "Jogue rodadas com questões oficiais do ENEM, some pontos a cada acerto e revise com o gabarito. Comece grátis com até 5 respostas por dia.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },

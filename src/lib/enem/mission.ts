@@ -28,9 +28,9 @@ export function dailyMissionProgress(
   source: "account" | "browser",
   hasPlus: boolean,
   now = new Date(),
+  mission = missionForDay(attempts, source, hasPlus, now),
 ) {
   const day = practiceDay(now, source);
-  const mission = missionForDay(attempts, source, hasPlus, now);
   const today = attempts.filter((attempt) => practiceDay(new Date(attempt.at), source) === day);
   const latest = new Map<string, Attempt>();
   for (const attempt of today) {
@@ -43,6 +43,12 @@ export function dailyMissionProgress(
     const attempt = latest.get(question.id);
     return attempt ? [attempt] : [];
   });
+  let combo = 0;
+  let bestCombo = 0;
+  for (const attempt of [...answered].sort((a, b) => a.at.localeCompare(b.at))) {
+    combo = attempt.correct ? combo + 1 : 0;
+    bestCombo = Math.max(bestCombo, combo);
+  }
   const completed = answered.length;
   const usedToday =
     source === "account" ? today.length : new Set(today.map((attempt) => attempt.questionId)).size;
@@ -52,6 +58,8 @@ export function dailyMissionProgress(
     mission,
     answered,
     completed,
+    combo,
+    bestCombo,
     correct: answered.filter((attempt) => attempt.correct).length,
     next: mission.find((question) => !latest.has(question.id)),
     finished: mission.length > 0 && completed === mission.length,

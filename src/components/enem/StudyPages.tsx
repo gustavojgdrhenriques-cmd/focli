@@ -41,12 +41,12 @@ export function Today() {
   const missionAction = exhausted
     ? "Explorar banco"
     : progress.finished
-      ? "Ver resumo da missão"
+      ? "Ver resultado da rodada"
       : progress.limitReached
-        ? "Ver prática de hoje"
+        ? "Ver resultado de hoje"
         : progress.completed > 0
-          ? "Continuar missão"
-          : "Começar missão";
+          ? "Continuar rodada"
+          : "Jogar desafio diário";
   const { state } = useVolta();
   const firstName = state.profile.display_name?.trim().split(/\s+/)[0];
   const streak = practiceStreak(attempts, new Date(), source);
@@ -73,8 +73,8 @@ export function Today() {
     <div className="space-y-8 sm:space-y-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <EnemHeading
-          label="Missão diária"
-          title={firstName ? `Oi, ${firstName}! Bora praticar?` : "Seu próximo acerto começa aqui."}
+          label="Jogar ENEM"
+          title={firstName ? `Oi, ${firstName}! Bora jogar?` : "Bora jogar?"}
           description={
             exhausted
               ? "Você já respondeu às questões disponíveis. O banco continua em expansão."
@@ -84,7 +84,7 @@ export function Today() {
                   ? "Você atingiu o limite gratuito de respostas de hoje."
                   : progress.completed > 0
                     ? "Continue de onde parou. Uma questão por vez."
-                    : "A missão de hoje já está pronta."
+                    : "O desafio de hoje já está pronto."
           }
         />
         <Chip>
@@ -94,7 +94,7 @@ export function Today() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.75fr)_minmax(15rem,1fr)]">
         <section className="enem-hero rounded-xl p-6 sm:p-8">
           <div className="space-y-4">
-            <p className="enem-kicker">Sua missão de hoje</p>
+            <p className="enem-kicker">Desafio diário</p>
             <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[32px]">
               {exhausted
                 ? "Você explorou o banco disponível"
@@ -102,7 +102,7 @@ export function Today() {
                   ? "Missão de hoje concluída!"
                   : progress.limitReached
                     ? "Você já praticou hoje"
-                    : "Do cálculo à interpretação."}
+                    : "Feche a rodada com seu melhor combo."}
             </h2>
             <p className="max-w-lg leading-relaxed text-[color:var(--enem-inverse-muted)]">
               {exhausted
@@ -111,7 +111,7 @@ export function Today() {
                   ? "Mais uma missão no seu histórico. Seus erros também podem virar revisão."
                   : progress.limitReached
                     ? "As respostas no banco também contam no limite diário. Volte amanhã ou pratique mais com o Plus."
-                    : "Resolva questões que já caíram nas quatro áreas objetivas do ENEM."}
+                    : "Faça 100 pontos por acerto e veja seu combo crescer em questões oficiais do ENEM."}
             </p>
             <div className="flex flex-wrap gap-2">
               {!exhausted && <Chip>{mission.length} questões</Chip>}

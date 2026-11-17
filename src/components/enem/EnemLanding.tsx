@@ -27,18 +27,18 @@ const areas = [
 const steps = [
   {
     number: "01",
-    title: "Comece com uma missão",
-    copy: "Pratique com um bloco curto de questões oficiais do ENEM.",
+    title: "Jogue o desafio diário",
+    copy: "Uma rodada curta com questões oficiais do ENEM.",
   },
   {
     number: "02",
-    title: "Entenda a resposta",
-    copy: "Confira o gabarito depois de responder e acompanhe seu progresso por área.",
+    title: "Faça pontos e monte seu combo",
+    copy: "Cada acerto vale 100 pontos. Acerte em sequência para aumentar seu combo.",
   },
   {
     number: "03",
     title: "Revise seus erros",
-    copy: "No Plus, consulte os comentários disponíveis e tente de novo no Caderno de Erros.",
+    copy: "Volte às questões que errou. No Plus, refaça questões e jogue novas rodadas.",
   },
 ];
 
@@ -61,10 +61,11 @@ export function EnemLanding() {
   const navigate = useNavigate();
   const inside = mode === "guest" || mode === "user";
 
-  function openStudy(to: "/questoes" | "/hoje" | "/planos-enem") {
+  function openStudy(to: "/questoes" | "/hoje" | "/planos-enem", sessao?: "missao") {
     if (mode === "loading") return;
     if (mode === "none") startGuest();
-    void navigate({ to });
+    if (to === "/questoes") void navigate({ to, search: { sessao } });
+    else void navigate({ to });
   }
 
   return (
@@ -95,7 +96,7 @@ export function EnemLanding() {
             to={inside ? "/hoje" : "/entrar"}
             className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold"
           >
-            {inside ? "Ir para Hoje" : "Entrar"} <ArrowRight size={16} aria-hidden />
+            {inside ? "Ir para Jogar" : "Entrar"} <ArrowRight size={16} aria-hidden />
           </Link>
         </header>
 
@@ -110,18 +111,22 @@ export function EnemLanding() {
                 id="enem-home-title"
                 className="mt-4 max-w-2xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance"
               >
-                Seu próximo acerto começa{" "}
-                <em className="font-serif font-normal">com uma questão.</em>
+                Estude para o ENEM.{" "}
+                <em className="font-serif font-normal">Uma rodada de cada vez.</em>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--enem-muted)] sm:mt-6 sm:text-lg">
-                Pratique com questões que já caíram no ENEM. Crie uma rotina, acompanhe o que
-                aprendeu e revise seus erros com o Focli Plus.
+                Jogue com questões que já caíram no ENEM, faça combos de acertos e descubra o que
+                vale revisar antes da prova.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Link to={inside ? "/hoje" : "/cadastro"} className="enem-button">
-                  {inside ? "Continuar estudando" : "Começar grátis"}
-                  <ArrowRight size={17} aria-hidden />
-                </Link>
+                <button
+                  type="button"
+                  disabled={mode === "loading"}
+                  onClick={() => openStudy("/questoes", "missao")}
+                  className="enem-button"
+                >
+                  Jogar desafio diário <ArrowRight size={17} aria-hidden />
+                </button>
                 <button
                   type="button"
                   disabled={mode === "loading"}
@@ -132,7 +137,7 @@ export function EnemLanding() {
                 </button>
               </div>
               <p className="mt-3 text-xs text-[var(--enem-muted)]">
-                Explore o banco sem criar uma conta.
+                Jogue grátis sem criar uma conta.
               </p>
             </div>
 
@@ -141,12 +146,12 @@ export function EnemLanding() {
               aria-labelledby="how-title"
               className="enem-card min-w-0 scroll-mt-6 p-5 sm:p-7"
             >
-              <p className="enem-kicker">Sua rotina de estudo</p>
+              <p className="enem-kicker">Como jogar</p>
               <h2
                 id="how-title"
                 className="mt-3 text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
               >
-                Pratique. Entenda. Tente de novo.
+                Do desafio à revisão
               </h2>
               <ol className="mt-6 divide-y divide-[var(--enem-line)] border-t border-[var(--enem-line)]">
                 {steps.map(({ number, title, copy }) => (

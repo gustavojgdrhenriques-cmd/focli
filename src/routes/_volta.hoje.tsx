@@ -4,7 +4,7 @@ import { Today } from "@/components/enem/StudyPages";
 export const Route = createFileRoute("/_volta/hoje")({
   staticData: { sitemap: false },
   head: () => ({
-    meta: [{ title: "Hoje · ENEM — Focli" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Jogar · ENEM — Focli" }, { name: "robots", content: "noindex" }],
   }),
   component: Today,
 });
