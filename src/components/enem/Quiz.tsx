@@ -282,9 +282,7 @@ export function Quiz({
             <div role="status" className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold">
                 {result === answerIndex
-                  ? onNext
-                  ? "Você acertou! +100 pontos."
-                  : "Você acertou!"
+                  ? successMessage
                   : (correction ? correction.explanation?.length : question.explanation.length)
                     ? "Veja como resolver na explicação."
                     : "Confira a alternativa do gabarito oficial."}
