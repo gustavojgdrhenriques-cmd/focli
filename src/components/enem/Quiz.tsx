@@ -4,7 +4,7 @@ import { Check, Flame, Trophy, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
-import { QUESTIONS, origin, type Filters, type Question } from "@/lib/enem/catalog";
+import { QUESTIONS, QUESTIONS_BY_ID, origin, type Filters, type Question } from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { useSavedQuestions } from "@/lib/enem/saved-questions";
@@ -354,18 +354,49 @@ function ReviewNext({ questionId, filters }: { questionId: string; filters: Filt
   );
 }
 
+function readExtraRound(key: string, day: string) {
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return;
+    const value: unknown = JSON.parse(raw);
+    if (!Array.isArray(value) || value[0] !== day) return;
+    const ids: unknown[] = value.slice(1);
+    if (ids.length === 0 || ids.length > 5 || new Set(ids).size !== ids.length) return;
+    const questions: Question[] = [];
+    for (const id of ids) {
+      const question = typeof id === "string" ? QUESTIONS_BY_ID.get(id) : undefined;
+      if (!question?.prompt) return;
+      questions.push(question);
+    }
+    return questions;
+  } catch {
+    return;
+  }
+}
+
 export function Mission() {
-  const { attempts, source, hasPlus, ready, error } = usePractice();
-  const [extraRound, setExtraRound] = useState<Question[]>();
+  const { owner, source, hasPlus, ready, error } = usePractice();
   if (!ready || error) return <PracticeFeedback />;
 
-  const progress = dailyMissionProgress(
-    attempts,
-    source,
-    hasPlus,
-    new Date(),
-    hasPlus ? extraRound : undefined,
+  const now = new Date();
+  const day = practiceDay(now, source);
+  const storageKey = `focli:enem:extra-round:v1:${encodeURIComponent(owner)}`;
+  return (
+    <ActiveMission
+      key={`${storageKey}:${day}:${hasPlus}`}
+      now={now}
+      day={day}
+      storageKey={storageKey}
+    />
   );
+}
+
+function ActiveMission({ now, day, storageKey }: { now: Date; day: string; storageKey: string }) {
+  const { attempts, source, hasPlus } = usePractice();
+  const [extraRound, setExtraRound] = useState(() =>
+    hasPlus ? readExtraRound(storageKey, day) : undefined,
+  );
+  const progress = dailyMissionProgress(attempts, source, hasPlus, now, extraRound);
   const seen = new Set(attempts.map((attempt) => attempt.questionId));
   const nextRound =
     hasPlus && progress.finished
@@ -382,6 +413,12 @@ export function Mission() {
         nextRound.length > 0
           ? () => {
               setExtraRound(nextRound);
+              try {
+                const ids = nextRound.map((question) => question.id);
+                window.sessionStorage.setItem(storageKey, JSON.stringify([day, ...ids]));
+              } catch {
+                // Keep the active round available when browser storage is blocked.
+              }
               window.scrollTo(0, 0);
             }
           : undefined
