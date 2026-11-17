@@ -38,7 +38,7 @@ function Cadastro() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { display_name: name.trim() }, emailRedirectTo: window.location.origin + "/hoje" },
+      options: { data: { display_name: name.trim() } },
     });
     setBusy(false);
     if (error) { toast.error(error.message.includes("registered") ? "Esse e-mail já tem conta. Que tal entrar?" : "Não deu certo. Confira os dados e tente de novo."); return; }
