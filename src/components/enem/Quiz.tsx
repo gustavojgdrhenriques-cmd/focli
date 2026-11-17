@@ -1,10 +1,16 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
-import { Check, X } from "lucide-react";
-import { useId, useState } from "react";
+import { Check, Flame, Trophy, X } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
-import { origin, type Filters, type Question } from "@/lib/enem/catalog";
+import {
+  QUESTIONS,
+  QUESTIONS_BY_ID,
+  origin,
+  type Filters,
+  type Question,
+} from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { useSavedQuestions } from "@/lib/enem/saved-questions";
@@ -57,6 +63,7 @@ export function Quiz({
       : new Set(answeredToday.map((attempt) => attempt.questionId)).size) >= FREE_LIMIT;
 
   const answerIndex = correction?.answerIndex ?? question.answer;
+  const successMessage = onNext ? "Você acertou! +100 pontos." : "Você acertou!";
   const solution = correction
     ? correction
     : source === "account" && !hasPlus
@@ -113,7 +120,7 @@ export function Quiz({
           Conhecer o Plus
         </Link>
         <Link to="/hoje" className="enem-button enem-button-secondary">
-          Ver prática de hoje
+          Voltar para Jogar
         </Link>
         {bankView && backToBank}
         {saveQuestion}
@@ -133,7 +140,13 @@ export function Quiz({
           </Link>
         ) : (
           <div className="flex flex-wrap items-start gap-2">
-            {backToBank}
+            {onNext ? (
+              <Link to="/hoje" className="enem-button enem-button-secondary">
+                Sair da rodada
+              </Link>
+            ) : (
+              backToBank
+            )}
             {saveQuestion}
           </div>
         )}
@@ -275,7 +288,7 @@ export function Quiz({
             <div role="status" className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold">
                 {result === answerIndex
-                  ? "Você acertou!"
+                  ? successMessage
                   : (correction ? correction.explanation?.length : question.explanation.length)
                     ? "Veja como resolver na explicação."
                     : "Confira a alternativa do gabarito oficial."}
@@ -347,115 +360,220 @@ function ReviewNext({ questionId, filters }: { questionId: string; filters: Filt
   );
 }
 
+function readExtraRound(key: string, day: string) {
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    if (!raw) return;
+    const value: unknown = JSON.parse(raw);
+    if (!Array.isArray(value) || value[0] !== day) return;
+    const ids: unknown[] = value.slice(1);
+    if (ids.length === 0 || ids.length > 5 || new Set(ids).size !== ids.length) return;
+    const questions: Question[] = [];
+    for (const id of ids) {
+      const question = typeof id === "string" ? QUESTIONS_BY_ID.get(id) : undefined;
+      if (!question?.prompt) return;
+      questions.push(question);
+    }
+    return questions;
+  } catch {
+    return;
+  }
+}
+
 export function Mission() {
-  const { attempts, source, hasPlus, ready, error } = usePractice();
+  const { owner, source, hasPlus, ready, error } = usePractice();
   if (!ready || error) return <PracticeFeedback />;
-  const progress = dailyMissionProgress(attempts, source, hasPlus);
+
+  const now = new Date();
+  const day = practiceDay(now, source);
+  const storageKey = `focli:enem:extra-round:v1:${encodeURIComponent(owner)}`;
+  const key = `${storageKey}:${day}:${hasPlus}`;
+  return <ActiveMission key={key} now={now} day={day} storageKey={storageKey} />;
+}
+
+function ActiveMission(props: { now: Date; day: string; storageKey: string }) {
+  const { now, day, storageKey } = props;
+  const { attempts, source, hasPlus } = usePractice();
+  const [extraRound, setExtraRound] = useState(() => {
+    if (!hasPlus) return undefined;
+    return readExtraRound(storageKey, day);
+  });
+  const progress = dailyMissionProgress(attempts, source, hasPlus, now, extraRound);
+  const seen = new Set(attempts.map((attempt) => attempt.questionId));
+  const nextRound =
+    hasPlus && progress.finished
+      ? QUESTIONS.filter((question) => question.prompt && !seen.has(question.id)).slice(0, 5)
+      : [];
+
+  const ids = progress.mission.map((question) => question.id).join(",");
   return (
     <MissionSession
-      key={`${progress.day}:${hasPlus}:${progress.mission.map((question) => question.id).join(",")}`}
+      key={`${progress.day}:${hasPlus}:${ids}`}
       progress={progress}
-      hasPlus={hasPlus}
+      extra={hasPlus && Boolean(extraRound)}
+      startNextRound={
+        nextRound.length > 0
+          ? () => {
+              setExtraRound(nextRound);
+              try {
+                const ids = nextRound.map((question) => question.id);
+                window.sessionStorage.setItem(storageKey, JSON.stringify([day, ...ids]));
+              } catch {
+                // Keep the active round available when browser storage is blocked.
+              }
+              window.scrollTo(0, 0);
+            }
+          : undefined
+      }
     />
   );
 }
 
 function MissionSession({
   progress,
-  hasPlus,
+  extra,
+  startNextRound,
 }: {
   progress: ReturnType<typeof dailyMissionProgress>;
-  hasPlus: boolean;
+  extra: boolean;
+  startNextRound: (() => void) | undefined;
 }) {
-  const { mission } = progress;
-  // Keep the current correction visible until Continue, even after the history updates.
+  const { mission, answered, completed, correct, combo, bestCombo } = progress;
+  // Keep the current correction visible until the player advances.
   const [currentId, setCurrentId] = useState<string | null>(() =>
     progress.limitReached ? null : (progress.next?.id ?? null),
   );
+  const { hasPlus } = usePractice();
+  const header = useRef<HTMLElement>(null);
   const current = mission.find((question) => question.id === currentId);
-  if (!current) {
-    const exhausted = mission.length === 0;
-    return (
-      <div className="space-y-5">
-        <EnemHeading
-          label="Resumo da missão"
-          title={
-            exhausted
-              ? "Você explorou o banco disponível"
-              : progress.finished
-                ? "Missão de hoje concluída"
-                : progress.limitReached
-                  ? "Limite de hoje atingido"
-                  : "Sua missão de hoje"
-          }
-        />
-        <div className="enem-card space-y-3 p-6">
-          {exhausted ? (
-            <p>
-              Você já respondeu às questões disponíveis. O catálogo está em expansão; consulte as
-              provas oficiais no banco.
+  const reviewSession = hasPlus ? "revisao" : undefined;
+  const misses = mission.filter((question) =>
+    answered.some((attempt) => attempt.questionId === question.id && !attempt.correct),
+  );
+
+  return (
+    <div className="space-y-5">
+      <section
+        ref={header}
+        tabIndex={-1}
+        aria-label="Placar da rodada"
+        className="enem-hero rounded-xl p-5 sm:p-7"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="enem-kicker">{extra ? "Rodada extra" : "Desafio diário do ENEM"}</p>
+            <p className="mt-1 text-xl font-bold">
+              {`${completed} de ${mission.length} etapas concluídas`}
             </p>
-          ) : (
-            <>
-              <p>
-                {progress.completed} de {mission.length} questões da missão respondidas hoje
-              </p>
-              <p className="font-display text-2xl font-extrabold">
-                {progress.correct} {progress.correct === 1 ? "acerto" : "acertos"}
-              </p>
-              <progress
-                className="enem-mission-progress"
-                value={progress.completed}
-                max={mission.length}
-                aria-label="Progresso da missão diária"
-              />
-              {progress.completed > 0 && (
-                <p className="text-sm text-muted-foreground">
-                  O resumo considera a última resposta de hoje em cada questão da missão.
-                </p>
-              )}
-              {progress.limitReached && !progress.finished && (
-                <p className="text-sm text-muted-foreground">
-                  Você atingiu o limite gratuito de hoje. Respostas fora da missão também contam.
-                  Continue amanhã ou conheça o Plus para praticar mais.
-                </p>
-              )}
-            </>
+          </div>
+          <p className="flex flex-wrap items-center gap-3 text-sm font-bold" role="status">
+            <span className="inline-flex items-center gap-2">
+              <Trophy size={18} aria-hidden /> {correct * 100} pontos
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Flame size={18} aria-hidden /> {combo} em sequência
+            </span>
+          </p>
+        </div>
+        {mission.length > 0 && (
+          <div>
+            <progress
+              className="sr-only"
+              value={completed}
+              max={mission.length}
+              aria-label="Progresso da missão diária"
+            />
+            <ol aria-label="Resultado por etapa" className="mt-4 flex gap-2">
+              {mission.map((question, index) => {
+                const attempt = answered.find((entry) => entry.questionId === question.id);
+                const status = attempt ? (attempt.correct ? "Acerto" : "Revisar") : "Pendente";
+                return (
+                  <li
+                    key={question.id}
+                    aria-current={question.id === currentId ? "step" : undefined}
+                    className="flex min-h-8 min-w-0 flex-1 items-center justify-center rounded-md border border-white/35 text-sm font-bold aria-[current=step]:border-white"
+                  >
+                    {attempt?.correct ? (
+                      <Check size={16} aria-hidden />
+                    ) : attempt ? (
+                      <X size={16} aria-hidden />
+                    ) : (
+                      <span aria-hidden>{index + 1}</span>
+                    )}
+                    <span className="sr-only">{`Etapa ${index + 1} · ${status}`}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        )}
+      </section>
+
+      {current ? (
+        <Quiz
+          key={current.id}
+          question={current}
+          position={`Etapa ${mission.indexOf(current) + 1} de ${mission.length}`}
+          onNext={() => {
+            setCurrentId(progress.limitReached ? null : (progress.next?.id ?? null));
+            header.current?.focus();
+          }}
+        />
+      ) : (
+        <section className="enem-card space-y-5 p-5 sm:p-7">
+          <EnemHeading
+            label="Resultado"
+            title={
+              mission.length === 0
+                ? "Você explorou o banco disponível"
+                : progress.finished
+                  ? "Rodada concluída!"
+                  : "Limite de hoje atingido"
+            }
+            description={
+              progress.limitReached && !progress.finished
+                ? "As respostas no banco também contam no limite diário. Você pode retomar a prática amanhã."
+                : ""
+            }
+          />
+          {completed > 0 && (
+            <p className="font-semibold">
+              {correct} de {completed} acertos · Melhor sequência de {bestCombo}
+            </p>
+          )}
+          {misses.length > 0 && (
+            <div>
+              <h2 className="font-bold">Revise as questões que errou</h2>
+              <ul className="mt-2 divide-y divide-border">
+                {misses.map((question) => (
+                  <li key={question.id}>
+                    <Link
+                      to="/questoes"
+                      search={{ questao: question.id, sessao: reviewSession }}
+                      className="enem-link inline-flex min-h-11 items-center text-sm"
+                    >
+                      {question.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <div className="flex flex-wrap gap-3">
-            <Link to="/caderno-de-erros" className="enem-button">
-              {hasPlus ? "Revisar no Caderno de Erros" : "Conhecer o Caderno de Erros Plus"}
+            {startNextRound && (
+              <button type="button" className="enem-button" onClick={startNextRound}>
+                Jogar próxima rodada →
+              </button>
+            )}
+            <Link to="/hoje" className="enem-button enem-button-secondary">
+              Voltar para Jogar
             </Link>
             <Link to="/questoes" className="enem-button enem-button-secondary">
               Explorar banco
             </Link>
-            <Link to="/hoje" className="enem-button enem-button-secondary">
-              Voltar para Hoje
-            </Link>
           </div>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="space-y-5">
-      <div className="enem-card space-y-2 px-4 py-3">
-        <p className="text-sm text-muted-foreground">
-          {progress.completed} de {mission.length} questões respondidas na missão
-        </p>
-        <progress
-          className="enem-mission-progress"
-          value={progress.completed}
-          max={mission.length}
-          aria-label="Progresso da missão diária"
-        />
-      </div>
-      <Quiz
-        key={current.id}
-        question={current}
-        position={`Questão ${mission.indexOf(current) + 1} de ${mission.length}`}
-        onNext={() => setCurrentId(progress.limitReached ? null : (progress.next?.id ?? null))}
-      />
+        </section>
+      )}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import {
   Cat,
   Clock,
   Compass,
-  Home,
+  Gamepad2,
   LibraryBig,
   ListChecks,
   LogOut,
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/_volta")({
 });
 
 const STUDY = [
-  { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
+  { to: "/hoje", label: "Jogar", short: "Jogar", icon: Gamepad2 },
   { to: "/questoes", label: "Questões", short: "Questões", icon: ListChecks },
   { to: "/materiais", label: "Materiais de estudo", short: "Materiais", icon: LibraryBig },
   { to: "/caderno-de-erros", label: "Caderno de Erros", short: "Erros", icon: BookOpen },

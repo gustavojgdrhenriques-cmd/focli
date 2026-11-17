@@ -32,22 +32,25 @@ describe("ENEM homepage identity-safe entry", () => {
   afterEach(cleanup);
 
   it.each(["loading", "none", "guest", "user"] as const)(
-    "keeps acquisition content public and respects the %s session when exploring",
+    "keeps acquisition content public and respects the %s session when starting the game",
     (mode) => {
       harness.mode = mode;
       render(<EnemLanding />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Seu próximo acerto");
-      const explore = screen.getByRole("button", { name: "Explorar questões" });
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Estude para o ENEM");
+      const play = screen.getByRole("button", { name: "Jogar desafio diário" });
       if (mode === "loading") {
-        expect(explore).toBeDisabled();
-        fireEvent.click(explore);
+        expect(play).toBeDisabled();
+        fireEvent.click(play);
         expect(harness.navigate).not.toHaveBeenCalled();
         expect(harness.startGuest).not.toHaveBeenCalled();
         return;
       }
-      expect(explore).toBeEnabled();
-      fireEvent.click(explore);
-      expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({ to: "/questoes" });
+      expect(play).toBeEnabled();
+      fireEvent.click(play);
+      expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({
+        to: "/questoes",
+        search: { sessao: "missao" },
+      });
       expect(harness.startGuest).toHaveBeenCalledTimes(mode === "none" ? 1 : 0);
     },
   );
