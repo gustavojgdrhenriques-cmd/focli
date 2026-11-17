@@ -381,21 +381,17 @@ export function Mission() {
   const now = new Date();
   const day = practiceDay(now, source);
   const storageKey = `focli:enem:extra-round:v1:${encodeURIComponent(owner)}`;
-  return (
-    <ActiveMission
-      key={`${storageKey}:${day}:${hasPlus}`}
-      now={now}
-      day={day}
-      storageKey={storageKey}
-    />
-  );
+  const key = `${storageKey}:${day}:${hasPlus}`;
+  return <ActiveMission key={key} now={now} day={day} storageKey={storageKey} />;
 }
 
-function ActiveMission({ now, day, storageKey }: { now: Date; day: string; storageKey: string }) {
+function ActiveMission(props: { now: Date; day: string; storageKey: string }) {
+  const { now, day, storageKey } = props;
   const { attempts, source, hasPlus } = usePractice();
-  const [extraRound, setExtraRound] = useState(() =>
-    hasPlus ? readExtraRound(storageKey, day) : undefined,
-  );
+  const [extraRound, setExtraRound] = useState(() => {
+    if (!hasPlus) return undefined;
+    return readExtraRound(storageKey, day);
+  });
   const progress = dailyMissionProgress(attempts, source, hasPlus, now, extraRound);
   const seen = new Set(attempts.map((attempt) => attempt.questionId));
   const nextRound =
