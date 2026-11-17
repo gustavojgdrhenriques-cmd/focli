@@ -31,7 +31,6 @@ function Cadastro() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,24 +38,17 @@ function Cadastro() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { display_name: name.trim() }, emailRedirectTo: window.location.origin + "/hoje" },
+      options: { data: { display_name: name.trim() } },
     });
     setBusy(false);
     if (error) { toast.error(error.message.includes("registered") ? "Esse e-mail já tem conta. Que tal entrar?" : "Não deu certo. Confira os dados e tente de novo."); return; }
     if (data.session) navigate({ to: "/hoje" });
-    else setSent(true);
+    else { toast.success("Conta criada! Agora é só entrar."); navigate({ to: "/entrar" }); }
   };
 
   return (
     <AuthLayout>
-      {sent ? (
-        <div className="text-center">
-          <h1 className="text-3xl font-bold">Quase lá!</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Enviamos um link para <b className="break-all">{email}</b>. Abra seu e-mail para confirmar e começar.</p>
-          <Link to="/entrar" className="btn-outline mt-8 w-full py-3 text-sm">Já confirmei, quero entrar</Link>
-        </div>
-      ) : (
-        <>
+      <>
           <h1 className="text-[2rem] font-bold leading-tight">Crie sua conta</h1>
           <p className="mt-3 text-sm text-muted-foreground">Pratique com questões oficiais e acompanhe seu progresso no ENEM.</p>
           <form onSubmit={submit} className="mt-8 space-y-5">
@@ -81,7 +73,6 @@ function Cadastro() {
             No modo visitante, seu progresso fica apenas neste navegador e não é transferido automaticamente para uma conta. Com uma conta, os novos avanços ficam salvos para acessar em outros aparelhos.
           </div>
         </>
-      )}
     </AuthLayout>
   );
 }
