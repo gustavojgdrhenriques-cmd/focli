@@ -29,6 +29,7 @@ export type Database = {
           stripe_session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempt_id?: string
           customer_email?: string | null
@@ -66,18 +67,19 @@ export type Database = {
           id: string
           revision: number
           status: string
-          steps: Json
+          steps: NonNullable<Json>
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
           id?: string
           revision?: number
           status?: string
-          steps?: Json
+          steps?: NonNullable<Json>
           title?: string
           updated_at?: string
           user_id: string
@@ -88,7 +90,7 @@ export type Database = {
           id?: string
           revision?: number
           status?: string
-          steps?: Json
+          steps?: NonNullable<Json>
           title?: string
           updated_at?: string
           user_id?: string
@@ -105,10 +107,11 @@ export type Database = {
           selected: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           answer_index: number
           answered_at: string
-          correct?: boolean | null
+          correct?: never
           question_id: string
           request_id: string
           selected: number
@@ -117,7 +120,7 @@ export type Database = {
         Update: {
           answer_index?: number
           answered_at?: string
-          correct?: boolean | null
+          correct?: never
           question_id?: string
           request_id?: string
           selected?: number
@@ -136,10 +139,11 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempt_id: string
           competitive_date: string
-          competitive_xp?: number | null
+          competitive_xp?: never
           created_at?: string
           eligible_minutes: number
           event_type?: string
@@ -149,7 +153,7 @@ export type Database = {
         Update: {
           attempt_id?: string
           competitive_date?: string
-          competitive_xp?: number | null
+          competitive_xp?: never
           created_at?: string
           eligible_minutes?: number
           event_type?: string
@@ -174,6 +178,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -197,6 +202,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           journey_key: string
           steps_done?: number
@@ -220,6 +226,7 @@ export type Database = {
           user_id: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day?: string
@@ -243,6 +250,7 @@ export type Database = {
           environment: string
           id: boolean
         }
+        ComputedFields: never
         Insert: {
           environment?: string
           id?: boolean
@@ -261,6 +269,7 @@ export type Database = {
           mascot_color: string
           mascot_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -293,6 +302,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string | null
@@ -340,6 +350,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accumulated_seconds?: number
           completed_at?: string | null
@@ -375,6 +386,7 @@ export type Database = {
           daily_limit_minutes: number
           id: boolean
         }
+        ComputedFields: never
         Insert: {
           daily_limit_minutes: number
           id?: boolean
@@ -389,19 +401,20 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          priorities: Json
+          priorities: NonNullable<Json>
           revision: number
-          tasks: Json
+          tasks: NonNullable<Json>
           updated_at: string
           user_id: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          priorities?: Json
+          priorities?: NonNullable<Json>
           revision?: number
-          tasks?: Json
+          tasks?: NonNullable<Json>
           updated_at?: string
           user_id: string
           week_start: string
@@ -409,9 +422,9 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
-          priorities?: Json
+          priorities?: NonNullable<Json>
           revision?: number
-          tasks?: Json
+          tasks?: NonNullable<Json>
           updated_at?: string
           user_id?: string
           week_start?: string
@@ -440,8 +453,11 @@ export type Database = {
         }
         Returns: string
       }
-      cakto_membership_status: { Args: never; Returns: Json }
-      enem_study_snapshot: { Args: never; Returns: Json }
+      cakto_membership_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      enem_study_snapshot: { Args: Record<PropertyKey, never>; Returns: Json }
       enem_study_solution: { Args: { p_question_id: string }; Returns: Json }
       enem_submit_attempt: {
         Args: {
@@ -455,7 +471,7 @@ export type Database = {
         Args: { p_completed_at: string }
         Returns: string
       }
-      has_premium_access: { Args: never; Returns: boolean }
+      has_premium_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       manage_checkout_attempt: {
         Args: {
           p_action: string
@@ -480,7 +496,7 @@ export type Database = {
         }
         Returns: Json
       }
-      premium_environment: { Args: never; Returns: string }
+      premium_environment: { Args: Record<PropertyKey, never>; Returns: string }
       reserve_cakto_checkout: {
         Args: {
           p_offer_id: string
