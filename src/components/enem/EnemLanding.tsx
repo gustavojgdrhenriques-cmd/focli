@@ -67,6 +67,12 @@ export function EnemLanding() {
     void navigate({ to });
   }
 
+  function startFirstQuestion() {
+    if (mode === "loading") return;
+    if (mode === "none") startGuest({ origin: "home" });
+    void navigate({ to: "/questoes", search: { sessao: "missao" } });
+  }
+
   return (
     <div className="enem-shell min-h-screen">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
@@ -110,30 +116,32 @@ export function EnemLanding() {
                 id="enem-home-title"
                 className="mt-4 max-w-2xl text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance"
               >
-                Seu próximo acerto começa{" "}
-                <em className="font-serif font-normal">com uma questão.</em>
+                Pratique questões reais do ENEM e corrija seus erros sem perder tempo.
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--enem-muted)] sm:mt-6 sm:text-lg">
-                Pratique com questões que já caíram no ENEM. Crie uma rotina, acompanhe o que
-                aprendeu e revise seus erros com o Focli Plus.
+                Mais de 3.100 questões do ENEM com gabarito na hora, Caderno de Erros automático e
+                registro da sua evolução diária — direto no navegador.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Link to={inside ? "/hoje" : "/cadastro"} className="enem-button">
-                  {inside ? "Continuar estudando" : "Começar grátis"}
-                  <ArrowRight size={17} aria-hidden />
-                </Link>
+              <div className="mt-7">
                 <button
                   type="button"
                   disabled={mode === "loading"}
-                  onClick={() => openStudy("/questoes")}
-                  className="enem-link inline-flex min-h-11 items-center rounded-sm text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                  onClick={startFirstQuestion}
+                  className="enem-button disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  Explorar questões
+                  Resolver 1ª questão grátis
+                  <ArrowRight size={17} aria-hidden />
                 </button>
+                <p className="mt-3 text-xs text-[var(--enem-muted)]">
+                  5 questões grátis por dia • Sem cadastro obrigatório • Funciona no celular e PC
+                </p>
+                <Link
+                  to="/entrar"
+                  className="enem-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold"
+                >
+                  Já tenho conta
+                </Link>
               </div>
-              <p className="mt-3 text-xs text-[var(--enem-muted)]">
-                Explore o banco sem criar uma conta.
-              </p>
             </div>
 
             <section
