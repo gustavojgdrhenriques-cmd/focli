@@ -87,8 +87,15 @@ describe("AppShell", () => {
     );
     expect(screen.getByText("Salvar progresso")).toBeInTheDocument();
     expect(screen.getByText("Modo visitante · salvar progresso")).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Meu mascote" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Arena" }).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("link", { name: "Meu mascote" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Arena" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Jornadas" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Rotina de foco" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Progresso de foco" })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Questões" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Caderno de Erros" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Timer de Foco" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Upgrade / Plus" }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /Mais/i })).toBeInTheDocument();
   });
 

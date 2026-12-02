@@ -36,19 +36,35 @@ describe("ENEM homepage identity-safe entry", () => {
     (mode) => {
       harness.mode = mode;
       render(<EnemLanding />);
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Seu próximo acerto");
-      const explore = screen.getByRole("button", { name: "Explorar questões" });
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        "Pratique questões reais do ENEM e corrija seus erros sem perder tempo.",
+      );
+      expect(
+        screen.getByText(
+          "5 questões grátis por dia • Sem cadastro obrigatório • Funciona no celular e PC",
+        ),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(
+        "href",
+        "/entrar",
+      );
+      const start = screen.getByRole("button", { name: "Resolver 1ª questão grátis" });
       if (mode === "loading") {
-        expect(explore).toBeDisabled();
-        fireEvent.click(explore);
+        expect(start).toBeDisabled();
+        fireEvent.click(start);
         expect(harness.navigate).not.toHaveBeenCalled();
         expect(harness.startGuest).not.toHaveBeenCalled();
         return;
       }
-      expect(explore).toBeEnabled();
-      fireEvent.click(explore);
-      expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({ to: "/questoes" });
-      expect(harness.startGuest).toHaveBeenCalledTimes(mode === "none" ? 1 : 0);
+      expect(start).toBeEnabled();
+      fireEvent.click(start);
+      expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({
+        to: "/questoes",
+        search: { sessao: "missao" },
+      });
+      if (mode === "none")
+        expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "home" });
+      else expect(harness.startGuest).not.toHaveBeenCalled();
     },
   );
 });

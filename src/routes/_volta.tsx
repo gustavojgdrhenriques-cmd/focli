@@ -2,15 +2,13 @@ import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tansta
 import {
   BarChart3,
   BookOpen,
-  Cat,
   Clock,
-  Compass,
   Home,
   LibraryBig,
   ListChecks,
   LogOut,
   MoreHorizontal,
-  Swords,
+  Sparkles,
   User,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -25,30 +23,31 @@ export const Route = createFileRoute("/_volta")({
   component: AppShell,
 });
 
-const STUDY = [
+const PRIMARY = [
   { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
   { to: "/questoes", label: "Questões", short: "Questões", icon: ListChecks },
-  { to: "/materiais", label: "Materiais de estudo", short: "Materiais", icon: LibraryBig },
   { to: "/caderno-de-erros", label: "Caderno de Erros", short: "Erros", icon: BookOpen },
   { to: "/progresso-enem", label: "Progresso", icon: BarChart3 },
-  { to: "/arena", label: "Arena", icon: Swords },
-  { to: "/planos-enem", label: "Focli Plus", icon: BookOpen },
 ] as const;
 
-const FOCUS = [
-  { to: "/rotina", label: "Rotina de foco", icon: Clock },
-  { to: "/foco", label: "Cronômetro", icon: Clock },
-  { to: "/progresso", label: "Progresso de foco", icon: BarChart3 },
-  { to: "/jornadas", label: "Jornadas", icon: Compass },
-  { to: "/mascote", label: "Meu mascote", icon: Cat },
+const SUPPORT = [
+  { to: "/materiais", label: "Materiais", icon: LibraryBig },
+  { to: "/foco", label: "Timer de Foco", icon: Clock },
+  { to: "/premium", label: "Upgrade / Plus", icon: Sparkles },
 ] as const;
 
-const MOBILE_PRIMARY = STUDY.filter((item) => "short" in item);
-const MOBILE_MORE = [
-  ...STUDY.filter((item) => !("short" in item)),
-  ...FOCUS,
-  { to: "/premium", label: "Benefícios do foco", icon: BookOpen } as const,
-];
+const MOBILE_PRIMARY = PRIMARY.filter((item) => item.to !== "/progresso-enem");
+const MOBILE_MORE = [PRIMARY.find((item) => item.to === "/progresso-enem")!, ...SUPPORT];
+const GATED_PATHS = new Set<string>([
+  ...PRIMARY.map((item) => item.to),
+  "/planos-enem",
+  "/foco",
+  "/arena",
+  "/rotina",
+  "/progresso",
+  "/jornadas",
+  "/mascote",
+]);
 const ACTIVE_LINK = {
   className: "bg-(--enem-soft) font-bold !text-(--enem-ink)",
   "aria-current": "page" as const,
@@ -70,8 +69,7 @@ function AppShell() {
   const { pathname } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const moreButton = useRef<HTMLButtonElement>(null);
-  const focusPage = FOCUS.some(({ to }) => to === pathname);
-  const privatePage = focusPage || STUDY.some(({ to }) => to !== "/materiais" && to === pathname);
+  const privatePage = GATED_PATHS.has(pathname);
   const owner =
     mode === "user" && session
       ? "user:" + session.user.id
@@ -145,7 +143,7 @@ function AppShell() {
         </Link>
         <p className="enem-kicker mt-6">Seu espaço de estudo</p>
         <nav className="mt-2 space-y-1" aria-label="Navegação principal">
-          {STUDY.map(({ to, label, icon: Icon }) => (
+          {PRIMARY.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
@@ -158,33 +156,24 @@ function AppShell() {
           ))}
         </nav>
 
-        <details
-          open={focusPage || pathname === "/premium" || undefined}
-          className="my-3 shrink-0 rounded-lg text-xs text-muted-foreground"
-        >
-          <summary className="min-h-11 cursor-pointer rounded-lg px-2 py-3 font-semibold">
-            Ferramentas de foco
-          </summary>
-          <div className="grid gap-0.5">
-            {FOCUS.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                className="flex min-h-11 items-center rounded-lg px-2 hover:bg-muted"
-                activeProps={ACTIVE_LINK}
-              >
-                {label}
-              </Link>
-            ))}
+        <p className="enem-kicker mt-5 px-2">Apoio</p>
+        <nav className="mt-1 space-y-1" aria-label="Apoio">
+          {SUPPORT.map(({ to, label, icon: Icon }) => (
             <Link
-              to="/premium"
-              className="flex min-h-11 items-center rounded-lg px-2 hover:bg-muted"
+              key={to}
+              to={to}
+              className={
+                "flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-sm hover:bg-muted " +
+                (to === "/premium"
+                  ? "bg-(--enem-soft) font-bold text-(--enem-ink)"
+                  : "text-muted-foreground")
+              }
               activeProps={ACTIVE_LINK}
             >
-              Benefícios do foco
+              <Icon className="size-[18px] shrink-0" strokeWidth={1.6} aria-hidden /> {label}
             </Link>
-          </div>
-        </details>
+          ))}
+        </nav>
 
         <div className="mt-auto flex shrink-0 items-center gap-3 border-t border-border pt-4">
           <span
@@ -253,11 +242,10 @@ function AppShell() {
               </Link>
             ) : (
               <Link
-                to="/mascote"
-                aria-label="Meu mascote"
-                className="grid size-11 shrink-0 place-items-center rounded-full bg-muted"
+                to="/premium"
+                className="inline-flex min-h-11 items-center px-2 text-xs font-bold"
               >
-                <Cat size={19} strokeWidth={1.6} aria-hidden />
+                Plus
               </Link>
             )}
           </div>
@@ -301,7 +289,7 @@ function AppShell() {
           }
         }}
       >
-        <div className="grid grid-cols-5 gap-1 px-2 py-1.5">
+        <div className="grid grid-cols-4 gap-1 px-2 py-1.5">
           {MOBILE_PRIMARY.map(({ to, short, icon: Icon }) => (
             <Link
               key={to}
