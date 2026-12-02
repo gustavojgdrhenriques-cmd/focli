@@ -1,6 +1,8 @@
 import pages from "@/lib/enem/official-page-index.json";
 import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 import { Link } from "@tanstack/react-router";
+import { trackEvent } from "@/lib/analytics";
+import { usePractice } from "./PracticeContext";
 import { Check, NotebookPen, X } from "lucide-react";
 import type { ReactNode } from "react";
 import {
@@ -107,6 +109,7 @@ export function Solution({
       }
     | undefined;
 }) {
+  const { source } = usePractice();
   const answerIndex = correction?.answerIndex ?? question.answer;
   const explanation = correction
     ? correction.explanation
@@ -162,7 +165,15 @@ export function Solution({
           ))}
         </ol>
       ) : reasons ? null : explanation === null && hasReviewedExplanation(question) ? (
-        <p className="text-sm text-muted-foreground">
+        <p
+          className="text-sm text-muted-foreground"
+          onClick={() =>
+            trackEvent("free_limit_reached", {
+              user_type: source === "account" ? "authenticated" : "guest",
+              trigger: "explicacao",
+            })
+          }
+        >
           Consulte explicações e refaça questões com o Focli Plus.
         </p>
       ) : (
@@ -177,6 +188,7 @@ export function Solution({
 }
 
 export function PlusGate() {
+  const { source } = usePractice();
   return (
     <section className="enem-hero flex flex-wrap items-start gap-6 rounded-xl p-6 sm:p-8">
       <NotebookPen size={28} className="shrink-0" aria-hidden />
@@ -188,7 +200,16 @@ export function PlusGate() {
         <p className="max-w-xl leading-relaxed text-[color:var(--enem-inverse-muted)]">
           Consulte os comentários disponíveis, refaça as questões e acompanhe cada tentativa.
         </p>
-        <Link to="/planos-enem" className="enem-button enem-button-inverse">
+        <Link
+          to="/planos-enem"
+          className="enem-button enem-button-inverse"
+          onClick={() =>
+            trackEvent("free_limit_reached", {
+              user_type: source === "account" ? "authenticated" : "guest",
+              trigger: "caderno_erros",
+            })
+          }
+        >
           Ver planos →
         </Link>
       </div>

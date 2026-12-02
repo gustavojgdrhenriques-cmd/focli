@@ -85,7 +85,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Focli" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "google-adsense-account", content: "ca-pub-1264583565053867" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -109,11 +108,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1264583565053867"
-          crossOrigin="anonymous"
-        />
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0"

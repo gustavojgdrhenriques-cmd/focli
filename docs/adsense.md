@@ -1,25 +1,14 @@
-# AdSense — carregamento global
+# AdSense — removido
 
-O proprietário forneceu o ID público `ca-pub-1264583565053867` e solicitou o
-carregamento do script AdSense no `<head>` de cada página. O `RootShell` em
-`src/routes/__root.tsx` é compartilhado por páginas públicas, privadas, Free,
-Premium, autenticação e erro. Ele contém o script assíncrono exatamente com o
-`client` fornecido e `crossorigin="anonymous"`. A metatag
-`google-adsense-account` existente permanece para verificação do publisher.
+O proprietário pediu a retirada do AdSense na Entrega 1. O `RootShell` em
+`src/routes/__root.tsx` não carrega mais `adsbygoogle.js` nem a metatag
+`google-adsense-account`. O arquivo `public/ads.txt` também foi removido, para
+não continuar autorizando o publisher depois que o loader saiu do site.
 
-A descrição dos planos não promete uma experiência sem anúncios no Premium nem
-uma quantidade ou localização de anúncios no gratuito. A antiga função
-`canRequestAds` nunca era usada pelo layout; foi removida para não sugerir que
-ela controla o script global. A presença do loader permite que o Google faça
-requisições ou exiba anúncios conforme as configurações externas do AdSense;
-não confirma aprovação do site nem veiculação efetiva.
+Não recoloque o script no `<head>` compartilhado sem um pedido novo. A tag do
+Google Analytics permanece e está descrita em [`google-tag.md`](google-tag.md).
 
-Antes de publicar esta mudança, revisar as configurações de anúncios automáticos,
-exclusões de páginas e consentimento aplicável a usuários de cada região. Não há
-controle de consentimento do AdSense neste código nem verificação, neste PR, do
-comportamento remoto do Google. Essas decisões e validações são pendências de
-publicação, inclusive para páginas privadas e fluxos de autenticação.
-
-Validação local: `src/test/google-tag.test.tsx` confere uma única tag no `<head>`
-compartilhado para exemplos de página pública, Free e Premium, com URL, ID,
-`async` e `crossorigin` corretos. Os testes não carregam o serviço externo.
+Os planos e o texto público não foram alterados nesta entrega. Continua valendo
+não prometer, na copy, uma experiência sem anúncios no Premium nem uma
+quantidade fixa de anúncios no gratuito, a menos que essa mudança de texto seja
+pedida à parte.

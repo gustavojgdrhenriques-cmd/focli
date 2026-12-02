@@ -66,7 +66,7 @@ function Cadastro() {
           <Divider label="ou continue com" />
           <SocialButtons />
           <Divider label="ou, sem preencher nada" />
-          <button onClick={() => { startGuest(); navigate({ to: "/hoje" }); }} className="btn-outline w-full py-3.5 text-[0.95rem]">Explorar como visitante <ArrowRight className="h-4 w-4" /></button>
+          <button onClick={() => { startGuest({ origin: "/cadastro" }); navigate({ to: "/hoje" }); }} className="btn-outline w-full py-3.5 text-[0.95rem]">Explorar como visitante <ArrowRight className="h-4 w-4" /></button>
           <p className="mt-6 text-center text-xs text-muted-foreground">Já tem conta? <Link to="/entrar" className="font-semibold text-primary">Entrar</Link></p>
           <div className="mt-8 flex gap-3 rounded-2xl border border-border bg-muted p-4 text-[0.7rem] leading-5 text-muted-foreground">
             <Info className="h-4 w-4 shrink-0 text-subtle" />

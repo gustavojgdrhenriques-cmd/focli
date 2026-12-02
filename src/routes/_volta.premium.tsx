@@ -12,6 +12,7 @@ import {
   type PremiumCheckoutOptions,
 } from "@/lib/cakto-checkout.functions";
 import { createPortalSession } from "@/lib/payments.functions";
+import { trackEvent } from "@/lib/analytics";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
 
@@ -63,6 +64,7 @@ function Premium() {
   const reloadPractice = enemPractice.reload;
 
   useEffect(() => {
+    // checkout=ok only refreshes entitlement. The webhook is what confirms payment.
     if (!userId || new URLSearchParams(window.location.search).get("checkout") !== "ok") return;
     toast("Verificando sua assinatura", {
       description: "O acesso depende da confirmação do pagamento.",
@@ -135,10 +137,14 @@ function PremiumPlans({
       return;
     }
     if (!offer) {
-      if (options.provider === "stripe")
-        setStripeCheckout(annual ? "premium_yearly" : "premium_monthly");
+      if (options.provider === "stripe") {
+        const plan = annual ? "premium_yearly" : "premium_monthly";
+        trackEvent("checkout_started", { provider: "stripe", plan });
+        setStripeCheckout(plan);
+      }
       return;
     }
+    trackEvent("checkout_started", { provider: "cakto", plan: offer.plan });
     requestInFlight.current = true;
     setPendingOffer(offer.plan);
     try {

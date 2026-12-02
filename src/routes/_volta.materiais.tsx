@@ -81,7 +81,7 @@ function StudyLibrary() {
 
   function openPractice(practiceArea: Area | undefined, view: BankView) {
     if (mode === "loading") return;
-    if (mode === "none") startGuest();
+    if (mode === "none") startGuest({ origin: "/materiais" });
     void navigate({
       to: "/questoes",
       search: { area: practiceArea },

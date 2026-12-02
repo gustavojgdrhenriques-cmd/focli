@@ -16,8 +16,8 @@ mudanças de histórico depende da opção correspondente de medição otimizada
 no fluxo de dados da propriedade; essa configuração externa não foi alterada
 nem validada. Referência: [medição de visualizações do Google Analytics](https://developers.google.com/analytics/devguides/collection/ga4/views).
 
-Esta seção documenta somente Analytics. A configuração atual do AdSense está
-descrita em [`adsense.md`](adsense.md).
+Esta seção documenta somente Analytics. O loader do AdSense saiu do layout
+compartilhado; o registro dessa remoção está em [`adsense.md`](adsense.md).
 
 ## Validação local
 

@@ -124,7 +124,7 @@ function StudyTimerGuide() {
                 to="/foco"
                 search={{ min: 5 }}
                 onClick={() => {
-                  if (mode === "none") startGuest();
+                  if (mode === "none") startGuest({ origin: "/guia-timer-de-estudo" });
                 }}
                 className="enem-button w-full sm:w-auto"
               >

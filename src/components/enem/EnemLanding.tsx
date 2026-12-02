@@ -63,7 +63,7 @@ export function EnemLanding() {
 
   function openStudy(to: "/questoes" | "/hoje" | "/planos-enem") {
     if (mode === "loading") return;
-    if (mode === "none") startGuest();
+    if (mode === "none") startGuest({ origin: "/" });
     void navigate({ to });
   }
 
