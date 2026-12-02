@@ -1,4 +1,3 @@
-import publicQuestions from "./public-catalog.json";
 import feedbackIds from "./option-feedback-index.json";
 
 export const AREAS = [
@@ -43,7 +42,11 @@ export interface Question {
 }
 
 const reviewedIds = new Set(feedbackIds);
-export function hasReviewedExplanation(question: Question) {
+export function hasReviewedExplanation(question: {
+  id: string;
+  hasExplanation?: boolean;
+  explanation: readonly string[];
+}) {
   return (
     reviewedIds.has(question.id) ||
     Boolean(question.hasExplanation) ||
@@ -51,22 +54,11 @@ export function hasReviewedExplanation(question: Question) {
   );
 }
 
-export const QUESTIONS = publicQuestions as unknown as readonly Question[];
-export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
-const missionIds = [
-  "2024-regular-d2-cd7-140",
-  "2022-digital-d2-cd5-136",
-  "2024-ppl-d1-cd2-49",
-  "2020-reaplicacao-d2-cd7-91",
-  "2024-regular-d1-cd4-7",
-];
-export const DAILY_MISSION = missionIds.map((id) => {
-  const question = QUESTIONS_BY_ID.get(id);
-  if (!question) throw new Error("Questão da missão ausente: " + id);
-  return question;
-});
+export type PublicQuestion = Omit<Question, "answer">;
 
-export function origin(question: Question) {
+export function origin(
+  question: Pick<Question, "year" | "applications" | "day" | "booklet" | "number">,
+) {
   return `ENEM ${question.year} · ${question.applications.join(" / ")} · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
 }
 
@@ -87,10 +79,20 @@ export type Filters = {
   commented?: boolean;
 };
 
-const searchIndex = new Map(
-  QUESTIONS.map((question) => [
-    question.id,
-    normalized(
+export function filterQuestionList<T extends PublicQuestion>(
+  filters: Filters,
+  questions: readonly T[],
+) {
+  const query = normalized(filters.query);
+  return questions.filter((question) => {
+    if (filters.commented && !hasReviewedExplanation(question)) return false;
+    if (filters.area && question.area !== filters.area) return false;
+    if (filters.subject && question.subject !== filters.subject) return false;
+    if (filters.year && String(question.year) !== filters.year) return false;
+    if (filters.application && !question.applications.some((app) => app === filters.application))
+      return false;
+    if (!query) return true;
+    const haystack = normalized(
       [
         question.title,
         question.area,
@@ -100,19 +102,7 @@ const searchIndex = new Map(
         question.prompt,
         origin(question),
       ].join(" "),
-    ),
-  ]),
-);
-
-export function filterQuestions(filters: Filters, questions = QUESTIONS) {
-  const query = normalized(filters.query);
-  return questions.filter((question) => {
-    if (filters.commented && !hasReviewedExplanation(question)) return false;
-    if (filters.area && question.area !== filters.area) return false;
-    if (filters.subject && question.subject !== filters.subject) return false;
-    if (filters.year && String(question.year) !== filters.year) return false;
-    if (filters.application && !question.applications.some((app) => app === filters.application))
-      return false;
-    return !query || Boolean(searchIndex.get(question.id)?.includes(query));
+    );
+    return haystack.includes(query);
   });
 }

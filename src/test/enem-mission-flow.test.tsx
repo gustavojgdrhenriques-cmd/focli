@@ -5,7 +5,9 @@ import { PracticeProvider, type PracticeRemote } from "@/components/enem/Practic
 import { Mission } from "@/components/enem/Quiz";
 import { Today } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts, type Attempt } from "@/lib/enem/attempts";
-import { DAILY_MISSION, QUESTIONS, type Question } from "@/lib/enem/catalog";
+import type { Question } from "@/lib/enem/catalog";
+import { DAILY_MISSION, QUESTIONS } from "@/lib/enem/catalog.server";
+import { TestQuery } from "@/test/query-client";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
@@ -60,9 +62,11 @@ function account(overrides: Partial<PracticeRemote> = {}): PracticeRemote {
 
 function practice(children: ReactNode, remote?: PracticeRemote) {
   return (
-    <PracticeProvider owner={owner} hasPlus={remote?.hasPlus ?? false} remote={remote ?? null}>
-      {children}
-    </PracticeProvider>
+    <TestQuery>
+      <PracticeProvider owner={owner} hasPlus={remote?.hasPlus ?? false} remote={remote ?? null}>
+        {children}
+      </PracticeProvider>
+    </TestQuery>
   );
 }
 
@@ -78,12 +82,14 @@ describe("continuidade da missão diária", () => {
     vi.useRealTimers();
   });
 
-  it("Hoje distingue missão nova, iniciada e concluída pelas respostas confirmadas", () => {
+  it("Hoje distingue missão nova, iniciada e concluída pelas respostas confirmadas", async () => {
     const remote = account();
     const { rerender } = render(practice(<Today />, remote));
     const progress = () => screen.getByRole("progressbar", { name: "Progresso da missão diária" });
 
-    expect(progress()).toHaveAttribute("value", "0");
+    expect(
+      await screen.findByRole("progressbar", { name: "Progresso da missão diária" }),
+    ).toHaveAttribute("value", "0");
     expect(screen.getByText("0 de 5 questões respondidas na missão")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Começar missão/ })).toHaveAttribute(
       "href",
@@ -101,7 +107,7 @@ describe("continuidade da missão diária", () => {
     expect(remote.record).not.toHaveBeenCalled();
   });
 
-  it("aguarda o histórico da conta antes de retomar a primeira questão ainda não respondida", () => {
+  it("aguarda o histórico da conta antes de retomar a primeira questão ainda não respondida", async () => {
     const remote = account({ ready: false });
     const { rerender } = render(practice(<Mission />, remote));
 
@@ -115,29 +121,29 @@ describe("continuidade da missão diária", () => {
         attempts: [answered(first), answered(third)],
       }),
     );
-    expect(screen.getByRole("heading", { name: second.title })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: second.title })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: first.title })).not.toBeInTheDocument();
     expect(remote.record).not.toHaveBeenCalled();
   });
 
-  it("também retoma o visitante após sair e reabrir sem criar outra tentativa", () => {
+  it("também retoma o visitante após sair e reabrir sem criar outra tentativa", async () => {
     const previous = [answered(first), answered(third)];
     writeAttempts(window.localStorage, owner, previous);
     const opened = render(practice(<Mission />));
 
-    expect(screen.getByRole("heading", { name: second.title })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: second.title })).toBeInTheDocument();
     opened.unmount();
     render(practice(<Mission />));
 
-    expect(screen.getByRole("heading", { name: second.title })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: second.title })).toBeInTheDocument();
     expect(readAttempts(window.localStorage, owner)).toEqual(previous);
   });
 
-  it("mantém o feedback da última resposta até Continuar e reabre o resumo sem duplicar respostas", () => {
+  it("mantém o feedback da última resposta até Continuar e reabre o resumo sem duplicar respostas", async () => {
     writeAttempts(window.localStorage, owner, DAILY_MISSION.slice(0, 4).map(answered));
     const opened = render(practice(<Mission />));
 
-    expect(screen.getByRole("heading", { name: last.title })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: last.title })).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("radio")[last.answer]!);
     fireEvent.click(screen.getByRole("button", { name: /Verificar resposta/ }));
 
@@ -155,28 +161,32 @@ describe("continuidade da missão diária", () => {
 
     opened.unmount();
     render(practice(<Mission />));
-    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Missão de hoje concluída" }),
+    ).toBeInTheDocument();
     expect(readAttempts(window.localStorage, owner)).toHaveLength(5);
   });
 
-  it("abre o resumo já concluído do Plus sem oferecer outra resposta nem registrar tentativas", () => {
+  it("abre o resumo já concluído do Plus sem oferecer outra resposta nem registrar tentativas", async () => {
     const remote = account({ hasPlus: true, attempts: DAILY_MISSION.map(answered) });
     render(practice(<Mission />, remote));
 
-    expect(screen.getByRole("heading", { name: "Missão de hoje concluída" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Missão de hoje concluída" }),
+    ).toBeInTheDocument();
     expect(document.body).toHaveTextContent("5 de 5 questões da missão respondidas hoje");
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Verificar resposta/ })).not.toBeInTheDocument();
     expect(remote.record).not.toHaveBeenCalled();
   });
 
-  it("distingue cota gasta fora da missão de missão concluída", () => {
+  it("distingue cota gasta fora da missão de missão concluída", async () => {
     const missionIds = new Set(DAILY_MISSION.map((question) => question.id));
     const outside = QUESTIONS.filter((question) => !missionIds.has(question.id)).slice(0, 5);
     const remote = account({ attempts: outside.map(answered) });
     const { rerender } = render(practice(<Today />, remote));
 
-    expect(screen.getByRole("link", { name: "Ver prática de hoje" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Ver prática de hoje" })).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Progresso da missão diária" })).toHaveAttribute(
       "value",
       "0",
@@ -184,7 +194,7 @@ describe("continuidade da missão diária", () => {
 
     rerender(practice(<Mission />, remote));
     expect(
-      screen.getByRole("heading", { name: "Você completou as 5 questões grátis de hoje." }),
+      await screen.findByRole("heading", { name: "Você completou as 5 questões grátis de hoje." }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "Missão de hoje concluída" }),
@@ -203,7 +213,7 @@ describe("continuidade da missão diária", () => {
     );
     const remote = account({ record });
     render(practice(<Mission />, remote));
-    fireEvent.click(screen.getAllByRole("radio")[first.answer]!);
+    fireEvent.click((await screen.findAllByRole("radio"))[first.answer]!);
     fireEvent.click(screen.getByRole("button", { name: /Verificar resposta/ }));
 
     expect(screen.getByRole("button", { name: "Salvando resposta…" })).toBeDisabled();

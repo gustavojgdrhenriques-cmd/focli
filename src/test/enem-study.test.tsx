@@ -10,7 +10,8 @@ import { Quiz } from "@/components/enem/Quiz";
 import { Bank, Notebook } from "@/components/enem/StudyPages";
 import { readAttempts, writeAttempts } from "@/lib/enem/attempts";
 import { createBankView } from "@/lib/enem/bank-view";
-import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog";
+import { DAILY_MISSION, QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog.server";
+import { TestQuery } from "@/test/query-client";
 import { PendingAttemptConflict } from "@/lib/enem/contracts";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -41,11 +42,13 @@ if (!question) throw new Error("Questão de porcentagem ausente");
 const owner = "user:aluna-sintetica";
 const wrong = 0;
 
-function practice(children: ReactNode, hasPlus = false) {
+function practice(children: ReactNode, hasPlus = false, remote: PracticeRemote | null = null) {
   return (
-    <PracticeProvider owner={owner} hasPlus={hasPlus}>
-      {children}
-    </PracticeProvider>
+    <TestQuery>
+      <PracticeProvider owner={owner} hasPlus={remote?.hasPlus ?? hasPlus} remote={remote}>
+        {children}
+      </PracticeProvider>
+    </TestQuery>
   );
 }
 
@@ -164,7 +167,7 @@ describe("prática do ENEM", () => {
     fireEvent.click(submit);
 
     rerender(practice(<Notebook />, true));
-    let row = screen.getByRole("listitem");
+    let row = await screen.findByRole("listitem");
     expect(within(row).getByText("Para revisar")).toBeInTheDocument();
     const explain = within(row).getByRole("button", { name: "Ver explicação" });
     expect(explain).toHaveAttribute("aria-expanded", "false");
@@ -192,7 +195,7 @@ describe("prática do ENEM", () => {
     expect(screen.getByText("Você acertou!")).toBeInTheDocument();
 
     rerender(practice(<Notebook />, true));
-    row = screen.getByRole("listitem");
+    row = await screen.findByRole("listitem");
     expect(within(row).getByRole("heading", { name: question.title })).toBeInTheDocument();
     expect(within(row).getByText("Acertada ao refazer")).toBeInTheDocument();
     expect(within(row).getByText(/· 1 erro$/)).toBeInTheDocument();
@@ -202,8 +205,9 @@ describe("prática do ENEM", () => {
     ]);
   });
 
-  it("filtra o banco por aplicação e mantém itens oficiais compartilhados entre PPL e reaplicação", () => {
+  it("filtra o banco por aplicação e mantém itens oficiais compartilhados entre PPL e reaplicação", async () => {
     render(practice(<BankHarness />));
+    await screen.findByRole("button", { name: "Digital" });
 
     for (const application of ["Digital", "PPL", "2ª aplicação"] as const) {
       const filter = screen.getByRole("button", { name: application });
@@ -211,7 +215,9 @@ describe("prática do ENEM", () => {
       expect(filter).toHaveAttribute("aria-pressed", "true");
       const expected = QUESTIONS.filter((item) => item.applications.includes(application));
       expect(expected.length).toBeGreaterThan(20);
-      expect(screen.getByText(new RegExp("^" + expected.length + " de "))).toBeInTheDocument();
+      expect(
+        await screen.findByText(new RegExp("^" + expected.length + " de ")),
+      ).toBeInTheDocument();
       expect(
         screen
           .getAllByRole("heading", { level: 3 })
@@ -226,17 +232,19 @@ describe("prática do ENEM", () => {
       expect(screen.queryByRole("heading", { name: question.title })).not.toBeInTheDocument();
     }
   });
-  it("paginar o banco e filtrar novamente volta para a primeira página", () => {
+  it("paginar o banco e filtrar novamente volta para a primeira página", async () => {
     render(practice(<BankHarness />));
-    expect(screen.getByText(/^Página 1 de/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Página 1 de/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /próxima/i }));
-    expect(screen.getByText(/^Página 2 de/)).toBeInTheDocument();
+    expect(await screen.findByText(/^Página 2 de/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Digital" }));
-    expect(screen.getByText(/^Página 1 de/)).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Média e reajuste salarial" })).toBeInTheDocument();
+    expect(await screen.findByText(/^Página 1 de/)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Média e reajuste salarial" }),
+    ).toBeInTheDocument();
   });
 
-  it("corrige um item de caderno oficial pela letra e permite rever o erro no Plus", () => {
+  it("corrige um item de caderno oficial pela letra e permite rever o erro no Plus", async () => {
     expect(DAILY_MISSION).toHaveLength(5);
     expect(new Set(QUESTIONS.map((item) => item.id)).size).toBe(QUESTIONS.length);
     expect(QUESTIONS_BY_ID.has("2024-regular-d2-cd7-129")).toBe(false);
@@ -259,14 +267,14 @@ describe("prática do ENEM", () => {
     ).toBeInTheDocument();
 
     rerender(practice(<Notebook />, true));
-    fireEvent.click(screen.getByRole("button", { name: "Ver gabarito" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Ver gabarito" }));
     expect(screen.getByRole("region", { name: "Gabarito da questão" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Refazer" })).toHaveAttribute(
       "href",
       "/questoes?questao=2022-digital-d2-cd5-91&sessao=revisao",
     );
   });
-  it("encontra resoluções novas por assunto e conserva as variantes de idioma", () => {
+  it("encontra resoluções novas por assunto e conserva as variantes de idioma", async () => {
     const regular = QUESTIONS.filter((q) => q.year === 2024 && q.applications.includes("Regular"));
     expect(regular.filter((q) => q.day === 1)).toHaveLength(95);
     expect(regular.filter((q) => q.day === 2)).toHaveLength(89);
@@ -304,20 +312,20 @@ describe("prática do ENEM", () => {
     expect(digital.filter((q) => q.day === 1 && q.number === 46)).toHaveLength(1);
 
     render(practice(<BankHarness />));
-    fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(screen.getByText(`334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Com resolução comentada" }));
+    expect(await screen.findByText(`334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });
     expect(
-      screen.getByRole("heading", { name: "Desconto sobre o preço normal" }),
+      await screen.findByRole("heading", { name: "Desconto sobre o preço normal" }),
     ).toBeInTheDocument();
     expect(screen.getByText(`1 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "efeito doppler" },
     });
     expect(
-      screen.getByRole("heading", { name: "A sirene e o radar na aproximação" }),
+      await screen.findByRole("heading", { name: "A sirene e o radar na aproximação" }),
     ).toBeInTheDocument();
   });
 
@@ -340,11 +348,7 @@ describe("prática do ENEM", () => {
       reload: vi.fn(),
       solution: vi.fn<PracticeRemote["solution"]>(),
     };
-    render(
-      <PracticeProvider owner={owner} hasPlus remote={remote}>
-        <Quiz question={question} />
-      </PracticeProvider>,
-    );
+    render(practice(<Quiz question={question} />, true, remote));
     selectAnswer(question.options[wrong]);
     fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
     expect(screen.getByRole("button", { name: "Salvando resposta…" })).toBeDisabled();
@@ -383,11 +387,7 @@ describe("prática do ENEM", () => {
       reload: vi.fn(),
       solution: vi.fn<PracticeRemote["solution"]>(),
     };
-    render(
-      <PracticeProvider owner={owner} hasPlus={false} remote={remote}>
-        <Quiz question={question} />
-      </PracticeProvider>,
-    );
+    render(practice(<Quiz question={question} />, false, remote));
     expect(screen.getByRole("heading", { name: /gabarito b/i })).toBeInTheDocument();
     expect(screen.getByText("A explicação desta questão está no Plus.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ver a explicação agora" })).toHaveAttribute(
@@ -412,11 +412,7 @@ describe("prática do ENEM", () => {
       reload,
       solution: vi.fn<PracticeRemote["solution"]>(),
     };
-    render(
-      <PracticeProvider owner={owner} hasPlus remote={remote}>
-        <Notebook />
-      </PracticeProvider>,
-    );
+    render(practice(<Notebook />, true, remote));
     expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível carregar seu histórico");
     expect(screen.queryByText(/Nenhuma questão errada por enquanto/)).not.toBeInTheDocument();
     expect(reload).toHaveBeenCalledTimes(1);
@@ -440,11 +436,7 @@ describe("prática do ENEM", () => {
       reload: vi.fn(),
       solution: vi.fn<PracticeRemote["solution"]>(),
     };
-    render(
-      <PracticeProvider owner={owner} hasPlus={false} remote={remote}>
-        <Quiz question={question} />
-      </PracticeProvider>,
-    );
+    render(practice(<Quiz question={question} />, false, remote));
     expect(
       screen.getByRole("heading", { name: "Você completou as 5 questões grátis de hoje." }),
     ).toBeInTheDocument();
@@ -476,12 +468,8 @@ describe("prática do ENEM", () => {
       solution,
       reload: vi.fn(),
     };
-    render(
-      <PracticeProvider owner={owner} hasPlus remote={remote}>
-        <Notebook />
-      </PracticeProvider>,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Ver explicação" }));
+    render(practice(<Notebook />, true, remote));
+    fireEvent.click(await screen.findByRole("button", { name: "Ver explicação" }));
     expect(screen.getByRole("status")).toHaveTextContent("Carregando explicação");
     expect(
       screen.queryByRole("region", { name: /explicação da questão/i }),
@@ -519,11 +507,7 @@ describe("prática do ENEM", () => {
       reload: vi.fn(),
       solution: vi.fn<PracticeRemote["solution"]>(),
     };
-    render(
-      <PracticeProvider owner={owner} hasPlus remote={remote}>
-        <Quiz question={question} />
-      </PracticeProvider>,
-    );
+    render(practice(<Quiz question={question} />, true, remote));
     selectAnswer(question.options[0]);
     fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Confirme a alternativa B");

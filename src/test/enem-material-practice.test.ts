@@ -1,10 +1,14 @@
 import { expect, it } from "vitest";
 import { readBankView } from "@/lib/enem/bank-view";
-import { filterQuestions } from "@/lib/enem/catalog";
+import { filterQuestions } from "@/lib/enem/catalog.server";
 import {
+  buildStudyMaterialPractice,
   createStudyPracticeView,
-  STUDY_MATERIAL_PRACTICE,
 } from "@/lib/enem/study-material-practice";
+
+const STUDY_MATERIAL_PRACTICE = buildStudyMaterialPractice(
+  (filters) => filterQuestions(filters).length,
+);
 import { STUDY_MATERIALS } from "@/lib/enem/study-materials";
 
 it("opens nonempty practice from every material and labels subject fallback clearly", () => {

@@ -11,7 +11,7 @@ import {
   SUBJECTS,
   hasReviewedExplanation,
   type Filters,
-  type Question,
+  type PublicQuestion,
 } from "@/lib/enem/catalog";
 
 export function EnemBrand() {
@@ -55,7 +55,7 @@ export function SourceLinks({
   question,
   includeKey = true,
 }: {
-  question: Question;
+  question: PublicQuestion;
   includeKey?: boolean;
 }) {
   const verifiedPages = (pages.pages as Record<string, number[]>)[question.id];
@@ -99,7 +99,7 @@ export function Solution({
   selected,
   correction,
 }: {
-  question: Question;
+  question: PublicQuestion | (PublicQuestion & { answer: number });
   selected: number;
   correction?:
     | {
@@ -110,7 +110,17 @@ export function Solution({
     | undefined;
 }) {
   const { source } = usePractice();
-  const answerIndex = correction?.answerIndex ?? question.answer;
+  const embedded = "answer" in question ? question.answer : undefined;
+  const answerIndex = correction?.answerIndex ?? embedded;
+  if (answerIndex === undefined) {
+    return (
+      <section className="enem-card space-y-3 p-5 sm:p-6" aria-label="Gabarito da questão">
+        <p className="text-sm">
+          O gabarito desta tentativa fica disponível depois de uma nova correção.
+        </p>
+      </section>
+    );
+  }
   const explanation = correction
     ? correction.explanation
     : hasReviewedExplanation(question) && question.explanation.length === 0

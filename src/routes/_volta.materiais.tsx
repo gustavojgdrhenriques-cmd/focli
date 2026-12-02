@@ -10,10 +10,8 @@ import {
   toggleSavedStudyMaterial,
   useSavedStudyMaterials,
 } from "@/lib/enem/saved-study-materials";
-import {
-  createStudyPracticeView,
-  STUDY_MATERIAL_PRACTICE,
-} from "@/lib/enem/study-material-practice";
+import { createStudyPracticeView } from "@/lib/enem/study-material-practice";
+import { useEnemMaterialPractice } from "@/lib/enem/use-enem-catalog";
 import { filterStudyMaterials, STUDY_TIPS } from "@/lib/enem/study-materials";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
@@ -58,6 +56,8 @@ function StudyLibrary() {
   const owner = savedMaterialOwner(mode, session?.user.id);
   const saved = useSavedStudyMaterials(owner);
   const visibleNotice = notice?.owner === owner ? notice : undefined;
+  const practiceMap = useEnemMaterialPractice();
+  const practiceByUrl = new Map((practiceMap.data?.items ?? []).map((item) => [item.url, item]));
   const materials = filterStudyMaterials({ area, subject: materia, query }).filter(
     (item) => !savedOnly || saved.has(item.url),
   );
@@ -220,7 +220,7 @@ function StudyLibrary() {
         {materials.length ? (
           <ul className="grid gap-3 lg:grid-cols-2">
             {materials.map((item) => {
-              const practice = STUDY_MATERIAL_PRACTICE.get(item.url);
+              const practice = practiceByUrl.get(item.url);
               return (
                 <li key={item.url} className="enem-card flex min-w-0 flex-col gap-3 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">

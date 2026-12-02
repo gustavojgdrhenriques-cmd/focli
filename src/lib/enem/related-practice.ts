@@ -1,4 +1,4 @@
-import { QUESTIONS, type Question } from "./catalog";
+import type { Question } from "./catalog";
 import externalPractice from "./related-external.json";
 
 const COMMON_WORDS = new Set([
@@ -45,11 +45,10 @@ function overlap(left: ReadonlySet<string>, right: ReadonlySet<string>) {
   return [...left].filter((word) => right.has(word)).length;
 }
 
-const questionTerms = new Map(
-  QUESTIONS.map((question) => [question.id, terms([question.title, question.topic].join(" "))]),
-);
-
-export function relatedPractice(question: Question) {
+export function relatedPractice(question: Question, questions: readonly Question[]) {
+  const questionTerms = new Map(
+    questions.map((item) => [item.id, terms([item.title, item.topic].join(" "))]),
+  );
   const focus = terms([question.title, question.topic].join(" "));
   const context =
     " " +
@@ -57,9 +56,8 @@ export function relatedPractice(question: Question) {
       .replace(/[^a-z0-9]+/g, " ")
       .trim() +
     " ";
-  const similar = QUESTIONS.filter(
-    (candidate) => candidate.id !== question.id && candidate.area === question.area,
-  )
+  const similar = questions
+    .filter((candidate) => candidate.id !== question.id && candidate.area === question.area)
     .map((candidate) => {
       const sameTopic = Boolean(
         question.topic &&

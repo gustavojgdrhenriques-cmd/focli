@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from "react";
-import { QUESTIONS_BY_ID } from "./catalog";
+
+function knownQuestionId(id: string) {
+  return /^[a-z0-9-]{1,160}$/i.test(id);
+}
 
 const STORAGE_PREFIX = "focli:saved-questions:v1:";
 const CHANGE_EVENT = "focli:saved-questions-changed";
@@ -18,7 +21,7 @@ function readSnapshot(owner: string) {
       const key = storage.key(index);
       if (!key?.startsWith(prefix)) continue;
       const id = key.slice(prefix.length);
-      if (QUESTIONS_BY_ID.has(id) && storage.getItem(key) === "1") ids.push(id);
+      if (knownQuestionId(id) && storage.getItem(key) === "1") ids.push(id);
     }
     return ids.sort().join("\n");
   } catch {
@@ -48,7 +51,7 @@ export function useSavedQuestions(owner: string) {
 }
 
 export function toggleSavedQuestion(owner: string, id: string): boolean | null {
-  if (owner === "unavailable" || !QUESTIONS_BY_ID.has(id)) return null;
+  if (owner === "unavailable" || !knownQuestionId(id)) return null;
   try {
     const storage = window.localStorage;
     const key = ownerPrefix(owner) + id;

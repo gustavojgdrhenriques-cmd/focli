@@ -45,13 +45,11 @@ function SupplementalQuestion({ item }: { item: Item }) {
   const [selected, setSelected] = useState<Choice | null>(null);
   const [answered, setAnswered] = useState<Choice | null>(null);
   const originLabel = origin({
-    ...item,
+    year: item.year,
     applications: [item.application],
-    title: item.topic,
-    answer: 0,
-    explanation: [],
-    exam: item.source.examUrl,
-    key: item.source.keyUrl,
+    day: item.day,
+    booklet: item.booklet,
+    number: item.number,
   });
 
   return (

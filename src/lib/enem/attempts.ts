@@ -6,6 +6,7 @@ const attemptSchema = z.object({
   selected: z.number().int().min(0).max(4),
   correct: z.boolean(),
   at: z.iso.datetime({ offset: true }),
+  correctAnswer: z.number().int().min(0).max(4).optional(),
 });
 
 const attemptsSchema = z.array(attemptSchema);

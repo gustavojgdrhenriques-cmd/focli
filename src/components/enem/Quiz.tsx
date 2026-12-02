@@ -1,10 +1,12 @@
-import { dailyMissionProgress } from "@/lib/enem/mission";
+import { useQuery } from "@tanstack/react-query";
+import { progressForMission } from "@/lib/enem/mission";
+import { useEnemMission, useEnemQuestionsByIds } from "@/lib/enem/use-enem-catalog";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
-import { origin, type Filters, type Question } from "@/lib/enem/catalog";
+import { origin, type Filters, type PublicQuestion, type Question } from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { useSavedQuestions } from "@/lib/enem/saved-questions";
@@ -12,6 +14,7 @@ import { PracticeFeedback, usePractice, type PracticeCorrection } from "./Practi
 import { RelatedPractice } from "./RelatedPractice";
 import { SaveQuestionButton } from "./SaveQuestionButton";
 import { trackEvent, type AnalyticsUserType } from "@/lib/analytics";
+import { enemAnsweredKey, enemGradeGuestAttempt } from "@/lib/enem-catalog.functions";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
 const FREE_LIMIT = 5;
@@ -24,7 +27,7 @@ export function Quiz({
   bankView,
   reviewFilters,
 }: {
-  question: Question;
+  question: PublicQuestion | Question;
   retry?: boolean;
   onNext?: () => void;
   position?: string;
@@ -38,6 +41,7 @@ export function Quiz({
   const [correction, setCorrection] = useState<PracticeCorrection | null>(null);
   const [saveFailed, setSaveFailed] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [serverLimited, setServerLimited] = useState(false);
   const [requestId] = useState(() => crypto.randomUUID());
   const [requestAttempt, setRequestAttempt] = useState<Parameters<typeof record>[0] | null>(null);
   const name = useId();
@@ -57,12 +61,23 @@ export function Quiz({
       ? answeredToday.length
       : new Set(answeredToday.map((attempt) => attempt.questionId)).size) >= FREE_LIMIT;
 
-  const answerIndex = correction?.answerIndex ?? question.answer;
-  const solution = correction
-    ? correction
-    : source === "account" && !hasPlus
-      ? { answerIndex, explanation: null }
+  const knownAnswer = "answer" in question ? question.answer : undefined;
+  const storedAnswer = existing?.correctAnswer;
+  const answeredKey = useQuery({
+    queryKey: ["enem-answered-key", question.id],
+    enabled: source === "account" && Boolean(existing) && knownAnswer === undefined && !correction,
+    queryFn: () => enemAnsweredKey({ data: { questionId: question.id } }),
+  });
+  const accountAnswer =
+    answeredKey.data && "correctAnswer" in answeredKey.data
+      ? (answeredKey.data.correctAnswer ?? undefined)
       : undefined;
+  const answerIndex = correction?.answerIndex ?? knownAnswer ?? storedAnswer ?? accountAnswer;
+  const solution =
+    correction ??
+    (answerIndex !== undefined && result !== null && (source !== "account" || !hasPlus)
+      ? { answerIndex, explanation: null }
+      : undefined);
   const choicesLocked = pending || (source === "account" && requestAttempt !== null);
 
   if (!ready || error) return <PracticeFeedback />;
@@ -102,7 +117,7 @@ export function Quiz({
     );
   }
 
-  if (atLimit && result === null && !pending && !requestAttempt) {
+  if ((atLimit || serverLimited) && result === null && !pending && !requestAttempt) {
     return (
       <DailyLimitPaywall
         userType={source === "account" ? "authenticated" : "guest"}
@@ -145,8 +160,9 @@ export function Quiz({
             const attempt = requestAttempt ?? {
               questionId: question.id,
               selected,
-              correct: selected === question.answer,
+              correct: knownAnswer !== undefined && selected === knownAnswer,
               at: new Date().toISOString(),
+              ...(knownAnswer !== undefined ? { correctAnswer: knownAnswer } : {}),
             };
             setSaveFailed(null);
             if (source === "account") {
@@ -159,7 +175,7 @@ export function Quiz({
                 setRequestAttempt({
                   ...attempt,
                   selected: cause.selected,
-                  correct: cause.selected === question.answer,
+                  correct: knownAnswer !== undefined && cause.selected === knownAnswer,
                 });
               }
               setSaveFailed(
@@ -192,6 +208,37 @@ export function Quiz({
                 daily_count: dailyCount,
               });
             };
+            if (source === "browser" && knownAnswer === undefined) {
+              setPending(true);
+              void enemGradeGuestAttempt({
+                data: { questionId: question.id, selectedOption: selected },
+              })
+                .then((graded) => {
+                  if ("code" in graded && graded.code === "daily_limit") {
+                    setServerLimited(true);
+                    setPending(false);
+                    return;
+                  }
+                  if ("error" in graded) return failed(new Error(graded.error));
+                  const savedAttempt = {
+                    ...attempt,
+                    selected: graded.selectedOption,
+                    correct: graded.isCorrect,
+                    correctAnswer: graded.correctAnswer,
+                  };
+                  const saved = record(savedAttempt, requestId);
+                  const gradedCorrection = {
+                    answerIndex: graded.correctAnswer,
+                    explanation: null,
+                    correct: graded.isCorrect,
+                  };
+                  if (typeof saved === "boolean") confirmed(saved ? gradedCorrection : false);
+                  else
+                    void saved.then((value) => confirmed(value ? gradedCorrection : false), failed);
+                })
+                .catch(failed);
+              return;
+            }
             try {
               const saved = record(attempt, requestId);
               if (typeof saved === "boolean") confirmed(saved);
@@ -344,7 +391,9 @@ export function Quiz({
 
 function ReviewNext({ questionId, filters }: { questionId: string; filters: Filters }) {
   const { attempts } = usePractice();
-  const next = nextPendingReview(summarizeErrors(attempts), filters, questionId);
+  const errors = summarizeErrors(attempts);
+  const loaded = useEnemQuestionsByIds(errors.map((entry) => entry.questionId));
+  const next = nextPendingReview(errors, filters, loaded.data?.items ?? [], questionId);
   if (!next) return <span className="text-sm font-bold">Você chegou ao fim desta revisão.</span>;
 
   return (
@@ -398,8 +447,16 @@ function DailyLimitPaywall({
 
 export function Mission() {
   const { attempts, source, hasPlus, ready, error } = usePractice();
-  if (!ready || error) return <PracticeFeedback />;
-  const progress = dailyMissionProgress(attempts, source, hasPlus);
+  const missionQuery = useEnemMission(attempts, source, hasPlus);
+  if (!ready || error || missionQuery.isPending) return <PracticeFeedback />;
+  if (missionQuery.isError || !missionQuery.data) {
+    return (
+      <p role="alert" className="text-sm">
+        Não foi possível carregar a missão.
+      </p>
+    );
+  }
+  const progress = progressForMission(attempts, source, hasPlus, missionQuery.data.questions);
   return (
     <MissionSession
       key={`${progress.day}:${hasPlus}:${progress.mission.map((question) => question.id).join(",")}`}
@@ -415,7 +472,7 @@ function MissionSession({
   hasPlus,
   userType,
 }: {
-  progress: ReturnType<typeof dailyMissionProgress>;
+  progress: ReturnType<typeof progressForMission<PublicQuestion>>;
   hasPlus: boolean;
   userType: AnalyticsUserType;
 }) {
