@@ -14,7 +14,8 @@ const applyOrder: ApplyCaktoOrder = async (notice, days) => {
       p_offer_id: notice.offerId,
       p_subscription_id: notice.subscriptionId,
       p_order_id: notice.orderId,
-      p_subscription_period: notice.period ?? 0,
+      // Generated RPC args omit nullability; NULL intentionally skips the period identity check.
+      p_subscription_period: notice.period as number,
       p_payment_state: notice.state,
       p_order_created_at: notice.orderCreatedAt,
       p_event_at: notice.eventAt,
