@@ -47,6 +47,11 @@ jobs:
         env:
           TMPDIR: /tmp
         run: bash scripts/test-validated-focus-isolated-ci.sh
+      - name: Independent ENEM PostgreSQL API and restore
+        run: |
+          node scripts/build-enem-postgres.mjs
+          node node_modules/typescript/bin/tsc -p tsconfig.enem-postgres.json
+          bash scripts/test-enem-postgres.sh
       - name: ESLint for changed code (preexisting formatting debt audited separately)
         shell: bash
         run: |
