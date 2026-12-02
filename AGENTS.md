@@ -24,6 +24,7 @@
 - AdSense was removed from the shared HTML head (loader, publisher meta and `public/ads.txt`) by owner decision. Do not reintroduce it without a new request. Do not promise an ad-free Premium tier or a fixed ad experience for Free users in product copy unless that copy change is explicitly requested.
 - Premium documents and advanced metrics use authenticated server functions through volta-store plus owner-and-entitlement RLS; database-selected payment environment prevents browser environment spoofing.
 - Custom journeys and weekly plans are versioned owner documents; compare-and-swap revisions prevent stale saves, and completion toggles never mint XP.
+- Mission and legacy focus XP are derived by database triggers from official rewards, never trusted from inserts; this preserves existing store flows while blocking caller-chosen rewards.
 - Premium database tests run only against an ephemeral local PostgreSQL database named `focli_premium_test`, bootstrapped from committed migrations; never use hosted connection secrets or seed test identities in shared environments.
 
 <!-- FOCLI-AGENT-TEAM:BEGIN -->

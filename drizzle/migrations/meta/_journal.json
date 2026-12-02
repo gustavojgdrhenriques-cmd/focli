@@ -99,6 +99,13 @@
       "when": 1794566400000,
       "tag": "0014_cakto_memberships",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796222338687,
+      "tag": "0014_derive_progress_xp",
+      "breakpoints": true
     }
   ]
 }

@@ -25,3 +25,5 @@
 - [ ] Send test invitations and collect feedback before choosing ads (requires owner contacts and user replies; guide separately requested).
 - [x] Create the requested public study-timer guide, link it from the homepage, verify search policy and guest flow without publishing.
 - [ ] Open a draft PR for the guide (requires an available repository PR integration).
+- [x] Fix only the selected mission/focus arbitrary-XP findings with database-derived rewards, preserving existing records and owner access.
+- [x] Validate the selected XP fixes in isolated PostgreSQL (91 tests passed) and mark only those two security findings fixed.
