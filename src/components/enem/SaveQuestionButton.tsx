@@ -1,6 +1,6 @@
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
-import type { Question } from "@/lib/enem/catalog";
+import type { PublicQuestion } from "@/lib/enem/catalog";
 import { toggleSavedQuestion } from "@/lib/enem/saved-questions";
 
 export function SaveQuestionButton({
@@ -10,7 +10,7 @@ export function SaveQuestionButton({
   onRemove,
 }: {
   owner: string;
-  question: Question;
+  question: PublicQuestion;
   saved: boolean;
   onRemove?: () => void;
 }) {

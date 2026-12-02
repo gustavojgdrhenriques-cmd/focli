@@ -1,5 +1,12 @@
 import { SupplementalQuestions } from "./SupplementalQuestions";
-import { dailyMissionProgress } from "@/lib/enem/mission";
+import { progressForMission } from "@/lib/enem/mission";
+import { enemListQuestions } from "@/lib/enem-catalog.functions";
+import {
+  useEnemCatalogYears,
+  useEnemMission,
+  useEnemQuestionsByIds,
+} from "@/lib/enem/use-enem-catalog";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Check } from "lucide-react";
 import { useRef, useState } from "react";
@@ -7,9 +14,7 @@ import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import {
   AREAS,
-  QUESTIONS,
-  QUESTIONS_BY_ID,
-  filterQuestions,
+  filterQuestionList,
   hasReviewedExplanation,
   origin,
   type Filters,
@@ -23,7 +28,6 @@ import { SaveQuestionButton } from "./SaveQuestionButton";
 import { Chip, EnemHeading, FilterBar, PlusGate, Solution } from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
-const YEARS = [...new Set(QUESTIONS.map((question) => question.year))].sort((a, b) => b - a);
 const AREA_SYMBOLS = ["÷", "Aa", "↗", "◎"];
 const AREA_DETAILS = [
   "Porcentagem e funções",
@@ -35,7 +39,13 @@ const BANK_PAGE_SIZE = 20;
 
 export function Today() {
   const { attempts, source, ready, error, hasPlus } = usePractice();
-  const progress = dailyMissionProgress(attempts, source, hasPlus);
+  const missionQuery = useEnemMission(attempts, source, hasPlus);
+  const progress = progressForMission(
+    attempts,
+    source,
+    hasPlus,
+    missionQuery.data?.questions ?? [],
+  );
   const { mission } = progress;
   const exhausted = mission.length === 0;
   const missionAction = exhausted
@@ -67,7 +77,14 @@ export function Today() {
   });
   const weekCount = week.filter((day) => day.practiced).length;
 
-  if (!ready || error) return <PracticeFeedback />;
+  if (!ready || error || missionQuery.isPending) return <PracticeFeedback />;
+  if (missionQuery.isError) {
+    return (
+      <p role="alert" className="text-sm">
+        Não foi possível carregar a missão de hoje.
+      </p>
+    );
+  }
 
   return (
     <div className="space-y-8 sm:space-y-10">
@@ -228,25 +245,57 @@ export function Bank({
   const savedQuestions = useSavedQuestions(owner);
   const savedFilter = useRef<HTMLInputElement>(null);
   const { filters, day, status, inAppPrompt, savedOnly, page } = view;
+  const savedIds = [...savedQuestions];
   const latest = new Map(attempts.map((attempt) => [attempt.questionId, attempt]));
-  const results = filterQuestions(filters).filter((question) => {
-    const attempt = latest.get(question.id);
-    return (
-      (!inAppPrompt || Boolean(question.prompt)) &&
-      (!savedOnly || savedQuestions.has(question.id)) &&
-      (!day || String(question.day) === day) &&
-      (!status || (status === "new" ? !attempt : Boolean(attempt)))
-    );
+  const list = useQuery({
+    queryKey: [
+      "enem-bank",
+      filters,
+      day,
+      status,
+      inAppPrompt,
+      savedOnly,
+      page,
+      savedIds.join("|"),
+      attempts.map((attempt) => attempt.questionId).join("|"),
+    ],
+    enabled: ready && !error && (!savedOnly || savedIds.length > 0),
+    placeholderData: (previous) => (savedOnly ? undefined : previous),
+    queryFn: () =>
+      enemListQuestions({
+        data: {
+          area: filters.area,
+          year: filters.year,
+          subject: filters.subject,
+          query: filters.query,
+          commented: filters.commented,
+          application: filters.application,
+          day,
+          promptOnly: inAppPrompt,
+          status: status === "new" || status === "answered" ? status : "",
+          answeredIds: [...new Set(attempts.map((attempt) => attempt.questionId))].slice(0, 4000),
+          ...(savedOnly ? { ids: savedIds } : {}),
+          page,
+          limit: BANK_PAGE_SIZE,
+        },
+      }),
   });
 
-  if (!ready || error) return <PracticeFeedback />;
+  if (!ready || error || (list.isPending && list.fetchStatus !== "idle"))
+    return <PracticeFeedback />;
+  if (list.isError) {
+    return (
+      <p role="alert" className="text-sm">
+        Não foi possível carregar o banco de questões.
+      </p>
+    );
+  }
 
-  const pages = Math.max(1, Math.ceil(results.length / BANK_PAGE_SIZE));
-  const currentPage = Math.min(page, pages);
-  const visibleResults = results.slice(
-    (currentPage - 1) * BANK_PAGE_SIZE,
-    currentPage * BANK_PAGE_SIZE,
-  );
+  const results = list.data?.items ?? [];
+  const pages = list.data?.totalPages ?? 1;
+  const currentPage = list.data?.page ?? 1;
+  const visibleResults = results;
+  const years = list.data?.years ?? [];
   return (
     <div className="space-y-5">
       <EnemHeading
@@ -271,7 +320,7 @@ export function Bank({
             page: 1,
           })
         }
-        years={YEARS}
+        years={years}
         additionalOptions={
           <>
             <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
@@ -328,7 +377,7 @@ export function Bank({
           {savedOnly ? "Questões salvas" : "Questões para praticar"}
         </h2>
         <p aria-live="polite" className="text-sm text-muted-foreground">
-          {results.length} de {QUESTIONS.length} questões
+          {list.data?.total ?? 0} de {list.data?.catalogSize ?? 0} questões
         </p>
       </div>
       {savedOnly && (
@@ -336,7 +385,7 @@ export function Bank({
           Suas questões salvas ficam disponíveis neste navegador.
         </p>
       )}
-      {results.length === 0 && (
+      {(list.data?.total ?? 0) === 0 && (
         <div className="enem-card space-y-3 p-5 text-sm">
           <p>
             {savedOnly && savedQuestions.size === 0
@@ -454,20 +503,25 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
       setSolutions((previous) => ({ ...previous, [questionId]: { status: "error" } }));
     }
   };
-  const errors = summarizeErrors(attempts).filter((entry) => QUESTIONS_BY_ID.has(entry.questionId));
+  const catalogYears = useEnemCatalogYears();
+  const errorIds = summarizeErrors(attempts).map((entry) => entry.questionId);
+  const loadedErrors = useEnemQuestionsByIds(errorIds);
+  const byId = new Map((loadedErrors.data?.items ?? []).map((question) => [question.id, question]));
+  const errors = summarizeErrors(attempts).filter((entry) => byId.has(entry.questionId));
   const corrected = errors.filter((entry) => entry.lastAttempt.correct).length;
   const candidates = errors.flatMap((entry) => {
-    const question = QUESTIONS_BY_ID.get(entry.questionId);
+    const question = byId.get(entry.questionId);
     return question ? [question] : [];
   });
-  const matched = new Set(filterQuestions(filters, candidates).map((question) => question.id));
+  const matched = new Set(filterQuestionList(filters, candidates).map((question) => question.id));
   const rows = errors.filter(
     (entry) =>
       matched.has(entry.questionId) &&
       (!status || entry.lastAttempt.correct === (status === "corrected")),
   );
-  const firstPending = ready && !error && hasPlus ? nextPendingReview(rows, filters) : undefined;
-  const study = firstPending ? studyFromPendingErrors(rows) : undefined;
+  const firstPending =
+    ready && !error && hasPlus ? nextPendingReview(rows, filters, candidates) : undefined;
+  const study = firstPending ? studyFromPendingErrors(rows, candidates) : undefined;
 
   return (
     <div className="space-y-5">
@@ -476,7 +530,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
         title="Caderno de Erros"
         description="Reúna as questões que errou, consulte os comentários disponíveis e tente de novo."
       />
-      {!ready || error ? (
+      {!ready || error || (errorIds.length > 0 && loadedErrors.isPending) ? (
         <PracticeFeedback />
       ) : !hasPlus ? (
         <PlusGate />
@@ -519,7 +573,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
               </Link>
             </aside>
           )}
-          <FilterBar filters={filters} setFilters={setFilters} years={YEARS}>
+          <FilterBar filters={filters} setFilters={setFilters} years={catalogYears.data ?? []}>
             <label className="enem-filter">
               Revisão
               <select value={status} onChange={(event) => setStatus(event.target.value)}>
@@ -558,7 +612,7 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
           )}
           <ul className="space-y-3">
             {rows.map((entry) => {
-              const question = QUESTIONS_BY_ID.get(entry.questionId);
+              const question = byId.get(entry.questionId);
               if (!question) return null;
               const open = expanded === question.id;
               const loaded = solutions[question.id];
@@ -610,7 +664,17 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
                   {open && (
                     <div className="space-y-2">
                       {source === "browser" ? (
-                        <Solution question={question} selected={entry.firstError.selected} />
+                        <Solution
+                          question={question}
+                          selected={entry.firstError.selected}
+                          correction={(() => {
+                            const storedAnswer =
+                              entry.lastAttempt.correctAnswer ?? entry.firstError.correctAnswer;
+                            return storedAnswer === undefined
+                              ? undefined
+                              : { answerIndex: storedAnswer, explanation: null };
+                          })()}
+                        />
                       ) : loaded?.status === "ready" ? (
                         <Solution
                           question={question}

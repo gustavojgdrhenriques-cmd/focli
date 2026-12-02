@@ -1,6 +1,6 @@
 import type { ErrorRow } from "./attempts";
 import { questionFiltersSchema } from "./bank-view";
-import { filterQuestions, QUESTIONS_BY_ID, type Area, type Filters } from "./catalog";
+import { filterQuestionList, type Area, type Filters, type PublicQuestion } from "./catalog";
 
 declare module "@tanstack/react-router" {
   interface HistoryState {
@@ -22,8 +22,10 @@ function firstErrorOrder(a: ErrorRow, b: ErrorRow) {
 export function nextPendingReview(
   errors: readonly ErrorRow[],
   filters: Filters,
+  questions: readonly PublicQuestion[] = [],
   afterQuestionId?: string,
 ) {
+  const byId = new Map(questions.map((question) => [question.id, question]));
   const anchor = errors.find((entry) => entry.questionId === afterQuestionId);
   if (afterQuestionId && !anchor) return undefined;
 
@@ -34,17 +36,21 @@ export function nextPendingReview(
     )
     .sort(firstErrorOrder)
     .flatMap((entry) => {
-      const question = QUESTIONS_BY_ID.get(entry.questionId);
+      const question = byId.get(entry.questionId);
       return question ? [question] : [];
     });
-  return filterQuestions(filters, candidates)[0];
+  return filterQuestionList(filters, candidates)[0];
 }
 
-export function studyFromPendingErrors(errors: readonly ErrorRow[]) {
+export function studyFromPendingErrors(
+  errors: readonly ErrorRow[],
+  questions: readonly PublicQuestion[] = [],
+) {
+  const byId = new Map(questions.map((question) => [question.id, question]));
   const grouped = new Map<string, { area: Area; subject: string | undefined; count: number }>();
   for (const entry of errors) {
     if (entry.lastAttempt.correct) continue;
-    const question = QUESTIONS_BY_ID.get(entry.questionId);
+    const question = byId.get(entry.questionId);
     if (!question) continue;
     const key = question.area + ":" + (question.subject ?? "");
     const group = grouped.get(key);

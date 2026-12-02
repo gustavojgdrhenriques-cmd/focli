@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { keyFor, readAttempts, writeAttempts, type Attempt } from "@/lib/enem/attempts";
-import { QUESTIONS_BY_ID } from "@/lib/enem/catalog";
 import type { OptionReasons } from "@/lib/enem/option-feedback.server";
 
 export type PracticeCorrection = {
@@ -101,10 +100,8 @@ export function PracticeProvider({
         source: "browser",
         error: null,
         reload: () => {},
-        solution: async (questionId) => {
-          const question = QUESTIONS_BY_ID.get(questionId);
-          if (!question) throw new Error("Questão indisponível.");
-          return { answerIndex: question.answer, explanation: question.explanation };
+        solution: async () => {
+          throw new Error("A explicação comentada fica disponível na conta com o Plus.");
         },
       };
 

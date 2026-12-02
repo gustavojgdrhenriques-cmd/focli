@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
 import type { BankView } from "@/lib/enem/bank-view";
-import { origin, type Question } from "@/lib/enem/catalog";
-import { relatedPractice } from "@/lib/enem/related-practice";
+import { origin, type PublicQuestion } from "@/lib/enem/catalog";
+import { useEnemRelated } from "@/lib/enem/use-enem-catalog";
 import { STUDY_TIPS } from "@/lib/enem/study-materials";
 import { Chip } from "./ui";
 
@@ -10,10 +10,17 @@ export function RelatedPractice({
   question,
   bankView,
 }: {
-  question: Question;
+  question: PublicQuestion;
   bankView?: BankView | undefined;
 }) {
-  const { questions, external } = relatedPractice(question);
+  const related = useEnemRelated(question.id);
+  const questions = related.data?.questions ?? [];
+  const external = related.data?.external ?? [];
+  const relatedStatus = related.isPending
+    ? "Carregando questões relacionadas."
+    : related.isError
+      ? "Não foi possível carregar as questões relacionadas."
+      : null;
   const tip = STUDY_TIPS.find((item) => item.area === question.area);
 
   return (
@@ -26,6 +33,11 @@ export function RelatedPractice({
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
           Pratique por assunto, matéria ou área. As questões externas abrem no caderno da fonte.
         </p>
+        {relatedStatus && (
+          <p role="status" className="mt-2 text-sm text-muted-foreground">
+            {relatedStatus}
+          </p>
+        )}
       </div>
 
       <div className="grid items-start gap-3 lg:grid-cols-2">

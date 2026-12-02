@@ -13,11 +13,13 @@ import {
   render,
   renderHook,
   screen,
+  waitFor,
   within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
-import { QUESTIONS } from "@/lib/enem/catalog";
+import { TestQuery } from "@/test/query-client";
+import { QUESTIONS } from "@/lib/enem/catalog.server";
 import { toggleSavedQuestion, useSavedQuestions } from "@/lib/enem/saved-questions";
 import { Route } from "@/routes/_volta.questoes";
 
@@ -32,9 +34,11 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   const root = createRootRoute({
     staticData: { sitemap: false },
     component: () => (
-      <PracticeProvider owner="guest:bank-navigation-test" hasPlus={false}>
-        <Outlet />
-      </PracticeProvider>
+      <TestQuery>
+        <PracticeProvider owner="guest:bank-navigation-test" hasPlus={false}>
+          <Outlet />
+        </PracticeProvider>
+      </TestQuery>
     ),
   });
   const shell = createRoute({
@@ -155,7 +159,7 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   expect(screen.getByRole("button", { name: saveLabel })).toHaveAttribute("aria-pressed", "true");
   fireEvent.click(screen.getByRole("checkbox", { name: "Salvas" }));
   await screen.findByRole("heading", { name: "Questões salvas" });
-  expect(screen.getAllByRole("link", { name: /resolver/i })).toHaveLength(1);
+  await waitFor(() => expect(screen.getAllByRole("link", { name: /resolver/i })).toHaveLength(1));
 
   fireEvent.click(screen.getByRole("link", { name: `Resolver: ${inAppTitle}` }));
   await screen.findByRole("heading", { name: inAppTitle, level: 1 });

@@ -9,8 +9,10 @@ import {
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
+import { TestQuery } from "@/test/query-client";
 import { keyFor, writeAttempts, type Attempt } from "@/lib/enem/attempts";
-import { DAILY_MISSION, QUESTIONS, type Question } from "@/lib/enem/catalog";
+import type { Question } from "@/lib/enem/catalog";
+import { DAILY_MISSION, QUESTIONS } from "@/lib/enem/catalog.server";
 import { Route as NotebookRoute } from "@/routes/_volta.caderno-de-erros";
 import { Route as QuestionsRoute } from "@/routes/_volta.questoes";
 
@@ -50,9 +52,11 @@ it("revisa as pendências filtradas uma vez e volta ao caderno no mesmo recorte"
   const root = createRootRoute({
     staticData: { sitemap: false },
     component: () => (
-      <PracticeProvider owner={owner} hasPlus>
-        <Outlet />
-      </PracticeProvider>
+      <TestQuery>
+        <PracticeProvider owner={owner} hasPlus>
+          <Outlet />
+        </PracticeProvider>
+      </TestQuery>
     ),
   });
   const shell = createRoute({

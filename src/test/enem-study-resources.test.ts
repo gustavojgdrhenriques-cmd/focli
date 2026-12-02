@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
-import { AREAS, QUESTIONS_BY_ID, SUBJECTS } from "@/lib/enem/catalog";
+import { AREAS, SUBJECTS } from "@/lib/enem/catalog";
+import { QUESTIONS, QUESTIONS_BY_ID } from "@/lib/enem/catalog.server";
 import { relatedPractice } from "@/lib/enem/related-practice";
 import { filterStudyMaterials, STUDY_MATERIALS, STUDY_TIPS } from "@/lib/enem/study-materials";
 
@@ -32,7 +33,7 @@ it("recommends different ENEM questions and chooses relevant concurso and prepar
   const english = QUESTIONS_BY_ID.get("2022-digital-d1-cd1-en-4-en");
   if (!math || !english) throw new Error("Expected reference questions");
 
-  const related = relatedPractice(math);
+  const related = relatedPractice(math!, QUESTIONS);
   expect(related.questions).toHaveLength(3);
   expect(
     related.questions.every(
@@ -43,7 +44,7 @@ it("recommends different ENEM questions and chooses relevant concurso and prepar
     "fgv-ibge-recenseador-2022-q12",
     "objetivo-enem-aberto-2025-dia2-q144",
   ]);
-  expect(relatedPractice(english).external).toEqual(
+  expect(relatedPractice(english!, QUESTIONS).external).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
         item: expect.objectContaining({ provider: "SAS Educação", kind: "lista" }),

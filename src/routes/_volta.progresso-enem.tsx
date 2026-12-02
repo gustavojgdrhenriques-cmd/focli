@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PracticeFeedback, usePractice } from "@/components/enem/PracticeContext";
 import { EnemHeading } from "@/components/enem/ui";
-import { AREAS, QUESTIONS } from "@/lib/enem/catalog";
+import { AREAS } from "@/lib/enem/catalog";
+import { useEnemQuestionsByIds } from "@/lib/enem/use-enem-catalog";
 import { practiceStreak } from "@/lib/enem/attempts";
 
 export const Route = createFileRoute("/_volta/progresso-enem")({
@@ -14,11 +15,15 @@ export const Route = createFileRoute("/_volta/progresso-enem")({
 
 function Progress() {
   const { attempts, source, ready, error } = usePractice();
+  const catalog = useEnemQuestionsByIds(attempts.map((attempt) => attempt.questionId));
+  const areaById = new Map(
+    (catalog.data?.items ?? []).map((question) => [question.id, question.area]),
+  );
   const rate = (items: typeof attempts) =>
     items.length
       ? Math.round((100 * items.filter((item) => item.correct).length) / items.length)
       : 0;
-  if (!ready || error) return <PracticeFeedback />;
+  if (!ready || error || (attempts.length > 0 && catalog.isPending)) return <PracticeFeedback />;
   return (
     <div className="space-y-5">
       <EnemHeading
@@ -55,9 +60,7 @@ function Progress() {
             : "Percentuais sobre as suas tentativas neste navegador."}
         </p>
         {AREAS.map((area) => {
-          const ids = new Set(QUESTIONS.filter((q) => q.area === area).map((q) => q.id));
-          const entries = attempts.filter((attempt) => ids.has(attempt.questionId));
-          if (!ready || error) return <PracticeFeedback />;
+          const entries = attempts.filter((attempt) => areaById.get(attempt.questionId) === area);
           return (
             <div
               key={area}

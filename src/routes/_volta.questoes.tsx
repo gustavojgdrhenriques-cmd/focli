@@ -1,5 +1,7 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { AREAS, QUESTIONS, type Area } from "@/lib/enem/catalog";
+import { AREAS, type Area } from "@/lib/enem/catalog";
+import { useEnemQuestion } from "@/lib/enem/use-enem-catalog";
+import { PracticeFeedback } from "@/components/enem/PracticeContext";
 import { createBankView, readBankView } from "@/lib/enem/bank-view";
 import { readReviewFilters } from "@/lib/enem/review";
 import { Bank } from "@/components/enem/StudyPages";
@@ -27,6 +29,38 @@ export const Route = createFileRoute("/_volta/questoes")({
   component: QuestionsPage,
 });
 
+function QuestionRoute({
+  questionId,
+  retry,
+  bankView,
+  reviewFilters,
+}: {
+  questionId: string;
+  retry: boolean;
+  bankView: ReturnType<typeof readBankView>;
+  reviewFilters: ReturnType<typeof readReviewFilters>;
+}) {
+  const query = useEnemQuestion(questionId);
+  if (query.isPending) return <PracticeFeedback />;
+  const question = query.data?.questions[0];
+  if (query.isError || !question) {
+    return (
+      <p role="alert" className="text-sm">
+        Não foi possível carregar esta questão.
+      </p>
+    );
+  }
+  return (
+    <Quiz
+      key={question.id + (retry ? "-retry" : "")}
+      question={question}
+      retry={retry}
+      bankView={bankView}
+      reviewFilters={reviewFilters}
+    />
+  );
+}
+
 function QuestionsPage() {
   const { area, questao, sessao } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -34,16 +68,13 @@ function QuestionsPage() {
   const storedReview = useLocation({ select: (location) => location.state.focliEnemReview });
   const bankView = readBankView(storedBank);
   if (sessao === "missao") return <Mission />;
-  const selected = QUESTIONS.find((question) => question.id === questao);
-  if (selected) {
-    const retry = sessao === "revisao";
+  if (questao) {
     return (
-      <Quiz
-        key={selected.id + (retry ? "-retry" : "")}
-        question={selected}
-        retry={retry}
-        bankView={retry ? undefined : bankView}
-        reviewFilters={retry ? readReviewFilters(storedReview) : undefined}
+      <QuestionRoute
+        questionId={questao}
+        retry={sessao === "revisao"}
+        bankView={sessao === "revisao" ? undefined : bankView}
+        reviewFilters={sessao === "revisao" ? readReviewFilters(storedReview) : undefined}
       />
     );
   }

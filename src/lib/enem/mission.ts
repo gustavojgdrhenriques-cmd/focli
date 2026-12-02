@@ -1,36 +1,51 @@
-import { DAILY_MISSION, QUESTIONS } from "./catalog";
 import type { Attempt } from "./attempts";
 import { practiceDay } from "./contracts";
 
+type MissionQuestion = { id: string };
+
 // Keep today's mission stable as answers arrive; tomorrow skip Free questions
 // answered on earlier days, since another attempt requires Plus.
-export function missionForDay(
+export function missionForDay<T extends MissionQuestion>(
   attempts: readonly Attempt[],
   source: "account" | "browser",
   hasPlus: boolean,
   now = new Date(),
+  questions: readonly T[] = [],
+  daily: readonly T[] = [],
 ) {
-  if (source === "browser" || hasPlus) return DAILY_MISSION;
+  if (source === "browser" || hasPlus) return daily;
   const today = practiceDay(now, source);
   const previous = new Set(
     attempts
       .filter((attempt) => practiceDay(new Date(attempt.at), source) < today)
       .map((attempt) => attempt.questionId),
   );
-  const curated = new Set(DAILY_MISSION.map((question) => question.id));
-  return [...DAILY_MISSION, ...QUESTIONS.filter((question) => !curated.has(question.id))]
+  const curated = new Set(daily.map((question) => question.id));
+  return [...daily, ...questions.filter((question) => !curated.has(question.id))]
     .filter((question) => !previous.has(question.id))
     .slice(0, 5);
 }
 
-export function dailyMissionProgress(
+export function dailyMissionProgress<T extends MissionQuestion>(
   attempts: readonly Attempt[],
   source: "account" | "browser",
   hasPlus: boolean,
   now = new Date(),
+  questions: readonly T[] = [],
+  daily: readonly T[] = [],
+) {
+  const mission = missionForDay(attempts, source, hasPlus, now, questions, daily);
+  return progressForMission(attempts, source, hasPlus, mission, now);
+}
+
+export function progressForMission<T extends MissionQuestion>(
+  attempts: readonly Attempt[],
+  source: "account" | "browser",
+  hasPlus: boolean,
+  mission: readonly T[],
+  now = new Date(),
 ) {
   const day = practiceDay(now, source);
-  const mission = missionForDay(attempts, source, hasPlus, now);
   const today = attempts.filter((attempt) => practiceDay(new Date(attempt.at), source) === day);
   const latest = new Map<string, Attempt>();
   for (const attempt of today) {

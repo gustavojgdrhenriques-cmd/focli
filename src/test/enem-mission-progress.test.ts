@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { DAILY_MISSION, QUESTIONS, type Question } from "@/lib/enem/catalog";
+import type { Question } from "@/lib/enem/catalog";
+import { DAILY_MISSION, QUESTIONS } from "@/lib/enem/catalog.server";
 import type { Attempt } from "@/lib/enem/attempts";
-import { dailyMissionProgress } from "@/lib/enem/mission";
+import { dailyMissionProgress as progressWithCatalog } from "@/lib/enem/mission";
+
+function dailyMissionProgress(
+  attempts: readonly Attempt[],
+  source: "account" | "browser",
+  hasPlus: boolean,
+  now = new Date(),
+) {
+  return progressWithCatalog(attempts, source, hasPlus, now, QUESTIONS, DAILY_MISSION);
+}
 
 function attempt(question: Question, at: Date | string, correct = true): Attempt {
   return {
