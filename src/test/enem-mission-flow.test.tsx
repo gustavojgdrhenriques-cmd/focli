@@ -183,7 +183,9 @@ describe("continuidade da missão diária", () => {
     );
 
     rerender(practice(<Mission />, remote));
-    expect(screen.getByRole("heading", { name: "Limite de hoje atingido" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Você completou as 5 questões grátis de hoje." }),
+    ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "Missão de hoje concluída" }),
     ).not.toBeInTheDocument();

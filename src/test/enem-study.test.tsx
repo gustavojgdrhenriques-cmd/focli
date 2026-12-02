@@ -389,9 +389,11 @@ describe("prática do ENEM", () => {
       </PracticeProvider>,
     );
     expect(screen.getByRole("heading", { name: /gabarito b/i })).toBeInTheDocument();
-    expect(
-      screen.getByText(/Consulte explicações e refaça questões com o Focli Plus/),
-    ).toBeInTheDocument();
+    expect(screen.getByText("A explicação desta questão está no Plus.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver a explicação agora" })).toHaveAttribute(
+      "href",
+      "/premium?origem=explicacao",
+    );
     expect(
       screen.queryByRole("region", { name: /explicação da questão/i }),
     ).not.toBeInTheDocument();
@@ -443,7 +445,9 @@ describe("prática do ENEM", () => {
         <Quiz question={question} />
       </PracticeProvider>,
     );
-    expect(screen.getByRole("heading", { name: "Limite de hoje atingido" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Você completou as 5 questões grátis de hoje." }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 

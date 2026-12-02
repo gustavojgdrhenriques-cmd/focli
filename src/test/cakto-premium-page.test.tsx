@@ -17,6 +17,7 @@ const fixture = vi.hoisted(() => ({
   isPremium: false,
   userId: "11111111-1111-4111-8111-111111111111",
   navigate: vi.fn(),
+  search: {} as { origem?: "daily_limit" | "explicacao" | "caderno_erros" },
   checkout: vi.fn(),
   portal: vi.fn(),
   readMembership: vi.fn(),
@@ -29,6 +30,7 @@ vi.mock("@tanstack/react-router", async (importOriginal) => ({
   createFileRoute: () => (options: { component: ComponentType }) => ({
     options,
     useLoaderData: () => fixture.options,
+    useSearch: () => fixture.search,
   }),
   useNavigate: () => fixture.navigate,
   Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
@@ -83,7 +85,7 @@ describe("Premium plan selection", () => {
     expect(screen.getByText(/R\$\s*19,90/)).toBeInTheDocument();
     expect(screen.getByText(/R\$\s*49,90/)).toBeInTheDocument();
     expect(screen.getByText(/R\$\s*149,90/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Assinar trimestral" }));
+    fireEvent.click(screen.getByRole("button", { name: /Assinar trimestral/ }));
     await waitFor(() =>
       expect(fixture.checkout).toHaveBeenCalledExactlyOnceWith({
         data: { userId: fixture.userId, plan: "premium_quarterly" },
@@ -95,7 +97,7 @@ describe("Premium plan selection", () => {
   it("sends a guest to sign in before starting checkout", async () => {
     fixture.mode = "guest";
     showPremium();
-    fireEvent.click(screen.getByRole("button", { name: "Assinar anual" }));
+    fireEvent.click(screen.getByRole("button", { name: /Assinar anual/ }));
     await waitFor(() =>
       expect(fixture.navigate).toHaveBeenCalledWith({
         to: "/entrar",

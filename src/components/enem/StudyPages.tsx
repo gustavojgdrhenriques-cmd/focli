@@ -20,7 +20,6 @@ import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
 import { SaveQuestionButton } from "./SaveQuestionButton";
-import { trackEvent } from "@/lib/analytics";
 import { Chip, EnemHeading, FilterBar, PlusGate, Solution } from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
@@ -210,17 +209,7 @@ export function Today() {
             Confira os comentários disponíveis e refaça questões no Caderno de Erros.
           </p>
         </div>
-        <Link
-          to="/caderno-de-erros"
-          className="enem-button enem-button-secondary"
-          onClick={() => {
-            if (hasPlus) return;
-            trackEvent("free_limit_reached", {
-              user_type: source === "account" ? "authenticated" : "guest",
-              trigger: "caderno_erros",
-            });
-          }}
-        >
+        <Link to="/caderno-de-erros" className="enem-button enem-button-secondary">
           Abrir caderno
         </Link>
       </section>

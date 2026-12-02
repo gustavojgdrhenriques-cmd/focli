@@ -61,7 +61,7 @@ export function EnemLanding() {
   const navigate = useNavigate();
   const inside = mode === "guest" || mode === "user";
 
-  function openStudy(to: "/questoes" | "/hoje" | "/planos-enem") {
+  function openStudy(to: "/questoes" | "/hoje" | "/premium") {
     if (mode === "loading") return;
     if (mode === "none") startGuest({ origin: "/" });
     void navigate({ to });
@@ -277,7 +277,7 @@ export function EnemLanding() {
                 <button
                   type="button"
                   disabled={mode === "loading"}
-                  onClick={() => openStudy("/planos-enem")}
+                  onClick={() => openStudy("/premium")}
                   className="enem-button enem-button-inverse"
                 >
                   Conhecer o Plus <ArrowRight size={16} aria-hidden />

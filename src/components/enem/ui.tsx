@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { trackEvent } from "@/lib/analytics";
 import { usePractice } from "./PracticeContext";
 import { Check, NotebookPen, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import {
   APPLICATIONS,
   AREAS,
@@ -165,17 +165,22 @@ export function Solution({
           ))}
         </ol>
       ) : reasons ? null : explanation === null && hasReviewedExplanation(question) ? (
-        <p
-          className="text-sm text-muted-foreground"
-          onClick={() =>
-            trackEvent("free_limit_reached", {
-              user_type: source === "account" ? "authenticated" : "guest",
-              trigger: "explicacao",
-            })
-          }
-        >
-          Consulte explicações e refaça questões com o Focli Plus.
-        </p>
+        <>
+          <p className="text-sm text-muted-foreground">A explicação desta questão está no Plus.</p>
+          <Link
+            to="/premium"
+            search={{ origem: "explicacao" }}
+            className="enem-button"
+            onClick={() =>
+              trackEvent("free_limit_reached", {
+                user_type: source === "account" ? "authenticated" : "guest",
+                trigger: "explicacao",
+              })
+            }
+          >
+            Ver a explicação agora
+          </Link>
+        </>
       ) : (
         <p className="text-sm text-muted-foreground">
           Correção pelo gabarito oficial. A resolução comentada desta questão ainda não está
@@ -189,6 +194,15 @@ export function Solution({
 
 export function PlusGate() {
   const { source } = usePractice();
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (tracked.current) return;
+    tracked.current = true;
+    trackEvent("free_limit_reached", {
+      user_type: source === "account" ? "authenticated" : "guest",
+      trigger: "caderno_erros",
+    });
+  }, [source]);
   return (
     <section className="enem-hero flex flex-wrap items-start gap-6 rounded-xl p-6 sm:p-8">
       <NotebookPen size={28} className="shrink-0" aria-hidden />
@@ -201,16 +215,11 @@ export function PlusGate() {
           Consulte os comentários disponíveis, refaça as questões e acompanhe cada tentativa.
         </p>
         <Link
-          to="/planos-enem"
+          to="/premium"
+          search={{ origem: "caderno_erros" }}
           className="enem-button enem-button-inverse"
-          onClick={() =>
-            trackEvent("free_limit_reached", {
-              user_type: source === "account" ? "authenticated" : "guest",
-              trigger: "caderno_erros",
-            })
-          }
         >
-          Ver planos →
+          Abrir o Caderno de Erros
         </Link>
       </div>
     </section>

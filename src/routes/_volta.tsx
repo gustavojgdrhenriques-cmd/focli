@@ -14,7 +14,6 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
 import { EnemBrand } from "@/components/enem/ui";
-import { trackEvent } from "@/lib/analytics";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
 
@@ -40,7 +39,6 @@ const MOBILE_PRIMARY = PRIMARY.filter((item) => item.to !== "/progresso-enem");
 const MOBILE_MORE = [PRIMARY.find((item) => item.to === "/progresso-enem")!, ...SUPPORT];
 const GATED_PATHS = new Set<string>([
   ...PRIMARY.map((item) => item.to),
-  "/planos-enem",
   "/foco",
   "/arena",
   "/rotina",
@@ -78,13 +76,6 @@ function AppShell() {
         : "unavailable";
   const hasPlus = mode === "user" && Boolean(session) && isPremium && !premiumError;
   const moreActive = MOBILE_MORE.some(({ to }) => to === pathname);
-  function trackBlockedNotebook(to: string) {
-    if (to !== "/caderno-de-erros" || hasPlus) return;
-    trackEvent("free_limit_reached", {
-      user_type: mode === "user" ? "authenticated" : "guest",
-      trigger: "caderno_erros",
-    });
-  }
 
   useEffect(() => {
     if (mode === "none" && privatePage && !dataError) void navigate({ to: "/entrar" });
@@ -147,7 +138,6 @@ function AppShell() {
             <Link
               key={to}
               to={to}
-              onClick={() => trackBlockedNotebook(to)}
               className="flex min-h-11 items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted"
               activeProps={ACTIVE_LINK}
             >
@@ -294,10 +284,7 @@ function AppShell() {
             <Link
               key={to}
               to={to}
-              onClick={() => {
-                setMoreOpen(false);
-                trackBlockedNotebook(to);
-              }}
+              onClick={() => setMoreOpen(false)}
               className="flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 text-[0.65rem] text-muted-foreground"
               activeProps={ACTIVE_LINK}
             >
@@ -330,7 +317,6 @@ function AppShell() {
                 to={to}
                 onClick={(event) => {
                   setMoreOpen(false);
-                  trackBlockedNotebook(to);
                   if (event.detail === 0) moreButton.current?.focus();
                 }}
                 className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold hover:bg-muted"

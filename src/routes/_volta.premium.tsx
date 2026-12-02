@@ -14,7 +14,22 @@ import {
 import { createPortalSession } from "@/lib/payments.functions";
 import { trackEvent } from "@/lib/analytics";
 import { pageSeo } from "@/lib/seo";
+import { SocialButtons } from "@/components/volta/AuthLayout";
 import { useVolta } from "@/lib/volta-store";
+
+const premiumOrigins = ["daily_limit", "explicacao", "caderno_erros"] as const;
+type PremiumOrigin = (typeof premiumOrigins)[number];
+
+function premiumReturn(origem: PremiumOrigin | undefined) {
+  return origem ? `/premium?origem=${origem}` : "/premium";
+}
+
+const enemBenefits = [
+  "Questões ilimitadas do ENEM todos os dias (sem limite de 5/dia)",
+  "Explicações passo a passo das questões",
+  "Caderno de Erros completo com refazer questões",
+  "Histórico contínuo de evolução + Timer de Foco",
+];
 
 type CaktoOffer = Extract<PremiumCheckoutOptions, { provider: "cakto" }>["offers"][number];
 const planLabels: Record<CaktoOffer["plan"], string> = {
@@ -33,6 +48,10 @@ const managementUnavailable =
 
 export const Route = createFileRoute("/_volta/premium")({
   staticData: { sitemap: true },
+  validateSearch: (search: Record<string, unknown>): { origem?: PremiumOrigin } => {
+    const origem = premiumOrigins.find((item) => item === search["origem"]);
+    return origem ? { origem } : {};
+  },
   loader: () => getPremiumCheckoutOptions(),
   head: ({ loaderData }) => {
     const title =
@@ -58,6 +77,7 @@ export const Route = createFileRoute("/_volta/premium")({
 });
 
 function Premium() {
+  const { origem } = Route.useSearch();
   const checkoutOptions = Route.useLoaderData();
   const { mode, session, isPremium, refreshPremium, enemPractice } = useVolta();
   const userId = mode === "user" ? session?.user.id : undefined;
@@ -82,6 +102,7 @@ function Premium() {
       options={checkoutOptions}
       userId={userId}
       isPremium={isPremium}
+      origem={origem}
     />
   );
 }
@@ -90,12 +111,15 @@ function PremiumPlans({
   options,
   userId,
   isPremium,
+  origem,
 }: {
   options: PremiumCheckoutOptions;
   userId: string | undefined;
   isPremium: boolean;
+  origem: PremiumOrigin | undefined;
 }) {
   const { mode, refreshPremium, enemPractice } = useVolta();
+  const returnTo = premiumReturn(origem);
   const [annual, setAnnual] = useState(true);
   const [stripeCheckout, setStripeCheckout] = useState<"premium_monthly" | "premium_yearly" | null>(
     null,
@@ -133,7 +157,7 @@ function PremiumPlans({
     if (isPremium || mode === "loading" || requestInFlight.current) return;
     if (!userId) {
       toast("Entre para assinar", { description: "O Premium fica ligado à sua conta." });
-      await navigate({ to: "/entrar", search: { next: "/premium" } });
+      await navigate({ to: "/entrar", search: { next: returnTo } });
       return;
     }
     if (!offer) {
@@ -203,30 +227,67 @@ function PremiumPlans({
       <p className="mt-4 text-sm text-muted-foreground">
         Pratique sem limite e organize sua revisão no Caderno de Erros.
       </p>
+      <ul className="mx-auto mt-6 grid max-w-3xl list-disc gap-2 pl-5 text-left text-sm text-muted-foreground sm:grid-cols-2">
+        {enemBenefits.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      {!userId && mode !== "loading" && (
+        <section
+          aria-label="Entrar para assinar"
+          className="card-soft mx-auto mt-6 max-w-xl p-5 text-left"
+        >
+          <h2 className="font-display text-lg font-semibold">
+            Entre para vincular o Plus à sua conta
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            O pagamento precisa de uma conta. Depois do login você volta para esta página.
+          </p>
+          <div className="mt-4">
+            <SocialButtons next={returnTo} />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              to="/entrar"
+              search={{ next: returnTo }}
+              className="btn-primary inline-flex min-h-11 items-center px-4 text-sm"
+            >
+              Entrar com e-mail
+            </Link>
+            <Link
+              to="/cadastro"
+              search={{ next: returnTo }}
+              className="btn-outline inline-flex min-h-11 items-center px-4 text-sm"
+            >
+              Criar conta
+            </Link>
+          </div>
+        </section>
+      )}
 
       {options.provider === "cakto" && (
         <>
-          <section
-            aria-label="Benefícios Premium"
-            className="card-soft mx-auto my-7 max-w-3xl p-5 text-left"
-          >
-            <h2 className="font-display text-lg font-semibold">Incluído em todos os períodos</h2>
-            <ul className="mt-3 grid list-disc gap-2 pl-5 text-sm text-muted-foreground sm:grid-cols-2">
-              <li>Prática ilimitada com questões oficiais</li>
-              <li>Caderno de Erros com comentários disponíveis e novas tentativas</li>
-              <li>Jornadas personalizadas e planejamento semanal</li>
-              <li>Estatísticas avançadas e paletas do Volti</li>
-            </ul>
-          </section>
           <div
             aria-label="Planos Premium"
             className="mx-auto grid max-w-3xl gap-4 text-left sm:grid-cols-3"
           >
             {options.offers.map((offer) => (
-              <section key={offer.plan} className="card-soft flex flex-col gap-3 p-5">
+              <section
+                key={offer.plan}
+                className={
+                  "card-soft relative flex flex-col gap-3 p-5 " +
+                  (offer.plan === "premium_quarterly" ? "ring-2 ring-primary" : "")
+                }
+              >
+                {offer.plan === "premium_quarterly" && (
+                  <p className="w-fit rounded-full bg-primary px-2.5 py-1 text-[0.7rem] font-bold text-primary-foreground">
+                    Mais escolhido • Pix na hora
+                  </p>
+                )}
                 <h2 className="font-display text-xl font-bold">{planLabels[offer.plan]}</h2>
                 <p className="text-2xl font-bold">{formatBrl.format(offer.priceCents / 100)}</p>
                 <p className="text-sm text-muted-foreground">Renovação a cada {offer.days} dias</p>
+                <p className="text-sm font-semibold">Pix na hora ou Cartão</p>
                 <button
                   type="button"
                   disabled={isPremium || mode === "loading" || pendingOffer !== null}
@@ -237,8 +298,11 @@ function PremiumPlans({
                     ? "Você já é Premium"
                     : pendingOffer === offer.plan
                       ? "Abrindo checkout…"
-                      : `Assinar ${planLabels[offer.plan].toLowerCase()}`}
+                      : `Assinar ${planLabels[offer.plan].toLowerCase()} · Pix ou cartão`}
                 </button>
+                <p className="text-xs text-muted-foreground">
+                  Liberação imediata no Pix • Sem surpresas
+                </p>
               </section>
             ))}
           </div>
