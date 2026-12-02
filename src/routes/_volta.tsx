@@ -37,10 +37,7 @@ const SUPPORT = [
 ] as const;
 
 const MOBILE_PRIMARY = PRIMARY.filter((item) => item.to !== "/progresso-enem");
-const MOBILE_MORE = [
-  PRIMARY.find((item) => item.to === "/progresso-enem")!,
-  ...SUPPORT,
-];
+const MOBILE_MORE = [PRIMARY.find((item) => item.to === "/progresso-enem")!, ...SUPPORT];
 const GATED_PATHS = new Set<string>([
   ...PRIMARY.map((item) => item.to),
   "/planos-enem",

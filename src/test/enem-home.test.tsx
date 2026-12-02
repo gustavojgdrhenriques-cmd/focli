@@ -44,7 +44,10 @@ describe("ENEM homepage identity-safe entry", () => {
           "5 questões grátis por dia • Sem cadastro obrigatório • Funciona no celular e PC",
         ),
       ).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute("href", "/entrar");
+      expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(
+        "href",
+        "/entrar",
+      );
       const start = screen.getByRole("button", { name: "Resolver 1ª questão grátis" });
       if (mode === "loading") {
         expect(start).toBeDisabled();
@@ -59,7 +62,8 @@ describe("ENEM homepage identity-safe entry", () => {
         to: "/questoes",
         search: { sessao: "missao" },
       });
-      if (mode === "none") expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "home" });
+      if (mode === "none")
+        expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "home" });
       else expect(harness.startGuest).not.toHaveBeenCalled();
     },
   );
