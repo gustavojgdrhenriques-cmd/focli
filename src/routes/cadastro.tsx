@@ -5,10 +5,13 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayout";
 import { useVolta } from "@/lib/volta-store";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { pageSeo } from "@/lib/seo";
 
 export const Route = createFileRoute("/cadastro")({
   staticData: { sitemap: false },
+  validateSearch: (search: Record<string, unknown>): { next?: string } =>
+    search["next"] === undefined ? {} : { next: oauthReturnPath(search["next"]) },
   head: () => ({
     meta: [
       { title: "Criar conta — Focli" },
@@ -27,6 +30,7 @@ export const Route = createFileRoute("/cadastro")({
 function Cadastro() {
   const { startGuest } = useVolta();
   const navigate = useNavigate();
+  const next = oauthReturnPath(Route.useSearch().next);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,8 +46,13 @@ function Cadastro() {
     });
     setBusy(false);
     if (error) { toast.error(error.message.includes("registered") ? "Esse e-mail já tem conta. Que tal entrar?" : "Não deu certo. Confira os dados e tente de novo."); return; }
-    if (data.session) navigate({ to: "/hoje" });
-    else { toast.success("Conta criada! Agora é só entrar."); navigate({ to: "/entrar" }); }
+    if (data.session) {
+      if (next !== "/") window.location.replace(next);
+      else navigate({ to: "/hoje" });
+    } else {
+      toast.success("Conta criada! Agora é só entrar.");
+      void navigate({ to: "/entrar", search: next !== "/" ? { next } : {} });
+    }
   };
 
   return (
@@ -64,10 +73,10 @@ function Cadastro() {
             <button disabled={busy} className="btn-primary w-full py-3.5 text-[0.95rem]">{busy ? "Criando..." : "Criar minha conta"} <ArrowRight className="h-4 w-4" /></button>
           </form>
           <Divider label="ou continue com" />
-          <SocialButtons />
+          <SocialButtons next={next} />
           <Divider label="ou, sem preencher nada" />
           <button onClick={() => { startGuest({ origin: "/cadastro" }); navigate({ to: "/hoje" }); }} className="btn-outline w-full py-3.5 text-[0.95rem]">Explorar como visitante <ArrowRight className="h-4 w-4" /></button>
-          <p className="mt-6 text-center text-xs text-muted-foreground">Já tem conta? <Link to="/entrar" className="font-semibold text-primary">Entrar</Link></p>
+          <p className="mt-6 text-center text-xs text-muted-foreground">Já tem conta? <Link to="/entrar" search={next !== "/" ? { next } : {}} className="font-semibold text-primary">Entrar</Link></p>
           <div className="mt-8 flex gap-3 rounded-2xl border border-border bg-muted p-4 text-[0.7rem] leading-5 text-muted-foreground">
             <Info className="h-4 w-4 shrink-0 text-subtle" />
             No modo visitante, seu progresso fica apenas neste navegador e não é transferido automaticamente para uma conta. Com uma conta, os novos avanços ficam salvos para acessar em outros aparelhos.

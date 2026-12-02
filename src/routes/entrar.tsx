@@ -69,7 +69,7 @@ function Entrar() {
   };
 
   return (
-    <AuthLayout>
+    <AuthLayout next={next}>
       <h1 className="text-[2rem] font-bold leading-tight">Entre no Focli</h1>
       <p className="mt-3 text-sm text-muted-foreground">
         Continue de onde parou e acompanhe seu progresso no ENEM.
@@ -111,10 +111,14 @@ function Entrar() {
         </button>
       </form>
       <Divider label="ou continue com" />
-      <SocialButtons />
+      <SocialButtons next={next} />
       <p className="mt-8 text-center text-xs text-muted-foreground">
         Primeira vez por aqui?{" "}
-        <Link to="/cadastro" className="font-semibold text-primary">
+        <Link
+          to="/cadastro"
+          search={next !== "/" ? { next } : {}}
+          className="font-semibold text-primary"
+        >
           Criar conta
         </Link>
       </p>

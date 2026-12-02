@@ -4,15 +4,37 @@ import { useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
 import { EnemBrand } from "@/components/enem/ui";
 import { lovable } from "@/integrations/lovable/index";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
 
-export function AuthLayout({ children, stay = false }: { children: ReactNode; stay?: boolean }) {
+export function AuthLayout({
+  children,
+  stay = false,
+  next = "/",
+}: {
+  children: ReactNode;
+  stay?: boolean;
+  next?: string;
+}) {
   const { mode } = useVolta();
   const navigate = useNavigate();
   useEffect(() => {
-    if (mode === "user" && !stay) navigate({ to: "/hoje" });
-  }, [mode, navigate, stay]);
+    if (mode !== "user" || stay) return;
+    let stored = "";
+    try {
+      stored = sessionStorage.getItem("focli-auth-next") ?? "";
+      if (stored) sessionStorage.removeItem("focli-auth-next");
+    } catch {
+      stored = "";
+    }
+    const target = oauthReturnPath(next !== "/" ? next : stored);
+    if (target !== "/") {
+      window.location.replace(target);
+      return;
+    }
+    navigate({ to: "/hoje" });
+  }, [mode, navigate, stay, next]);
 
   return (
     <div className="enem-shell min-h-screen">
@@ -53,10 +75,19 @@ export function AuthLayout({ children, stay = false }: { children: ReactNode; st
   );
 }
 
-export function SocialButtons() {
+export function SocialButtons({ next = "/" }: { next?: string }) {
   const go = async (provider: "google") => {
+    const target = oauthReturnPath(next);
+    try {
+      if (target !== "/") sessionStorage.setItem("focli-auth-next", target);
+    } catch {
+      /* the return query still travels with the redirect when storage is blocked */
+    }
     const r = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin + "/entrar",
+      redirect_uri:
+        window.location.origin +
+        "/entrar" +
+        (target !== "/" ? `?next=${encodeURIComponent(target)}` : ""),
     });
     if (r.error) toast.error("Não deu para entrar agora. Tente de novo.");
   };

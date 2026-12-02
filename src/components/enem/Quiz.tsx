@@ -1,7 +1,7 @@
 import { dailyMissionProgress } from "@/lib/enem/mission";
 import { Link } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import { origin, type Filters, type Question } from "@/lib/enem/catalog";
@@ -104,21 +104,18 @@ export function Quiz({
 
   if (atLimit && result === null && !pending && !requestAttempt) {
     return (
-      <div className="space-y-5">
-        <EnemHeading
-          label="Sua prática"
-          title="Limite de hoje atingido"
-          description="Você já respondeu ao limite diário de questões do plano gratuito."
-        />
-        <Link to="/planos-enem" className="enem-button">
-          Conhecer o Plus
-        </Link>
-        <Link to="/hoje" className="enem-button enem-button-secondary">
-          Ver prática de hoje
-        </Link>
-        {bankView && backToBank}
-        {saveQuestion}
-      </div>
+      <DailyLimitPaywall
+        userType={source === "account" ? "authenticated" : "guest"}
+        extra={
+          <>
+            <Link to="/hoje" className="enem-button enem-button-secondary">
+              Ver prática de hoje
+            </Link>
+            {bankView && backToBank}
+            {saveQuestion}
+          </>
+        }
+      />
     );
   }
 
@@ -188,19 +185,12 @@ export function Quiz({
                 source !== "account" &&
                 answeredToday.some((item) => item.questionId === attempt.questionId);
               const dailyCount = alreadyCounted ? countedToday : countedToday + 1;
-              const userType: AnalyticsUserType = source === "account" ? "authenticated" : "guest";
               trackEvent("enem_question_answered", {
-                user_type: userType,
+                user_type: source === "account" ? "authenticated" : "guest",
                 area: question.area,
                 is_correct: isCorrect,
                 daily_count: dailyCount,
               });
-              if (!hasPlus && dailyCount === FREE_LIMIT) {
-                trackEvent("free_limit_reached", {
-                  user_type: userType,
-                  trigger: "daily_limit",
-                });
-              }
             };
             try {
               const saved = record(attempt, requestId);
@@ -370,6 +360,42 @@ function ReviewNext({ questionId, filters }: { questionId: string; filters: Filt
   );
 }
 
+function DailyLimitPaywall({
+  userType,
+  extra,
+}: {
+  userType: AnalyticsUserType;
+  extra?: ReactNode;
+}) {
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (tracked.current) return;
+    tracked.current = true;
+    trackEvent("free_limit_reached", { user_type: userType, trigger: "daily_limit" });
+  }, [userType]);
+  return (
+    <div className="space-y-5">
+      <section className="enem-hero space-y-4 rounded-xl p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+          Você completou as 5 questões grátis de hoje.
+        </h2>
+        <p className="max-w-xl leading-relaxed text-[color:var(--enem-inverse-muted)]">
+          Não esfrie seu ritmo: libere prática ilimitada, explicações detalhadas e refaça seus erros
+          agora.
+        </p>
+        <Link
+          to="/premium"
+          search={{ origem: "daily_limit" }}
+          className="enem-button enem-button-inverse"
+        >
+          Liberar Focli Plus (Pix ou Cartão)
+        </Link>
+      </section>
+      {extra}
+    </div>
+  );
+}
+
 export function Mission() {
   const { attempts, source, hasPlus, ready, error } = usePractice();
   if (!ready || error) return <PracticeFeedback />;
@@ -399,6 +425,9 @@ function MissionSession({
     progress.limitReached ? null : (progress.next?.id ?? null),
   );
   const current = mission.find((question) => question.id === currentId);
+  if (!current && progress.limitReached && !progress.finished) {
+    return <DailyLimitPaywall userType={userType} />;
+  }
   if (!current) {
     const exhausted = mission.length === 0;
     return (
@@ -449,17 +478,7 @@ function MissionSession({
             </>
           )}
           <div className="flex flex-wrap gap-3">
-            <Link
-              to="/caderno-de-erros"
-              className="enem-button"
-              onClick={() => {
-                if (hasPlus) return;
-                trackEvent("free_limit_reached", {
-                  user_type: userType,
-                  trigger: "caderno_erros",
-                });
-              }}
-            >
+            <Link to="/caderno-de-erros" className="enem-button">
               {hasPlus ? "Revisar no Caderno de Erros" : "Conhecer o Caderno de Erros Plus"}
             </Link>
             <Link to="/questoes" className="enem-button enem-button-secondary">
