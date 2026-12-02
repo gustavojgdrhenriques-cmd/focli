@@ -25,6 +25,12 @@ chmod 600 "$cluster_root/password"
 "$pg_bin/pg_ctl" -D "$cluster_root/data" -l "$cluster_root/postgres.log" -o "-h 127.0.0.1 -p $PGPORT -k $cluster_root" -w start
 "$pg_bin/createdb" focli_enem_test
 export FOCLI_ENEM_DATABASE_URL="postgres://postgres:$PGPASSWORD@127.0.0.1:$PGPORT/focli_enem_test"
+if [[ ${1:-} == --serve ]]; then
+  node .output/enem-postgres/api.mjs init
+  export FOCLI_ENEM_ORIGIN=${FOCLI_ENEM_ORIGIN:-http://127.0.0.1:5173}
+  node .output/enem-postgres/api.mjs serve
+  exit 0
+fi
 node scripts/test-enem-postgres.mjs
 "$pg_bin/pg_dump" -Fc -d focli_enem_test -f "$cluster_root/enem.dump"
 "$pg_bin/createdb" -T template0 focli_enem_restore

@@ -11,6 +11,17 @@ import { withNativeWindowsRoot } from "./scripts/mcp-vite-windows-root";
 
 export default defineConfig({
   vite: {
+    server: {
+      proxy:
+        process.env["VITE_ENEM_SELF_HOSTED"] === "true"
+          ? {
+              "/api/enem": {
+                target: "http://127.0.0.1:55442",
+                rewrite: (path) => path.replace(/^\/api\/enem/, ""),
+              },
+            }
+          : {},
+    },
     plugins: [withNativeWindowsRoot(mcpPlugin())],
     build: {
       rollupOptions: {

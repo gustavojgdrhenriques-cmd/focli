@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import type { Correction } from "@/lib/enem/remote";
 import { DAILY_MISSION, origin, type Question } from "@/lib/enem/catalog";
 import { todayKey } from "@/lib/volta-data";
 import { usePractice } from "./PracticeContext";
@@ -21,7 +22,14 @@ export function Quiz({
   const { attempts, record, ready, hasPlus } = usePractice();
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState<number | null>(null);
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [correction, setCorrection] = useState<Correction | null>(null);
+  const requestId = useRef<string | undefined>(undefined);
+  const inFlight = useRef(false);
+  const correctedQuestion = correction
+    ? { ...question, answer: correction.answer, explanation: correction.explanation }
+    : question;
   const name = useId();
   const answeredToday = attempts.filter((attempt) => todayKey(new Date(attempt.at)) === todayKey());
   const existing = [...answeredToday]
@@ -85,15 +93,44 @@ export function Quiz({
           className="enem-card space-y-4 p-5 sm:p-7"
           onSubmit={(event) => {
             event.preventDefault();
-            if (selected === null || result !== null || atLimit || !ready) return;
-            const saved = record({
-              questionId: question.id,
-              selected,
-              correct: selected === question.answer,
-              at: new Date().toISOString(),
-            });
-            setSaveFailed(!saved);
-            setSubmitted(selected);
+            if (selected === null || result !== null || atLimit || !ready || inFlight.current)
+              return;
+            requestId.current ??= crypto.randomUUID();
+            inFlight.current = true;
+            setBusy(true);
+            setSaveError("");
+            function complete(saved: boolean | Correction) {
+              inFlight.current = false;
+              setBusy(false);
+              if (!saved) {
+                setSaveError("Não foi possível salvar sua resposta. Tente novamente.");
+                return;
+              }
+              if (typeof saved !== "boolean") setCorrection(saved);
+              setSubmitted(selected);
+            }
+            try {
+              const saved = record(
+                {
+                  questionId: question.id,
+                  selected,
+                  correct: selected === question.answer,
+                  at: new Date().toISOString(),
+                },
+                requestId.current,
+              );
+              if (saved instanceof Promise) {
+                void saved.then(complete).catch((error: Error) => {
+                  inFlight.current = false;
+                  setBusy(false);
+                  setSaveError(error.message);
+                });
+              } else complete(saved);
+            } catch (error) {
+              inFlight.current = false;
+              setBusy(false);
+              setSaveError((error as Error).message);
+            }
           }}
         >
           <EnemHeading label={origin(question)} title={question.title} />
@@ -116,12 +153,15 @@ export function Quiz({
               <SourceLinks question={question} includeKey={false} />
             </div>
           )}
-          <fieldset className="space-y-2.5" disabled={result !== null}>
+          <fieldset
+            className="space-y-2.5"
+            disabled={result !== null || busy || Boolean(requestId.current)}
+          >
             <legend className="sr-only">Escolha uma alternativa</legend>
             {question.options.map((option, index) => {
               const chosen = (result ?? selected) === index;
               const style =
-                result !== null && index === question.answer
+                result !== null && index === correctedQuestion.answer
                   ? "border-[#99dcb9] bg-[#ddf6ea]"
                   : result !== null && chosen
                     ? "border-[#efbeb2] bg-[#ffe9e3]"
@@ -144,10 +184,10 @@ export function Quiz({
                     {String.fromCharCode(65 + index)}
                   </span>
                   <span className="min-w-0 flex-1">{option}</span>
-                  {result !== null && index === question.answer && (
+                  {result !== null && index === correctedQuestion.answer && (
                     <Chip tone="mint">Gabarito</Chip>
                   )}
-                  {result !== null && chosen && index !== question.answer && (
+                  {result !== null && chosen && index !== correctedQuestion.answer && (
                     <Chip tone="rose">Sua resposta</Chip>
                   )}
                 </label>
@@ -155,13 +195,17 @@ export function Quiz({
             })}
           </fieldset>
           {result === null ? (
-            <button type="submit" className="enem-button" disabled={selected === null}>
-              Verificar {retry ? "nova tentativa" : "resposta"} →
+            <button type="submit" className="enem-button" disabled={selected === null || busy}>
+              {busy
+                ? "Salvando resposta…"
+                : saveError
+                  ? "Tentar salvar novamente"
+                  : `Verificar ${retry ? "nova tentativa" : "resposta"} →`}
             </button>
           ) : (
             <div role="status" className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-bold">
-                {result === question.answer
+                {result === correctedQuestion.answer
                   ? "Você acertou!"
                   : question.explanation.length
                     ? "Veja como resolver na explicação."
@@ -179,14 +223,14 @@ export function Quiz({
               )}
             </div>
           )}
-          {saveFailed && (
+          {saveError && result === null && (
             <p role="alert" className="text-sm text-[#9c3224]">
-              O navegador não conseguiu salvar esta tentativa.
+              {saveError}
             </p>
           )}
         </form>
         {result !== null ? (
-          <Solution question={question} selected={result} />
+          <Solution question={correctedQuestion} selected={result} />
         ) : (
           <aside className="enem-card space-y-3 p-5">
             <p className="enem-kicker">Questão oficial</p>

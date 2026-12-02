@@ -14,6 +14,8 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { VoltaProvider } from "@/lib/volta-store";
+import { SELF_HOSTED_ENEM } from "@/lib/enem/remote";
+import { SelfHostedApp } from "@/components/enem/SelfHostedApp";
 
 function NotFoundComponent() {
   return (
@@ -148,10 +150,14 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <VoltaProvider>
-        <Outlet />
-        <Toaster position="top-center" richColors />
-      </VoltaProvider>
+      {SELF_HOSTED_ENEM ? (
+        <SelfHostedApp />
+      ) : (
+        <VoltaProvider>
+          <Outlet />
+          <Toaster position="top-center" richColors />
+        </VoltaProvider>
+      )}
     </QueryClientProvider>
   );
 }

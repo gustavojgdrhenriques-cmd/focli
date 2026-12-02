@@ -11,7 +11,6 @@ import {
   type Filters,
 } from "@/lib/enem/catalog";
 import { todayKey } from "@/lib/volta-data";
-import { useVolta } from "@/lib/volta-store";
 import { usePractice } from "./PracticeContext";
 import { Chip, EnemHeading, EnemIcon, FilterBar, PlusGate, Solution } from "./ui";
 
@@ -27,10 +26,9 @@ const AREA_DETAILS = [
 const AREA_TONES = ["purple", "orange", "mint", "rose"] as const;
 const BANK_PAGE_SIZE = 20;
 
-export function Today() {
+export function Today({ displayName }: { displayName?: string | undefined }) {
   const { attempts } = usePractice();
-  const { state } = useVolta();
-  const firstName = state.profile.display_name?.trim().split(/\s+/)[0];
+  const firstName = displayName?.trim().split(/\s+/)[0];
   const streak = practiceStreak(attempts);
   const now = new Date();
   const monday = new Date(now);

@@ -1,14 +1,9 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect, useState, type ReactNode } from "react";
 import { keyFor, readAttempts, writeAttempts, type Attempt } from "@/lib/enem/attempts";
 
-type Practice = {
-  ready: boolean;
-  hasPlus: boolean;
-  attempts: Attempt[];
-  record: (attempt: Attempt) => boolean;
-};
+import { PracticeContext } from "./context";
 
-const Context = createContext<Practice | null>(null);
+const Context = PracticeContext;
 
 export function PracticeProvider({
   owner,
