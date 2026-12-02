@@ -2,7 +2,7 @@
 
 Esta primeira etapa fornece um banco SQL e uma API local independentes de serviços gerenciados. O serviço importa os 642 itens do catálogo existente e possui contas, sessões e tentativas próprias. O protótipo aceita somente PostgreSQL local e serve HTTP em 127.0.0.1.
 
-O modo local da interface usa a API própria para cadastro, login, histórico, progresso e Caderno de Erros. Ele é ativado por VITE_ENEM_SELF_HOSTED=true. A confirmação de e-mail e a recuperação de senha precisam ser concluídas antes de disponibilizar o fluxo aos estudantes.
+O modo local da interface usa a API própria para cadastro, login, histórico, progresso e Caderno de Erros. Ele é ativado por VITE_ENEM_SELF_HOSTED=true. A confirmação de e-mail e a recuperação de senha usam tokens com finalidade, expiração e uso único. O envio real depende da configuração SMTP do servidor.
 
 ## Construção e teste
 
@@ -51,11 +51,41 @@ node .output/enem-postgres/api.mjs init
 node .output/enem-postgres/api.mjs serve
 ```
 
-O primeiro comando cria o esquema e importa o catálogo em uma transação. Uma segunda inicialização aborta preservando o banco existente. A porta HTTP padrão é 55442 e pode ser definida com FOCLI_ENEM_PORT.
+O primeiro comando cria o esquema e importa o catálogo em uma transação, incluindo a versão de segurança de contas. Uma segunda inicialização aborta preservando o banco existente. A porta HTTP padrão é 55442 e pode ser definida com FOCLI_ENEM_PORT.
+
+## Confirmação e recuperação de conta
+
+O cadastro cria uma conta pendente e envia um link de confirmação válido por 24 horas. O login exige endereço confirmado. Reenvio disponível na tela de entrada. A recuperação usa link de 30 minutos e revoga todas as sessões anteriores ao concluir a troca de senha. IDs de conta, tentativas e Plus são preservados.
+
+O banco guarda hashes dos tokens. Os links levam o token no fragmento da URL, e a tela o remove do endereço após carregar. Abrir um link não o consome. O aluno precisa confirmar por botão, em POST. Finalidades diferentes não são intercambiáveis e pedidos simultâneos consomem o token uma única vez.
+
+Para bancos criados antes desta versão, execute com credencial administrativa local.
+
+```sh
+node .output/enem-postgres/api.mjs upgrade-accounts
+```
+
+A atualização é transacional, repetível e mantém o histórico. Contas antigas passam a exigir confirmação do endereço. O acesso de sessões anteriores também exige endereço confirmado.
+
+No executor --serve, os e-mails de teste são escritos em arquivos JSON na pasta informada pelo terminal. São aceitos apenas destinatários @example.invalid. Esses arquivos contêm links secretos de teste e são removidos com o banco ao encerrar o executor.
+
+O transporte SMTP usa Nodemailer com autenticação, validação de certificado e TLS. Configure somente no ambiente do servidor.
+
+| Variável                 | Uso                                                  |
+| ------------------------ | ---------------------------------------------------- |
+| FOCLI_ENEM_SMTP_HOST     | Host do provedor SMTP                                |
+| FOCLI_ENEM_SMTP_PORT     | 465 para TLS direto ou 587 para STARTTLS obrigatório |
+| FOCLI_ENEM_SMTP_USER     | Usuário autenticado                                  |
+| FOCLI_ENEM_SMTP_PASSWORD | Credencial SMTP                                      |
+| FOCLI_ENEM_MAIL_FROM     | Remetente autorizado no provedor                     |
+
+FOCLI_ENEM_MAIL_DIR ativa a caixa sintética local e é recusada em NODE_ENV=production. Uma falha de entrega permite solicitar outro envio, que substitui o link anterior. O envio ocorre de forma assíncrona depois do commit do token. Pedidos de link têm um tempo mínimo de resposta comum e não aguardam o SMTP, reduzindo diferenças observáveis entre endereços cadastrados e ausentes. Esta etapa utiliza reenvio solicitado pelo usuário, sem fila durável de e-mails.
+
+O teste PostgreSQL também cobre migração sobre histórico existente, links expirados, confirmação concorrente, finalidade incorreta, falha de entrega e reset concorrente com login. A restauração inclui as tabelas de tokens e controle de versão.
 
 ## Contrato HTTP
 
-Todos os POST usam Content-Type application/json e Origin igual a http://127.0.0.1:55442. A sessão é enviada por cookie HttpOnly e SameSite=Strict. O teste Node mostra o fluxo completo.
+Todos os POST usam Content-Type application/json e Origin igual ao FOCLI_ENEM_ORIGIN configurado. A sessão é enviada por cookie HttpOnly e SameSite=Strict. O teste Node mostra o fluxo completo.
 
 | Operação     | Endpoint       | Conteúdo                                                      |
 | ------------ | -------------- | ------------------------------------------------------------- |
@@ -74,6 +104,6 @@ As consultas da API executam como focli_enem_api, com privilégios limitados. O 
 
 ## Próxima etapa de hospedagem
 
-Escolher um servidor e orçamento, criar usuário PostgreSQL de login com privilégios mínimos, configurar TLS e HTTPS, backups externos com restauração periódica, monitoramento e atualização. Depois, preparar o acesso da interface hospedada e completar verificação de e-mail e recuperação de conta. O bloqueio de acesso remoto desta etapa deve ser revisado nesse trabalho. O limitador atual é destinado a um processo local.
+Escolher um servidor e orçamento, criar usuário PostgreSQL de login com privilégios mínimos, configurar TLS e HTTPS, backups externos com restauração periódica, monitoramento e atualização. Depois, preparar o acesso da interface hospedada e validar confirmação e recuperação com o provedor de e-mail real. O bloqueio de acesso remoto desta etapa deve ser revisado nesse trabalho. O limitador atual é destinado a um processo local.
 
 O dump contém credenciais derivadas e sessões. Trate backups reais como dados privados, com controle de acesso, criptografia e retenção definida.

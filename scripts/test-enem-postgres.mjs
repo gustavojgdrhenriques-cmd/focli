@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
-import { connect, initialize, makeServer } from "../.output/enem-postgres/api.mjs";
+import { connect, initialize, makeServer, upgradeAccounts } from "../.output/enem-postgres/api.mjs";
 
 await test("Focli ENEM on independent PostgreSQL", async (suite) => {
   const url = process.env.FOCLI_ENEM_DATABASE_URL;
@@ -9,7 +9,24 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
   const db = connect(url);
   await initialize(db);
   const origin = "http://127.0.0.1:55442";
-  const server = makeServer(db, origin);
+  const inbox = [];
+  let failDelivery = false;
+  let holdDelivery = false;
+  let releaseDelivery;
+  const server = makeServer(db, origin, async (message) => {
+    if (failDelivery) throw new Error("Synthetic mail failure");
+    if (holdDelivery)
+      await new Promise((resolve) => {
+        releaseDelivery = resolve;
+      });
+    inbox.push(message);
+  });
+  function latestToken(email) {
+    const mail = inbox.filter((item) => item.to === email).at(-1);
+    assert.ok(mail);
+    const link = new URL(mail.text.match(/http[^\s]+/)[0]);
+    return new URLSearchParams(link.hash.slice(1)).get("token");
+  }
   await new Promise((resolve, reject) => {
     server.once("error", reject);
     server.listen(55442, "127.0.0.1", resolve);
@@ -23,6 +40,7 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
   async function call(path, cookie = "", data, extra = {}) {
     const response = await fetch(origin + path, {
       method: data === undefined ? "GET" : "POST",
+      signal: AbortSignal.timeout(5000),
       headers: { origin, cookie, "content-type": "application/json", ...extra },
       ...(data === undefined ? {} : { body: JSON.stringify(data) }),
     });
@@ -51,10 +69,32 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
     async () => {
       const a = await call("/register", "", alice);
       const b = await call("/register", "", bob);
-      assert.equal(a.status, 201);
-      assert.equal(b.status, 201);
-      cookieA = a.cookie;
-      cookieB = b.cookie;
+      assert.equal(a.status, 202);
+      assert.equal(b.status, 202);
+      assert.equal(a.cookie, undefined);
+      assert.equal((await call("/login", "", alice)).status, 403);
+      const tokenA = latestToken(alice.email);
+      const [stored] =
+        await db`select token_hash from enem.account_tokens where account_id=(select id from enem.accounts where email=${alice.email})`;
+      assert.notEqual(stored.token_hash, tokenA);
+      const confirmations = await Promise.all([
+        call("/verify-email", "", { token: tokenA }),
+        call("/verify-email", "", { token: tokenA }),
+      ]);
+      assert.deepEqual(confirmations.map((r) => r.status).sort(), [200, 400]);
+      assert.equal(
+        (await call("/reset-password", "", { token: tokenA, password: alice.password })).status,
+        400,
+      );
+      const expired = latestToken(bob.email);
+      await db`update enem.account_tokens set expires_at=now()-interval '1 second' where account_id=(select id from enem.accounts where email=${bob.email})`;
+      assert.equal((await call("/verify-email", "", { token: expired })).status, 400);
+      assert.equal((await call("/resend-verification", "", { email: bob.email })).status, 202);
+      assert.equal(
+        (await call("/verify-email", "", { token: latestToken(bob.email) })).status,
+        200,
+      );
+      cookieB = (await call("/login", "", bob)).cookie;
       assert.equal(
         (await call("/login", "", { ...alice, password: "Wrong-password-12" })).status,
         401,
@@ -188,6 +228,77 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
       (await call("/attempts", cookieA)).data,
     );
   });
+  await suite.test(
+    "reset is single-use, preserves progress and revokes all previous sessions",
+    async () => {
+      const before = (await call("/attempts", cookieA)).data;
+      const absent = await call("/forgot-password", "", { email: "absent@example.invalid" });
+      const known = await call("/forgot-password", "", { email: alice.email });
+      assert.deepEqual(absent.data, known.data);
+      const expired = latestToken(alice.email);
+      await db`update enem.account_tokens set expires_at=now()-interval '1 second'
+      where purpose='reset' and account_id=(select id from enem.accounts where email=${alice.email})`;
+      assert.equal(
+        (
+          await call("/reset-password", "", {
+            token: expired,
+            password: "Synthetic-new-password-2",
+          })
+        ).status,
+        400,
+      );
+      await call("/forgot-password", "", { email: alice.email });
+      const token = latestToken(alice.email);
+      const password = "Synthetic-new-password-3";
+      const results = await Promise.all([
+        call("/reset-password", "", { token, password }),
+        call("/reset-password", "", { token, password }),
+        call("/login", "", alice),
+      ]);
+      assert.deepEqual(
+        results
+          .slice(0, 2)
+          .map((r) => r.status)
+          .sort(),
+        [200, 400],
+      );
+      assert.equal((await call("/state", cookieA)).status, 401);
+      if (results[2].status === 200)
+        assert.equal((await call("/state", results[2].cookie)).status, 401);
+      assert.equal((await call("/login", "", alice)).status, 401);
+      alice.password = password;
+      const login = await call("/login", "", alice);
+      assert.equal(login.status, 200);
+      cookieA = login.cookie;
+      assert.deepEqual((await call("/attempts", cookieA)).data, before);
+      assert.equal((await call("/state", cookieA)).data.hasPlus, true);
+    },
+  );
+  await suite.test(
+    "failed mail delivery permits resending without changing the password",
+    async () => {
+      const charlie = {
+        email: "charlie@example.invalid",
+        password: "Synthetic-charlie-password-1",
+      };
+      failDelivery = true;
+      assert.equal((await call("/register", "", charlie)).status, 202);
+      failDelivery = false;
+      assert.equal((await call("/resend-verification", "", { email: charlie.email })).status, 202);
+      assert.equal(
+        (await call("/verify-email", "", { token: latestToken(charlie.email) })).status,
+        200,
+      );
+      assert.equal((await call("/login", "", charlie)).status, 200);
+      holdDelivery = true;
+      try {
+        assert.equal((await call("/forgot-password", "", { email: charlie.email })).status, 202);
+      } finally {
+        holdDelivery = false;
+        releaseDelivery?.();
+      }
+    },
+  );
   await suite.test("expired and revoked sessions cannot read the stored history", async () => {
     await db`update enem.sessions set expires_at=now() - interval '1 second'
     where account_id=(select id from enem.accounts where email=${bob.email})`;
@@ -195,4 +306,21 @@ await test("Focli ENEM on independent PostgreSQL", async (suite) => {
     assert.equal((await call("/logout", cookieA, {})).status, 200);
     assert.equal((await call("/attempts", cookieA)).status, 401);
   });
+  await suite.test(
+    "upgrade keeps existing accounts and history and requires confirmation",
+    async () => {
+      const login = await call("/login", "", alice);
+      const before = (await call("/state", login.cookie)).data;
+      await db`drop table enem.account_tokens`;
+      await db`drop table enem.schema_migrations`;
+      await db`alter table enem.accounts drop column email_verified_at`;
+      await upgradeAccounts(db);
+      await upgradeAccounts(db);
+      assert.equal((await call("/state", login.cookie)).status, 401);
+      await call("/resend-verification", "", { email: alice.email });
+      await call("/verify-email", "", { token: latestToken(alice.email) });
+      const next = await call("/login", "", alice);
+      assert.deepEqual((await call("/state", next.cookie)).data, before);
+    },
+  );
 });

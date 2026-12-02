@@ -28,6 +28,8 @@ export FOCLI_ENEM_DATABASE_URL="postgres://postgres:$PGPASSWORD@127.0.0.1:$PGPOR
 if [[ ${1:-} == --serve ]]; then
   node .output/enem-postgres/api.mjs init
   export FOCLI_ENEM_ORIGIN=${FOCLI_ENEM_ORIGIN:-http://127.0.0.1:5173}
+  export FOCLI_ENEM_MAIL_DIR="$cluster_root/mail"
+  echo "Caixa local sintética em $FOCLI_ENEM_MAIL_DIR"
   node .output/enem-postgres/api.mjs serve
   exit 0
 fi
@@ -39,7 +41,7 @@ counts="select (select count(*) from enem.questions),(select count(*) from enem.
 original=$("$pg_bin/psql" -XAt -d focli_enem_test -c "$counts")
 restored=$("$pg_bin/psql" -XAt -d focli_enem_restore -c "$counts")
 test "$original" = "$restored"
-for table in questions accounts sessions attempts; do
+for table in questions accounts sessions attempts account_tokens schema_migrations; do
   original=$("$pg_bin/psql" -XAt -d focli_enem_test -c "select md5(string_agg(t::text, '' order by t::text)) from enem.$table t")
   restored=$("$pg_bin/psql" -XAt -d focli_enem_restore -c "select md5(string_agg(t::text, '' order by t::text)) from enem.$table t")
   test "$original" = "$restored"
