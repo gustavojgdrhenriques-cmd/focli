@@ -18,7 +18,7 @@ vi.mock("@/lib/enem-catalog.functions", async () => {
     enemRelatedQuestions: ({ data }: { data: { questionId: string } }) =>
       server.relatedQuestions(data.questionId),
     enemMaterialPractice: () => ({ items: server.studyPracticeMap() }),
-    enemAnsweredKey: () => ({ correctAnswer: null }),
+    enemAnsweredKey: vi.fn(() => ({ correctAnswer: null })),
     enemGradeGuestAttempt: ({ data }: { data: { questionId: string; selectedOption: number } }) => {
       const graded = server.gradeGuestQuestion(data.questionId, data.selectedOption, undefined);
       if ("cookie" in graded) {
