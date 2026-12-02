@@ -45,7 +45,7 @@ export function dailyMissionProgress(
   });
   let combo = 0;
   let bestCombo = 0;
-  for (const attempt of [...answered].sort((a, b) => a.at.localeCompare(b.at))) {
+  for (const attempt of [...answered].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
     combo = attempt.correct ? combo + 1 : 0;
     bestCombo = Math.max(bestCombo, combo);
   }
