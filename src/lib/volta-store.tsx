@@ -15,6 +15,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { MISSIONS, SESSION_XP, todayKey, type MissionKey } from "./volta-data";
 import type { MascotColor } from "@/components/volta/Mascot";
 import { useServerFn } from "@tanstack/react-start";
+import { trackEvent } from "./analytics";
 import {
   premiumStatus,
   listPremiumDocuments,
@@ -83,7 +84,7 @@ type Ctx = {
   ) => Promise<ReturnType<typeof aggregateFocus>>;
   refreshPremium: () => Promise<void>;
   todayMissions: Set<string>;
-  startGuest: (name?: string) => void;
+  startGuest: (options?: { name?: string; origin?: string }) => void;
   signOut: () => Promise<void>;
   addSession: (minutes: number) => Promise<void>;
   completeMission: (key: MissionKey) => Promise<boolean>;
@@ -505,11 +506,11 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     mutationVersion.current += 1;
     setState((s) => (current(epoch) ? { ...s, journeys: { ...s.journeys, [key]: next } } : s));
   };
-  const startGuest = (name?: string) => {
+  const startGuest = (options?: { name?: string; origin?: string }) => {
     if (session || identity.current.startsWith("user:")) throw changedSession();
     try {
       const saved = readGuest();
-      if (name) saved.profile.display_name = name;
+      if (options?.name) saved.profile.display_name = options.name;
       localStorage.setItem(GUEST_FLAG, "1");
       authVersion.current += 1;
       switchIdentity("guest");
@@ -517,6 +518,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
       setState(saved);
       setDataError(null);
       setMode("guest");
+      trackEvent("guest_started", { origin: options?.origin ?? "unknown" });
     } catch {
       setDataError(
         "Não foi possível ler o progresso deste navegador. Os dados locais foram preservados.",

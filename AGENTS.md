@@ -21,7 +21,7 @@
 - Educational guides are independent public content leaves, linked from the homepage and backed by verified product behavior; keep user records and authenticated tooling out of their rendered content.
 - Public Premium content renders during initial auth loading; private screens retain their existing gate so SSR never exposes per-user content.
 - FAQ answers remain in server-rendered native disclosures and share their source with FAQ JSON-LD so crawlers and users receive the same answers.
-- AdSense loader is in the shared HTML head for every page by explicit product decision; do not promise an ad-free Premium tier or a fixed ad experience for Free users. Review consent, page eligibility and Google configuration before any deployment.
+- AdSense was removed from the shared HTML head (loader, publisher meta and `public/ads.txt`) by owner decision. Do not reintroduce it without a new request. Do not promise an ad-free Premium tier or a fixed ad experience for Free users in product copy unless that copy change is explicitly requested.
 - Premium documents and advanced metrics use authenticated server functions through volta-store plus owner-and-entitlement RLS; database-selected payment environment prevents browser environment spoofing.
 - Custom journeys and weekly plans are versioned owner documents; compare-and-swap revisions prevent stale saves, and completion toggles never mint XP.
 - Premium database tests run only against an ephemeral local PostgreSQL database named `focli_premium_test`, bootstrapped from committed migrations; never use hosted connection secrets or seed test identities in shared environments.

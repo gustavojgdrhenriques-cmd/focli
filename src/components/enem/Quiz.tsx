@@ -11,6 +11,7 @@ import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { PracticeFeedback, usePractice, type PracticeCorrection } from "./PracticeContext";
 import { RelatedPractice } from "./RelatedPractice";
 import { SaveQuestionButton } from "./SaveQuestionButton";
+import { trackEvent, type AnalyticsUserType } from "@/lib/analytics";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
 const FREE_LIMIT = 5;
@@ -178,6 +179,28 @@ export function Quiz({
               if (typeof saved !== "boolean") setCorrection(saved);
               setSubmitted(attempt.selected);
               setPending(false);
+              const isCorrect = typeof saved === "boolean" ? attempt.correct : saved.correct;
+              const countedToday =
+                source === "account"
+                  ? answeredToday.length
+                  : new Set(answeredToday.map((item) => item.questionId)).size;
+              const alreadyCounted =
+                source !== "account" &&
+                answeredToday.some((item) => item.questionId === attempt.questionId);
+              const dailyCount = alreadyCounted ? countedToday : countedToday + 1;
+              const userType: AnalyticsUserType = source === "account" ? "authenticated" : "guest";
+              trackEvent("enem_question_answered", {
+                user_type: userType,
+                area: question.area,
+                is_correct: isCorrect,
+                daily_count: dailyCount,
+              });
+              if (!hasPlus && dailyCount === FREE_LIMIT) {
+                trackEvent("free_limit_reached", {
+                  user_type: userType,
+                  trigger: "daily_limit",
+                });
+              }
             };
             try {
               const saved = record(attempt, requestId);
@@ -356,6 +379,7 @@ export function Mission() {
       key={`${progress.day}:${hasPlus}:${progress.mission.map((question) => question.id).join(",")}`}
       progress={progress}
       hasPlus={hasPlus}
+      userType={source === "account" ? "authenticated" : "guest"}
     />
   );
 }
@@ -363,9 +387,11 @@ export function Mission() {
 function MissionSession({
   progress,
   hasPlus,
+  userType,
 }: {
   progress: ReturnType<typeof dailyMissionProgress>;
   hasPlus: boolean;
+  userType: AnalyticsUserType;
 }) {
   const { mission } = progress;
   // Keep the current correction visible until Continue, even after the history updates.
@@ -423,7 +449,17 @@ function MissionSession({
             </>
           )}
           <div className="flex flex-wrap gap-3">
-            <Link to="/caderno-de-erros" className="enem-button">
+            <Link
+              to="/caderno-de-erros"
+              className="enem-button"
+              onClick={() => {
+                if (hasPlus) return;
+                trackEvent("free_limit_reached", {
+                  user_type: userType,
+                  trigger: "caderno_erros",
+                });
+              }}
+            >
               {hasPlus ? "Revisar no Caderno de Erros" : "Conhecer o Caderno de Erros Plus"}
             </Link>
             <Link to="/questoes" className="enem-button enem-button-secondary">
