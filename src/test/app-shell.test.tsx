@@ -6,8 +6,11 @@ import { usePractice } from "@/components/enem/PracticeContext";
 const harness = vi.hoisted(() => ({
   mode: "guest" as "none" | "guest" | "user" | "loading",
   pathname: "/hoje",
+  search: {} as { sessao?: string },
   dataError: null as string | null,
   outlet: null as ComponentType | null,
+  navigate: vi.fn(),
+  startGuest: vi.fn(),
 }));
 
 vi.mock("@tanstack/react-router", () => ({
@@ -32,8 +35,8 @@ vi.mock("@tanstack/react-router", () => ({
     const Component = harness.outlet;
     return Component ? <Component /> : <div>conteúdo</div>;
   },
-  useLocation: () => ({ pathname: harness.pathname }),
-  useNavigate: () => vi.fn(),
+  useLocation: () => ({ pathname: harness.pathname, search: harness.search }),
+  useNavigate: () => harness.navigate,
 }));
 
 vi.mock("@/lib/volta-store", () => ({
@@ -44,6 +47,7 @@ vi.mock("@/lib/volta-store", () => ({
     isPremium: false,
     dataError: harness.dataError,
     refreshData: vi.fn(),
+    startGuest: harness.startGuest,
   }),
 }));
 
@@ -65,8 +69,11 @@ describe("AppShell", () => {
   beforeEach(() => {
     harness.mode = "guest";
     harness.pathname = "/hoje";
+    harness.search = {};
     harness.dataError = null;
     harness.outlet = null;
+    harness.navigate.mockReset();
+    harness.startGuest.mockReset();
   });
   afterEach(cleanup);
 
@@ -110,5 +117,50 @@ describe("AppShell", () => {
     rerender(<AppShell />);
 
     expect(screen.getByText("Prática de browser")).toBeInTheDocument();
+  });
+
+  it("abre a missão direta sem login como visitante e não redireciona", () => {
+    harness.mode = "none";
+    harness.pathname = "/questoes";
+    harness.search = { sessao: "missao" };
+    harness.outlet = () => <h1>Primeira questão</h1>;
+    harness.startGuest.mockImplementation(() => {
+      harness.mode = "guest";
+    });
+
+    const view = render(<AppShell />);
+
+    expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "link_direto" });
+    expect(harness.navigate).not.toHaveBeenCalled();
+    view.rerender(<AppShell />);
+    expect(screen.getByRole("heading", { name: "Primeira questão" })).toBeInTheDocument();
+    expect(harness.navigate).not.toHaveBeenCalled();
+    expect(harness.startGuest).toHaveBeenCalledOnce();
+  });
+
+  it("mantém a conta logada na missão direta", () => {
+    harness.mode = "user";
+    harness.pathname = "/questoes";
+    harness.search = { sessao: "missao" };
+    render(<AppShell />);
+    expect(harness.startGuest).not.toHaveBeenCalled();
+    expect(harness.navigate).not.toHaveBeenCalled();
+  });
+
+  it("redireciona /hoje sem login para entrar", () => {
+    harness.mode = "none";
+    harness.pathname = "/hoje";
+    render(<AppShell />);
+    expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({ to: "/entrar" });
+    expect(harness.startGuest).not.toHaveBeenCalled();
+  });
+
+  it("redireciona /questoes sem a sessão de missão para entrar", () => {
+    harness.mode = "none";
+    harness.pathname = "/questoes";
+    harness.search = { sessao: "revisao" };
+    render(<AppShell />);
+    expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({ to: "/entrar" });
+    expect(harness.startGuest).not.toHaveBeenCalled();
   });
 });
