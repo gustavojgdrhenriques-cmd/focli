@@ -31,7 +31,7 @@ describe("Google tag in the shared page shell", () => {
       expect(loaders).toHaveLength(1);
       expect(loaders[0]?.parentElement).toBe(doc.head);
       expect(loaders[0]!.getAttribute("src")).toBe(
-        "https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0",
+        "https://www.googletagmanager.com/gtag/js?id=G-DHFJY10C0W",
       );
       expect(loaders[0]!.hasAttribute("async")).toBe(true);
       expect(doc.head.querySelectorAll("script[data-focli-gtag-config]")).toHaveLength(1);
@@ -51,7 +51,7 @@ describe("Google tag in the shared page shell", () => {
     const commands = context.dataLayer.slice(1).map((entry) => Array.from(entry));
     expect(commands).toHaveLength(2);
     expect(commands[0]![0]).toBe("js");
-    expect(commands[1]).toEqual(["config", "G-NSWHCDRVK0"]);
+    expect(commands[1]).toEqual(["config", "G-DHFJY10C0W"]);
   });
 });
 
