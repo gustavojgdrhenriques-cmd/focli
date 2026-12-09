@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isGaClientId } from "@/lib/ga4-client-id";
 
 const planSchema = z.enum(["premium_monthly", "premium_quarterly", "premium_yearly"]);
 type Plan = z.infer<typeof planSchema>;
@@ -33,9 +34,19 @@ export const getPremiumCheckoutOptions = createServerFn({ method: "GET" }).handl
 
 export const createCaktoCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
-    accountInput.extend({ plan: planSchema }).strict().parse(input),
-  )
+  .inputValidator((input: unknown) => {
+    const parsed = accountInput
+      .extend({ plan: planSchema, gaClientId: z.string().max(64).optional() })
+      .strict()
+      .parse(input);
+    return {
+      userId: parsed.userId,
+      plan: parsed.plan,
+      ...(parsed.gaClientId && isGaClientId(parsed.gaClientId)
+        ? { gaClientId: parsed.gaClientId }
+        : {}),
+    };
+  })
   .handler(async ({ data, context }): Promise<{ url: string } | { error: string }> => {
     if (context.userId !== data.userId) return { error: "Sua sessão mudou. Entre novamente." };
     try {
@@ -74,6 +85,17 @@ export const createCaktoCheckout = createServerFn({ method: "POST" })
         p_plan: offer.plan,
       });
       if (reserved.error || !reserved.data) return { error: cannotCheckout };
+      if (data.gaClientId) {
+        try {
+          await supabaseAdmin.rpc("attach_ga_client", {
+            p_user_id: context.userId,
+            p_token: reserved.data,
+            p_client_id: data.gaClientId,
+          });
+        } catch {
+          // The checkout link is still returned when analytics storage fails.
+        }
+      }
       return { url: createCaktoCheckoutLink(offer.checkout, reserved.data) };
     } catch {
       return { error: cannotCheckout };

@@ -71,6 +71,7 @@ function showPremium() {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  document.cookie = "_ga=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
   fixture.mode = "user";
   fixture.isPremium = false;
   fixture.checkout.mockResolvedValue({ error: "Falha simulada" });
@@ -92,6 +93,21 @@ describe("Premium plan selection", () => {
       }),
     );
     expect(screen.queryByText("Checkout Stripe")).not.toBeInTheDocument();
+  });
+
+  it("sends the GA client id with the Cakto checkout", async () => {
+    document.cookie = "_ga=GA1.1.1234567890.9876543210";
+    showPremium();
+    fireEvent.click(screen.getByRole("button", { name: /Assinar mensal/ }));
+    await waitFor(() =>
+      expect(fixture.checkout).toHaveBeenCalledExactlyOnceWith({
+        data: {
+          userId: fixture.userId,
+          plan: "premium_monthly",
+          gaClientId: "1234567890.9876543210",
+        },
+      }),
+    );
   });
 
   it("sends a guest to sign in before starting checkout", async () => {

@@ -81,6 +81,45 @@ describe("Cakto account-bound checkout", () => {
     });
   });
 
+  it("stores a valid GA client id and still opens checkout when that store fails", async () => {
+    const clientId = "1234567890.9876543210";
+    expect(
+      await invoke(createCaktoCheckout, { userId, plan: "premium_monthly", gaClientId: clientId }),
+    ).toEqual({ url: `https://pay.cakto.com.br/abo6oay?callback=${token}` });
+    expect(reserve).toHaveBeenNthCalledWith(1, "reserve_cakto_checkout", {
+      p_user_id: userId,
+      p_product_id: productId,
+      p_offer_id: "abo6oay",
+      p_plan: "premium_monthly",
+    });
+    expect(reserve).toHaveBeenNthCalledWith(2, "attach_ga_client", {
+      p_user_id: userId,
+      p_token: token,
+      p_client_id: clientId,
+    });
+
+    reserve.mockReset();
+    reserve.mockResolvedValue({ data: token, error: null });
+    expect(
+      await invoke(createCaktoCheckout, { userId, plan: "premium_yearly", gaClientId: "nope" }),
+    ).toEqual({ url: `https://pay.cakto.com.br/6teukap?callback=${token}` });
+    expect(reserve).toHaveBeenCalledExactlyOnceWith("reserve_cakto_checkout", {
+      p_user_id: userId,
+      p_product_id: productId,
+      p_offer_id: "6teukap",
+      p_plan: "premium_yearly",
+    });
+
+    reserve.mockReset();
+    reserve.mockImplementation(async (name: string) => {
+      if (name === "attach_ga_client") throw new Error("synthetic analytics failure");
+      return { data: token, error: null };
+    });
+    expect(
+      await invoke(createCaktoCheckout, { userId, plan: "premium_yearly", gaClientId: clientId }),
+    ).toEqual({ url: `https://pay.cakto.com.br/6teukap?callback=${token}` });
+  });
+
   it("rejects mismatched accounts, unknown plans, and browser-supplied checkout details", async () => {
     await expect(
       invoke(createCaktoCheckout, { userId, plan: "premium_unknown" }),
