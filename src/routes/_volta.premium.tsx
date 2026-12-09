@@ -13,6 +13,7 @@ import {
 } from "@/lib/cakto-checkout.functions";
 import { createPortalSession } from "@/lib/payments.functions";
 import { trackEvent } from "@/lib/analytics";
+import { readGaClientId } from "@/lib/ga4-client-id";
 import { pageSeo } from "@/lib/seo";
 import { SocialButtons } from "@/components/volta/AuthLayout";
 import { useVolta } from "@/lib/volta-store";
@@ -168,11 +169,18 @@ function PremiumPlans({
       }
       return;
     }
+    const gaClientId = readGaClientId(document.cookie);
     trackEvent("checkout_started", { provider: "cakto", plan: offer.plan });
     requestInFlight.current = true;
     setPendingOffer(offer.plan);
     try {
-      const result = await startCaktoCheckout({ data: { userId, plan: offer.plan } });
+      const result = await startCaktoCheckout({
+        data: {
+          userId,
+          plan: offer.plan,
+          ...(gaClientId ? { gaClientId } : {}),
+        },
+      });
       if (!mounted.current) return;
       if ("error" in result) toast.error(result.error);
       else window.location.assign(result.url);

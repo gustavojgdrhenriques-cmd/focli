@@ -24,6 +24,12 @@ const applyOrder: ApplyCaktoOrder = async (notice, days) => {
     })
     .abortSignal(AbortSignal.timeout(5000));
   if (error || typeof data !== "string") throw new Error("Cakto order was not stored");
+  try {
+    const { notifyCaktoCheckoutCompleted } = await import("@/lib/ga4-measurement.server");
+    await notifyCaktoCheckoutCompleted(notice, data);
+  } catch {
+    // Measurement must not change the stored order outcome.
+  }
   return data;
 };
 
