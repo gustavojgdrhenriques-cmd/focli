@@ -1,6 +1,6 @@
 # Regras Cursor dos perfis agency-agents
 
-Oito perfis do repositório público [agency-agents](https://github.com/msitarzewski/agency-agents), convertidos para regras do Cursor pelo mesmo formato de `scripts/convert.sh --tool cursor`. Cada `.mdc` usa o `description` do agente, `globs: ""` e `alwaysApply: false`, e em seguida o corpo original sem o frontmatter de origem.
+Oito perfis do repositório público [agency-agents](https://github.com/msitarzewski/agency-agents), convertidos para regras do Cursor pelo mesmo formato de `scripts/convert.sh --tool cursor`. Cada `.mdc` usa o `description` do agente, `globs: ""` e `alwaysApply: false`, e em seguida o corpo original sem o frontmatter de origem. O único desvio do original é a remoção de espaços no fim de linha.
 
 `alwaysApply` fica desligado. O agente de código assume o papel quando o trabalho da Focli pede esse perfil. Estas regras convivem com `AGENTS.md` e com os contratos já existentes do projeto.
 
