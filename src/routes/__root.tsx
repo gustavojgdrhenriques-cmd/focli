@@ -104,13 +104,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const GA_MEASUREMENT_ID = "G-DHFJY10C0W";
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-NSWHCDRVK0"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           data-focli-gtag="true"
         />
         <script
@@ -119,7 +121,7 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-NSWHCDRVK0');`,
+gtag('config', '${GA_MEASUREMENT_ID}');`,
           }}
         />
         <HeadContent />

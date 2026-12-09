@@ -62,12 +62,19 @@ function AppShell() {
     dataError,
     refreshData,
     enemPractice,
+    startGuest,
   } = useVolta();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [moreOpen, setMoreOpen] = useState(false);
   const moreButton = useRef<HTMLButtonElement>(null);
   const privatePage = GATED_PATHS.has(pathname);
+  const directMission =
+    pathname === "/questoes" &&
+    typeof search === "object" &&
+    search !== null &&
+    "sessao" in search &&
+    (search as { sessao?: unknown }).sessao === "missao";
   const owner =
     mode === "user" && session
       ? "user:" + session.user.id
@@ -78,8 +85,13 @@ function AppShell() {
   const moreActive = MOBILE_MORE.some(({ to }) => to === pathname);
 
   useEffect(() => {
-    if (mode === "none" && privatePage && !dataError) void navigate({ to: "/entrar" });
-  }, [mode, privatePage, dataError, navigate]);
+    if (mode !== "none" || !privatePage || dataError) return;
+    if (directMission) {
+      startGuest({ origin: "link_direto" });
+      return;
+    }
+    void navigate({ to: "/entrar" });
+  }, [mode, privatePage, dataError, directMission, navigate, startGuest]);
 
   function retryData() {
     void refreshData();
