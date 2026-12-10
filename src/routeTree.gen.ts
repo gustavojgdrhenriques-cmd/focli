@@ -14,6 +14,7 @@ import { Route as VoltaRouteImport } from './routes/_volta'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as EnemRouteImport } from './routes/enem'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as GuiaCronogramaDeEstudosEnemRouteImport } from './routes/guia-cronograma-de-estudos-enem'
 import { Route as GuiaTimerDeEstudoRouteImport } from './routes/guia-timer-de-estudo'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
@@ -62,6 +63,12 @@ const EntrarRoute = EntrarRouteImport.update({
   path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuiaCronogramaDeEstudosEnemRoute =
+  GuiaCronogramaDeEstudosEnemRouteImport.update({
+    id: '/guia-cronograma-de-estudos-enem',
+    path: '/guia-cronograma-de-estudos-enem',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GuiaTimerDeEstudoRoute = GuiaTimerDeEstudoRouteImport.update({
   id: '/guia-timer-de-estudo',
   path: '/guia-timer-de-estudo',
@@ -186,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/cadastro': typeof CadastroRoute
   '/enem': typeof EnemRoute
   '/entrar': typeof EntrarRoute
+  '/guia-cronograma-de-estudos-enem': typeof GuiaCronogramaDeEstudosEnemRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
@@ -215,6 +223,7 @@ export interface FileRoutesByTo {
   '/cadastro': typeof CadastroRoute
   '/enem': typeof EnemRoute
   '/entrar': typeof EntrarRoute
+  '/guia-cronograma-de-estudos-enem': typeof GuiaCronogramaDeEstudosEnemRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
@@ -246,6 +255,7 @@ export interface FileRoutesById {
   '/cadastro': typeof CadastroRoute
   '/enem': typeof EnemRoute
   '/entrar': typeof EntrarRoute
+  '/guia-cronograma-de-estudos-enem': typeof GuiaCronogramaDeEstudosEnemRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
@@ -277,6 +287,7 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/enem'
     | '/entrar'
+    | '/guia-cronograma-de-estudos-enem'
     | '/guia-timer-de-estudo'
     | '/mcp'
     | '/redefinir-senha'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/enem'
     | '/entrar'
+    | '/guia-cronograma-de-estudos-enem'
     | '/guia-timer-de-estudo'
     | '/mcp'
     | '/redefinir-senha'
@@ -336,6 +348,7 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/enem'
     | '/entrar'
+    | '/guia-cronograma-de-estudos-enem'
     | '/guia-timer-de-estudo'
     | '/mcp'
     | '/redefinir-senha'
@@ -367,6 +380,7 @@ export interface RootRouteChildren {
   CadastroRoute: typeof CadastroRoute
   EnemRoute: typeof EnemRoute
   EntrarRoute: typeof EntrarRoute
+  GuiaCronogramaDeEstudosEnemRoute: typeof GuiaCronogramaDeEstudosEnemRoute
   GuiaTimerDeEstudoRoute: typeof GuiaTimerDeEstudoRoute
   McpRoute: typeof McpRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
@@ -414,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia-cronograma-de-estudos-enem': {
+      id: '/guia-cronograma-de-estudos-enem'
+      path: '/guia-cronograma-de-estudos-enem'
+      fullPath: '/guia-cronograma-de-estudos-enem'
+      preLoaderRoute: typeof GuiaCronogramaDeEstudosEnemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guia-timer-de-estudo': {
@@ -620,6 +641,7 @@ const rootRouteChildren: RootRouteChildren = {
   CadastroRoute: CadastroRoute,
   EnemRoute: EnemRoute,
   EntrarRoute: EntrarRoute,
+  GuiaCronogramaDeEstudosEnemRoute: GuiaCronogramaDeEstudosEnemRoute,
   GuiaTimerDeEstudoRoute: GuiaTimerDeEstudoRoute,
   McpRoute: McpRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,

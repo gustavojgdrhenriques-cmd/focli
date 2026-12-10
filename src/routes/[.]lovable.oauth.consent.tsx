@@ -24,7 +24,13 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   staticData: { sitemap: false },
   ssr: false,
   head: () => ({
-    meta: [{ title: "Conectar aplicativo — Focli" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: "Conectar aplicativo — Focli" },
+      { name: "description", content: "Autorize ou recuse o acesso de um aplicativo à sua conta do Focli." },
+      { property: "og:title", content: "Conectar aplicativo — Focli" },
+      { property: "og:description", content: "Autorize ou recuse o acesso de um aplicativo à sua conta do Focli." },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   validateSearch: (s: Record<string, unknown>) => ({
     authorization_id:

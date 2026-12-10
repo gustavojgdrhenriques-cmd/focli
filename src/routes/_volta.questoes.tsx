@@ -24,7 +24,13 @@ export const Route = createFileRoute("/_volta/questoes")({
         : undefined,
   }),
   head: () => ({
-    meta: [{ title: "Questões do ENEM — Focli" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: "Questões do ENEM — Focli" },
+      { name: "description", content: "Pratique questões do ENEM por área no Focli e confira a correção de cada resposta." },
+      { property: "og:title", content: "Questões do ENEM — Focli" },
+      { property: "og:description", content: "Pratique questões do ENEM por área no Focli e confira a correção de cada resposta." },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: QuestionsPage,
 });

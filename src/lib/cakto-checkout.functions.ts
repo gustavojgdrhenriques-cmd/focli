@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -87,7 +88,8 @@ export const createCaktoCheckout = createServerFn({ method: "POST" })
       if (reserved.error || !reserved.data) return { error: cannotCheckout };
       if (data.gaClientId) {
         try {
-          await supabaseAdmin.rpc("attach_ga_client", {
+          // Not in the generated types until its migration is applied; a missing function only skips analytics.
+          await (supabaseAdmin as unknown as SupabaseClient).rpc("attach_ga_client", {
             p_user_id: context.userId,
             p_token: reserved.data,
             p_client_id: data.gaClientId,

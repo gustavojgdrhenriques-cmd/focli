@@ -10,6 +10,7 @@ describe("Public search visibility", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(sitemapStaticPaths(router)).toEqual([
       "/",
+      "/guia-cronograma-de-estudos-enem",
       "/guia-timer-de-estudo",
       "/materiais",
       "/premium",
@@ -20,6 +21,13 @@ describe("Public search visibility", () => {
     expect(isIndexablePath("/guia-timer-de-estudo")).toBe(true);
     expect(pageSeo("/guia-timer-de-estudo").links).toEqual([
       { rel: "canonical", href: "https://focli.com.br/guia-timer-de-estudo" },
+    ]);
+  });
+
+  it("allows discovery of the ENEM schedule guide with a self-referencing canonical", () => {
+    expect(isIndexablePath("/guia-cronograma-de-estudos-enem")).toBe(true);
+    expect(pageSeo("/guia-cronograma-de-estudos-enem").links).toEqual([
+      { rel: "canonical", href: "https://focli.com.br/guia-cronograma-de-estudos-enem" },
     ]);
   });
 

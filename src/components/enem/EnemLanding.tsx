@@ -324,6 +324,12 @@ export function EnemLanding() {
             >
               Guia do timer de estudo
             </Link>
+            <Link
+              className="enem-link inline-flex min-h-11 items-center"
+              to="/guia-cronograma-de-estudos-enem"
+            >
+              Cronograma de estudos para o ENEM
+            </Link>
             <a
               className="enem-link inline-flex min-h-11 items-center"
               href="https://www.instagram.com/usefocli_/"

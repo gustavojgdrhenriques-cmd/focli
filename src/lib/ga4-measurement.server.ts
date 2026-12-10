@@ -1,3 +1,4 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { CaktoOrderNotice } from "@/lib/cakto-webhook.server";
 
@@ -29,7 +30,8 @@ export async function notifyCaktoCheckoutCompleted(
     if (!measurementId || !apiSecret || !MEASUREMENT_ID.test(measurementId)) return;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const context = await supabaseAdmin
+    // Not in the generated types until its migration is applied; a missing function only skips analytics.
+    const context = await (supabaseAdmin as unknown as SupabaseClient)
       .rpc("ga4_checkout_context", {
         p_environment: "live",
         p_order_id: notice.orderId,

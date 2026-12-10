@@ -26,4 +26,6 @@
 - [x] Create the requested public study-timer guide, link it from the homepage, verify search policy and guest flow without publishing.
 - [ ] Open a draft PR for the guide (requires an available repository PR integration).
 - [x] Fix only the selected mission/focus arbitrary-XP findings with database-derived rewards, preserving existing records and owner access.
-- [x] Validate the selected XP fixes in isolated PostgreSQL (91 tests passed) and mark only those two security findings fixed.
+- [x] Validate the selected XP fixes in isolated PostgreSQL (91 tests passed) and mark only those two security findings fixed.- [x] Give every route its own share preview text (SEO finding) and verify.
+- [x] Research ENEM study-planning demand in Semrush and create the ENEM schedule guide (1,300 searches/mo, low difficulty); live only after publication.
+- [ ] Apply the committed GA4 checkout-client migration to the hosted database (requires owner approval; purchase analytics is skipped until then).

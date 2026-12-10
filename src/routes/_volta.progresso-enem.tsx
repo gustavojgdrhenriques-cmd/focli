@@ -8,7 +8,13 @@ import { practiceStreak } from "@/lib/enem/attempts";
 export const Route = createFileRoute("/_volta/progresso-enem")({
   staticData: { sitemap: false },
   head: () => ({
-    meta: [{ title: "Progresso no ENEM — Focli" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: "Progresso no ENEM — Focli" },
+      { name: "description", content: "Acompanhe seus acertos e sua sequência de prática por área do ENEM no Focli." },
+      { property: "og:title", content: "Progresso no ENEM — Focli" },
+      { property: "og:description", content: "Acompanhe seus acertos e sua sequência de prática por área do ENEM no Focli." },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: Progress,
 });
