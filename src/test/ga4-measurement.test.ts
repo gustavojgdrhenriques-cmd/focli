@@ -85,6 +85,7 @@ describe("server checkout_completed", () => {
   beforeEach(() => {
     vi.stubEnv("GA4_MEASUREMENT_ID", measurementId);
     vi.stubEnv("GA4_API_SECRET", apiSecret);
+    vi.stubEnv("GA4_DEBUG_MODE", "");
     vi.stubEnv("CAKTO_WEBHOOK_SECRET", secret);
     vi.stubEnv("CAKTO_CHECKOUT_ENABLED", "false");
     vi.spyOn(Date, "now").mockReturnValue(Number(timestamp) * 1000);
@@ -133,6 +134,7 @@ describe("server checkout_completed", () => {
             provider: "cakto",
             plan: "premium_quarterly",
             engagement_time_msec: 1,
+            transaction_id: "order-synthetic-01",
           },
         },
       ],
@@ -142,6 +144,47 @@ describe("server checkout_completed", () => {
       p_order_id: "order-synthetic-01",
     });
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain(apiSecret);
+  });
+
+  it("adds debug_mode only when GA4_DEBUG_MODE is true", async () => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => {
+      return new Response(null, { status: 204 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    vi.stubEnv("GA4_DEBUG_MODE", "true");
+    await notifyCaktoCheckoutCompleted(notice(), "applied");
+    const debugParams = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)).events[0].params;
+    expect(debugParams.debug_mode).toBe(1);
+    expect(debugParams.transaction_id).toBe("order-synthetic-01");
+
+    fetchMock.mockClear();
+    vi.stubEnv("GA4_DEBUG_MODE", "1");
+    await notifyCaktoCheckoutCompleted(notice(), "applied");
+    expect(
+      JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)).events[0].params.debug_mode,
+    ).toBeUndefined();
+  });
+
+  it("retries once on a network error or 5xx and not on a 4xx", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("network"))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(notifyCaktoCheckoutCompleted(notice(), "applied")).resolves.toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    fetchMock.mockReset();
+    fetchMock
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    await notifyCaktoCheckoutCompleted(notice(), "applied");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    fetchMock.mockReset();
+    fetchMock.mockResolvedValue(new Response(null, { status: 400 }));
+    await notifyCaktoCheckoutCompleted(notice(), "applied");
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it("does not send again when the webhook is redelivered", async () => {
@@ -208,7 +251,7 @@ describe("server checkout_completed", () => {
       p_paid_from: paidAt,
       p_paid_until: new Date(Date.parse(paidAt) + 90 * 86_400_000).toISOString(),
     });
-    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 
   it("does not send when a redelivered webhook is acknowledged", async () => {
