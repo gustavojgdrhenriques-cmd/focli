@@ -327,6 +327,15 @@ function Foco() {
 
   const finish = async (automatic = false) => {
     if (finishing.current) return;
+    if ((!userId || localOnly || !attempt) && (!locallyStarted.current || (running && endsAt.current !== null ? countdownSecondsUntil(endsAt.current) : left) > 0)) {
+      toast.error("Complete o tempo do timer para liberar os pontos.");
+      return;
+    }
+    if (userId && (localOnly || !attempt)) {
+      setRunning(false);
+      setCompetitiveNotice("Sessão local concluída sem pontos. Inicie uma sessão confirmada no servidor para pontuar.");
+      return;
+    }
     finishing.current = true;
     setBusy(true);
     try {
@@ -335,14 +344,18 @@ function Foco() {
           const result = await manageValidatedFocus("complete", { attemptId: attempt.id, revision: attempt.revision });
           if (accountRef.current !== userId) return;
           setAttempt(result.attempt);
+          if (result.attempt?.status !== "completed") {
+            setRunning(false);
+            setCompetitiveNotice("A sessão não foi concluída no servidor e não liberou pontos.");
+            return;
+          }
           setCompetitiveNotice(result.event
             ? `${result.event.competitive_xp} XP competitivo confirmados para ${result.event.competitive_date} (UTC).`
-            : result.attempt?.status === "expired"
-              ? "A sessão expirou sem XP competitivo. O progresso geral permanece disponível."
-              : "Sessão sem minutos competitivos elegíveis.");
+            : "Sessão confirmada pelo servidor.");
         } catch {
           if (accountRef.current !== userId) return;
-          setCompetitiveNotice("O tempo competitivo não foi confirmado. Sincronize para verificar o resultado.");
+          setCompetitiveNotice("Complete todo o tempo da sessão. Se o timer já terminou, sincronize para confirmar os pontos.");
+          return;
         }
       }
       if (automatic && !locallyStarted.current) {
@@ -440,8 +453,8 @@ function Foco() {
         <p className="mt-5 text-[0.75rem] italic text-primary">“Você não precisa ir rápido. Só precisa ir.”</p>
         <div className="mx-auto mt-8 flex max-w-md flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-input bg-primary-softer p-4 text-left">
           <div>
-            <p className="text-[0.75rem] font-semibold">Terminou antes?</p>
-            <p className="text-[0.65rem] text-subtle">Registre a sessão como concluída agora.</p>
+            <p className="text-[0.75rem] font-semibold">Complete o tempo escolhido</p>
+            <p className="text-[0.65rem] text-subtle">Os pontos são liberados após a sessão completa.</p>
           </div>
           <button onClick={() => void finish()} disabled={busy} className="btn-outline min-h-11 px-4 py-2 text-sm disabled:opacity-60">Concluir sessão</button>
         </div>

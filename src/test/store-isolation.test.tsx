@@ -38,6 +38,10 @@ vi.mock("@/integrations/supabase/client", () => ({
         return { data: { subscription: { unsubscribe() {} } } };
       },
     },
+    rpc: (name: string, values: unknown) => {
+      mock.calls.push({ table: name, operation: "rpc", values });
+      return mock.write();
+    },
     from: (table: string) => {
       let mutation = false;
       const builder = {
@@ -278,6 +282,14 @@ describe("read failures preserve confirmed and local data", () => {
       expect(observed.dataError).toBeNull();
     },
   );
+  it("account addSession only refreshes server history and cannot invent rewards", async () => {
+    await mount();
+    await signIn("A");
+    await act(async () => { await observed.addSession(180); });
+    expect(observed.state.sessions).toHaveLength(0);
+    expect(mock.calls.some((call) => call.table === "focus_sessions" && call.operation === "insert")).toBe(false);
+  });
+
   it("preserves loaded data and local writes on failed same-user token refresh and retry", async () => {
     await mount();
     await signIn("A");
@@ -307,13 +319,13 @@ describe("read failures preserve confirmed and local data", () => {
       refresh = observed.refreshData();
     });
     await act(async () => {
-      await observed.addSession(25);
+      await observed.updateProfile({ mascot_name: "Confirmed" });
     });
     await act(async () => {
       old.resolve({ data: [], error: null });
       await refresh;
     });
-    expect(observed.state.sessions).toHaveLength(1);
+    expect(observed.state.profile.mascot_name).toBe("Confirmed");
   });
   it("preserves corrupt guest storage instead of overwriting it with defaults", async () => {
     localStorage.setItem("volta-guest", "1");

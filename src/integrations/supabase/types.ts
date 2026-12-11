@@ -461,6 +461,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      claim_verified_mission: {
+        Args: { p_mission_key: string }
+        Returns: boolean
+      }
       enem_study_snapshot: { Args: Record<PropertyKey, never>; Returns: Json }
       enem_study_solution: { Args: { p_question_id: string }; Returns: Json }
       enem_submit_attempt: {

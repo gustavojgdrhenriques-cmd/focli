@@ -439,7 +439,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     if ("error" in result) throw new Error(result.error);
     return result.statistics;
   };
-  const today = todayKey();
+  const today = session?.user.id ? new Date().toISOString().slice(0, 10) : todayKey();
   const todayMissions = useMemo(
     () => new Set(state.missions.filter((m) => m.day === today).map((m) => m.mission_key)),
     [state.missions, today],
@@ -454,12 +454,16 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     if (todayMissions.has(key)) return false;
     const mission = MISSIONS.find((m) => m.key === key);
     if (!mission) return false;
+    if (!uid && key === "ciclo" && !state.sessions.some((s) => todayKey(new Date(s.created_at)) === today))
+      throw new Error("Conclua uma sessão de foco hoje antes de registrar sua vitória.");
     const row = { mission_key: key, day: today, xp: mission.xp };
     if (uid) {
-      const { error } = await supabase.from("mission_completions").insert({ ...row, user_id: uid });
+      const { data, error } = await supabase.rpc("claim_verified_mission", { p_mission_key: key });
       assertIdentity();
-      if (error?.code === "23505") return false;
       if (error) throw error;
+      await loadUser(uid);
+      assertIdentity();
+      return data === true;
     }
     mutationVersion.current += 1;
     setState((s) => (current(epoch) ? { ...s, missions: [...s.missions, row] } : s));
@@ -469,11 +473,11 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     assertIdentity();
     const row = { minutes, xp: SESSION_XP, created_at: new Date().toISOString() };
     if (uid) {
-      const { error } = await supabase
-        .from("focus_sessions")
-        .insert({ minutes, xp: SESSION_XP, user_id: uid });
+      // Verified completion already writes the reward atomically in the database.
+      // This method only refreshes account history; callers cannot mint a session.
+      await loadUser(uid);
       assertIdentity();
-      if (error) throw error;
+      return;
     }
     mutationVersion.current += 1;
     setState((s) => (current(epoch) ? { ...s, sessions: [...s.sessions, row] } : s));

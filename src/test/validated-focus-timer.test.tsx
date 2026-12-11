@@ -103,7 +103,7 @@ describe("validated focus timer integration with synthetic auth", () => {
     expect(screen.getByText(/0 XP competitivo confirmados/)).toBeInTheDocument();
   });
 
-  it("keeps the guest timer local without any RPC", async () => {
+  it("does not award a guest session before the full timer", async () => {
     mock.mode = "guest";
     render(<Foco />);
     expect(screen.getByText(/Modo visitante/)).toBeInTheDocument();
@@ -111,16 +111,27 @@ describe("validated focus timer integration with synthetic auth", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pausar/i }));
     expect(screen.getByRole("button", { name: /Continuar/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Concluir sessão/i }));
-    await waitFor(() => expect(mock.addSession).toHaveBeenCalledWith(15));
+    expect(mock.addSession).not.toHaveBeenCalled();
+    expect(mock.completeMission).not.toHaveBeenCalled();
     expect(mock.manage).not.toHaveBeenCalled();
   });
 
   it("keeps keyboard focus in the completion dialog and restores it on Escape", async () => {
     mock.mode = "guest";
+    const ticks: (() => void)[] = [];
+    const original = globalThis.setInterval;
+    vi.spyOn(globalThis, "setInterval").mockImplementation((handler, timeout, ...args) => {
+      if (timeout === 250 && typeof handler === "function") ticks.push(handler as () => void);
+      return original(handler, timeout, ...args);
+    });
+    const now = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
     render(<Foco />);
     const complete = screen.getByRole("button", { name: /Concluir sessão/i });
     complete.focus();
-    fireEvent.click(complete);
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    clock.mockReturnValue(now + 900_000);
+    act(() => ticks.at(-1)!());
     const dialog = await screen.findByRole("dialog", { name: /Você voltou para você/i });
     const home = screen.getByRole("link", { name: /Voltar para Hoje/i });
     const again = screen.getByRole("button", { name: /Fazer outra sessão/i });
@@ -132,6 +143,23 @@ describe("validated focus timer integration with synthetic auth", () => {
     expect(again).toHaveFocus();
     fireEvent.keyDown(dialog, { key: "Escape" });
     await waitFor(() => expect(complete).toHaveFocus());
+  });
+
+  it("does not record account XP when the server rejects an early completion", async () => {
+    mock.manage.mockImplementation(async (action: string) => {
+      if (action === "get") return { attempt: null, event: null };
+      if (action === "start") return { attempt, event: null, created: true };
+      throw new Error("Focus duration not completed");
+    });
+    render(<Foco />);
+    await waitFor(() => expect(screen.getByRole("button", { name: /Iniciar foco/i })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: /Iniciar foco/i }));
+    await screen.findByText("Sessão iniciada no servidor.");
+    fireEvent.click(screen.getByRole("button", { name: /Concluir sessão/i }));
+    await screen.findByText(/Complete todo o tempo da sessão/);
+    expect(mock.addSession).not.toHaveBeenCalled();
+    expect(mock.completeMission).not.toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("does not automatically duplicate legacy XP when a recovered attempt finishes", async () => {

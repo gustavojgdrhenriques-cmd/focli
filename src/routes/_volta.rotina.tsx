@@ -67,7 +67,7 @@ function Hoje() {
       setNote("");
       if (ok) toast.success("Vitória registrada! +15 XP");
     } catch {
-      toast.error("Não deu para salvar agora.");
+      toast.error("Conclua uma sessão de foco hoje antes de registrar sua vitória.");
     }
   };
 

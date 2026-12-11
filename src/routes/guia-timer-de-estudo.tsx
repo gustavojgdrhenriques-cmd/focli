@@ -94,9 +94,9 @@ function StudyTimerGuide() {
             <ol className="mt-4 list-decimal space-y-3 pl-6">
               <li>Na tela Foco, selecione 5, 15, 25 ou 45 minutos e escolha <strong className="text-foreground">Iniciar foco</strong>.</li>
               <li>Trabalhe na tarefa escolhida. Se precisar interromper, use <strong className="text-foreground">Pausar</strong> e depois <strong className="text-foreground">Continuar</strong>.</li>
-              <li>Ao chegar a zero, a sessão é registrada. Se encerrar antes, você pode usar <strong className="text-foreground">Concluir sessão</strong>.</li>
+              <li>Complete todo o tempo escolhido para registrar a sessão e liberar os pontos. Pausas não contam como tempo de foco.</li>
             </ol>
-            <p className="mt-4 border-l-2 border-primary pl-4">Ao concluir antes, o Focli registra a duração escolhida para a sessão, não o tempo exato que passou. Por isso, os minutos registrados não são uma medição precisa do tempo efetivamente estudado.</p>
+            <p className="mt-4 border-l-2 border-primary pl-4">Encerrar antes do tempo não libera pontos. Com uma conta, o servidor confirma a duração completa; se a confirmação estiver indisponível, o timer pode funcionar localmente, mas sem salvar pontos na conta.</p>
           </section>
 
           <section aria-labelledby="pausa">

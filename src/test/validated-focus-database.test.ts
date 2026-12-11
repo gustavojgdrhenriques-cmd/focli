@@ -89,11 +89,11 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     }
   });
 
-  it("immediate completion earns zero and never credits the selected duration", async () => {
+  it("rejects immediate completion without recording or awarding a session", async () => {
     const attempt = (await start(alice, 1500)).attempt!;
-    const result = await transition(alice, "complete", attempt);
-    expect(result.event?.["competitive_xp"]).toBe(0);
-    expect(result.attempt?.["status"]).toBe("completed");
+    await expect(transition(alice, "complete", attempt)).rejects.toMatchObject({ code: "22023" });
+    expect(await db`select id from public.focus_sessions where user_id=${alice}`).toHaveLength(0);
+    expect(await db`select id from public.focus_competitive_events where user_id=${alice}`).toHaveLength(0);
   });
 
   it("credits elapsed full minutes, bounded by the selected duration", async () => {
@@ -116,9 +116,9 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     expect((await transition(alice, "resume", paused.attempt!)).attempt?.["revision"]).toBe(
       resumed.attempt?.["revision"],
     );
-    await advanceRunning(attempt["id"] as string, 3);
+    await advanceRunning(attempt["id"] as string, 13);
     const result = await transition(alice, "complete", resumed.attempt!);
-    expect(result.event?.["competitive_xp"]).toBe(5);
+    expect(result.event?.["competitive_xp"]).toBe(15);
     const stale = await transition(alice, "pause", attempt);
     expect(stale.event?.["id"]).toBe(result.event?.["id"]);
     expect(
@@ -161,7 +161,7 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     expect(rows[0]?.["sunday"].toISOString().slice(0, 10)).toBe("2026-10-25");
     expect(rows[0]?.["monday"].toISOString().slice(0, 10)).toBe("2026-10-26");
     const attempt = (await start()).attempt!;
-    await advanceRunning(attempt["id"] as string, 1);
+    await advanceRunning(attempt["id"] as string, 5);
     const event = (await transition(alice, "complete", attempt)).event!;
     expect(event["competitive_date"]).toBe(new Date().toISOString().slice(0, 10));
   });
@@ -186,7 +186,7 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     const [legacy] =
       await db`select (select sum(xp) from public.focus_sessions where user_id=${alice}) as focus_xp,
       (select sum(xp) from public.mission_completions where user_id=${alice}) as mission_xp`;
-    expect(Number(legacy?.["focus_xp"])).toBe(20);
+    expect(Number(legacy?.["focus_xp"])).toBe(40);
     expect(Number(legacy?.["mission_xp"])).toBe(10);
     expect(
       await db`select id from public.focus_competitive_events where user_id=${alice}`,
@@ -229,6 +229,7 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
 
   it("blocks direct deletion of competitive events", async () => {
     const attempt = (await start()).attempt!;
+    await advanceRunning(attempt["id"] as string, 5);
     await transition(alice, "complete", attempt);
     await expect(
       db.begin(async (sql) => {
@@ -265,12 +266,12 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     expect((await asUser(bob, "get", attempt["id"] as string)).attempt).toBeNull();
   });
 
-  it("paused completion credits only accumulated full minutes", async () => {
+  it("paused completion cannot count time spent paused", async () => {
     const attempt = (await start(alice, 900)).attempt!;
     await advanceRunning(attempt["id"] as string, 2);
     const paused = (await transition(alice, "pause", attempt)).attempt!;
-    const result = await transition(alice, "complete", paused);
-    expect(result.event?.["competitive_xp"]).toBe(2);
+    await expect(transition(alice, "complete", paused)).rejects.toMatchObject({ code: "22023" });
+    expect(await db`select id from public.focus_sessions where user_id=${alice}`).toHaveLength(0);
   });
 
   it("expires a session during recovery without credit", async () => {
@@ -325,6 +326,8 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
   it("applies RLS to competitive event reads across two identities", async () => {
     const own = (await start(alice)).attempt!;
     const other = (await start(bob)).attempt!;
+    await advanceRunning(own["id"] as string, 5);
+    await advanceRunning(other["id"] as string, 5);
     const ownEvent = (await transition(alice, "complete", own)).event!;
     const otherEvent = (await transition(bob, "complete", other)).event!;
     const visible = await db.begin(async (sql) => {
