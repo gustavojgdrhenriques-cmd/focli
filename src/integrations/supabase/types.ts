@@ -453,6 +453,10 @@ export type Database = {
         }
         Returns: string
       }
+      attach_ga_client: {
+        Args: { p_client_id: string; p_token: string; p_user_id: string }
+        Returns: boolean
+      }
       cakto_membership_status: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -470,6 +474,10 @@ export type Database = {
       focus_competitive_day: {
         Args: { p_completed_at: string }
         Returns: string
+      }
+      ga4_checkout_context: {
+        Args: { p_environment: string; p_order_id: string }
+        Returns: Json
       }
       has_premium_access: { Args: Record<PropertyKey, never>; Returns: boolean }
       manage_checkout_attempt: {
