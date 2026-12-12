@@ -42,7 +42,7 @@ export const MATERIAIS_ARTICLES: readonly MateriaisArticle[] = [
       "Resolva questões oficiais do ENEM com gabarito na hora, direto no navegador. Comece grátis com até 5 questões por dia e veja onde errou.",
     h1: "Questões do ENEM com gabarito: como praticar online",
     breadcrumb: "Questões do ENEM com gabarito",
-    body: fillMateriaisDatePlaceholders(questoesBody),
+    body: questoesBody,
   },
   {
     slug: "caderno-de-erros-enem",
@@ -51,7 +51,7 @@ export const MATERIAIS_ARTICLES: readonly MateriaisArticle[] = [
       "Veja o que é um caderno de erros, o que anotar em cada questão e como revisar. No Focli Plus, o Caderno de Erros reúne as questões que você errou.",
     h1: "Caderno de erros para o ENEM: como fazer e usar",
     breadcrumb: "Caderno de erros para o ENEM",
-    body: fillMateriaisDatePlaceholders(cadernoDeErrosBody),
+    body: cadernoDeErrosBody,
   },
   {
     slug: "como-estudar-por-questoes-enem",
@@ -60,7 +60,7 @@ export const MATERIAIS_ARTICLES: readonly MateriaisArticle[] = [
       "Aprenda a estudar por questões para o ENEM: como escolher o bloco, quando ver o gabarito e como usar os erros para decidir o que revisar.",
     h1: "Como estudar por questões para o ENEM",
     breadcrumb: "Como estudar por questões para o ENEM",
-    body: fillMateriaisDatePlaceholders(comoEstudarBody),
+    body: comoEstudarBody,
   },
 ];
 
@@ -72,15 +72,10 @@ function articleDateLabel(iso: string): string {
   return `${Number(match[3])} de ${month} de ${match[1]}`;
 }
 
-// Longer ISO forms are replaced first so a short token that is only their prefix is not left behind.
-export function fillMateriaisDatePlaceholders(markdown: string): string {
+export function materiaisArticleByline(): string {
   const published = articleDateLabel(MATERIAIS_ARTICLE_DATES.datePublished);
   const modified = articleDateLabel(MATERIAIS_ARTICLE_DATES.dateModified);
-  return markdown
-    .replace(/\[DATA DE PUBLICAÇÃO EM ISO 8601[^\]]*\]/g, published)
-    .replace(/\[DATA DE ATUALIZAÇÃO EM ISO 8601[^\]]*\]/g, modified)
-    .replaceAll("[DATA DE PUBLICAÇÃO]", published)
-    .replaceAll("[DATA DE ATUALIZAÇÃO]", modified);
+  return `Por Equipe Focli · Publicado em ${published} · Atualizado em ${modified}`;
 }
 
 export function getMateriaisArticle(slug: string): MateriaisArticle | undefined {

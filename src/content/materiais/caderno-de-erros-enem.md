@@ -1,7 +1,5 @@
 # Caderno de erros para o ENEM: como fazer e usar
 
-Por Equipe Focli · Publicado em [DATA DE PUBLICAÇÃO] · Atualizado em [DATA DE ATUALIZAÇÃO]
-
 > **Resposta rápida:** Caderno de erros é um registro das questões que você errou, com o motivo e o que revisar. Para o ENEM, anote o assunto, o que você marcou, a resposta certa e a causa do erro: conteúdo, interpretação, atenção ou conta. Depois, refaça a questão antes de reler a explicação.
 
 Todo mundo erra questão do ENEM. A diferença está no que você faz depois. Quem só olha o gabarito e segue em frente tende a repetir o mesmo tipo de erro. Quem registra, entende a causa e volta depois para refazer transforma o erro em plano de estudo. É isso que o caderno de erros faz, e dá para montar o seu hoje no papel ou num documento. Na Focli, o Caderno de Erros automático é um recurso do Focli Plus. Qualquer pessoa pode [começar a praticar grátis](https://focli.com.br/questoes?sessao=missao), com até 5 questões por dia.

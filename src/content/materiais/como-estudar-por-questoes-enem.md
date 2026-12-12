@@ -1,7 +1,5 @@
 # Como estudar por questões para o ENEM
 
-Por Equipe Focli · Publicado em [DATA DE PUBLICAÇÃO] · Atualizado em [DATA DE ATUALIZAÇÃO]
-
 > **Resposta rápida:** Estudar por questões é aprender resolvendo: você faz um bloco curto de uma área, responde antes de ver o gabarito, confere o resultado e separa os erros para revisar. Repita o ciclo com constância e use os erros para decidir o que estudar a seguir.
 
 Muita gente passa semanas assistindo aula e só vai testar o que aprendeu perto da prova. Estudar por questões inverte a ordem: você começa pela prática, descobre onde está o buraco e estuda a teoria com um objetivo claro. Neste guia, você vê um passo a passo de sessão que dá para repetir todo dia, sem enrolação.

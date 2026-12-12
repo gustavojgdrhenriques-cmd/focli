@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Fragment, type ReactNode } from "react";
 import { Mascot } from "@/components/volta/Mascot";
-import { fillMateriaisDatePlaceholders } from "@/lib/materiais-articles";
+import { materiaisArticleByline } from "@/lib/materiais-articles";
 import { SITE_ORIGIN } from "@/lib/seo";
 
 type Inline =
@@ -303,7 +303,7 @@ function renderBlocks(blocks: Block[], used: Map<string, number>): ReactNode[] {
 }
 
 export function MateriaisMarkdown({ source }: { source: string }) {
-  const blocks = parseBlocks(fillMateriaisDatePlaceholders(source));
+  const blocks = parseBlocks(source);
   const lead: Block[] = [];
   const sections: Block[][] = [];
   for (const block of blocks) {
@@ -314,6 +314,7 @@ export function MateriaisMarkdown({ source }: { source: string }) {
       if (current) current.push(block);
     }
   }
+  const title = lead[0]?.type === "h1" ? lead[0] : undefined;
   const used = new Map<string, number>();
   return (
     <>
@@ -322,7 +323,11 @@ export function MateriaisMarkdown({ source }: { source: string }) {
           <p className="enem-kicker">Guia de estudo · Focli</p>
           <Mascot float={false} className="hidden w-20 shrink-0 sm:block" />
         </div>
-        <div className="mt-4 space-y-4">{renderBlocks(lead, used)}</div>
+        <div className="mt-4 space-y-4">
+          {title ? renderBlocks([title], used) : null}
+          <p>{materiaisArticleByline()}</p>
+          {renderBlocks(title ? lead.slice(1) : lead, used)}
+        </div>
       </header>
       {sections.map((section, index) => {
         const heading = section[0];

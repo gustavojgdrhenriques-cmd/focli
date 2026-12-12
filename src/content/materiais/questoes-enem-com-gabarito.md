@@ -1,7 +1,5 @@
 # Questões do ENEM com gabarito: como praticar online
 
-Por Equipe Focli · Publicado em [DATA DE PUBLICAÇÃO] · Atualizado em [DATA DE ATUALIZAÇÃO]
-
 > **Resposta rápida:** Você pode praticar questões do ENEM com gabarito na Focli, direto no navegador: são 3.100+ questões das provas do Inep. Responda primeiro, veja o gabarito na hora e acompanhe seu progresso por área. No plano gratuito, são até 5 questões por dia, sem cadastro obrigatório.
 
 Quem estuda para o ENEM sabe: ler a matéria dá a sensação de progresso, mas é resolvendo questão que você descobre o que realmente ficou. O problema é que achar questões oficiais, com gabarito confiável e sem perder meia hora procurando PDF, atrapalha a rotina. Este guia mostra onde estão as questões oficiais, como usar o gabarito a seu favor e o que a Focli oferece de graça.

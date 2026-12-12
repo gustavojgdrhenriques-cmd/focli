@@ -10,14 +10,15 @@ import {
 import { cleanup, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
+import cadernoDeErrosBody from "@/content/materiais/caderno-de-erros-enem.md?raw";
+import comoEstudarBody from "@/content/materiais/como-estudar-por-questoes-enem.md?raw";
+import questoesBody from "@/content/materiais/questoes-enem-com-gabarito.md?raw";
 import { MATERIAIS_ARTICLES } from "@/lib/materiais-articles";
 import { MateriaisMarkdown } from "@/lib/materiais-markdown";
 import { routeTree } from "@/routeTree.gen";
 
 const FIXTURE = `
 # Título de teste
-
-Publicado em [DATA DE PUBLICAÇÃO] · Atualizado em [DATA DE ATUALIZAÇÃO] [DATA DE PUBLICAÇÃO EM ISO 8601, ex.: AAAA-MM-DD]
 
 > **Resposta rápida:** um recorte.
 
@@ -60,6 +61,14 @@ async function loadRouter(path: string) {
   return router;
 }
 
+describe("Study article sources", () => {
+  it("keeps date placeholders out of the raw articles", () => {
+    for (const raw of [questoesBody, cadernoDeErrosBody, comoEstudarBody]) {
+      expect(raw).not.toContain("[DATA");
+    }
+  });
+});
+
 describe("Study article markdown", () => {
   afterEach(cleanup);
 
@@ -76,7 +85,7 @@ describe("Study article markdown", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Um passo" })).toBeInTheDocument();
     expect(screen.getByText(/Publicado em 12 de dezembro de 2026/)).toBeInTheDocument();
     expect(screen.getByText(/Atualizado em 12 de dezembro de 2026/)).toBeInTheDocument();
-    expect(container.textContent).not.toContain("[DATA DE");
+    expect(container.textContent).not.toContain("[DATA");
     expect(screen.getByText("negrito").tagName).toBe("STRONG");
     expect(screen.getByText("dois").closest("li")?.parentElement?.tagName).toBe("UL");
     expect(screen.getByText("primeiro").closest("ol")).not.toBeNull();
@@ -123,13 +132,14 @@ describe("Study article pages", () => {
 
   for (const article of MATERIAIS_ARTICLES) {
     it(`renders ${article.slug} with its copy, canonical and JSON-LD`, async () => {
-      expect(article.body).not.toContain("[DATA DE");
-      expect(article.body).toContain("12 de dezembro de 2026");
+      expect(article.body).not.toContain("[DATA");
 
       const router = await loadRouter(`/materiais/${article.slug}`);
       const { container } = render(<RouterProvider router={router} />);
       expect(screen.getByRole("heading", { level: 1, name: article.h1 })).toBeInTheDocument();
-      expect(container.textContent).not.toContain("[DATA DE");
+      expect(screen.getByText(/Publicado em 12 de dezembro de 2026/)).toBeInTheDocument();
+      expect(screen.getByText(/Atualizado em 12 de dezembro de 2026/)).toBeInTheDocument();
+      expect(container.textContent).not.toContain("[DATA");
       expect(screen.getByRole("link", { name: "Materiais" })).toHaveAttribute("href", "/materiais");
 
       const head = renderToStaticMarkup(
@@ -143,7 +153,7 @@ describe("Study article pages", () => {
         `rel="canonical" href="https://focli.com.br/materiais/${article.slug}"`,
       );
       expect(head).not.toContain("FAQPage");
-      expect(head).not.toContain("[DATA DE");
+      expect(head).not.toContain("[DATA");
 
       const scripts = [
         ...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g),
