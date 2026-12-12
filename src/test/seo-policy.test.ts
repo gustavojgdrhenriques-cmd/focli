@@ -19,14 +19,14 @@ describe("Public search visibility", () => {
     ]);
     const entries = sitemapEntries(paths);
     expect(entries).toEqual([
-      { path: "/", lastmod: "2026-11-08" },
+      { path: "/", lastmod: "2026-12-10" },
       { path: "/guia-cronograma-de-estudos-enem", lastmod: "2026-12-10" },
       { path: "/guia-timer-de-estudo", lastmod: "2026-12-11" },
       { path: "/materiais", lastmod: "2026-12-02" },
       { path: "/premium", lastmod: "2026-12-09" },
     ]);
     const xml = sitemapXML("https://focli.com.br", entries);
-    expect(xml).toContain("<loc>https://focli.com.br/</loc><lastmod>2026-11-08</lastmod>");
+    expect(xml).toContain("<loc>https://focli.com.br/</loc><lastmod>2026-12-10</lastmod>");
     expect(xml).toContain("<loc>https://focli.com.br/premium</loc><lastmod>2026-12-09</lastmod>");
     expect(xml).toContain(
       "<loc>https://focli.com.br/guia-timer-de-estudo</loc><lastmod>2026-12-11</lastmod>",

@@ -4,9 +4,9 @@ import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap
 
 const BASE_URL = "https://focli.com.br";
 
-// Last content commit on each route file. Fixed so a rebuild does not look like an edit.
+// Fixed dates for visible content. Home follows EnemLanding.tsx, which renders /.
 const SITEMAP_LASTMOD: Record<string, string> = {
-  "/": "2026-11-08",
+  "/": "2026-12-10",
   "/guia-cronograma-de-estudos-enem": "2026-12-10",
   "/guia-timer-de-estudo": "2026-12-11",
   "/materiais": "2026-12-02",
