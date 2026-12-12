@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bookmark, ExternalLink, FileText, Lightbulb, Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { ExamLibrary } from "@/components/enem/ExamLibrary";
@@ -328,6 +328,14 @@ function StudyLibrary() {
             </li>
           ))}
         </ul>
+        <p className="text-sm">
+          <Link
+            to="/guia-timer-de-estudo"
+            className="enem-link inline-flex min-h-11 items-center font-semibold"
+          >
+            Como usar um timer de estudo em sessões curtas
+          </Link>
+        </p>
       </section>
     </div>
   );

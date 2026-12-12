@@ -458,6 +458,14 @@ function Foco() {
           </div>
           <button onClick={() => void finish()} disabled={busy} className="btn-outline min-h-11 px-4 py-2 text-sm disabled:opacity-60">Concluir sessão</button>
         </div>
+        <p className="mt-3 text-center">
+          <Link
+            to="/guia-timer-de-estudo"
+            className="inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-4"
+          >
+            Veja como usar o timer em sessões curtas
+          </Link>
+        </p>
       </section>
 
       {celebrate !== null && (
