@@ -71,4 +71,44 @@ describe.skipIf(!isolatedPgEnabled)("verified progress rewards", () => {
     expect(await db`select id from public.focus_sessions where user_id=${alice}`).toHaveLength(1);
     expect(await db`select id from public.mission_completions where user_id=${alice}`).toHaveLength(2);
   });
+  it("accepts one São Paulo day when 20:30 and 21:10 fall on different UTC dates", async () => {
+    await complete();
+    // 21:00 in São Paulo is 00:00 UTC. The session sits on the other side of that boundary from the claim clock.
+    await db`update public.validated_focus_attempts set completed_at = case
+      when (clock_timestamp() at time zone 'America/Sao_Paulo')::time >= time '21:00'
+        then (((clock_timestamp() at time zone 'America/Sao_Paulo')::date + time '20:30') at time zone 'America/Sao_Paulo')
+      else (((clock_timestamp() at time zone 'America/Sao_Paulo')::date + time '21:10') at time zone 'America/Sao_Paulo')
+    end where user_id=${alice}`;
+    const [bounds] = await db`select
+      (completed_at at time zone 'UTC')::date <> (clock_timestamp() at time zone 'UTC')::date as crosses_utc,
+      (completed_at at time zone 'America/Sao_Paulo')::date
+        = (clock_timestamp() at time zone 'America/Sao_Paulo')::date as same_local
+      from public.validated_focus_attempts where user_id=${alice}`;
+    expect(bounds).toMatchObject({ crosses_utc: true, same_local: true });
+    expect(
+      (await asUser("select public.claim_verified_mission('ciclo') as created"))[0]?.["created"],
+    ).toBe(true);
+  });
+  it("stores local day D for a session completed at 22:00 in São Paulo", async () => {
+    const rows = await asUser(
+      "select public.manage_validated_focus('start',null,300,null) as result",
+    );
+    const attempt = rows[0]?.["result"].attempt as { id: string };
+    await db`update public.validated_focus_attempts
+      set status='completed', accumulated_seconds=selected_duration_seconds,
+          completed_at=timestamptz '2026-12-12 22:00:00-03', running_since=null
+      where id=${attempt.id}`;
+    const [mission] = await db`select day::text as day from public.mission_completions
+      where user_id=${alice} and mission_key='comece'`;
+    expect(mission?.["day"]).toBe("2026-12-12");
+  });
+  it("refuses a vitória for a session on the previous São Paulo day", async () => {
+    await complete();
+    await db`update public.validated_focus_attempts
+      set completed_at=((((clock_timestamp() at time zone 'America/Sao_Paulo')::date - 1) + time '22:00') at time zone 'America/Sao_Paulo')
+      where user_id=${alice}`;
+    await expect(asUser("select public.claim_verified_mission('ciclo')")).rejects.toMatchObject({
+      code: "22023",
+    });
+  });
 });

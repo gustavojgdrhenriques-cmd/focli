@@ -1,8 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
+import { materiaisSitemapEntries } from "@/lib/materiais-articles";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 const BASE_URL = "https://focli.com.br";
+
+// Fixed dates for visible content. Home follows EnemLanding.tsx, which renders /.
+const SITEMAP_LASTMOD: Record<string, string> = {
+  "/": "2026-12-10",
+  "/guia-cronograma-de-estudos-enem": "2026-12-10",
+  "/guia-timer-de-estudo": "2026-12-11",
+  "/materiais": "2026-12-02",
+  "/premium": "2026-12-09",
+};
+
+export function sitemapEntries(paths: string[]): SitemapEntry[] {
+  return paths.map((path) => {
+    const lastmod = SITEMAP_LASTMOD[path];
+    return lastmod ? { path, lastmod } : { path };
+  });
+}
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
@@ -16,7 +33,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           });
         }
         const router = await getRouterInstance();
-        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
+        const entries = sitemapEntries(sitemapStaticPaths(router));
+        entries.push(...materiaisSitemapEntries());
         // Add queries for dynamic pages selected for SEO, using sitemapPathForLocation.
         if (entries.length === 0) {
           return new Response(

@@ -133,6 +133,23 @@ function StudyTimerGuide() {
               </Link>
             )}
           </section>
+          <nav
+            aria-label="Leia também"
+            className="flex flex-col items-start gap-1 border-t border-border pt-8"
+          >
+            <Link
+              to="/materiais"
+              className="enem-link inline-flex min-h-11 items-center font-semibold"
+            >
+              Materiais de estudo para o ENEM
+            </Link>
+            <Link
+              to="/guia-cronograma-de-estudos-enem"
+              className="enem-link inline-flex min-h-11 items-center font-semibold"
+            >
+              Como montar um cronograma de estudos para o ENEM
+            </Link>
+          </nav>
         </article>
       </main>
       <footer className="border-t border-border px-5 py-6 text-center text-sm text-muted-foreground">Focli · Uma tarefa por vez.</footer>
