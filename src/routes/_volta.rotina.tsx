@@ -6,6 +6,7 @@ import { Sparkle } from "@/components/volta/Logo";
 import { Mascot } from "@/components/volta/Mascot";
 import { Bar, PageHead, XpBadge, toneClass } from "@/components/volta/ui";
 import { JOURNEYS, MISSIONS, levelInfo, stageOf, STAGES, todayKey } from "@/lib/volta-data";
+import { victoryErrorMessage } from "@/lib/mission-errors";
 import { useVolta } from "@/lib/volta-store";
 import { pageSeo } from "@/lib/seo";
 import { WeeklyPlanning } from "@/components/volta/WeeklyPlanning";
@@ -66,8 +67,9 @@ function Hoje() {
       setVictory(false);
       setNote("");
       if (ok) toast.success("Vitória registrada! +15 XP");
-    } catch {
-      toast.error("Conclua uma sessão de foco hoje antes de registrar sua vitória.");
+      else toast.info("Essa vitória já foi registrada hoje.");
+    } catch (error) {
+      toast.error(victoryErrorMessage(error));
     }
   };
 
