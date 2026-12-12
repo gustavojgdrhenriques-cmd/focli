@@ -50,3 +50,14 @@ export function todayKey(d = new Date()) {
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
+
+export function saoPauloDay(d = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Sao_Paulo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(d);
+  const part = (name: string) => parts.find((value) => value.type === name)?.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}

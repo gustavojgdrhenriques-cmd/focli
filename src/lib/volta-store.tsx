@@ -12,7 +12,7 @@ import { useEnemAccount } from "./enem-account";
 import type { Session } from "@supabase/supabase-js";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { MISSIONS, SESSION_XP, todayKey, type MissionKey } from "./volta-data";
+import { MISSIONS, SESSION_XP, saoPauloDay, todayKey, type MissionKey } from "./volta-data";
 import type { MascotColor } from "@/components/volta/Mascot";
 import { useServerFn } from "@tanstack/react-start";
 import { trackEvent } from "./analytics";
@@ -439,7 +439,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     if ("error" in result) throw new Error(result.error);
     return result.statistics;
   };
-  const today = session?.user.id ? new Date().toISOString().slice(0, 10) : todayKey();
+  const today = session?.user.id ? saoPauloDay() : todayKey();
   const todayMissions = useMemo(
     () => new Set(state.missions.filter((m) => m.day === today).map((m) => m.mission_key)),
     [state.missions, today],
