@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bookmark, ExternalLink, FileText, Lightbulb, Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { ExamLibrary } from "@/components/enem/ExamLibrary";
@@ -13,6 +13,7 @@ import {
 import { createStudyPracticeView } from "@/lib/enem/study-material-practice";
 import { useEnemMaterialPractice } from "@/lib/enem/use-enem-catalog";
 import { filterStudyMaterials, STUDY_TIPS } from "@/lib/enem/study-materials";
+import { MATERIAIS_ARTICLES } from "@/lib/materiais-articles";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
 
@@ -120,6 +121,28 @@ function StudyLibrary() {
           </a>
         </div>
       </div>
+
+      <section aria-labelledby="guias-da-focli" className="space-y-3">
+        <h2 id="guias-da-focli" className="font-display text-2xl font-extrabold">
+          Guias da Focli
+        </h2>
+        <ul className="grid gap-3 lg:grid-cols-3">
+          {MATERIAIS_ARTICLES.map((article) => (
+            <li key={article.slug}>
+              <Link
+                to="/materiais/$slug"
+                params={{ slug: article.slug }}
+                className="enem-card flex h-full flex-col gap-2 p-4 sm:p-5"
+              >
+                <span className="font-display text-lg font-extrabold">{article.h1}</span>
+                <span className="text-sm leading-relaxed text-muted-foreground">
+                  {article.description}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <div role="group" aria-label="Exibição dos materiais" className="flex flex-wrap gap-2">
