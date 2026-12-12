@@ -33,6 +33,7 @@ import { Route as VoltaProgressoRouteImport } from './routes/_volta.progresso'
 import { Route as VoltaProgressoEnemRouteImport } from './routes/_volta.progresso-enem'
 import { Route as VoltaQuestoesRouteImport } from './routes/_volta.questoes'
 import { Route as VoltaRotinaRouteImport } from './routes/_volta.rotina'
+import { Route as MateriaisSlugRouteImport } from './routes/materiais.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiPublicPaymentsCaktoWebhookRouteImport } from './routes/api/public/payments/cakto-webhook'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -160,6 +161,11 @@ const VoltaRotinaRoute = VoltaRotinaRouteImport.update({
   path: '/rotina',
   getParentRoute: () => VoltaRoute,
 } as any)
+const MateriaisSlugRoute = MateriaisSlugRouteImport.update({
+  id: '/materiais/$slug',
+  path: '/materiais/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/progresso-enem': typeof VoltaProgressoEnemRoute
   '/questoes': typeof VoltaQuestoesRoute
   '/rotina': typeof VoltaRotinaRoute
+  '/materiais/$slug': typeof MateriaisSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -242,6 +249,7 @@ export interface FileRoutesByTo {
   '/progresso-enem': typeof VoltaProgressoEnemRoute
   '/questoes': typeof VoltaQuestoesRoute
   '/rotina': typeof VoltaRotinaRoute
+  '/materiais/$slug': typeof MateriaisSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -274,6 +282,7 @@ export interface FileRoutesById {
   '/_volta/progresso-enem': typeof VoltaProgressoEnemRoute
   '/_volta/questoes': typeof VoltaQuestoesRoute
   '/_volta/rotina': typeof VoltaRotinaRoute
+  '/materiais/$slug': typeof MateriaisSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/public/payments/cakto-webhook': typeof ApiPublicPaymentsCaktoWebhookRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -306,6 +315,7 @@ export interface FileRouteTypes {
     | '/progresso-enem'
     | '/questoes'
     | '/rotina'
+    | '/materiais/$slug'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
     | '/progresso-enem'
     | '/questoes'
     | '/rotina'
+    | '/materiais/$slug'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -367,6 +378,7 @@ export interface FileRouteTypes {
     | '/_volta/progresso-enem'
     | '/_volta/questoes'
     | '/_volta/rotina'
+    | '/materiais/$slug'
     | '/.lovable/oauth/consent'
     | '/api/public/payments/cakto-webhook'
     | '/api/public/payments/webhook'
@@ -386,6 +398,7 @@ export interface RootRouteChildren {
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  MateriaisSlugRoute: typeof MateriaisSlugRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiPublicPaymentsCaktoWebhookRoute: typeof ApiPublicPaymentsCaktoWebhookRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -563,6 +576,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoltaRotinaRouteImport
       parentRoute: typeof VoltaRoute
     }
+    '/materiais/$slug': {
+      id: '/materiais/$slug'
+      path: '/materiais/$slug'
+      fullPath: '/materiais/$slug'
+      preLoaderRoute: typeof MateriaisSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
@@ -648,6 +668,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  MateriaisSlugRoute: MateriaisSlugRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiPublicPaymentsCaktoWebhookRoute: ApiPublicPaymentsCaktoWebhookRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
