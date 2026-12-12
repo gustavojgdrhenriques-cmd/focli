@@ -112,9 +112,7 @@ describe.skipIf(!isolatedPgEnabled)(
       });
     });
     it("A cannot read/update/delete B documents or read private history/profile", async () => {
-      await asUser(B, async (sql) => {
-        await sql`insert into public.focus_sessions(user_id,minutes) values (${B},25)`;
-      });
+      await db`insert into public.focus_sessions(user_id,minutes) values (${B},25)`;
       await asUser(A, async (sql) => {
         expect(await sql`select * from public.custom_journeys where id=${J}`).toHaveLength(0);
         expect(
@@ -159,10 +157,6 @@ describe.skipIf(!isolatedPgEnabled)(
       }
       await asUser(A, async (sql) => {
         await sql`update public.profiles set mascot_color='menta' where id=${A}`;
-        await sql`insert into public.focus_sessions(user_id,minutes) values (${A},5)`;
-        expect(
-          (await sql`select minutes from public.focus_sessions where user_id=${A}`)[0]?.["minutes"],
-        ).toBe(5);
       });
     });
     it("owner isolation still holds when A also has a trusted temporary Premium fixture", async () => {

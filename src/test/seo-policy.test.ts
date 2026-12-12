@@ -5,17 +5,37 @@ import { routeTree } from "@/routeTree.gen";
 import { materiaisSitemapEntries } from "@/lib/materiais-articles";
 import { isIndexablePath, pageSeo } from "@/lib/seo";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
+import { sitemapEntries } from "@/routes/sitemap[.]xml";
 
 describe("Public search visibility", () => {
   it("includes only public product pages and the study guide in the sitemap, never user data or authentication", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(sitemapStaticPaths(router)).toEqual([
+    const paths = sitemapStaticPaths(router);
+    expect(paths).toEqual([
       "/",
       "/guia-cronograma-de-estudos-enem",
       "/guia-timer-de-estudo",
       "/materiais",
       "/premium",
     ]);
+    const entries = sitemapEntries(paths);
+    expect(entries).toEqual([
+      { path: "/", lastmod: "2026-12-10" },
+      { path: "/guia-cronograma-de-estudos-enem", lastmod: "2026-12-10" },
+      { path: "/guia-timer-de-estudo", lastmod: "2026-12-11" },
+      { path: "/materiais", lastmod: "2026-12-02" },
+      { path: "/premium", lastmod: "2026-12-09" },
+    ]);
+    const xml = sitemapXML("https://focli.com.br", entries);
+    expect(xml).toContain("<loc>https://focli.com.br/</loc><lastmod>2026-12-10</lastmod>");
+    expect(xml).toContain("<loc>https://focli.com.br/premium</loc><lastmod>2026-12-09</lastmod>");
+    expect(xml).toContain(
+      "<loc>https://focli.com.br/guia-timer-de-estudo</loc><lastmod>2026-12-11</lastmod>",
+    );
+    expect(xml).toContain(
+      "<loc>https://focli.com.br/guia-cronograma-de-estudos-enem</loc><lastmod>2026-12-10</lastmod>",
+    );
+    expect(xml).toContain("<loc>https://focli.com.br/materiais</loc><lastmod>2026-12-02</lastmod>");
   });
 
   it("allows discovery of the public guide with a self-referencing canonical", () => {
@@ -35,9 +55,20 @@ describe("Public search visibility", () => {
   it("allows discovery of the three study articles with self-referencing canonicals", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const staticPaths = sitemapStaticPaths(router);
-    const entries = staticPaths.map((path) => ({ path }));
-    entries.push(...materiaisSitemapEntries());
+    const entries = [...sitemapEntries(staticPaths), ...materiaisSitemapEntries()];
     const xml = sitemapXML("https://focli.com.br", entries);
+    const urls = [...xml.matchAll(/<url>(.*?)<\/url>/g)].map((match) => match[1]);
+    expect(urls).toEqual([
+      "<loc>https://focli.com.br/</loc><lastmod>2026-12-10</lastmod>",
+      "<loc>https://focli.com.br/guia-cronograma-de-estudos-enem</loc><lastmod>2026-12-10</lastmod>",
+      "<loc>https://focli.com.br/guia-timer-de-estudo</loc><lastmod>2026-12-11</lastmod>",
+      "<loc>https://focli.com.br/materiais</loc><lastmod>2026-12-02</lastmod>",
+      "<loc>https://focli.com.br/premium</loc><lastmod>2026-12-09</lastmod>",
+      "<loc>https://focli.com.br/materiais/questoes-enem-com-gabarito</loc><lastmod>2026-12-12</lastmod>",
+      "<loc>https://focli.com.br/materiais/caderno-de-erros-enem</loc><lastmod>2026-12-12</lastmod>",
+      "<loc>https://focli.com.br/materiais/como-estudar-por-questoes-enem</loc><lastmod>2026-12-12</lastmod>",
+    ]);
+    expect(urls.every((url) => url?.includes("<lastmod>"))).toBe(true);
     for (const entry of materiaisSitemapEntries()) {
       expect(isIndexablePath(entry.path)).toBe(true);
       expect(pageSeo(entry.path).links).toEqual([

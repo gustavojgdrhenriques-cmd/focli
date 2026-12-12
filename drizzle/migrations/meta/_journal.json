@@ -113,6 +113,13 @@
       "when": 1796994780193,
       "tag": "0015_verified_progress_rewards",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797073200000,
+      "tag": "0016_local_day_progress_rewards",
+      "breakpoints": true
     }
   ]
 }

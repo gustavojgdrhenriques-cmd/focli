@@ -5,6 +5,7 @@ vi.mock("@/lib/enem.functions", () => ({
 }));
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { todayKey } from "@/lib/volta-data";
 import { VoltaProvider, useVolta } from "@/lib/volta-store";
 const mock = vi.hoisted(() => ({
   auth: null as null | ((event: string, session: unknown) => void),
@@ -392,5 +393,37 @@ describe("read failures preserve confirmed and local data", () => {
     });
     expect(observed.isPremium).toBe(false);
     expect(observed.customJourneys).toEqual([]);
+  });
+});
+
+describe("logged-in mission day", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("uses the São Paulo date after UTC has already changed", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-06-16T00:30:00Z"));
+    mock.read.mockImplementation((table: string) =>
+      table === "mission_completions"
+        ? { data: [{ mission_key: "comece", day: "2026-06-15", xp: 10 }], error: null }
+        : emptyRead(table),
+    );
+    await mount();
+    await signIn("A");
+    await waitFor(() => expect(observed.mode).toBe("user"));
+    expect(observed.todayMissions.has("comece")).toBe(true);
+  });
+
+  it("keeps the visitor day on the browser calendar", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-06-16T00:30:00Z"));
+    await mount();
+    act(() => observed.startGuest());
+    await act(async () => {
+      await observed.completeMission("comece");
+    });
+    expect(observed.state.missions[0]?.day).toBe(todayKey());
+    expect(observed.todayMissions.has("comece")).toBe(true);
   });
 });

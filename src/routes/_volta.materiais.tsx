@@ -351,6 +351,14 @@ function StudyLibrary() {
             </li>
           ))}
         </ul>
+        <p className="text-sm">
+          <Link
+            to="/guia-timer-de-estudo"
+            className="enem-link inline-flex min-h-11 items-center font-semibold"
+          >
+            Como usar um timer de estudo em sessões curtas
+          </Link>
+        </p>
       </section>
     </div>
   );
