@@ -62,15 +62,15 @@ export function OverviewPanel({
             ✦ Arena Focli
           </span>
           <h2 className="relative z-[1] mt-6 max-w-[440px] font-display text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">
-            O foco fica melhor
+            A prática fica melhor
             <br />
             <span className="text-primary">quando evoluímos juntos.</span>
           </h2>
           <p className="relative z-[1] mt-3 max-w-[330px] break-words text-sm leading-relaxed text-muted-foreground">
-            Pequenos passos, grandes vitórias. Comece sua próxima sessão com o Volti, {displayName}.
+            Pequenos passos, grandes vitórias. Responda a próxima questão com o Volti, {displayName}.
           </p>
-          <Link to="/foco" className="btn-primary relative z-[1] mt-5 min-h-11 px-5 py-3 text-xs">
-            Continuar meu foco <ArrowRight className="h-4 w-4" />
+          <Link to="/questoes" className="btn-primary relative z-[1] mt-5 min-h-11 px-5 py-3 text-xs">
+            Praticar questões <ArrowRight className="h-4 w-4" />
           </Link>
           <Mascot
             stage={2}
@@ -103,7 +103,7 @@ export function OverviewPanel({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <ArenaInfoTile icon={Target} label="Minutos validados na semana" value={scoreLabel} />
+        <ArenaInfoTile icon={Target} label="Pontos na semana" value={scoreLabel} />
         <ArenaInfoTile
           icon={Flame}
           label="Constância competitiva"
@@ -121,7 +121,7 @@ export function OverviewPanel({
                 Ranking da semana
               </h2>
               <p className="mt-2 text-xs text-muted-foreground">
-                Competição baseada em foco validado pelo servidor.
+                Pontos novos vêm de questões respondidas. O histórico de foco validado continua no placar.
               </p>
             </div>
             <button

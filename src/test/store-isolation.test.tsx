@@ -126,7 +126,7 @@ afterEach(() => {
 describe("identity fencing for asynchronous user operations", () => {
   const mutations = [
     (s: typeof observed) => s.addSession(25),
-    (s: typeof observed) => s.completeMission("comece"),
+    (s: typeof observed) => s.completeMission("ciclo_questoes"),
     (s: typeof observed) => s.updateProfile({ mascot_name: "Private A" }),
     (s: typeof observed) => s.advanceJourney("primeiros-passos", 7),
   ];
@@ -418,12 +418,21 @@ describe("logged-in mission day", () => {
   it("keeps the visitor day on the browser calendar", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-06-16T00:30:00Z"));
+    localStorage.setItem(
+      "volta-guest-state",
+      JSON.stringify({
+        profile: { display_name: "Visitante", mascot_name: "Volti", mascot_color: "lavanda" },
+        sessions: [],
+        missions: [{ mission_key: "questao_dia", day: todayKey(), xp: 10 }],
+        journeys: {},
+      }),
+    );
     await mount();
     act(() => observed.startGuest());
-    await act(async () => {
-      await observed.completeMission("comece");
-    });
-    expect(observed.state.missions[0]?.day).toBe(todayKey());
-    expect(observed.todayMissions.has("comece")).toBe(true);
+    expect(observed.todayMissions.has("questao_dia")).toBe(true);
+    await expect(observed.completeMission("ciclo_questoes")).rejects.toThrow(
+      "Responda uma questão hoje antes de registrar sua vitória.",
+    );
+    expect(observed.state.missions).toHaveLength(1);
   });
 });

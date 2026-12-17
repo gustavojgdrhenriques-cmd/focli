@@ -16,6 +16,7 @@ describe("Public search visibility", () => {
       "/guia-cronograma-de-estudos-enem",
       "/guia-timer-de-estudo",
       "/materiais",
+      "/plano-de-estudos-enem",
       "/premium",
     ]);
     const entries = sitemapEntries(paths);
@@ -24,6 +25,7 @@ describe("Public search visibility", () => {
       { path: "/guia-cronograma-de-estudos-enem", lastmod: "2026-12-10" },
       { path: "/guia-timer-de-estudo", lastmod: "2026-12-11" },
       { path: "/materiais", lastmod: "2026-12-02" },
+      { path: "/plano-de-estudos-enem", lastmod: "2026-12-17" },
       { path: "/premium", lastmod: "2026-12-09" },
     ]);
     const xml = sitemapXML("https://focli.com.br", entries);
@@ -36,12 +38,22 @@ describe("Public search visibility", () => {
       "<loc>https://focli.com.br/guia-cronograma-de-estudos-enem</loc><lastmod>2026-12-10</lastmod>",
     );
     expect(xml).toContain("<loc>https://focli.com.br/materiais</loc><lastmod>2026-12-02</lastmod>");
+    expect(xml).toContain(
+      "<loc>https://focli.com.br/plano-de-estudos-enem</loc><lastmod>2026-12-17</lastmod>",
+    );
   });
 
   it("allows discovery of the public guide with a self-referencing canonical", () => {
     expect(isIndexablePath("/guia-timer-de-estudo")).toBe(true);
     expect(pageSeo("/guia-timer-de-estudo").links).toEqual([
       { rel: "canonical", href: "https://focli.com.br/guia-timer-de-estudo" },
+    ]);
+  });
+
+  it("allows discovery of the study plan with a self-referencing canonical", () => {
+    expect(isIndexablePath("/plano-de-estudos-enem")).toBe(true);
+    expect(pageSeo("/plano-de-estudos-enem").links).toEqual([
+      { rel: "canonical", href: "https://focli.com.br/plano-de-estudos-enem" },
     ]);
   });
 
@@ -63,6 +75,7 @@ describe("Public search visibility", () => {
       "<loc>https://focli.com.br/guia-cronograma-de-estudos-enem</loc><lastmod>2026-12-10</lastmod>",
       "<loc>https://focli.com.br/guia-timer-de-estudo</loc><lastmod>2026-12-11</lastmod>",
       "<loc>https://focli.com.br/materiais</loc><lastmod>2026-12-02</lastmod>",
+      "<loc>https://focli.com.br/plano-de-estudos-enem</loc><lastmod>2026-12-17</lastmod>",
       "<loc>https://focli.com.br/premium</loc><lastmod>2026-12-09</lastmod>",
       "<loc>https://focli.com.br/materiais/questoes-enem-com-gabarito</loc><lastmod>2026-12-12</lastmod>",
       "<loc>https://focli.com.br/materiais/caderno-de-erros-enem</loc><lastmod>2026-12-12</lastmod>",

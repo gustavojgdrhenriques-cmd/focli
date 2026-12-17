@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tansta
 import {
   BarChart3,
   BookOpen,
-  Clock,
+  CalendarDays,
   Home,
   LibraryBig,
   ListChecks,
@@ -31,7 +31,7 @@ const PRIMARY = [
 
 const SUPPORT = [
   { to: "/materiais", label: "Materiais", icon: LibraryBig },
-  { to: "/foco", label: "Timer de Foco", icon: Clock },
+  { to: "/plano-de-estudos-enem", label: "Plano de estudos", icon: CalendarDays },
   { to: "/premium", label: "Upgrade / Plus", icon: Sparkles },
 ] as const;
 
@@ -39,7 +39,6 @@ const MOBILE_PRIMARY = PRIMARY.filter((item) => item.to !== "/progresso-enem");
 const MOBILE_MORE = [PRIMARY.find((item) => item.to === "/progresso-enem")!, ...SUPPORT];
 const GATED_PATHS = new Set<string>([
   ...PRIMARY.map((item) => item.to),
-  "/foco",
   "/arena",
   "/rotina",
   "/progresso",

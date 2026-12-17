@@ -6,7 +6,7 @@ import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
 
 const TITLE = "Como usar um timer de estudo em sessões curtas — Focli";
-const DESCRIPTION = "Escolha uma tarefa e organize sessões de 5, 15, 25 ou 45 minutos com o timer gratuito do Focli. Veja exemplos, pausas e como acompanhar seus registros.";
+const DESCRIPTION = "Veja como organizar sessões curtas de estudo e siga para o plano de estudos gratuito do Focli.";
 
 export const Route = createFileRoute("/guia-timer-de-estudo")({
   staticData: { sitemap: true },
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/guia-timer-de-estudo")({
 });
 
 function StudyTimerGuide() {
-  const { mode, startGuest } = useVolta();
+  const { mode } = useVolta();
   return (
     <div className="enem-shell min-h-dvh">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
@@ -60,14 +60,15 @@ function StudyTimerGuide() {
               <Mascot float={false} className="hidden w-20 shrink-0 sm:block" />
             </div>
             <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">Como usar um timer de estudo em sessões curtas</h1>
-            <p className="mt-5">Você não precisa estudar a matéria toda em uma sessão. Escolha um passo concreto, reserve um tempo e, ao terminar, confira o que conseguiu fazer.</p>
-            <p className="mt-3">O timer gratuito do Focli oferece 5, 15, 25 e 45 minutos. A duração delimita a sessão; não garante aprendizagem nem uma tarefa concluída.</p>
+            <p className="mt-5">O timer de foco saiu do Focli. O plano de estudos gratuito organiza a prática por curso e por dia. O texto abaixo continua útil para montar uma sessão curta no seu próprio relógio.</p>
+            <p className="mt-3">Você não precisa estudar a matéria toda em uma sessão. Escolha um passo concreto, reserve um tempo e, ao terminar, confira o que conseguiu fazer.</p>
+            <p className="mt-3">Uma sessão curta pode durar 5, 15, 25 ou 45 minutos. A duração delimita o bloco; não garante aprendizagem nem uma tarefa concluída.</p>
           </header>
 
           <section aria-labelledby="tarefa">
             <h2 id="tarefa" className="text-2xl font-bold tracking-normal text-foreground">1. Troque “estudar tudo” por uma tarefa</h2>
             <p className="mt-4">Defina algo que você possa conferir depois: ler duas páginas e anotar uma dúvida, tentar uma questão ou revisar cinco cartões de perguntas. São exemplos de recortes, não metas obrigatórias.</p>
-            <p className="mt-3">Deixe o material aberto antes de iniciar. Na tela Foco, escreva uma pequena tarefa no campo acima do relógio. Esse texto serve como lembrete durante a sessão; não é salvo como um registro de conteúdo estudado.</p>
+            <p className="mt-3">Deixe o material aberto antes de começar. Anote a tarefa no plano de estudos ou num papel. Esse texto é um lembrete do bloco; não é um registro de conteúdo estudado.</p>
           </section>
 
           <section aria-labelledby="duracao">
@@ -109,7 +110,7 @@ function StudyTimerGuide() {
           <section aria-labelledby="progresso">
             <h2 id="progresso" className="text-2xl font-bold tracking-normal text-foreground">5. Consulte seus registros, sem confundir XP com aprendizagem</h2>
             <p className="mt-4">Em Progresso, você encontra sessões registradas, minutos de foco, missões concluídas e XP. Também há um gráfico semanal, dias com sessões e conquistas. Esses registros mostram sua atividade no Focli, não notas, domínio da matéria ou aprovação.</p>
-            <p className="mt-3">Na demonstração sem cadastro, o progresso fica neste navegador e pode ser perdido se você limpar os dados locais. Com uma conta, os registros são salvos para o seu usuário. O timer e esses registros básicos não exigem Premium.</p>
+            <p className="mt-3">Na demonstração sem cadastro, o progresso fica neste navegador e pode ser perdido se você limpar os dados locais. Com uma conta, os registros são salvos para o seu usuário. O plano de estudos e esses registros básicos não exigem o Plus.</p>
           </section>
 
           <section aria-labelledby="experimentar" className="border-t border-border pt-8">
@@ -121,14 +122,10 @@ function StudyTimerGuide() {
               </button>
             ) : (
               <Link
-                to="/foco"
-                search={{ min: 5 }}
-                onClick={() => {
-                  if (mode === "none") startGuest({ origin: "/guia-timer-de-estudo" });
-                }}
+                to="/plano-de-estudos-enem"
                 className="enem-button w-full sm:w-auto"
               >
-                {mode === "user" || mode === "guest" ? "Abrir timer de 5 minutos" : "Experimentar sem cadastro"}
+                Montar meu plano de estudos
                 <ArrowRight size={16} className="shrink-0" aria-hidden />
               </Link>
             )}

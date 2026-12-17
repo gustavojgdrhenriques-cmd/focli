@@ -1,4 +1,4 @@
-export type MissionKey = "comece" | "foco" | "ciclo";
+export type MissionKey = "questao_dia" | "cinco_questoes" | "ciclo_questoes";
 
 export const MISSIONS: {
   key: MissionKey;
@@ -11,9 +11,9 @@ export const MISSIONS: {
   cta: string;
   tone: "mint" | "primary" | "peach";
 }[] = [
-  { key: "comece", n: "01", title: "Só comece", text: "O primeiro passo não precisa ser grande. Abra aquela tarefa e dedique 5 minutinhos.", xp: 10, time: "5 minutos", tag: "Um primeiro passo", cta: "Vamos começar", tone: "mint" },
-  { key: "foco", n: "02", title: "Modo foco", text: "Um momento só seu. Deixe as distrações de lado e mergulhe no que importa.", xp: 25, time: "15 minutos", tag: "Atenção plena", cta: "Iniciar sessão", tone: "primary" },
-  { key: "ciclo", n: "03", title: "Feche o ciclo", text: "Cada avanço conta. Registre uma pequena vitória do seu dia.", xp: 15, time: "2 minutos", tag: "Celebre seu avanço", cta: "Registrar vitória", tone: "peach" },
+  { key: "questao_dia", n: "01", title: "Uma questão hoje", text: "Responda uma questão. Certa ou errada, o primeiro passo já conta.", xp: 10, time: "1 questão", tag: "Um primeiro passo", cta: "Responder uma questão", tone: "mint" },
+  { key: "cinco_questoes", n: "02", title: "Cinco questões", text: "Responda cinco questões diferentes hoje. O ritmo vale mais do que o acerto.", xp: 25, time: "5 questões", tag: "Prática do dia", cta: "Continuar no banco", tone: "primary" },
+  { key: "ciclo_questoes", n: "03", title: "Feche o ciclo", text: "Depois de responder uma questão, registre uma pequena vitória do seu dia.", xp: 15, time: "1 registro", tag: "Celebre seu avanço", cta: "Registrar vitória", tone: "peach" },
 ];
 
 export const SESSION_XP = 20;

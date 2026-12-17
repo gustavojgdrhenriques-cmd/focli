@@ -125,11 +125,11 @@ function EnemScheduleGuide() {
               errou.
             </p>
             <p className="mt-3">
-              Se ajudar, marque o tempo. O timer do Focli tem sessões de 5, 15, 25 e 45 minutos; o{" "}
-              <Link to="/guia-timer-de-estudo" className="enem-link font-semibold">
-                guia do timer de estudo
+              Se quiser o roteiro já dividido por área, o{" "}
+              <Link to="/plano-de-estudos-enem" className="enem-link font-semibold">
+                gerador de plano de estudos
               </Link>{" "}
-              explica como escolher a duração.
+              monta as semanas a partir do curso, do prazo e das horas por dia.
             </p>
           </section>
 

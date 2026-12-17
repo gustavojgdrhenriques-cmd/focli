@@ -56,6 +56,7 @@ import { Route } from "@/routes/_volta.rotina";
 const Hoje = (Route as unknown as { component: ComponentType }).component;
 const NOTE = "Li um capítulo.";
 const FOCUS_REQUIRED = "Conclua uma sessão de foco hoje antes de registrar sua vitória.";
+const QUESTION_REQUIRED = "Responda uma questão hoje antes de registrar sua vitória.";
 const SESSION_EXPIRED = "Sua sessão expirou. Entre novamente para registrar sua vitória.";
 const OFFLINE = "Sem conexão. Verifique sua internet e tente de novo.";
 const GENERIC = "Não foi possível registrar sua vitória agora. Tente novamente em instantes.";
@@ -172,7 +173,7 @@ describe("rotina victory errors", () => {
     render(<Hoje />);
     await submitVictory();
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith(SUCCESS));
-    expect(store.completeMission).toHaveBeenCalledWith("ciclo");
+    expect(store.completeMission).toHaveBeenCalledWith("ciclo_questoes");
     expect(screen.queryByPlaceholderText("Hoje eu consegui...")).not.toBeInTheDocument();
     expect(toast.error).not.toHaveBeenCalled();
     expect(toast.info).not.toHaveBeenCalled();
@@ -180,11 +181,11 @@ describe("rotina victory errors", () => {
     expect(screen.getByPlaceholderText("Hoje eu consegui...")).toHaveValue("");
   });
 
-  it("keeps the visitor message when today's focus session is still missing", async () => {
-    store.completeMission.mockRejectedValue(new Error(FOCUS_REQUIRED));
+  it("keeps the visitor message when today's question is still missing", async () => {
+    store.completeMission.mockRejectedValue(new Error(QUESTION_REQUIRED));
     render(<Hoje />);
     const note = await submitVictory();
-    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(FOCUS_REQUIRED));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(QUESTION_REQUIRED));
     expect(note).toHaveValue(NOTE);
     expect(screen.getByPlaceholderText("Hoje eu consegui...")).toBeInTheDocument();
     expect(toast.success).not.toHaveBeenCalled();

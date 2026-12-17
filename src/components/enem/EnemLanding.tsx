@@ -135,6 +135,12 @@ export function EnemLanding() {
                 <p className="mt-3 text-xs text-[var(--enem-muted)]">
                   5 questões grátis por dia • Sem cadastro obrigatório • Funciona no celular e PC
                 </p>
+                <p className="mt-4 text-sm text-[var(--enem-muted)]">
+                  <Link to="/plano-de-estudos-enem" className="enem-link font-semibold">
+                    Montar um plano de estudos grátis
+                  </Link>{" "}
+                  com as 3.100+ questões, no seu prazo e no seu curso.
+                </p>
                 <Link
                   to="/entrar"
                   className="enem-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold"
@@ -320,9 +326,9 @@ export function EnemLanding() {
           <nav aria-label="Mais sobre o Focli" className="flex flex-wrap gap-x-5">
             <Link
               className="enem-link inline-flex min-h-11 items-center"
-              to="/guia-timer-de-estudo"
+              to="/plano-de-estudos-enem"
             >
-              Guia do timer de estudo
+              Plano de estudos para o ENEM
             </Link>
             <Link
               className="enem-link inline-flex min-h-11 items-center"

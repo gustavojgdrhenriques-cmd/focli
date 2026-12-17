@@ -258,7 +258,10 @@ export const arenaService = {
       leagues,
       progress: {
         leagueId: member?.leagueId ?? null,
-        score: member && overviewResult.ok ? overviewResult.value.weeklyMinutes : null,
+        score:
+          member && overviewResult.ok
+            ? overviewResult.value.weeklyMinutes + (overviewResult.value.weeklyQuestionPoints ?? 0)
+            : null,
         nextLeagueId: nextLeagueId(member?.leagueId ?? null),
         progressRatio: null,
       },

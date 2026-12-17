@@ -112,7 +112,7 @@ export function RankingsPanel({
           </p>
           <div className="mt-8 rounded-xl bg-mint p-4 text-xs leading-6 text-mint-foreground">
             <ShieldCheck className="mb-2 h-5 w-5" aria-hidden />
-            Pontuação competitiva somente com foco validado. Sem XP duplicado e sem placares
+            Pontos novos vêm de questões respondidas, somados ao foco já validado. Sem XP duplicado e sem placares
             inventados.
           </div>
           <div className="mt-5 flex items-center gap-3 rounded-xl border border-border p-4">

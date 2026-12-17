@@ -3,7 +3,7 @@ import { ArrowRight, Check, Plus } from "lucide-react";
 import { type ReactNode } from "react";
 import { Sparkle } from "./Logo";
 
-const free = ["Missões diárias", "Timer de foco", "XP e níveis", "Mascote básico com duas cores", "Histórico básico", "Jornadas iniciais"];
+const free = ["Missões diárias", "Plano de estudos", "XP e níveis", "Mascote básico com duas cores", "Histórico básico", "Jornadas iniciais"];
 // Advertise additional tools only after authenticated end-to-end verification.
 const premium = ["Tudo do plano gratuito"];
 

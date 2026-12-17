@@ -353,10 +353,10 @@ function StudyLibrary() {
         </ul>
         <p className="text-sm">
           <Link
-            to="/guia-timer-de-estudo"
+            to="/plano-de-estudos-enem"
             className="enem-link inline-flex min-h-11 items-center font-semibold"
           >
-            Como usar um timer de estudo em sessões curtas
+            Plano de estudos para o ENEM
           </Link>
         </p>
       </section>

@@ -101,7 +101,7 @@ describe("AppShell", () => {
     expect(screen.queryByRole("link", { name: "Progresso de foco" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Questões" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Caderno de Erros" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Timer de Foco" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: "Plano de estudos" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Upgrade / Plus" }).length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: /Mais/i })).toBeInTheDocument();
   });

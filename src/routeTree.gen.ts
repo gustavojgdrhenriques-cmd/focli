@@ -17,6 +17,7 @@ import { Route as EntrarRouteImport } from './routes/entrar'
 import { Route as GuiaCronogramaDeEstudosEnemRouteImport } from './routes/guia-cronograma-de-estudos-enem'
 import { Route as GuiaTimerDeEstudoRouteImport } from './routes/guia-timer-de-estudo'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PlanoDeEstudosEnemRouteImport } from './routes/plano-de-estudos-enem'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
@@ -78,6 +79,11 @@ const GuiaTimerDeEstudoRoute = GuiaTimerDeEstudoRouteImport.update({
 const McpRoute = McpRouteImport.update({
   id: '/mcp',
   path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanoDeEstudosEnemRoute = PlanoDeEstudosEnemRouteImport.update({
+  id: '/plano-de-estudos-enem',
+  path: '/plano-de-estudos-enem',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
@@ -202,6 +208,7 @@ export interface FileRoutesByFullPath {
   '/guia-cronograma-de-estudos-enem': typeof GuiaCronogramaDeEstudosEnemRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
+  '/plano-de-estudos-enem': typeof PlanoDeEstudosEnemRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/guia-cronograma-de-estudos-enem': typeof GuiaCronogramaDeEstudosEnemRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
+  '/plano-de-estudos-enem': typeof PlanoDeEstudosEnemRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/guia-cronograma-de-estudos-enem': typeof GuiaCronogramaDeEstudosEnemRoute
   '/guia-timer-de-estudo': typeof GuiaTimerDeEstudoRoute
   '/mcp': typeof McpRoute
+  '/plano-de-estudos-enem': typeof PlanoDeEstudosEnemRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -299,6 +308,7 @@ export interface FileRouteTypes {
     | '/guia-cronograma-de-estudos-enem'
     | '/guia-timer-de-estudo'
     | '/mcp'
+    | '/plano-de-estudos-enem'
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -330,6 +340,7 @@ export interface FileRouteTypes {
     | '/guia-cronograma-de-estudos-enem'
     | '/guia-timer-de-estudo'
     | '/mcp'
+    | '/plano-de-estudos-enem'
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -362,6 +373,7 @@ export interface FileRouteTypes {
     | '/guia-cronograma-de-estudos-enem'
     | '/guia-timer-de-estudo'
     | '/mcp'
+    | '/plano-de-estudos-enem'
     | '/redefinir-senha'
     | '/sitemap.xml'
     | '/.well-known/oauth-protected-resource'
@@ -395,6 +407,7 @@ export interface RootRouteChildren {
   GuiaCronogramaDeEstudosEnemRoute: typeof GuiaCronogramaDeEstudosEnemRoute
   GuiaTimerDeEstudoRoute: typeof GuiaTimerDeEstudoRoute
   McpRoute: typeof McpRoute
+  PlanoDeEstudosEnemRoute: typeof PlanoDeEstudosEnemRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -462,6 +475,13 @@ declare module '@tanstack/react-router' {
       path: '/mcp'
       fullPath: '/mcp'
       preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plano-de-estudos-enem': {
+      id: '/plano-de-estudos-enem'
+      path: '/plano-de-estudos-enem'
+      fullPath: '/plano-de-estudos-enem'
+      preLoaderRoute: typeof PlanoDeEstudosEnemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redefinir-senha': {
@@ -664,6 +684,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuiaCronogramaDeEstudosEnemRoute: GuiaCronogramaDeEstudosEnemRoute,
   GuiaTimerDeEstudoRoute: GuiaTimerDeEstudoRoute,
   McpRoute: McpRoute,
+  PlanoDeEstudosEnemRoute: PlanoDeEstudosEnemRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:

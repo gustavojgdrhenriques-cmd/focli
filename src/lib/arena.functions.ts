@@ -64,6 +64,7 @@ const memberSchema: z.ZodType<ArenaMember> = z.object({
 const overviewSchema: z.ZodType<ArenaOverview> = z.object({
   member: memberSchema.nullable(),
   weeklyMinutes: z.number().int().nonnegative(),
+  weeklyQuestionPoints: z.number().int().nonnegative().optional(),
   pendingRequests: z.number().int().nonnegative(),
   season: z
     .object({ id: uuid, name: z.string(), endsAt: z.string(), ruleVersion: z.number().int() })

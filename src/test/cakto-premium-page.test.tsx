@@ -17,7 +17,7 @@ const fixture = vi.hoisted(() => ({
   isPremium: false,
   userId: "11111111-1111-4111-8111-111111111111",
   navigate: vi.fn(),
-  search: {} as { origem?: "daily_limit" | "explicacao" | "caderno_erros" },
+  search: {} as { origem?: "daily_limit" | "explicacao" | "caderno_erros" | "plano_estudos" },
   checkout: vi.fn(),
   portal: vi.fn(),
   readMembership: vi.fn(),
