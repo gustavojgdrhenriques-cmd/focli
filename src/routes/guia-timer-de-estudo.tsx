@@ -66,7 +66,18 @@ function StudyTimerGuide() {
 
           <section aria-labelledby="tarefa">
             <h2 id="tarefa" className="text-2xl font-bold tracking-normal text-foreground">1. Troque “estudar tudo” por uma tarefa</h2>
-            <p className="mt-4">Defina algo que você possa conferir depois: ler duas páginas e anotar uma dúvida, tentar uma questão ou revisar cinco cartões de perguntas. São exemplos de recortes, não metas obrigatórias.</p>
+            <p className="mt-4">
+              Defina algo que você possa conferir depois: ler duas páginas e anotar uma dúvida,{" "}
+              <Link
+                to="/materiais/$slug"
+                params={{ slug: "como-estudar-por-questoes-enem" }}
+                className="enem-link font-semibold"
+              >
+                tentar uma questão
+              </Link>{" "}
+              ou revisar cinco cartões de perguntas. São exemplos de recortes, não metas
+              obrigatórias.
+            </p>
             <p className="mt-3">Deixe o material aberto antes de iniciar. Na tela Foco, escreva uma pequena tarefa no campo acima do relógio. Esse texto serve como lembrete durante a sessão; não é salvo como um registro de conteúdo estudado.</p>
           </section>
 
@@ -109,7 +120,7 @@ function StudyTimerGuide() {
           <section aria-labelledby="progresso">
             <h2 id="progresso" className="text-2xl font-bold tracking-normal text-foreground">5. Consulte seus registros, sem confundir XP com aprendizagem</h2>
             <p className="mt-4">Em Progresso, você encontra sessões registradas, minutos de foco, missões concluídas e XP. Também há um gráfico semanal, dias com sessões e conquistas. Esses registros mostram sua atividade no Focli, não notas, domínio da matéria ou aprovação.</p>
-            <p className="mt-3">Na demonstração sem cadastro, o progresso fica neste navegador e pode ser perdido se você limpar os dados locais. Com uma conta, os registros são salvos para o seu usuário. O timer e esses registros básicos não exigem Premium.</p>
+            <p className="mt-3">Na demonstração sem cadastro, o progresso fica neste navegador e pode ser perdido se você limpar os dados locais. Com uma conta, os registros são salvos para o seu usuário. O timer e esses registros básicos não exigem Plus.</p>
           </section>
 
           <section aria-labelledby="experimentar" className="border-t border-border pt-8">

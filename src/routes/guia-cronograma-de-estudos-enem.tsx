@@ -136,14 +136,27 @@ function EnemScheduleGuide() {
           <section aria-labelledby="questoes">
             <h2 id="questoes" className={H2}>4. Reserve espaço para questões de provas anteriores</h2>
             <p className="mt-4">
-              Resolver questões que já caíram mostra como o conteúdo é cobrado e onde estão suas
-              dúvidas. Inclua um pouco de prática em todos os dias de estudo, mesmo que o bloco
-              principal seja de leitura.
+              <Link
+                to="/materiais/$slug"
+                params={{ slug: "como-estudar-por-questoes-enem" }}
+                className="enem-link font-semibold"
+              >
+                Resolver questões que já caíram
+              </Link>{" "}
+              mostra como o conteúdo é cobrado e onde estão suas dúvidas. Inclua um pouco de prática
+              em todos os dias de estudo, mesmo que o bloco principal seja de leitura.
             </p>
             <p className="mt-3">
-              No Focli, a missão diária reúne questões de provas anteriores das quatro áreas
-              objetivas e leva cerca de 10 minutos. Você também pode praticar por área no banco de
-              questões. A prática gratuita tem um limite de respostas por dia.
+              No Focli, a missão diária reúne{" "}
+              <Link
+                to="/materiais/$slug"
+                params={{ slug: "questoes-enem-com-gabarito" }}
+                className="enem-link font-semibold"
+              >
+                questões de provas anteriores
+              </Link>{" "}
+              das quatro áreas objetivas e leva cerca de 10 minutos. Você também pode praticar por
+              área no banco de questões. A prática gratuita tem um limite de respostas por dia.
             </p>
           </section>
 
@@ -155,9 +168,16 @@ function EnemScheduleGuide() {
               interpretação ou atenção.
             </p>
             <p className="mt-3">
-              No Focli, o Caderno de Erros reúne as questões que você errou, e a tela de progresso
-              mostra seus acertos por área. Esses números refletem a sua prática no Focli, não uma
-              previsão de nota.
+              No Focli Plus, o{" "}
+              <Link
+                to="/materiais/$slug"
+                params={{ slug: "caderno-de-erros-enem" }}
+                className="enem-link font-semibold"
+              >
+                Caderno de Erros
+              </Link>{" "}
+              reúne as questões que você errou, e a tela de progresso mostra seus acertos por área.
+              Esses números refletem a sua prática no Focli, não uma previsão de nota.
             </p>
           </section>
 

@@ -69,7 +69,7 @@ export const createCaktoCheckout = createServerFn({ method: "POST" })
         return { error: "Não foi possível verificar sua conta." };
       if (access.error || typeof access.data !== "boolean") return { error: cannotVerify };
       if (access.data)
-        return { error: "Você já possui uma assinatura Premium. Use Gerenciar assinatura." };
+        return { error: "Você já possui uma assinatura Plus. Use Gerenciar assinatura." };
       if (environment.error || environment.data !== "live")
         return {
           error: "O checkout da Cakto está disponível somente no ambiente de pagamentos reais.",

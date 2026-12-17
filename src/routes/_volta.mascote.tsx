@@ -77,11 +77,11 @@ function MascotePage() {
                 <span className={`grid h-8 w-8 place-items-center rounded-full ${c.swatch}`}>{!['lavanda', 'menta'].includes(c.key) && !isPremium ? <Lock className="h-4 w-4 text-primary-foreground" /> : color === c.key && <Check className="h-4 w-4 text-primary-foreground" />}</span>
               </Button>
             ))}
-            <Link to="/premium" aria-label="Mais cores no Premium" className="grid size-11 place-items-center rounded-full border-2 border-border bg-muted"><Lock className="h-4 w-4 text-subtle" /></Link>
-            <span className="text-[0.62rem] text-subtle">Mais cores no Premium</span>
+            <Link to="/premium" aria-label="Mais cores no Plus" className="grid size-11 place-items-center rounded-full border-2 border-border bg-muted"><Lock className="h-4 w-4 text-subtle" /></Link>
+            <span className="text-[0.62rem] text-subtle">Mais cores no Plus</span>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            {preview && (!['lavanda', 'menta'].includes(preview) && !isPremium ? <Button asChild variant="outline"><Link to="/premium">Aplicar com Premium</Link></Button> : <Button disabled={busy} onClick={async () => { setBusy(true); try { await updateProfile({ mascot_color: preview }); setPreview(null); toast.success('Paleta salva.'); } catch { toast.error('Não foi possível salvar a paleta.'); } finally { setBusy(false); } }}>Aplicar paleta</Button>)}
+            {preview && (!['lavanda', 'menta'].includes(preview) && !isPremium ? <Button asChild variant="outline"><Link to="/premium">Aplicar com Plus</Link></Button> : <Button disabled={busy} onClick={async () => { setBusy(true); try { await updateProfile({ mascot_color: preview }); setPreview(null); toast.success('Paleta salva.'); } catch { toast.error('Não foi possível salvar a paleta.'); } finally { setBusy(false); } }}>Aplicar paleta</Button>)}
             <Button variant="outline" disabled={busy} onClick={async () => { setBusy(true); try { await updateProfile({ mascot_color: 'lavanda' }); setPreview(null); } catch { toast.error('Não foi possível salvar.'); } finally { setBusy(false); } }}>Restaurar lavanda</Button>
             {preview && <Button variant="ghost" onClick={() => setPreview(null)}>Cancelar prévia</Button>}
           </div>
