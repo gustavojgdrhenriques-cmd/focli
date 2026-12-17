@@ -14,9 +14,14 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({
     children,
     to,
+    params,
     ...props
-  }: AnchorHTMLAttributes<HTMLAnchorElement> & { children: ReactNode; to: string }) => (
-    <a href={to} {...props}>
+  }: AnchorHTMLAttributes<HTMLAnchorElement> & {
+    children: ReactNode;
+    to: string;
+    params?: { slug?: string };
+  }) => (
+    <a href={params?.slug ? to.replaceAll("$slug", params.slug) : to} {...props}>
       {children}
     </a>
   ),

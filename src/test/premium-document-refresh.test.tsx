@@ -202,7 +202,7 @@ describe("Premium documents across entitlement revalidation", () => {
     await waitFor(() => expect(observed.customJourneys).toEqual(documents("confirmed").journeys));
     mock.docs.mockRejectedValueOnce(new Error("synthetic read failure"));
     await act(async () => observed.refreshPremium());
-    await waitFor(() => expect(observed.premiumError).toContain("recuperar seus dados Premium"));
+    await waitFor(() => expect(observed.premiumError).toContain("recuperar seus dados do Plus"));
     expect(observed.customJourneys).toEqual(documents("confirmed").journeys);
     expect(observed.weeklyPlans).toEqual(documents("confirmed").plans);
     mock.docs.mockResolvedValue(documents("retried"));

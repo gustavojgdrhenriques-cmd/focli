@@ -26,7 +26,7 @@ export function CustomJourneys() {
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold">Minhas jornadas personalizadas</h2>
       {isPremium && <Button onClick={() => { setIsNew(true); setDraft({ id: crypto.randomUUID(), title: '', description: '', status: 'draft', steps: [], revision: 0 }); }} disabled={busy}><Plus /> Nova jornada</Button>}
     </div>
-    {!isPremium ? <div className="mt-4"><p className="text-sm text-muted-foreground">Crie seus próprios caminhos com etapas, pausas e progresso salvo na sua conta.</p><Button asChild variant="outline" className="mt-4"><Link to="/premium">Conhecer o Premium</Link></Button></div> : <>
+    {!isPremium ? <div className="mt-4"><p className="text-sm text-muted-foreground">Crie seus próprios caminhos com etapas, pausas e progresso salvo na sua conta.</p><Button asChild variant="outline" className="mt-4"><Link to="/premium">Conhecer o Plus</Link></Button></div> : <>
       {premiumError && <div role="alert" className="my-4 text-sm text-destructive">{premiumError} <Button variant="outline" onClick={() => { void refreshDocuments().catch(() => toast.error('Tente novamente.')); }}>Tentar novamente</Button></div>}
       {draft && <form className="mt-5 space-y-4 border-y border-border py-5" onSubmit={e => { e.preventDefault(); void save(draft, isNew); }}>
         <label className="block text-sm">Título<input className="field mt-2" required maxLength={120} value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} /></label>

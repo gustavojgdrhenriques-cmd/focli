@@ -49,8 +49,8 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
           Celebre cada conquista. ✦
         </h2>
         <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
-          Quatro recompensas cosméticas reais no contrato V1. Sem XP geral, sem Premium e sem
-          cobrança. Propostas futuras ficam separadas.
+          Quatro recompensas cosméticas reais no contrato V1. Sem XP geral, sem Plus e sem cobrança.
+          Propostas futuras ficam separadas.
         </p>
         <Mascot
           stage={3}

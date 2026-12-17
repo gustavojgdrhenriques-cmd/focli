@@ -57,8 +57,8 @@ export const Route = createFileRoute("/_volta/premium")({
   head: ({ loaderData }) => {
     const title =
       loaderData?.provider === "stripe"
-        ? "Focli Premium — Planos mensal e anual"
-        : "Focli Premium — Planos e assinatura";
+        ? "Focli Plus — Planos mensal e anual"
+        : "Focli Plus — Planos e assinatura";
     const description =
       "Compare os planos do Focli e confira os benefícios, preços e condições da assinatura.";
     return {
@@ -157,7 +157,7 @@ function PremiumPlans({
   const subscribe = async (offer?: CaktoOffer) => {
     if (isPremium || mode === "loading" || requestInFlight.current) return;
     if (!userId) {
-      toast("Entre para assinar", { description: "O Premium fica ligado à sua conta." });
+      toast("Entre para assinar", { description: "O Plus fica ligado à sua conta." });
       await navigate({ to: "/entrar", search: { next: returnTo } });
       return;
     }
@@ -228,7 +228,7 @@ function PremiumPlans({
       {stripeCheckout && (
         <CheckoutModal priceId={stripeCheckout} onClose={() => setStripeCheckout(null)} />
       )}
-      <p className="eyebrow">Focli Premium</p>
+      <p className="eyebrow">Focli Plus</p>
       <h1 className="mt-4 text-3xl font-bold leading-tight md:text-[2.3rem]">
         Mais prática para o ENEM
       </h1>
@@ -276,7 +276,7 @@ function PremiumPlans({
       {options.provider === "cakto" && (
         <>
           <div
-            aria-label="Planos Premium"
+            aria-label="Planos Plus"
             className="mx-auto grid max-w-3xl gap-4 text-left sm:grid-cols-3"
           >
             {options.offers.map((offer) => (
@@ -303,7 +303,7 @@ function PremiumPlans({
                   className="btn-primary mt-2 min-h-11 w-full px-3 py-2 text-sm disabled:opacity-60"
                 >
                   {isPremium
-                    ? "Você já é Premium"
+                    ? "Você já é Plus"
                     : pendingOffer === offer.plan
                       ? "Abrindo checkout…"
                       : `Assinar ${planLabels[offer.plan].toLowerCase()} · Pix ou cartão`}
@@ -408,7 +408,7 @@ function PremiumPlans({
       {!isPremium && userId && options.provider === "cakto" && (
         <div className="mt-6">
           <p className="text-sm text-muted-foreground">
-            O Premium é liberado após a confirmação do pagamento.
+            O Plus é liberado após a confirmação do pagamento.
           </p>
           <button
             type="button"

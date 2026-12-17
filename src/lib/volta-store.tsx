@@ -379,8 +379,8 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
         request === documentRequest.current &&
         premiumDocumentsAllowed.current
       ) {
-        setPremiumError("Não foi possível recuperar seus dados Premium. Tente novamente.");
-        throw new Error("Não foi possível recuperar seus dados Premium.");
+        setPremiumError("Não foi possível recuperar seus dados do Plus. Tente novamente.");
+        throw new Error("Não foi possível recuperar seus dados do Plus.");
       }
     }
   }, [uid, epoch, isPremium, current, readDocuments]);
@@ -485,7 +485,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const updateProfile = async (p: Partial<Profile>) => {
     assertIdentity();
     if (p.mascot_color && !["lavanda", "menta"].includes(p.mascot_color) && (!uid || !isPremium))
-      throw new Error("Uma assinatura Premium ativa é necessária.");
+      throw new Error("Uma assinatura Plus ativa é necessária.");
     if (uid) {
       const { error } = await supabase.from("profiles").update(p).eq("id", uid);
       assertIdentity();

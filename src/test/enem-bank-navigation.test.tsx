@@ -135,7 +135,9 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   await act(async () => {
     fireEvent.click(promptFilter());
   });
-  expect(screen.queryByText("Enunciado no PDF")).not.toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.queryAllByText("Enunciado no PDF")).toHaveLength(0);
+  });
   expect(history.location.state.focliEnemBank).toMatchObject({ inAppPrompt: true, page: 1 });
   expect(history.length).toBe(2);
 
