@@ -41,12 +41,12 @@ export function PricingCards({ annual = false, inApp = false, onSubscribe, isPre
         cta={<Link to={inApp ? "/hoje" : "/cadastro"} className="btn-outline w-full py-3 text-sm">{inApp ? "Continuar no gratuito" : "Começar gratuitamente"} <ArrowRight className="h-4 w-4" /></Link>}
       />
       <Plan
-        highlight tag="Premium" title="Seu próximo capítulo" sub={inApp ? "Mais caminhos para crescer no seu ritmo." : "Mais possibilidades para o seu foco."}
+        highlight tag="Plus" title="Seu próximo capítulo" sub={inApp ? "Mais caminhos para crescer no seu ritmo." : "Mais possibilidades para o seu foco."}
         price={annual ? "R$ 149,90" : "R$ 19,90"} per={annual ? "/ ano" : "/ mês"} items={premium}
         cta={inApp ? (
-          <button onClick={onSubscribe} disabled={isPremium} className="btn-primary w-full py-3 text-sm disabled:opacity-60">{isPremium ? "Você já é Premium" : "Assinar o Premium"} <ArrowRight className="h-4 w-4" /></button>
+          <button onClick={onSubscribe} disabled={isPremium} className="btn-primary w-full py-3 text-sm disabled:opacity-60">{isPremium ? "Você já é Plus" : "Assinar o Plus"} <ArrowRight className="h-4 w-4" /></button>
         ) : (
-          <Link to="/premium" className="btn-primary w-full py-3 text-sm">Conhecer o Premium <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/premium" className="btn-primary w-full py-3 text-sm">Conhecer o Plus <ArrowRight className="h-4 w-4" /></Link>
         )}
       />
     </div>

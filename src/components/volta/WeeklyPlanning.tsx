@@ -30,7 +30,7 @@ export function WeeklyPlanning() {
   };
   return <section className="mt-10 border-t border-border pt-8">
     <h2 className="text-xl font-bold">Planejamento semanal</h2>
-    {!isPremium ? <div className="mt-3"><p className="text-sm text-muted-foreground">Organize prioridades, tarefas e pequenas etapas por dia no Premium.</p><Button asChild variant="outline" className="mt-4"><Link to="/premium">Conhecer o Premium</Link></Button></div> : <>
+    {!isPremium ? <div className="mt-3"><p className="text-sm text-muted-foreground">Organize prioridades, tarefas e pequenas etapas por dia no Plus.</p><Button asChild variant="outline" className="mt-4"><Link to="/premium">Conhecer o Plus</Link></Button></div> : <>
       {premiumError && <p role="alert" className="mt-3 text-sm text-destructive">{premiumError}</p>}
       <div className="my-5 flex flex-wrap items-center gap-2"><Button variant="outline" size="icon" title="Semana anterior" aria-label="Semana anterior" disabled={dirty || busy} onClick={() => setWeek(dayOffset(week, -7))}><ArrowLeft /></Button><span className="text-sm">{week} a {week ? dayOffset(week, 6) : ''}</span><Button variant="outline" size="icon" title="Próxima semana" aria-label="Próxima semana" disabled={dirty || busy} onClick={() => setWeek(dayOffset(week, 7))}><ArrowRight /></Button><Button className="ml-auto" disabled={!dirty || busy} onClick={() => { void submit(); }}>Salvar planejamento</Button>{dirty && <Button variant="ghost" disabled={busy} onClick={() => { setDraft(saved ? structuredClone(saved) : null); setDirty(false); }}>Descartar alterações</Button>}</div>
       {draft && <fieldset disabled={busy} className="min-w-0 space-y-5">

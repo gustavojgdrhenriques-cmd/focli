@@ -15,7 +15,7 @@ export function AdvancedStatistics() {
   const query = useQuery({ queryKey: ['advanced-statistics', session?.user.id, start, period, zone], queryFn: () => getStatistics(start, period, zone ?? 'America/Fortaleza'), enabled: isPremium && !!zone && !!start });
   const data = query.data;
   return <section className="mt-10 border-t border-border pt-8"><div className="flex flex-wrap justify-between gap-3"><h2 className="text-xl font-bold">Estatísticas avançadas</h2>{isPremium && <select className="field w-auto" aria-label="Período das estatísticas" value={period} onChange={e => setPeriod(Number(e.target.value))}><option value={1}>Hoje</option><option value={7}>Últimos 7 dias</option><option value={30}>Últimos 30 dias</option><option value={90}>Últimos 90 dias</option></select>}</div>
-    {!isPremium ? <><p className="mt-3 text-sm text-muted-foreground">Compare períodos, veja seu histórico diário e acompanhe a distribuição do foco na semana.</p><Button asChild variant="outline" className="mt-4"><Link to="/premium">Conhecer o Premium</Link></Button></> : <>
+    {!isPremium ? <><p className="mt-3 text-sm text-muted-foreground">Compare períodos, veja seu histórico diário e acompanhe a distribuição do foco na semana.</p><Button asChild variant="outline" className="mt-4"><Link to="/premium">Conhecer o Plus</Link></Button></> : <>
       <p className="mt-3 text-xs text-muted-foreground">{start} a {end} · Fuso: {zone}</p>
       {query.isPending && <p role="status" className="mt-4 text-sm">Calculando seu histórico…</p>}
       {query.isError && <div role="alert" className="mt-4 text-sm text-destructive">Não foi possível recuperar as estatísticas. <Button variant="outline" onClick={() => { void query.refetch(); }}>Tentar novamente</Button></div>}

@@ -15,7 +15,7 @@ export const premiumStatus = createServerFn({ method: 'POST' }).middleware([requ
 
 export const listPremiumDocuments = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const access = await context.supabase.rpc('has_premium_access');
-  if (access.error || !access.data) return { error: 'Uma assinatura Premium ativa é necessária.' };
+  if (access.error || !access.data) return { error: 'Uma assinatura Plus ativa é necessária.' };
   const [journeys, plans] = await Promise.all([
     context.supabase.from('custom_journeys').select('id,title,description,status,steps,revision').eq('user_id', context.userId).order('created_at'),
     context.supabase.from('weekly_plans').select('id,week_start,priorities,tasks,revision').eq('user_id', context.userId).order('week_start'),
@@ -28,7 +28,7 @@ export const savePremiumDocument = createServerFn({ method: 'POST' }).middleware
   .inputValidator((input: unknown) => z.discriminatedUnion('kind', [z.object({ kind: z.literal('journey'), document: journey, isNew: z.boolean() }), z.object({ kind: z.literal('plan'), document: plan, isNew: z.boolean() })]).parse(input))
   .handler(async ({ context, data }) => {
     const access = await context.supabase.rpc('has_premium_access');
-    if (access.error || !access.data) return { error: 'Uma assinatura Premium ativa é necessária.' };
+    if (access.error || !access.data) return { error: 'Uma assinatura Plus ativa é necessária.' };
     const doc = data.document;
     if (data.kind === 'journey') {
       if (new Set(data.document.steps.map(s => s.id)).size !== data.document.steps.length) return { error: 'Etapas repetidas.' };
@@ -56,7 +56,7 @@ export const deletePremiumJourney = createServerFn({ method: 'POST' }).middlewar
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid(), revision: z.number().int() }).parse(input))
   .handler(async ({ context, data }) => {
     const access = await context.supabase.rpc('has_premium_access');
-    if (access.error || !access.data) return { error: 'Uma assinatura Premium ativa é necessária.' };
+    if (access.error || !access.data) return { error: 'Uma assinatura Plus ativa é necessária.' };
     const result = await context.supabase.from('custom_journeys').delete().eq('user_id', context.userId).eq('id', data.id).eq('revision', data.revision).select('id').maybeSingle();
     return result.error || !result.data ? { error: 'Não foi possível excluir. Recarregue e tente novamente.' } : { ok: true };
   });
@@ -65,7 +65,7 @@ export const advancedStatistics = createServerFn({ method: 'POST' }).middleware(
   .inputValidator((input: unknown) => z.object({ start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), days: z.number().int().min(1).max(90), timeZone: z.string().max(100) }).parse(input))
   .handler(async ({ context, data }) => {
     const access = await context.supabase.rpc('has_premium_access');
-    if (access.error || !access.data) return { error: 'Uma assinatura Premium ativa é necessária.' };
+    if (access.error || !access.data) return { error: 'Uma assinatura Plus ativa é necessária.' };
     const [sessions, missions, plans] = await Promise.all([
       context.supabase.from('focus_sessions').select('minutes,created_at').eq('user_id', context.userId).order('created_at'),
       context.supabase.from('mission_completions').select('day').eq('user_id', context.userId),

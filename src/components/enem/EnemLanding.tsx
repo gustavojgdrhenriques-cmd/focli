@@ -56,6 +56,26 @@ const plusFeatures = [
   "Comentários disponíveis e novas tentativas",
 ];
 
+const OFFICIAL_QUESTIONS = "questões oficiais do ENEM";
+
+function HomeFaqAnswer({ answer }: { answer: string }) {
+  const at = answer.indexOf(OFFICIAL_QUESTIONS);
+  if (at < 0) return answer;
+  return (
+    <>
+      {answer.slice(0, at)}
+      <Link
+        to="/materiais/$slug"
+        params={{ slug: "questoes-enem-com-gabarito" }}
+        className="enem-link font-semibold"
+      >
+        {OFFICIAL_QUESTIONS}
+      </Link>
+      {answer.slice(at + OFFICIAL_QUESTIONS.length)}
+    </>
+  );
+}
+
 export function EnemLanding() {
   const { mode, startGuest } = useVolta();
   const navigate = useNavigate();
@@ -119,8 +139,8 @@ export function EnemLanding() {
                 Pratique questões reais do ENEM e corrija seus erros sem perder tempo.
               </h1>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--enem-muted)] sm:mt-6 sm:text-lg">
-                Mais de 3.100 questões do ENEM com gabarito na hora, Caderno de Erros automático e
-                registro da sua evolução diária — direto no navegador.
+                Mais de 3.100 questões do ENEM com gabarito na hora, Caderno de Erros automático no
+                Plus e registro da sua evolução diária — direto no navegador.
               </p>
               <div className="mt-7">
                 <button
@@ -207,8 +227,8 @@ export function EnemLanding() {
                   Escolha o que praticar.
                 </h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-[var(--enem-muted)]">
-                  Mais de 600 questões, com links para a prova e o gabarito do Inep. Alguns
-                  enunciados ficam no PDF oficial e parte do banco tem resolução comentada.
+                  3.100+ questões, com links para a prova e o gabarito do Inep. Alguns enunciados
+                  ficam no PDF oficial e parte do banco tem resolução comentada.
                 </p>
               </div>
               <button
@@ -313,7 +333,7 @@ export function EnemLanding() {
                     <ChevronDown size={18} className="shrink-0 group-open:rotate-180" aria-hidden />
                   </summary>
                   <p className="max-w-prose pb-4 text-sm leading-relaxed text-[var(--enem-muted)]">
-                    {answer}
+                    <HomeFaqAnswer answer={answer} />
                   </p>
                 </details>
               ))}

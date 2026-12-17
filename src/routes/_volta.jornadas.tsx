@@ -60,14 +60,14 @@ function Jornadas() {
             <article key={j.key} className={`card-soft flex min-w-0 flex-col p-4 sm:p-6 ${isOpen ? "md:col-span-2 lg:col-span-3" : ""}`}>
               <div className="flex items-start justify-between">
                 <span className={`grid h-12 w-12 place-items-center rounded-xl ${j.premium ? "bg-gold text-gold-foreground" : "bg-mint text-mint-foreground"}`}>{j.premium ? <Lock className="h-5 w-5" strokeWidth={1.6} /> : <Compass className="h-5 w-5" strokeWidth={1.6} />}</span>
-                <span className={`rounded-md px-2 py-1 text-[0.6rem] font-semibold ${j.premium ? "bg-gold text-gold-foreground" : "bg-mint text-mint-foreground"}`}>{j.premium ? "Premium" : "Jornada gratuita"}</span>
+                <span className={`rounded-md px-2 py-1 text-[0.6rem] font-semibold ${j.premium ? "bg-gold text-gold-foreground" : "bg-mint text-mint-foreground"}`}>{j.premium ? "Plus" : "Jornada gratuita"}</span>
               </div>
               <p className="mt-5 text-[0.58rem] uppercase tracking-[0.15em] text-subtle">{j.days} dias · no seu ritmo</p>
               <h2 className="mt-2 text-lg font-bold leading-snug">{j.title}</h2>
               <p className="mt-2 flex-1 text-[0.75rem] leading-5 text-muted-foreground">{j.text}</p>
               <div className="mt-5 flex items-center gap-3"><Bar value={done} max={j.days} /><span className="shrink-0 text-[0.62rem] text-subtle">{done} de {j.days} passos</span></div>
               {j.premium ? (
-                <Link to="/premium" className="btn-outline mt-5 min-h-11 justify-between px-3 py-2.5 text-sm">Conhecer o Premium <ArrowRight className="h-4 w-4" /></Link>
+                <Link to="/premium" className="btn-outline mt-5 min-h-11 justify-between px-3 py-2.5 text-sm">Conhecer o Plus <ArrowRight className="h-4 w-4" /></Link>
               ) : (
                 <button onClick={() => setOpen(isOpen ? null : j.key)} className="btn-outline mt-5 min-h-11 justify-between px-3 py-2.5 text-sm">{isOpen ? "Fechar jornada" : done ? "Continuar jornada" : "Explorar jornada"} <ArrowRight className="h-4 w-4" /></button>
               )}
