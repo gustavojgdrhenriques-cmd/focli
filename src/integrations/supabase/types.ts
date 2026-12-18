@@ -14,6 +14,532 @@ export type Database = {
   }
   public: {
     Tables: {
+      arena_blocks: {
+        Row: {
+          blocked: string
+          blocker: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked: string
+          blocker: string
+          created_at?: string
+        }
+        Update: {
+          blocked?: string
+          blocker?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_blocks_blocked_fkey"
+            columns: ["blocked"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_blocks_blocker_fkey"
+            columns: ["blocker"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_duels: {
+        Row: {
+          accepted_at: string | null
+          duration_hours: number
+          ends_at: string | null
+          finalized_at: string | null
+          goal_minutes: number
+          id: string
+          invited_at: string
+          inviter: string
+          inviter_minutes: number | null
+          opponent: string
+          opponent_minutes: number | null
+          status: string
+          winner: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          duration_hours: number
+          ends_at?: string | null
+          finalized_at?: string | null
+          goal_minutes: number
+          id?: string
+          invited_at?: string
+          inviter: string
+          inviter_minutes?: number | null
+          opponent: string
+          opponent_minutes?: number | null
+          status?: string
+          winner?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          duration_hours?: number
+          ends_at?: string | null
+          finalized_at?: string | null
+          goal_minutes?: number
+          id?: string
+          invited_at?: string
+          inviter?: string
+          inviter_minutes?: number | null
+          opponent?: string
+          opponent_minutes?: number | null
+          status?: string
+          winner?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_duels_inviter_fkey"
+            columns: ["inviter"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_duels_opponent_fkey"
+            columns: ["opponent"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_duels_winner_fkey"
+            columns: ["winner"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_friend_request_log: {
+        Row: {
+          created_at: string
+          id: number
+          sender: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          sender: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          sender?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_friend_request_log_sender_fkey"
+            columns: ["sender"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_friendships: {
+        Row: {
+          requested_by: string
+          status: string
+          updated_at: string
+          user_high: string
+          user_low: string
+        }
+        ComputedFields: never
+        Insert: {
+          requested_by: string
+          status: string
+          updated_at?: string
+          user_high: string
+          user_low: string
+        }
+        Update: {
+          requested_by?: string
+          status?: string
+          updated_at?: string
+          user_high?: string
+          user_low?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_friendships_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_friendships_user_high_fkey"
+            columns: ["user_high"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_friendships_user_low_fkey"
+            columns: ["user_low"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_members: {
+        Row: {
+          allow_duels: boolean
+          discoverable: boolean
+          handle: string
+          joined_at: string
+          league: string
+          ranked_visible: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          allow_duels?: boolean
+          discoverable?: boolean
+          handle: string
+          joined_at?: string
+          league?: string
+          ranked_visible?: boolean
+          user_id: string
+        }
+        Update: {
+          allow_duels?: boolean
+          discoverable?: boolean
+          handle?: string
+          joined_at?: string
+          league?: string
+          ranked_visible?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_reward_grants: {
+        Row: {
+          granted_at: string
+          reward_code: string
+          source_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          granted_at?: string
+          reward_code: string
+          source_id: string
+          user_id: string
+        }
+        Update: {
+          granted_at?: string
+          reward_code?: string
+          source_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_reward_grants_reward_code_fkey"
+            columns: ["reward_code"]
+            isOneToOne: false
+            referencedRelation: "arena_rewards"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "arena_reward_grants_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_rewards: {
+        Row: {
+          code: string
+          description: string
+          kind: string
+          label: string
+          rule_version: number
+          unlock_rule: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          description: string
+          kind: string
+          label: string
+          rule_version?: number
+          unlock_rule: string
+        }
+        Update: {
+          code?: string
+          description?: string
+          kind?: string
+          label?: string
+          rule_version?: number
+          unlock_rule?: string
+        }
+        Relationships: []
+      }
+      arena_rule_bands: {
+        Row: {
+          max_participants: number | null
+          min_participants: number
+          promote_slots: number
+          relegate_slots: number
+          rule_version: number
+        }
+        ComputedFields: never
+        Insert: {
+          max_participants?: number | null
+          min_participants: number
+          promote_slots: number
+          relegate_slots: number
+          rule_version: number
+        }
+        Update: {
+          max_participants?: number | null
+          min_participants?: number
+          promote_slots?: number
+          relegate_slots?: number
+          rule_version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_rule_bands_rule_version_fkey"
+            columns: ["rule_version"]
+            isOneToOne: false
+            referencedRelation: "arena_rules"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
+      arena_rules: {
+        Row: {
+          allocation_policy: string
+          created_at: string
+          description: string
+          minimum_promotion_points: number
+          points_per_minute: number
+          promote_top_count: number
+          relegate_bottom_count: number
+          season_duration_days: number | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          allocation_policy?: string
+          created_at?: string
+          description: string
+          minimum_promotion_points: number
+          points_per_minute: number
+          promote_top_count: number
+          relegate_bottom_count: number
+          season_duration_days?: number | null
+          version: number
+        }
+        Update: {
+          allocation_policy?: string
+          created_at?: string
+          description?: string
+          minimum_promotion_points?: number
+          points_per_minute?: number
+          promote_top_count?: number
+          relegate_bottom_count?: number
+          season_duration_days?: number | null
+          version?: number
+        }
+        Relationships: []
+      }
+      arena_season_close_audit: {
+        Row: {
+          closed_at: string
+          participants: number
+          result_digest: string
+          rule_version: number
+          season_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at: string
+          participants: number
+          result_digest: string
+          rule_version: number
+          season_id: string
+        }
+        Update: {
+          closed_at?: string
+          participants?: number
+          result_digest?: string
+          rule_version?: number
+          season_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_season_close_audit_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: true
+            referencedRelation: "arena_seasons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_season_participants: {
+        Row: {
+          enrolled_at: string
+          league: string
+          season_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          enrolled_at?: string
+          league: string
+          season_id: string
+          user_id: string
+        }
+        Update: {
+          enrolled_at?: string
+          league?: string
+          season_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_season_participants_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: false
+            referencedRelation: "arena_seasons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_season_participants_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_season_results: {
+        Row: {
+          closed_at: string
+          league_after: string
+          league_before: string
+          league_rank: number
+          league_size: number
+          minutes: number
+          movement: string
+          points: number
+          promotion_slots: number
+          relegation_slots: number
+          season_id: string
+          tie_reached_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at: string
+          league_after: string
+          league_before: string
+          league_rank: number
+          league_size: number
+          minutes: number
+          movement: string
+          points: number
+          promotion_slots: number
+          relegation_slots: number
+          season_id: string
+          tie_reached_at?: string | null
+          user_id: string
+        }
+        Update: {
+          closed_at?: string
+          league_after?: string
+          league_before?: string
+          league_rank?: number
+          league_size?: number
+          minutes?: number
+          movement?: string
+          points?: number
+          promotion_slots?: number
+          relegation_slots?: number
+          season_id?: string
+          tie_reached_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_season_results_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: false
+            referencedRelation: "arena_seasons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "arena_season_results_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      arena_seasons: {
+        Row: {
+          closed_at: string | null
+          ends_at: string
+          id: string
+          name: string
+          rule_version: number
+          starts_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_at?: string | null
+          ends_at: string
+          id?: string
+          name: string
+          rule_version: number
+          starts_at: string
+          status?: string
+        }
+        Update: {
+          closed_at?: string | null
+          ends_at?: string
+          id?: string
+          name?: string
+          rule_version?: number
+          starts_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "arena_seasons_rule_version_fkey"
+            columns: ["rule_version"]
+            isOneToOne: false
+            referencedRelation: "arena_rules"
+            referencedColumns: ["version"]
+          },
+        ]
+      }
       checkout_attempts: {
         Row: {
           attempt_id: string
@@ -286,6 +812,92 @@ export type Database = {
         }
         Relationships: []
       }
+      question_competitive_events: {
+        Row: {
+          created_at: string
+          day: string
+          points: number
+          question_id: string
+          request_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          points?: number
+          question_id: string
+          request_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          points?: number
+          question_id?: string
+          request_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_competitive_events_attempt_fkey"
+            columns: ["user_id", "request_id"]
+            isOneToOne: true
+            referencedRelation: "enem_attempts"
+            referencedColumns: ["user_id", "request_id"]
+          },
+          {
+            foreignKeyName: "question_competitive_events_user_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      question_xp_awards: {
+        Row: {
+          created_at: string
+          day: string
+          question_id: string
+          request_id: string
+          user_id: string
+          xp: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          question_id: string
+          request_id: string
+          user_id: string
+          xp?: number
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          question_id?: string
+          request_id?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_xp_awards_attempt_fkey"
+            columns: ["user_id", "request_id"]
+            isOneToOne: true
+            referencedRelation: "enem_attempts"
+            referencedColumns: ["user_id", "request_id"]
+          },
+          {
+            foreignKeyName: "question_xp_awards_user_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean | null
@@ -453,6 +1065,72 @@ export type Database = {
         }
         Returns: string
       }
+      arena_activate_season: { Args: { p_season_id: string }; Returns: Json }
+      arena_close_season: { Args: { p_season_id: string }; Returns: Json }
+      arena_duel: {
+        Args: {
+          p_action: string
+          p_duel_id?: string
+          p_duration_hours?: number
+          p_goal_minutes?: number
+          p_opponent?: string
+        }
+        Returns: Json
+      }
+      arena_finalize_due_duels: { Args: { p_limit?: number }; Returns: Json }
+      arena_is_blocked: { Args: { a: string; b: string }; Returns: boolean }
+      arena_leagues: { Args: Record<PropertyKey, never>; Returns: Json }
+      arena_member: {
+        Args: {
+          p_allow_duels?: boolean
+          p_discoverable?: boolean
+          p_handle: string
+          p_ranked_visible?: boolean
+        }
+        Returns: Json
+      }
+      arena_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      arena_rankings: {
+        Args: {
+          p_league?: string
+          p_limit?: number
+          p_offset?: number
+          p_scope?: string
+          p_week?: string
+        }
+        Returns: Json
+      }
+      arena_rewards_for_user: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      arena_season_info: { Args: { p_season_id?: string }; Returns: Json }
+      arena_season_leaderboard: {
+        Args: {
+          p_league: string
+          p_limit?: number
+          p_offset?: number
+          p_season_id: string
+        }
+        Returns: Json
+      }
+      arena_season_standings: {
+        Args: {
+          p_league?: string
+          p_limit?: number
+          p_offset?: number
+          p_season_id?: string
+        }
+        Returns: Json
+      }
+      arena_social: {
+        Args: { p_action: string; p_query?: string; p_target?: string }
+        Returns: Json
+      }
+      arena_validate_rule_bands: {
+        Args: { p_version: number }
+        Returns: undefined
+      }
       attach_ga_client: {
         Args: { p_client_id: string; p_token: string; p_user_id: string }
         Returns: boolean
@@ -460,6 +1138,10 @@ export type Database = {
       cakto_membership_status: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      claim_question_mission: {
+        Args: { p_mission_key: string }
+        Returns: boolean
       }
       claim_verified_mission: {
         Args: { p_mission_key: string }

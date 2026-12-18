@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATIONS = ROOT / "drizzle" / "migrations"
-SQL_0017 = (MIGRATIONS / "0017_missoes_por_questoes.sql").read_text()
+SQL_0017 = (ROOT / "scripts" / "0017_missoes_por_questoes_compatible.sql").read_text()
 CHECK = (MIGRATIONS / "0017_check.sql").read_text()
 PG_BIN = Path("/usr/lib/postgresql/16/bin")
 ALICE = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"

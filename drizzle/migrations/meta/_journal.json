@@ -127,6 +127,13 @@
       "when": 1797500000000,
       "tag": "0017_missoes_por_questoes",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797553192551,
+      "tag": "0018_arena_and_question_rewards",
+      "breakpoints": true
     }
   ]
 }
