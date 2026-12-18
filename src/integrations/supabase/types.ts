@@ -99,58 +99,58 @@ export type Database = {
       }
       question_xp_awards: {
         Row: {
-          created_at: string
-          day: string
-          question_id: string
-          request_id: string
-          user_id: string
-          xp: number
-        }
+          created_at: string;
+          day: string;
+          question_id: string;
+          request_id: string;
+          user_id: string;
+          xp: number;
+        };
         Insert: {
-          created_at?: string
-          day: string
-          question_id: string
-          request_id: string
-          user_id: string
-          xp: number
-        }
+          created_at?: string;
+          day: string;
+          question_id: string;
+          request_id: string;
+          user_id: string;
+          xp: number;
+        };
         Update: {
-          created_at?: string
-          day?: string
-          question_id?: string
-          request_id?: string
-          user_id?: string
-          xp?: number
-        }
-        Relationships: []
-      }
+          created_at?: string;
+          day?: string;
+          question_id?: string;
+          request_id?: string;
+          user_id?: string;
+          xp?: number;
+        };
+        Relationships: [];
+      };
       question_competitive_events: {
         Row: {
-          created_at: string
-          day: string
-          points: number
-          question_id: string
-          request_id: string
-          user_id: string
-        }
+          created_at: string;
+          day: string;
+          points: number;
+          question_id: string;
+          request_id: string;
+          user_id: string;
+        };
         Insert: {
-          created_at?: string
-          day: string
-          points: number
-          question_id: string
-          request_id: string
-          user_id: string
-        }
+          created_at?: string;
+          day: string;
+          points: number;
+          question_id: string;
+          request_id: string;
+          user_id: string;
+        };
         Update: {
-          created_at?: string
-          day?: string
-          points?: number
-          question_id?: string
-          request_id?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
+          created_at?: string;
+          day?: string;
+          points?: number;
+          question_id?: string;
+          request_id?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       enem_attempts: {
         Row: {
           answer_index: number
@@ -520,9 +520,9 @@ export type Database = {
         Returns: boolean
       }
       claim_question_mission: {
-        Args: { p_mission_key: string }
-        Returns: boolean
-      }
+        Args: { p_mission_key: string };
+        Returns: boolean;
+      };
       enem_study_snapshot: { Args: Record<PropertyKey, never>; Returns: Json }
       enem_study_solution: { Args: { p_question_id: string }; Returns: Json }
       enem_submit_attempt: {

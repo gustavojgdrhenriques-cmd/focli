@@ -39,7 +39,9 @@ function parseCsv(text) {
 function records(path) {
   const rows = parseCsv(readFileSync(path, "utf8"));
   const header = rows[0];
-  return rows.slice(1).map((row) => Object.fromEntries(header.map((key, index) => [key, row[index] ?? ""])));
+  return rows
+    .slice(1)
+    .map((row) => Object.fromEntries(header.map((key, index) => [key, row[index] ?? ""])));
 }
 
 const SMALL = new Set(["de", "da", "do", "das", "dos", "e", "em"]);
@@ -64,10 +66,15 @@ function slug(value) {
     .replace(/^-|-$/g, "");
 }
 
-const cutoffs = new Map(records(cutoffPath).map((row) => [row.curso, Number(row.nota_corte_mediana)]));
+const cutoffs = new Map(
+  records(cutoffPath).map((row) => [row.curso, Number(row.nota_corte_mediana)]),
+);
 const used = new Set();
 const courses = records(weightsPath).map((row) => {
-  const originals = row.nomes_originais_agrupados.split("|").map((item) => item.trim()).filter(Boolean);
+  const originals = row.nomes_originais_agrupados
+    .split("|")
+    .map((item) => item.trim())
+    .filter(Boolean);
   const display = originals.find((item) => !item.startsWith("ABI")) ?? originals[0] ?? row.curso;
   let id = slug(row.curso);
   if (used.has(id)) id = `${id}-${row.rank_ofertas}`;
@@ -95,8 +102,10 @@ const payload = {
   sisuEdition: 2026,
   weightsSourceUrl: "https://sisu.mec.gov.br/static/pdf/Portal_Sisu_2026_Vagas ofertadas.xlsx",
   weightsSourceModified: "2026-01-13",
-  weightsSourceLabel: "Sisu 2026, Vagas ofertadas, portal SISU/MEC, arquivo modificado em 13/01/2026",
-  cutoffSourceUrl: "https://sisu.mec.gov.br/static/pdf/Portal Sisu_ Sisu2026_inscrições e notas de corte.xlsx",
+  weightsSourceLabel:
+    "Sisu 2026, Vagas ofertadas, portal SISU/MEC, arquivo modificado em 13/01/2026",
+  cutoffSourceUrl:
+    "https://sisu.mec.gov.br/static/pdf/Portal Sisu_ Sisu2026_inscrições e notas de corte.xlsx",
   cutoffLabel: "Sisu 2026, ampla concorrência, mediana",
   triYear: 2024,
   triSourceUrl: "https://download.inep.gov.br/enem/resultados/2024/apresentacao_resultados.pdf",
@@ -105,7 +114,11 @@ const payload = {
 };
 
 if (payload.courses.filter((course) => course.destaque).length !== 41) {
-  throw new Error(`Expected 41 highlighted courses, got ${payload.courses.filter((c) => c.destaque).length}`);
+  throw new Error(
+    `Expected 41 highlighted courses, got ${payload.courses.filter((c) => c.destaque).length}`,
+  );
 }
 writeFileSync(outPath, JSON.stringify(payload));
-console.log(`courses ${payload.courses.length} destaque ${payload.courses.filter((c) => c.destaque).length}`);
+console.log(
+  `courses ${payload.courses.length} destaque ${payload.courses.filter((c) => c.destaque).length}`,
+);

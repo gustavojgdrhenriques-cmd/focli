@@ -5,7 +5,8 @@ import { trackEvent } from "@/lib/analytics";
 import { StudyPlanPage } from "@/routes/plano-de-estudos-enem";
 
 vi.mock("@tanstack/react-router", async () => {
-  const actual = await vi.importActual<typeof import("@tanstack/react-router")>("@tanstack/react-router");
+  const actual =
+    await vi.importActual<typeof import("@tanstack/react-router")>("@tanstack/react-router");
   return {
     ...actual,
     Link: ({
@@ -66,8 +67,14 @@ describe("study plan page", () => {
       "plano_plus_clicado",
       expect.objectContaining({ origem: "plano_estudos", user_type: "guest" }),
     );
-    expect(trackEvent).toHaveBeenCalledWith("plano_gerado", expect.objectContaining({ curso: "medicina" }));
-    expect(trackEvent).toHaveBeenCalledWith("plano_salvo", { user_type: "guest", destino: "navegador" });
+    expect(trackEvent).toHaveBeenCalledWith(
+      "plano_gerado",
+      expect.objectContaining({ curso: "medicina" }),
+    );
+    expect(trackEvent).toHaveBeenCalledWith("plano_salvo", {
+      user_type: "guest",
+      destino: "navegador",
+    });
     expect(JSON.parse(localStorage.getItem("focli-plano-estudos") ?? "{}").version).toBe(1);
   });
 });

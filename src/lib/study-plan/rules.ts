@@ -39,7 +39,10 @@ export const AREA_LABEL: Record<PlanArea, string> = {
   redacao: "Redação",
 };
 
-export const QUESTION_AREA_PARAM: Record<QuestionArea, "Linguagens" | "Ciências Humanas" | "Ciências da Natureza" | "Matemática"> = {
+export const QUESTION_AREA_PARAM: Record<
+  QuestionArea,
+  "Linguagens" | "Ciências Humanas" | "Ciências da Natureza" | "Matemática"
+> = {
   linguagens: "Linguagens",
   humanas: "Ciências Humanas",
   natureza: "Ciências da Natureza",
@@ -119,7 +122,9 @@ export function courseById(id: string): StudyCourse | undefined {
 export function searchCourses(query: string): StudyCourse[] {
   const term = normalize(query.trim());
   if (!term) return STUDY_COURSES.filter((course) => course.destaque);
-  return STUDY_COURSES.filter((course) => normalize(`${course.nome} ${course.id}`).includes(term)).slice(0, 40);
+  return STUDY_COURSES.filter((course) =>
+    normalize(`${course.nome} ${course.id}`).includes(term),
+  ).slice(0, 40);
 }
 
 export function questionsFromHours(hoursPerDay: number): number {
@@ -137,7 +142,10 @@ export function priorities(weights: CourseWeights, weakAreas: readonly PlanArea[
   return result;
 }
 
-export function sharesForWeights(weights: CourseWeights, weakAreas: readonly PlanArea[] = []): CourseWeights {
+export function sharesForWeights(
+  weights: CourseWeights,
+  weakAreas: readonly PlanArea[] = [],
+): CourseWeights {
   return sharesFromPriorities(priorities(weights, weakAreas));
 }
 
@@ -223,7 +231,11 @@ function sharesFromPriorities(raw: CourseWeights): CourseWeights {
   return shares;
 }
 
-function allocate(total: number, shares: CourseWeights, areas: readonly PlanArea[] = PLAN_AREAS): CourseWeights {
+function allocate(
+  total: number,
+  shares: CourseWeights,
+  areas: readonly PlanArea[] = PLAN_AREAS,
+): CourseWeights {
   const raw = areas.map((area) => shares[area] * total);
   const counts = raw.map((value) => Math.floor(value));
   let left = total - counts.reduce((sum, value) => sum + value, 0);
@@ -254,12 +266,18 @@ function allocateWithMinimum(total: number, shares: CourseWeights): CourseWeight
 function freeQuestionAllocation(full: CourseWeights): Record<QuestionArea, number> {
   const total = QUESTION_AREAS.reduce((sum, area) => sum + full[area], 0);
   if (total <= FREE_DAILY_QUESTIONS) {
-    return Object.fromEntries(QUESTION_AREAS.map((area) => [area, full[area]])) as Record<QuestionArea, number>;
+    return Object.fromEntries(QUESTION_AREAS.map((area) => [area, full[area]])) as Record<
+      QuestionArea,
+      number
+    >;
   }
   const weight = emptyCounts();
   for (const area of QUESTION_AREAS) weight[area] = full[area] / total;
   const allocated = allocate(FREE_DAILY_QUESTIONS, weight, QUESTION_AREAS);
-  return Object.fromEntries(QUESTION_AREAS.map((area) => [area, allocated[area]])) as Record<QuestionArea, number>;
+  return Object.fromEntries(QUESTION_AREAS.map((area) => [area, allocated[area]])) as Record<
+    QuestionArea,
+    number
+  >;
 }
 
 function groupWeeks(

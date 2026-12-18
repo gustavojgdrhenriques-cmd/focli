@@ -19,7 +19,12 @@ import {
   type StudyPlan,
   type StudyPlanInput,
 } from "@/lib/study-plan/rules";
-import { loadStudyPlan, saveStudyPlan, STUDY_PLAN_VERSION, type StoredStudyPlan } from "@/lib/study-plan/storage";
+import {
+  loadStudyPlan,
+  saveStudyPlan,
+  STUDY_PLAN_VERSION,
+  type StoredStudyPlan,
+} from "@/lib/study-plan/storage";
 import { saoPauloDay } from "@/lib/volta-data";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
@@ -169,20 +174,29 @@ export function StudyPlanPage() {
   return (
     <div className="enem-shell min-h-dvh">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
-        <Link to="/" aria-label="Página inicial do Focli" className="inline-flex min-h-11 items-center">
+        <Link
+          to="/"
+          aria-label="Página inicial do Focli"
+          className="inline-flex min-h-11 items-center"
+        >
           <EnemBrand />
         </Link>
         <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
           <ArrowLeft size={16} aria-hidden /> Início
         </Link>
       </header>
-      <main id="conteudo-principal" tabIndex={-1} className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12"
+      >
         <p className="enem-kicker">Gratuito · sem conta</p>
         <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
           Plano de estudos para o ENEM
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          Escolha o curso, o prazo e quantas horas cabem no dia. O Focli monta as semanas com regras fixas, usando as 3.100+ questões do banco. O plano não promete nota, vaga nem aprovação.
+          Escolha o curso, o prazo e quantas horas cabem no dia. O Focli monta as semanas com regras
+          fixas, usando as 3.100+ questões do banco. O plano não promete nota, vaga nem aprovação.
         </p>
 
         <form className="mt-8 space-y-6" onSubmit={onSubmit}>
@@ -204,7 +218,12 @@ export function StudyPlanPage() {
                 if (selected && event.target.value !== selected.nome) setCourseId("");
               }}
             />
-            <ul id="curso-lista" role="listbox" aria-label="Cursos do Sisu 2026" className="mt-2 max-h-64 overflow-auto rounded-md border border-border">
+            <ul
+              id="curso-lista"
+              role="listbox"
+              aria-label="Cursos do Sisu 2026"
+              className="mt-2 max-h-64 overflow-auto rounded-md border border-border"
+            >
               {matches.map((course) => (
                 <li key={course.id} role="option" aria-selected={course.id === courseId}>
                   <button
@@ -216,14 +235,24 @@ export function StudyPlanPage() {
                     }}
                   >
                     {course.nome}
-                    {course.destaque ? <span className="ml-2 text-xs text-muted-foreground">em destaque</span> : null}
+                    {course.destaque ? (
+                      <span className="ml-2 text-xs text-muted-foreground">em destaque</span>
+                    ) : null}
                   </button>
                 </li>
               ))}
-              {matches.length === 0 ? <li className="px-3 py-3 text-sm text-muted-foreground">Nenhum curso com esse nome.</li> : null}
+              {matches.length === 0 ? (
+                <li className="px-3 py-3 text-sm text-muted-foreground">
+                  Nenhum curso com esse nome.
+                </li>
+              ) : null}
             </ul>
             <p className="mt-2 text-xs text-muted-foreground">
-              {query.trim() ? "Busca nos 625 cursos." : "Os 41 cursos com mais ofertas aparecem primeiro. Digite para ver os demais."} Pesos: mediana das ofertas. {STUDY_PLAN_CATALOG.weightsSourceLabel}. Coleta em {STUDY_PLAN_CATALOG.collectedAt}.
+              {query.trim()
+                ? "Busca nos 625 cursos."
+                : "Os 41 cursos com mais ofertas aparecem primeiro. Digite para ver os demais."}{" "}
+              Pesos: mediana das ofertas. {STUDY_PLAN_CATALOG.weightsSourceLabel}. Coleta em{" "}
+              {STUDY_PLAN_CATALOG.collectedAt}.
             </p>
           </div>
 
@@ -241,7 +270,9 @@ export function StudyPlanPage() {
                 onChange={(event) => setDeadline(event.target.value)}
                 className="mt-2 min-h-11 w-full rounded-md border border-border bg-card px-3"
               />
-              <p className="mt-2 text-xs text-muted-foreground">Use a data do ENEM ou outra data que você escolher.</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Use a data do ENEM ou outra data que você escolher.
+              </p>
             </div>
             <div>
               <label htmlFor="horas" className="text-sm font-semibold">
@@ -258,7 +289,9 @@ export function StudyPlanPage() {
                 onChange={(event) => setHoursPerDay(Number(event.target.value))}
                 className="mt-2 min-h-11 w-full rounded-md border border-border bg-card px-3"
               />
-              <p className="mt-2 text-xs text-muted-foreground">Cerca de 4 minutos por questão, já com a correção.</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Cerca de 4 minutos por questão, já com a correção.
+              </p>
             </div>
           </div>
 
@@ -266,7 +299,10 @@ export function StudyPlanPage() {
             <legend className="text-sm font-semibold">Dias da semana</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {WEEKDAYS.map((day) => (
-                <label key={day.value} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm">
+                <label
+                  key={day.value}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm"
+                >
                   <input
                     type="checkbox"
                     checked={weekdays.includes(day.value)}
@@ -279,11 +315,20 @@ export function StudyPlanPage() {
           </fieldset>
 
           <fieldset>
-            <legend className="text-sm font-semibold">Áreas que você quer reforçar (opcional)</legend>
+            <legend className="text-sm font-semibold">
+              Áreas que você quer reforçar (opcional)
+            </legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {PLAN_AREAS.map((area) => (
-                <label key={area} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm">
-                  <input type="checkbox" checked={weakAreas.includes(area)} onChange={() => toggleWeak(area)} />
+                <label
+                  key={area}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm"
+                >
+                  <input
+                    type="checkbox"
+                    checked={weakAreas.includes(area)}
+                    onChange={() => toggleWeak(area)}
+                  />
                   {AREA_LABEL[area]}
                 </label>
               ))}
@@ -301,7 +346,9 @@ export function StudyPlanPage() {
               onChange={(event) => setGoal(event.target.value)}
               className="mt-2 min-h-24 w-full rounded-md border border-border bg-card px-3 py-2"
             />
-            <p className="mt-2 text-xs text-muted-foreground">Fica só neste navegador. Não entra em estatísticas.</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Fica só neste navegador. Não entra em estatísticas.
+            </p>
           </div>
 
           {error ? (
@@ -314,7 +361,9 @@ export function StudyPlanPage() {
           </button>
         </form>
 
-        {plan ? <PlanResult plan={plan} saved={saved} userType={userType} onRecalculate={recalculate} /> : null}
+        {plan ? (
+          <PlanResult plan={plan} saved={saved} userType={userType} onRecalculate={recalculate} />
+        ) : null}
       </main>
     </div>
   );
@@ -337,7 +386,8 @@ function PlanResult({
       <header>
         <h2 className="font-display text-2xl font-extrabold">{plan.courseName}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          {plan.weeks.length} {plan.weeks.length === 1 ? "semana" : "semanas"} · {plan.questionsPerDay} questões por dia de estudo
+          {plan.weeks.length} {plan.weeks.length === 1 ? "semana" : "semanas"} ·{" "}
+          {plan.questionsPerDay} questões por dia de estudo
           {saved ? " · salvo neste navegador" : ""}
         </p>
         {plan.triOnly ? (
@@ -347,7 +397,8 @@ function PlanResult({
         ) : null}
         {plan.cutoff != null ? (
           <p className="mt-3 text-sm leading-relaxed">
-            Referência de nota de corte: {plan.cutoff.toLocaleString("pt-BR")} ({STUDY_PLAN_CATALOG.cutoffLabel}). Não é meta nem promessa de nota.
+            Referência de nota de corte: {plan.cutoff.toLocaleString("pt-BR")} (
+            {STUDY_PLAN_CATALOG.cutoffLabel}). Não é meta nem promessa de nota.
           </p>
         ) : null}
       </header>
@@ -356,7 +407,9 @@ function PlanResult({
         <div className="grid gap-3 sm:grid-cols-2">
           <article className="enem-card p-4">
             <h3 className="font-bold">Gratuito</h3>
-            <p className="mt-2 text-sm leading-relaxed">Até 5 questões por dia. A revisão é refazer os erros manualmente.</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Até 5 questões por dia. A revisão é refazer os erros manualmente.
+            </p>
             <p className="mt-2 text-sm font-semibold">Caderno de Erros: só no Plus.</p>
           </article>
           <article className="enem-card p-4">
@@ -369,7 +422,9 @@ function PlanResult({
               to="/premium"
               search={{ origem: "plano_estudos" }}
               className="enem-button mt-4"
-              onClick={() => trackEvent("plano_plus_clicado", { user_type: userType, origem: "plano_estudos" })}
+              onClick={() =>
+                trackEvent("plano_plus_clicado", { user_type: userType, origem: "plano_estudos" })
+              }
             >
               Conhecer o Plus
             </Link>
@@ -377,12 +432,14 @@ function PlanResult({
         </div>
       ) : (
         <p className="text-sm leading-relaxed">
-          Este ritmo cabe nas 5 questões por dia do gratuito. O Caderno de Erros continua só no Plus.
+          Este ritmo cabe nas 5 questões por dia do gratuito. O Caderno de Erros continua só no
+          Plus.
         </p>
       )}
       {plan.exceedsFreeLimit ? (
         <p className="text-sm leading-relaxed">
-          Seu plano prevê {plan.questionsPerDay} questões por dia. No gratuito você responde até 5 por dia. No Plus, a prática segue o volume do plano.
+          Seu plano prevê {plan.questionsPerDay} questões por dia. No gratuito você responde até 5
+          por dia. No Plus, a prática segue o volume do plano.
         </p>
       ) : null}
 
@@ -397,7 +454,12 @@ function PlanResult({
           ))}
         </ul>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Na TRI, Matemática, Ciências da Natureza e Redação costumam separar mais os candidatos. Por isso o plano dá mais espaço a elas, ajustado ao peso do curso. Comece pelas questões fáceis e médias: acertar as fáceis e errar as difíceis pode derrubar a nota na TRI. O banco ainda não separa por dificuldade, então isso é orientação, não filtro. Linguagens fica no mínimo necessário e cresce se o curso der mais peso a ela. {STUDY_PLAN_CATALOG.triSourceLabel}.
+          Na TRI, Matemática, Ciências da Natureza e Redação costumam separar mais os candidatos.
+          Por isso o plano dá mais espaço a elas, ajustado ao peso do curso. Comece pelas questões
+          fáceis e médias: acertar as fáceis e errar as difíceis pode derrubar a nota na TRI. O
+          banco ainda não separa por dificuldade, então isso é orientação, não filtro. Linguagens
+          fica no mínimo necessário e cresce se o curso der mais peso a ela.{" "}
+          {STUDY_PLAN_CATALOG.triSourceLabel}.
         </p>
       </div>
 
@@ -409,10 +471,15 @@ function PlanResult({
       ) : (
         <div className="space-y-3">
           {plan.weeks.map((week) => (
-            <details key={week.index} className="rounded-md border border-border px-3 py-2" open={week.index === 1}>
+            <details
+              key={week.index}
+              className="rounded-md border border-border px-3 py-2"
+              open={week.index === 1}
+            >
               <summary className="min-h-11 cursor-pointer font-semibold">
                 Semana {week.index}
-                {week.finalStretch ? " · reta final" : ""} · {week.days.length} {week.days.length === 1 ? "dia" : "dias"}
+                {week.finalStretch ? " · reta final" : ""} · {week.days.length}{" "}
+                {week.days.length === 1 ? "dia" : "dias"}
               </summary>
               <ol className="mt-3 space-y-4">
                 {week.days.map((day) => (
@@ -422,18 +489,22 @@ function PlanResult({
                     </p>
                     {day.kind === "revisao" || day.kind === "revisao_geral" ? (
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Refaça os erros deste bloco manualmente. O Caderno de Erros, que junta isso na conta, é só do Plus.
+                        Refaça os erros deste bloco manualmente. O Caderno de Erros, que junta isso
+                        na conta, é só do Plus.
                       </p>
                     ) : null}
                     {day.kind === "reta_final" || day.kind === "revisao_geral" ? (
-                      <p className="mt-1 text-sm text-muted-foreground">Simulado por área com questões de provas anteriores.</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        Simulado por área com questões de provas anteriores.
+                      </p>
                     ) : null}
                     <ul className="mt-2 space-y-2">
                       {day.blocks.map((block) => (
                         <li key={block.area} className="text-sm">
                           {block.area === "redacao" ? (
                             <span>
-                              Redação · {block.minutes} min. Escreva e revise um texto pelos critérios oficiais do INEP. O Focli não corrige redação.
+                              Redação · {block.minutes} min. Escreva e revise um texto pelos
+                              critérios oficiais do INEP. O Focli não corrige redação.
                             </span>
                           ) : (
                             <Link
@@ -449,7 +520,8 @@ function PlanResult({
                                 })
                               }
                             >
-                              Praticar {AREA_LABEL[block.area]} · {block.questions} {block.questions === 1 ? "questão" : "questões"}
+                              Praticar {AREA_LABEL[block.area]} · {block.questions}{" "}
+                              {block.questions === 1 ? "questão" : "questões"}
                             </Link>
                           )}
                         </li>
@@ -457,7 +529,8 @@ function PlanResult({
                     </ul>
                     {plan.exceedsFreeLimit ? (
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Neste dia o plano pede {day.questions} questões. No gratuito, o teto é {day.freeQuestions}.
+                        Neste dia o plano pede {day.questions} questões. No gratuito, o teto é{" "}
+                        {day.freeQuestions}.
                       </p>
                     ) : null}
                   </li>
@@ -472,7 +545,9 @@ function PlanResult({
         Recalcular a partir de hoje
       </button>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        {STUDY_PLAN_CATALOG.triSourceLabel}. Pesos: {STUDY_PLAN_CATALOG.weightsSourceLabel}, coletados em {STUDY_PLAN_CATALOG.collectedAt}. Cada área fica com pelo menos 8% do tempo, e uma área marcada como fraca ganha prioridade maior.
+        {STUDY_PLAN_CATALOG.triSourceLabel}. Pesos: {STUDY_PLAN_CATALOG.weightsSourceLabel},
+        coletados em {STUDY_PLAN_CATALOG.collectedAt}. Cada área fica com pelo menos 8% do tempo, e
+        uma área marcada como fraca ganha prioridade maior.
       </p>
     </section>
   );
@@ -491,7 +566,10 @@ function percentLabels(shares: StudyPlan["shares"]): Record<PlanArea, number> {
     counts[item.index] = (counts[item.index] ?? 0) + 1;
     left -= 1;
   }
-  return Object.fromEntries(PLAN_AREAS.map((area, index) => [area, counts[index] ?? 0])) as Record<PlanArea, number>;
+  return Object.fromEntries(PLAN_AREAS.map((area, index) => [area, counts[index] ?? 0])) as Record<
+    PlanArea,
+    number
+  >;
 }
 
 function formatDay(iso: string): string {

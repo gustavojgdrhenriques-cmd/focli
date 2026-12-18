@@ -167,7 +167,9 @@ rankings.body = mustReplace(
 );
 
 let duel = extract(source, "create function arena_internal.finish_due_duel");
-const duelSelect = (who) => `  select coalesce(sum(e.eligible_minutes),0)::integer into ${who === "d.inviter" ? "a" : "b"}
+const duelSelect = (
+  who,
+) => `  select coalesce(sum(e.eligible_minutes),0)::integer into ${who === "d.inviter" ? "a" : "b"}
     from public.focus_competitive_events e
     join public.validated_focus_attempts f on f.id=e.attempt_id
     where e.user_id=${who} and f.started_at>=d.accepted_at
@@ -264,7 +266,8 @@ overview.body = mustReplace(
   "overview json",
 );
 
-const guard = (table, body) => `DO ${quote(`
+const guard = (table, body) =>
+  `DO ${quote(`
 BEGIN
 ${body}
 END;

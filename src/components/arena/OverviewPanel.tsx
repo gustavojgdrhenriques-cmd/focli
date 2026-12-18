@@ -67,9 +67,13 @@ export function OverviewPanel({
             <span className="text-primary">quando evoluímos juntos.</span>
           </h2>
           <p className="relative z-[1] mt-3 max-w-[330px] break-words text-sm leading-relaxed text-muted-foreground">
-            Pequenos passos, grandes vitórias. Responda a próxima questão com o Volti, {displayName}.
+            Pequenos passos, grandes vitórias. Responda a próxima questão com o Volti, {displayName}
+            .
           </p>
-          <Link to="/questoes" className="btn-primary relative z-[1] mt-5 min-h-11 px-5 py-3 text-xs">
+          <Link
+            to="/questoes"
+            className="btn-primary relative z-[1] mt-5 min-h-11 px-5 py-3 text-xs"
+          >
             Praticar questões <ArrowRight className="h-4 w-4" />
           </Link>
           <Mascot
@@ -121,7 +125,8 @@ export function OverviewPanel({
                 Ranking da semana
               </h2>
               <p className="mt-2 text-xs text-muted-foreground">
-                Pontos novos vêm de questões respondidas. O histórico de foco validado continua no placar.
+                Pontos novos vêm de questões respondidas. O histórico de foco validado continua no
+                placar.
               </p>
             </div>
             <button

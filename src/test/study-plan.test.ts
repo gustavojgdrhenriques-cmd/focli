@@ -8,7 +8,12 @@ import {
   sharesForWeights,
   type CourseWeights,
 } from "@/lib/study-plan/rules";
-import { loadStudyPlan, saveStudyPlan, STUDY_PLAN_VERSION, type StoredStudyPlan } from "@/lib/study-plan/storage";
+import {
+  loadStudyPlan,
+  saveStudyPlan,
+  STUDY_PLAN_VERSION,
+  type StoredStudyPlan,
+} from "@/lib/study-plan/storage";
 
 const equalWeights: CourseWeights = {
   linguagens: 1,
@@ -42,14 +47,26 @@ describe("study plan rules", () => {
       for (const day of week.days) {
         const slots = day.blocks.reduce((sum, block) => sum + block.minutes / 4, 0);
         expect(slots).toBe(plan.slotsPerDay);
-        expect(day.blocks.reduce((sum, block) => sum + block.questions, 0)).toBe(plan.questionsPerDay);
-        expect(day.blocks.every((block) => block.questions + (block.area === "redacao" ? block.minutes / 4 : 0) >= 1)).toBe(true);
+        expect(day.blocks.reduce((sum, block) => sum + block.questions, 0)).toBe(
+          plan.questionsPerDay,
+        );
+        expect(
+          day.blocks.every(
+            (block) => block.questions + (block.area === "redacao" ? block.minutes / 4 : 0) >= 1,
+          ),
+        ).toBe(true);
       }
     }
   });
 
   it("ranks areas by SISU weight times the TRI factor", () => {
-    const weights: CourseWeights = { linguagens: 2, humanas: 1, natureza: 3, matematica: 4, redacao: 2 };
+    const weights: CourseWeights = {
+      linguagens: 2,
+      humanas: 1,
+      natureza: 3,
+      matematica: 4,
+      redacao: 2,
+    };
     const ranked = priorities(weights, []);
     expect(ranked.matematica).toBeCloseTo(4 * TRI_FACTOR.matematica);
     expect(ranked.natureza).toBeCloseTo(3 * TRI_FACTOR.natureza);
@@ -72,7 +89,13 @@ describe("study plan rules", () => {
   it("keeps a minimum share for every area", () => {
     const shares = sharesForWeights({ ...equalWeights, matematica: 5 });
     for (const area of PLAN_AREAS) expect(shares[area]).toBeGreaterThanOrEqual(0.08 - 1e-9);
-    const rawLinguagens = TRI_FACTOR.linguagens / (5 * TRI_FACTOR.matematica + TRI_FACTOR.natureza + TRI_FACTOR.redacao + TRI_FACTOR.humanas + TRI_FACTOR.linguagens);
+    const rawLinguagens =
+      TRI_FACTOR.linguagens /
+      (5 * TRI_FACTOR.matematica +
+        TRI_FACTOR.natureza +
+        TRI_FACTOR.redacao +
+        TRI_FACTOR.humanas +
+        TRI_FACTOR.linguagens);
     expect(rawLinguagens).toBeLessThan(0.08);
   });
 
