@@ -30,6 +30,33 @@ type EventMap = {
     provider: CheckoutProvider;
     plan: CheckoutPlan;
   };
+  plano_gerado: {
+    user_type: AnalyticsUserType;
+    curso: string;
+    semanas: number;
+    questoes_dia: number;
+    excede_limite_gratis: boolean;
+    horas_dia: number;
+    dias_semana: number;
+  };
+  plano_salvo: {
+    user_type: AnalyticsUserType;
+    destino: "navegador" | "conta";
+  };
+  plano_recalculado: {
+    user_type: AnalyticsUserType;
+    motivo: string;
+  };
+  plano_dia_praticar_clicado: {
+    user_type: AnalyticsUserType;
+    area: string;
+    questoes_previstas: number;
+    semana: number;
+  };
+  plano_plus_clicado: {
+    user_type: AnalyticsUserType;
+    origem: "plano_estudos";
+  };
 };
 
 type GtagCommand = (command: "event", eventName: string, params?: AnalyticsParams) => void;

@@ -52,7 +52,7 @@ function MascotePage() {
 
   return (
     <>
-      <PageHead eyebrow="Seu companheiro de pequenas vitórias" title="Vocês crescem melhor juntos." sub="Enquanto você cuida do seu foco, seu companheiro floresce." />
+      <PageHead eyebrow="Seu companheiro de pequenas vitórias" title="Vocês crescem melhor juntos." sub="Enquanto você pratica, seu companheiro floresce." />
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="flex flex-col items-center rounded-3xl border border-primary/15 bg-primary-soft/70 p-5 text-center sm:p-8">
           <span className="inline-flex items-center gap-2 rounded-full border border-input bg-card px-3 py-1.5 text-[0.68rem] text-primary"><Leaf className="h-3.5 w-3.5" /> {STAGES[stage - 1]?.name}</span>

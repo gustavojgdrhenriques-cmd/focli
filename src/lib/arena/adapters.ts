@@ -72,9 +72,10 @@ export function adaptOverview(
 ): ArenaOverview {
   const member = adaptMember(dto.member);
   const leagueId = member?.leagueId ?? null;
+  const weeklyPoints = dto.weeklyMinutes + (dto.weeklyQuestionPoints ?? 0);
   return {
     member,
-    competitiveScore: member ? dto.weeklyMinutes : null,
+    competitiveScore: member ? weeklyPoints : null,
     weeklyRank: extras?.weeklyRank ?? null,
     consistencyLabel: null,
     consistencyDays: [],
@@ -84,7 +85,7 @@ export function adaptOverview(
     rankingMessage: extras?.rankingMessage ?? null,
     progress: {
       leagueId,
-      score: member ? dto.weeklyMinutes : null,
+      score: member ? weeklyPoints : null,
       nextLeagueId: nextLeagueId(leagueId),
       progressRatio: null,
     },

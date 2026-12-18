@@ -25,8 +25,8 @@ export function ArenaEmptyState({
         <p className="mt-2 text-xs leading-6 text-muted-foreground">{description}</p>
       </div>
       {actionToFocus && (
-        <Link to="/foco" className="btn-primary min-h-11 px-5 py-3 text-xs">
-          Ir para o timer <ArrowRight className="h-4 w-4" />
+        <Link to="/questoes" className="btn-primary min-h-11 px-5 py-3 text-xs">
+          Praticar questões <ArrowRight className="h-4 w-4" />
         </Link>
       )}
     </div>

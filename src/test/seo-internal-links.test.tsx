@@ -163,7 +163,7 @@ describe("internal study links and public copy", () => {
     )?.[1];
     const link = materialLink("questões oficiais do ENEM", "questoes-enem-com-gabarito");
     expect(link.closest("p")).toHaveTextContent(answer ?? "");
-    expect(screen.getByText(/3\.100\+ questões/)).toBeInTheDocument();
+    expect(screen.getAllByText(/3\.100\+ questões/).length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toContain("600 questões");
     expect(screen.getByText(/Caderno de Erros automático no\s+Plus/)).toBeInTheDocument();
 

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/_volta/progresso")({
 const DAYS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
 
 function Progresso() {
-  const { state, xp } = useVolta();
+  const { state, xp, questionXp } = useVolta();
   const [period, setPeriod] = useState<"semana" | "tudo">("semana");
 
   const data = useMemo(() => {
@@ -61,7 +61,7 @@ function Progresso() {
 
   const achievements = [
     { t: "O primeiro passo", d: "Conclua sua primeira missão", ok: state.missions.length > 0, i: Leaf },
-    { t: "Presença de verdade", d: "Complete uma sessão de foco", ok: state.sessions.length > 0, i: Target },
+    { t: "Presença de verdade", d: "Responda uma questão ou conclua uma sessão", ok: state.sessions.length > 0 || questionXp > 0, i: Target },
     { t: "Um dia de vitórias", d: "Conclua as 3 missões", ok: data.allThree, i: Sparkles },
     { t: "Crescendo juntos", d: "Alcance o nível 2", ok: levelInfo(xp).level >= 2, i: Heart },
   ];
@@ -138,7 +138,7 @@ function Progresso() {
             <p className="text-[0.72rem] text-muted-foreground">{xp ? "Cada passo conta. Que tal mais cinco minutinhos?" : "Sua história está começando. Que tal reservar cinco minutos para você?"}</p>
           </div>
         </div>
-        <Link to="/foco" search={{ min: 5 }} className="btn-primary px-5 py-3 text-sm">Fazer uma sessão</Link>
+        <Link to="/questoes" className="btn-primary px-5 py-3 text-sm">Praticar questões</Link>
       </section>
       <AdvancedStatistics />
     </>

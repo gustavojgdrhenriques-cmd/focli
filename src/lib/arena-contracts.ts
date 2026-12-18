@@ -13,6 +13,7 @@ export type ArenaMember = {
 export type ArenaOverview = {
   member: ArenaMember | null;
   weeklyMinutes: number;
+  weeklyQuestionPoints?: number | undefined;
   pendingRequests: number;
   season: { id: string; name: string; endsAt: string; ruleVersion: number } | null;
 };

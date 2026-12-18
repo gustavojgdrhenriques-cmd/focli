@@ -14,6 +14,7 @@ import { PracticeFeedback, usePractice, type PracticeCorrection } from "./Practi
 import { RelatedPractice } from "./RelatedPractice";
 import { SaveQuestionButton } from "./SaveQuestionButton";
 import { trackEvent, type AnalyticsUserType } from "@/lib/analytics";
+import { useVolta } from "@/lib/volta-store";
 import { enemAnsweredKey, enemGradeGuestAttempt } from "@/lib/enem-catalog.functions";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
@@ -35,6 +36,7 @@ export function Quiz({
   reviewFilters?: Filters | undefined;
 }) {
   const { owner, attempts, record, ready, hasPlus, source, error } = usePractice();
+  const refreshAccountProgress = useVolta().refreshData;
   const savedQuestions = useSavedQuestions(owner);
   const [selected, setSelected] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState<number | null>(null);
@@ -207,6 +209,7 @@ export function Quiz({
                 is_correct: isCorrect,
                 daily_count: dailyCount,
               });
+              if (source === "account") void refreshAccountProgress?.();
             };
             if (source === "browser" && knownAnswer === undefined) {
               setPending(true);

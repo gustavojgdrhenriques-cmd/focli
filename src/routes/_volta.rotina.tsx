@@ -28,7 +28,11 @@ export const Route = createFileRoute("/_volta/rotina")({
   component: Hoje,
 });
 
-const icons = { comece: Leaf, foco: Target, ciclo: Pencil };
+const icons: Record<(typeof MISSIONS)[number]["key"], typeof Leaf> = {
+  questao_dia: Leaf,
+  cinco_questoes: Target,
+  ciclo_questoes: Pencil,
+};
 const WEEK = ["S", "T", "Q", "Q", "S", "S", "D"];
 
 function Hoje() {
@@ -63,7 +67,7 @@ function Hoje() {
 
   const saveVictory = async () => {
     try {
-      const ok = await completeMission("ciclo");
+      const ok = await completeMission("ciclo_questoes");
       setVictory(false);
       setNote("");
       if (ok) toast.success("Vitória registrada! +15 XP");
@@ -100,10 +104,10 @@ function Hoje() {
             <p className="mt-5 text-[0.75rem] leading-5 text-muted-foreground">
               {state.profile.mascot_name} está aqui para te acompanhar.
               <br />
-              Que tal alguns minutinhos de foco?
+              Que tal responder uma questão?
             </p>
-            <Link to="/foco" className="btn-primary mt-6 px-5 py-3 text-[0.8rem]">
-              <Play className="h-4 w-4" /> Começar foco <ArrowRight className="h-4 w-4" />
+            <Link to="/questoes" className="btn-primary mt-6 px-5 py-3 text-[0.8rem]">
+              <Play className="h-4 w-4" /> Responder uma questão <ArrowRight className="h-4 w-4" />
             </Link>
             <p className="mt-4 text-[0.65rem] text-subtle">Sem pressão. No seu ritmo.</p>
           </div>
@@ -203,7 +207,7 @@ function Hoje() {
                 <span className="mt-4 inline-flex items-center justify-center gap-2 rounded-[11px] bg-mint py-2.5 text-[0.72rem] font-semibold text-mint-foreground">
                   <Check className="h-4 w-4" /> Concluída
                 </span>
-              ) : m.key === "ciclo" ? (
+              ) : m.key === "ciclo_questoes" ? (
                 <button
                   onClick={() => setVictory(true)}
                   className="btn-outline mt-4 justify-between px-3 py-2.5 text-[0.72rem]"
@@ -212,8 +216,7 @@ function Hoje() {
                 </button>
               ) : (
                 <Link
-                  to="/foco"
-                  search={{ min: m.key === "comece" ? 5 : 15 }}
+                  to="/questoes"
                   className="btn-outline mt-4 justify-between px-3 py-2.5 text-[0.72rem]"
                 >
                   {m.cta} <ArrowRight className="h-4 w-4" />

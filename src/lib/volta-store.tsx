@@ -84,6 +84,7 @@ type Ctx = {
   ) => Promise<ReturnType<typeof aggregateFocus>>;
   refreshPremium: () => Promise<void>;
   todayMissions: Set<string>;
+  questionXp: number;
   startGuest: (options?: { name?: string; origin?: string }) => void;
   signOut: () => Promise<void>;
   addSession: (minutes: number) => Promise<void>;
@@ -98,6 +99,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>("loading");
   const [session, setSession] = useState<Session | null>(null);
   const [state, setState] = useState<VoltaState>(emptyState());
+  const [questionXp, setQuestionXp] = useState(0);
   const [dataError, setDataError] = useState<string | null>(null);
   const [isPremium, setIsPremium] = useState(false);
   const [premiumDocumentRevision, setPremiumDocumentRevision] = useState(0);
@@ -130,6 +132,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     premiumDocumentsAllowed.current = false;
     mutationVersion.current += 1;
     setState(emptyState(key.startsWith("user:") ? "Você" : "Visitante"));
+    setQuestionXp(0);
     setDataError(null);
     setPremiumError(null);
     setIsPremium(false);
@@ -148,7 +151,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
       const request = ++dataRequest.current;
       const version = mutationVersion.current;
       try {
-        const [p, s, m, j] = await Promise.all([
+        const [p, s, m, j, awards] = await Promise.all([
           supabase
             .from("profiles")
             .select("display_name,mascot_name,mascot_color")
@@ -161,12 +164,17 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
             .order("created_at"),
           supabase.from("mission_completions").select("mission_key,day,xp").eq("user_id", userId),
           supabase.from("journey_progress").select("journey_key,steps_done").eq("user_id", userId),
+          // Missing until 0017 is applied. Progress, the mascot and the Arena still load.
+          supabase.from("question_xp_awards").select("xp").eq("user_id", userId),
         ]);
         if (!current(epoch) || request !== dataRequest.current) return;
         if (p.error || s.error || m.error || j.error || !s.data || !m.data || !j.data)
           throw new Error("Read failed");
+        const questionTotal =
+          awards.error || !awards.data ? 0 : awards.data.reduce((sum, row) => sum + row.xp, 0);
         // A read started before a successful local write must not erase that write.
-        if (version === mutationVersion.current)
+        if (version === mutationVersion.current) {
+          setQuestionXp(questionTotal);
           setState((previous) =>
             current(epoch)
               ? {
@@ -179,6 +187,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
                 }
               : previous,
           );
+        }
         setDataError(null);
         setMode("user");
       } catch {
@@ -446,28 +455,23 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
   );
   const xp = useMemo(
     () =>
-      state.sessions.reduce((a, s) => a + s.xp, 0) + state.missions.reduce((a, m) => a + m.xp, 0),
-    [state],
+      state.sessions.reduce((a, s) => a + s.xp, 0) +
+      state.missions.reduce((a, m) => a + m.xp, 0) +
+      questionXp,
+    [state, questionXp],
   );
   const completeMission = async (key: MissionKey) => {
     assertIdentity();
     if (todayMissions.has(key)) return false;
     const mission = MISSIONS.find((m) => m.key === key);
-    if (!mission) return false;
-    if (!uid && key === "ciclo" && !state.sessions.some((s) => todayKey(new Date(s.created_at)) === today))
-      throw new Error("Conclua uma sessão de foco hoje antes de registrar sua vitória.");
-    const row = { mission_key: key, day: today, xp: mission.xp };
-    if (uid) {
-      const { data, error } = await supabase.rpc("claim_verified_mission", { p_mission_key: key });
-      assertIdentity();
-      if (error) throw error;
-      await loadUser(uid);
-      assertIdentity();
-      return data === true;
-    }
-    mutationVersion.current += 1;
-    setState((s) => (current(epoch) ? { ...s, missions: [...s.missions, row] } : s));
-    return true;
+    if (!mission || key !== "ciclo_questoes") return false;
+    if (!uid) throw new Error("Responda uma questão hoje antes de registrar sua vitória.");
+    const { data, error } = await supabase.rpc("claim_question_mission", { p_mission_key: "ciclo" });
+    assertIdentity();
+    if (error) throw error;
+    await loadUser(uid);
+    assertIdentity();
+    return data === true;
   };
   const addSession = async (minutes: number) => {
     assertIdentity();
@@ -561,6 +565,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     getStatistics,
     refreshPremium,
     todayMissions,
+    questionXp,
     startGuest,
     signOut,
     addSession,

@@ -5,6 +5,7 @@ export const INDEXABLE_PATHS = [
   "/",
   "/premium",
   "/guia-timer-de-estudo",
+  "/plano-de-estudos-enem",
   "/guia-cronograma-de-estudos-enem",
   "/materiais",
   "/materiais/questoes-enem-com-gabarito",

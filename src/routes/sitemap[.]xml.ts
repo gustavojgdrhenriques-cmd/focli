@@ -10,6 +10,7 @@ const SITEMAP_LASTMOD: Record<string, string> = {
   "/": "2026-12-10",
   "/guia-cronograma-de-estudos-enem": "2026-12-10",
   "/guia-timer-de-estudo": "2026-12-11",
+  "/plano-de-estudos-enem": "2026-12-17",
   "/materiais": "2026-12-02",
   "/premium": "2026-12-09",
 };

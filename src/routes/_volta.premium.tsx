@@ -18,7 +18,7 @@ import { pageSeo } from "@/lib/seo";
 import { SocialButtons } from "@/components/volta/AuthLayout";
 import { useVolta } from "@/lib/volta-store";
 
-const premiumOrigins = ["daily_limit", "explicacao", "caderno_erros"] as const;
+const premiumOrigins = ["daily_limit", "explicacao", "caderno_erros", "plano_estudos"] as const;
 type PremiumOrigin = (typeof premiumOrigins)[number];
 
 function premiumReturn(origem: PremiumOrigin | undefined) {
@@ -29,7 +29,7 @@ const enemBenefits = [
   "Questões ilimitadas do ENEM todos os dias (sem limite de 5/dia)",
   "Explicações passo a passo das questões",
   "Caderno de Erros completo com refazer questões",
-  "Histórico contínuo de evolução + Timer de Foco",
+  "Histórico contínuo de evolução",
 ];
 
 type CaktoOffer = Extract<PremiumCheckoutOptions, { provider: "cakto" }>["offers"][number];

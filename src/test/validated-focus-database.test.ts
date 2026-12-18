@@ -93,7 +93,9 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
     const attempt = (await start(alice, 1500)).attempt!;
     await expect(transition(alice, "complete", attempt)).rejects.toMatchObject({ code: "22023" });
     expect(await db`select id from public.focus_sessions where user_id=${alice}`).toHaveLength(0);
-    expect(await db`select id from public.focus_competitive_events where user_id=${alice}`).toHaveLength(0);
+    expect(
+      await db`select id from public.focus_competitive_events where user_id=${alice}`,
+    ).toHaveLength(0);
   });
 
   it("credits elapsed full minutes, bounded by the selected duration", async () => {
@@ -179,7 +181,7 @@ describe.skipIf(!isolatedPgEnabled)("validated focus on isolated PostgreSQL", ()
   it("preserves legacy focus XP and mission data without importing either into competition", async () => {
     await db`insert into public.focus_sessions(user_id, minutes, xp) values (${alice}, 45, 20)`;
     await db`insert into public.mission_completions(user_id, mission_key, day, xp)
-      values (${alice}, 'comece', current_date, 10)`;
+      values (${alice}, 'comece', (clock_timestamp() at time zone 'America/Sao_Paulo')::date, 10)`;
     const attempt = (await start()).attempt!;
     await advanceRunning(attempt["id"] as string, 5);
     expect((await transition(alice, "complete", attempt)).event?.["competitive_xp"]).toBe(5);
