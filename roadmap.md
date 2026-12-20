@@ -33,4 +33,5 @@
 - [x] Fix only the two selected mission/session evidence findings; full timer and same-day UTC validated session required for cycle points.
 - [x] Verify selected evidence fixes: 70 isolated database tests, 33 timer/store tests and browser early-completion check; update only their finding statuses.
 
-- [ ] Apply the authorized Arena prerequisite and compatible question rewards; confirm all nine hosted 0017 checks.
+- [x] Apply the authorized Arena prerequisite and compatible question rewards; all nine hosted 0017 checks are true.
+- [ ] Reconcile fresh-database migration history: 0008 and applied 0018 both create Arena tables (requires an authorized history-repair mechanism; do not rewrite applied migrations).

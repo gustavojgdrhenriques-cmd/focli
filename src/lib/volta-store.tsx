@@ -9,10 +9,9 @@ import {
   type ReactNode,
 } from "react";
 import { useEnemAccount } from "./enem-account";
-import type { Session, SupabaseClient } from "@supabase/supabase-js";
+import type { Session } from "@supabase/supabase-js";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import type { Database } from "@/integrations/supabase/types";
 import { MISSIONS, SESSION_XP, saoPauloDay, todayKey, type MissionKey } from "./volta-data";
 import type { MascotColor } from "@/components/volta/Mascot";
 import { useServerFn } from "@tanstack/react-start";
@@ -96,28 +95,6 @@ type Ctx = {
 const VoltaContext = createContext<Ctx | null>(null);
 const changedSession = () => new Error("Sua sessão mudou. Reabra a página e tente novamente.");
 
-// Narrow compatibility types for committed 0017, pending hosted application.
-// This is the same authenticated client: it does not bypass RLS or create schema.
-type QuestionRewardsDatabase = Database & {
-  public: {
-    Tables: {
-      question_xp_awards: {
-        Row: { user_id: string; xp: number };
-        Insert: never;
-        Update: never;
-        Relationships: [];
-      };
-    };
-    Functions: {
-      claim_question_mission: {
-        Args: { p_mission_key: string };
-        Returns: boolean;
-      };
-    };
-  };
-};
-const questionRewardsClient = supabase as unknown as SupabaseClient<QuestionRewardsDatabase>;
-
 export function VoltaProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<Mode>("loading");
   const [session, setSession] = useState<Session | null>(null);
@@ -187,8 +164,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
             .order("created_at"),
           supabase.from("mission_completions").select("mission_key,day,xp").eq("user_id", userId),
           supabase.from("journey_progress").select("journey_key,steps_done").eq("user_id", userId),
-          // Missing until 0017 is applied. Progress, the mascot and the Arena still load.
-          questionRewardsClient.from("question_xp_awards").select("xp").eq("user_id", userId),
+          supabase.from("question_xp_awards").select("xp").eq("user_id", userId),
         ]);
         if (!current(epoch) || request !== dataRequest.current) return;
         if (p.error || s.error || m.error || j.error || !s.data || !m.data || !j.data)
@@ -489,7 +465,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
     const mission = MISSIONS.find((m) => m.key === key);
     if (!mission || key !== "ciclo_questoes") return false;
     if (!uid) throw new Error("Responda uma questão hoje antes de registrar sua vitória.");
-    const { data, error } = await questionRewardsClient.rpc("claim_question_mission", { p_mission_key: "ciclo" });
+    const { data, error } = await supabase.rpc("claim_question_mission", { p_mission_key: "ciclo" });
     assertIdentity();
     if (error) throw error;
     await loadUser(uid);
