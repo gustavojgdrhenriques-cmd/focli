@@ -11,6 +11,7 @@ export const INDEXABLE_PATHS = [
   "/materiais/questoes-enem-com-gabarito",
   "/materiais/caderno-de-erros-enem",
   "/materiais/como-estudar-por-questoes-enem",
+  "/materiais/melhor-site-questoes-enem",
 ] as const;
 
 export function isIndexablePath(path: string): boolean {

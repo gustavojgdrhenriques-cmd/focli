@@ -11,6 +11,7 @@ type QuestionSearch = {
   area?: Area | undefined;
   questao?: string | undefined;
   sessao?: "missao" | "revisao" | undefined;
+  origem?: string | undefined;
 };
 
 export const Route = createFileRoute("/_volta/questoes")({
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/_volta/questoes")({
       search["sessao"] === "missao" || search["sessao"] === "revisao"
         ? search["sessao"]
         : undefined,
+    origem: typeof search["origem"] === "string" ? search["origem"] : undefined,
   }),
   head: () => ({
     meta: [
