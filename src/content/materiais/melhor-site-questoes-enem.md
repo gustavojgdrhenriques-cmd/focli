@@ -1,6 +1,6 @@
 # Melhor site de questões ENEM: como comparar e escolher
 
-**O melhor site de questões do ENEM é o que combina questões oficiais com origem clara, gabarito logo depois de responder e um jeito fácil de revisar os erros, dentro do que você precisa e pode pagar.** Compare também quanto dá para praticar de graça e se o site tem simulado, TRI ou correção de redação. A Focli reúne 3.100+ questões oficiais do ENEM, com origem no Inep, e libera 5 questões grátis por dia, sem cadastro obrigatório.
+**O melhor site de questões do ENEM é o que combina questões oficiais com origem clara, gabarito logo depois de responder e um jeito fácil de revisar os erros, dentro do que você precisa e pode pagar.** Compare também quanto dá para praticar de graça e se o site tem simulado, TRI ou correção de redação. A Focli reúne 3.100+ questões oficiais do ENEM, com origem no Inep, e libera 5 questões grátis por dia, com conta gratuita.
 
 Procurar "melhor site de questões ENEM" costuma levar a listas, fóruns e páginas iniciais de plataformas, cada uma dizendo que é a melhor. Este guia faz outra coisa: mostra critérios para comparar, apresenta o que cada plataforma da primeira página do Google diz sobre si mesma e deixa claro onde a Focli entra, incluindo o que ela não faz.
 
@@ -29,7 +29,7 @@ A tabela abaixo reúne as plataformas que apareceram na primeira página do Goog
 
 | Plataforma | Foco | Questões (como divulgado) | Acesso grátis (como divulgado) | Recursos destacados |
 |---|---|---|---|---|
-| **Focli** (focli.com.br) | Prática de questões oficiais do ENEM no navegador | 3.100+ questões oficiais do ENEM, com origem no Inep (seleção, não todas as provas) | 5 questões grátis por dia, sem cadastro obrigatório | Gabarito na hora, progresso por área; no Focli Plus: prática ilimitada, comentários disponíveis, novas tentativas e Caderno de Erros. Não tem simulado, nota TRI nem correção de redação |
+| **Focli** (focli.com.br) | Prática de questões oficiais do ENEM no navegador | 3.100+ questões oficiais do ENEM, com origem no Inep (seleção, não todas as provas) | 5 questões grátis por dia, com conta gratuita | Gabarito na hora, progresso por área; no Focli Plus: prática ilimitada, comentários disponíveis, novas tentativas e Caderno de Erros. Não tem simulado, nota TRI nem correção de redação |
 | **respostaCerta** (respostacerta.com) | Questões do ENEM com estudo guiado por IA | "Mais de 6 mil questões de todas edições do ENEM" | Botões "Começar gratuitamente" e "Cadastre-se grátis"; limite do plano grátis não informado | Resoluções detalhadas, simulados, nota em tempo real pela TRI, nota por competência |
 | **Qconcursos** (qconcursos.com) | Questões de provas, com foco em concursos e também ENEM | Não informado para o ENEM | Não informado | Questões comentadas por alunos e professores, gabarito comentado, simulados, cadernos de questões, estatísticas, app Android e iOS |
 | **Estuda.com** (estuda.com) | Plataforma de ENEM e vestibulares | Não informado na página consultada | "Teste grátis": conta gratuita para testar, criar cronograma e resolver questões; limite não informado | Planos pagos com banco de questões ilimitado, simulados, cronograma, relatório de desempenho, videoaulas e curso de redação (conforme o plano) |
@@ -50,16 +50,16 @@ A tabela abaixo parte só do que está no comparativo acima. Ela não é um rank
 | **Pouco tempo por dia** | Focli, ou outra plataforma com prática guiada | A missão da Focli é um bloco curto: 5 questões por dia no plano gratuito, com gabarito na hora. A respostaCerta destaca estudo guiado por IA que escolhe questões. |
 | **Quer simulado ou nota pela TRI** | respostaCerta, Estuda.com, Pazzei, Qconcursos ou MEC Enem | Essas plataformas destacam simulados nas próprias páginas; a respostaCerta também destaca nota pela TRI. **A Focli não tem simulado nem nota TRI.** |
 | **Quer correção de redação** | MEC Enem ou planos da Estuda.com com curso de redação | O MEC Enem oferece correção automatizada de redação. **A Focli não corrige redação.** |
-| **Quer só ENEM, sem cadastro** | Focli ou ZBS Educa | Na Focli, dá para começar como visitante, com 5 questões grátis por dia. O ZBS Educa informa "Grátis" e "Sem cadastro" e organiza as questões do ENEM por dificuldade. As duas propostas são diferentes: a Focli é prática com gabarito; o ZBS mostra a dificuldade de cada questão pela TRI. |
-| **Orçamento zero** | Focli, ZBS Educa e as opções com acesso gratuito para testar | Focli: 5 questões grátis por dia, sem cadastro obrigatório. ZBS Educa: "Grátis" e "Sem cadastro". respostaCerta: "Começar gratuitamente". Estuda.com: conta gratuita de teste. O limite gratuito de respostaCerta e Estuda.com não é informado. Se quiser praticar sem limite na Focli, isso faz parte do Focli Plus. |
+| **Quer só ENEM** | Focli ou ZBS Educa | Na Focli, visitantes podem consultar o banco; as 5 correções grátis por dia exigem conta gratuita. O ZBS Educa informa "Grátis" e "Sem cadastro" e organiza as questões do ENEM por dificuldade. As duas propostas são diferentes: a Focli é prática com gabarito; o ZBS mostra a dificuldade de cada questão pela TRI. |
+| **Orçamento zero** | Focli, ZBS Educa e as opções com acesso gratuito para testar | Focli: 5 questões grátis por dia, com conta gratuita. ZBS Educa: "Grátis" e "Sem cadastro". respostaCerta: "Começar gratuitamente". Estuda.com: conta gratuita de teste. O limite gratuito de respostaCerta e Estuda.com não é informado. Se quiser praticar sem limite na Focli, isso faz parte do Focli Plus. |
 
-**Quer comparar na prática?** [Resolva sua primeira questão grátis na Focli](https://focli.com.br/questoes?sessao=missao&origem=melhor-site). São até 5 por dia, sem cadastro obrigatório.
+**Quer comparar na prática?** [Resolva sua primeira questão grátis na Focli](https://focli.com.br/questoes?sessao=missao&origem=melhor-site). São até 5 por dia, com conta gratuita.
 
 ### Quanto dá para praticar de graça na Focli
 
-Na Focli, o plano gratuito permite responder até 5 questões por dia, com questões oficiais e filtros, gabarito depois de responder e progresso por área. Dá para começar como visitante, sem criar conta; nesse modo, as respostas ficam salvas só no navegador. Com conta, as novas respostas vão para o histórico da conta.
+Na Focli, o plano gratuito permite responder até 5 questões por dia, com questões oficiais e filtros, gabarito depois de responder e progresso por área. Você pode consultar o banco como visitante; para responder e receber a correção, precisa entrar ou criar uma conta gratuita. As novas respostas vão para o histórico da conta.
 
-![fluxo de 5 grátis sem conta: questão aberta como visitante, sem login, em /questoes?sessao=missao](/materiais/melhor-site-questoes-enem/print-1.webp)
+Visitantes podem abrir as questões, mas recebem um convite para entrar antes da correção.
 
 Depois de marcar a alternativa e verificar, o gabarito aparece na hora, com a indicação da sua resposta e da alternativa correta.
 
@@ -93,7 +93,7 @@ Pagamento por Pix ou cartão. Os valores podem mudar; confira a página do Focli
 **A Focli pode servir para você se:**
 - quer praticar questões oficiais do ENEM em blocos curtos, no navegador, sem instalar nada;
 - prefere ver o gabarito logo depois de responder;
-- quer testar antes de criar conta ou pagar;
+- quer consultar o banco antes de criar conta e praticar gratuitamente após entrar;
 - quer, com o Focli Plus, ter as questões erradas reunidas para tentar de novo.
 
 **A Focli provavelmente não é a melhor escolha se:**
@@ -139,7 +139,7 @@ Em parte. O plano gratuito permite até 5 questões por dia, com gabarito após 
 
 #### Preciso criar conta para usar a Focli?
 
-Não é obrigatório para começar: você pode explorar como visitante. Nesse modo, as respostas ficam salvas só no navegador.
+Você pode consultar o banco como visitante. Para responder e receber a correção, entre ou crie uma conta gratuita.
 
 #### Quantas questões a Focli tem?
 

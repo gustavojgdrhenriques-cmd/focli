@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PracticeProvider, type PracticeRemote } from "@/components/enem/PracticeContext";
 import { Mission } from "@/components/enem/Quiz";
@@ -68,6 +68,21 @@ function practice(children: ReactNode, remote?: PracticeRemote) {
       </PracticeProvider>
     </TestQuery>
   );
+}
+
+function AccountMission() {
+  const [attempts, setAttempts] = useState(() => readAttempts(window.localStorage, owner));
+  return practice(<Mission />, account({
+    attempts,
+    record: async (attempt) => {
+      const full = QUESTIONS.find((q) => q.id === attempt.questionId)!;
+      const saved = { ...attempt, correct: attempt.selected === full.answer };
+      const next = [...attempts, saved];
+      writeAttempts(window.localStorage, owner, next);
+      setAttempts(next);
+      return { answerIndex: full.answer, explanation: null, correct: saved.correct };
+    },
+  }));
 }
 
 describe("continuidade da missão diária", () => {
@@ -141,13 +156,13 @@ describe("continuidade da missão diária", () => {
 
   it("mantém o feedback da última resposta até Continuar e reabre o resumo sem duplicar respostas", async () => {
     writeAttempts(window.localStorage, owner, DAILY_MISSION.slice(0, 4).map(answered));
-    const opened = render(practice(<Mission />));
+    const opened = render(<AccountMission />);
 
     expect(await screen.findByRole("heading", { name: last.title })).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("radio")[last.answer]!);
     fireEvent.click(screen.getByRole("button", { name: /Verificar resposta/ }));
 
-    expect(screen.getByText("Você acertou!")).toBeInTheDocument();
+    expect(await screen.findByText("Você acertou!")).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "Missão de hoje concluída" }),
     ).not.toBeInTheDocument();
@@ -160,7 +175,7 @@ describe("continuidade da missão diária", () => {
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
 
     opened.unmount();
-    render(practice(<Mission />));
+    render(<AccountMission />);
     expect(
       await screen.findByRole("heading", { name: "Missão de hoje concluída" }),
     ).toBeInTheDocument();

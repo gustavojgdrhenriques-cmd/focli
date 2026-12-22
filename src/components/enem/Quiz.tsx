@@ -15,7 +15,7 @@ import { RelatedPractice } from "./RelatedPractice";
 import { SaveQuestionButton } from "./SaveQuestionButton";
 import { trackEvent, type AnalyticsUserType } from "@/lib/analytics";
 import { useVolta } from "@/lib/volta-store";
-import { enemAnsweredKey, enemGradeGuestAttempt } from "@/lib/enem-catalog.functions";
+import { enemAnsweredKey } from "@/lib/enem-catalog.functions";
 import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
 
 const FREE_LIMIT = 5;
@@ -43,7 +43,6 @@ export function Quiz({
   const [correction, setCorrection] = useState<PracticeCorrection | null>(null);
   const [saveFailed, setSaveFailed] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [serverLimited, setServerLimited] = useState(false);
   const [requestId] = useState(() => crypto.randomUUID());
   const [requestAttempt, setRequestAttempt] = useState<Parameters<typeof record>[0] | null>(null);
   const name = useId();
@@ -56,9 +55,9 @@ export function Quiz({
   const previousError = attempts.some(
     (attempt) => attempt.questionId === question.id && !attempt.correct,
   );
-  const result = submitted ?? (!hasPlus ? (existing?.selected ?? null) : null);
+  const result = source === "browser" ? null : submitted ?? (!hasPlus ? (existing?.selected ?? null) : null);
   const atLimit =
-    !hasPlus &&
+    source === "account" && !hasPlus &&
     (source === "account"
       ? answeredToday.length
       : new Set(answeredToday.map((attempt) => attempt.questionId)).size) >= FREE_LIMIT;
@@ -119,7 +118,7 @@ export function Quiz({
     );
   }
 
-  if ((atLimit || serverLimited) && result === null && !pending && !requestAttempt) {
+  if (atLimit && result === null && !pending && !requestAttempt) {
     return (
       <DailyLimitPaywall
         userType={source === "account" ? "authenticated" : "guest"}
@@ -158,7 +157,7 @@ export function Quiz({
           className="enem-card min-w-0 space-y-5 p-5 sm:p-8"
           onSubmit={(event) => {
             event.preventDefault();
-            if (selected === null || result !== null || pending || !ready) return;
+            if (source !== "account" || selected === null || result !== null || pending || !ready) return;
             const attempt = requestAttempt ?? {
               questionId: question.id,
               selected,
@@ -211,37 +210,6 @@ export function Quiz({
               });
               if (source === "account") void refreshAccountProgress?.();
             };
-            if (source === "browser" && knownAnswer === undefined) {
-              setPending(true);
-              void enemGradeGuestAttempt({
-                data: { questionId: question.id, selectedOption: selected },
-              })
-                .then((graded) => {
-                  if ("code" in graded && graded.code === "daily_limit") {
-                    setServerLimited(true);
-                    setPending(false);
-                    return;
-                  }
-                  if ("error" in graded) return failed(new Error(graded.error));
-                  const savedAttempt = {
-                    ...attempt,
-                    selected: graded.selectedOption,
-                    correct: graded.isCorrect,
-                    correctAnswer: graded.correctAnswer,
-                  };
-                  const saved = record(savedAttempt, requestId);
-                  const gradedCorrection = {
-                    answerIndex: graded.correctAnswer,
-                    explanation: null,
-                    correct: graded.isCorrect,
-                  };
-                  if (typeof saved === "boolean") confirmed(saved ? gradedCorrection : false);
-                  else
-                    void saved.then((value) => confirmed(value ? gradedCorrection : false), failed);
-                })
-                .catch(failed);
-              return;
-            }
             try {
               const saved = record(attempt, requestId);
               if (typeof saved === "boolean") confirmed(saved);
@@ -283,7 +251,7 @@ export function Quiz({
               <SourceLinks question={question} includeKey={false} />
             </div>
           )}
-          <fieldset className="space-y-2.5" disabled={result !== null || choicesLocked}>
+          <fieldset className="space-y-2.5" disabled={source !== "account" || result !== null || choicesLocked}>
             <legend className="sr-only">Escolha uma alternativa</legend>
             {question.options.map((option, index) => {
               const chosen = (result ?? selected) === index;
@@ -326,7 +294,19 @@ export function Quiz({
               );
             })}
           </fieldset>
-          {result === null ? (
+          {source !== "account" ? (
+            <section className="space-y-3" aria-label="Correção com conta gratuita">
+              <p>Entre ou crie uma conta gratuita para verificar sua resposta.</p>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/cadastro" search={{ next: "/questoes?sessao=missao" }} className="enem-button">
+                  Criar conta gratuita
+                </Link>
+                <Link to="/entrar" search={{ next: "/questoes?sessao=missao" }} className="enem-button enem-button-secondary">
+                  Já tenho conta
+                </Link>
+              </div>
+            </section>
+          ) : result === null ? (
             <button type="submit" className="enem-button" disabled={selected === null || pending}>
               {pending
                 ? "Salvando resposta…"

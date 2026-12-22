@@ -9,7 +9,7 @@ import {
   missionQuestions,
   relatedQuestions,
 } from "@/lib/enem/catalog.server";
-import { quotaDay, readQuotaIds, writeQuotaCookie } from "@/lib/enem/guest-quota";
+import { writeQuotaCookie } from "@/lib/enem/guest-quota";
 import { QUESTIONS as source } from "@/lib/enem/catalog-source.server";
 import { practiceDay } from "@/lib/enem/contracts";
 import { missionForDay } from "@/lib/enem/mission";
@@ -71,42 +71,17 @@ it("serves list, mission and related questions without the answer key", () => {
   }
 });
 
-it("grades a guest against the real answer and caps five distinct questions per Fortaleza day", () => {
-  const now = new Date("2026-12-01T15:00:00Z");
-  expect(quotaDay(new Date("2026-12-01T02:30:00Z"))).toBe("2026-11-30");
-  expect(readQuotaIds(undefined, now)).toEqual([]);
-  expect(readQuotaIds("not-a-cookie", now)).toEqual([]);
-  expect(
-    readQuotaIds(
-      writeQuotaCookie(["a", "b", "c", "d", "e"], new Date("2026-11-30T15:00:00Z")),
-      now,
-    ),
-  ).toEqual([]);
-
-  let cookie: string | undefined;
-  const sample = QUESTIONS.slice(0, 6);
-  for (const question of sample.slice(0, 5)) {
-    const graded = gradeGuestQuestion(question.id, question.answer, cookie, now);
-    expect(graded).toMatchObject({
-      questionId: question.id,
-      isCorrect: true,
-      correctAnswer: question.answer,
-    });
-    if ("cookie" in graded) cookie = graded.cookie;
+it("never corrects a guest question, including forged, missing or reset quota cookies", () => {
+  const now = new Date("2026-12-22T15:00:00Z");
+  for (const question of QUESTIONS.slice(0, 6)) {
+    for (const cookie of [undefined, "invalid", writeQuotaCookie([question.id], now)]) {
+      const result = gradeGuestQuestion(question.id, question.answer, cookie, now);
+      expect(result).toMatchObject({ code: "auth_required" });
+      expect(result).not.toHaveProperty("correctAnswer");
+      expect(result).not.toHaveProperty("isCorrect");
+      expect(result).not.toHaveProperty("cookie");
+    }
   }
-  expect(gradeGuestQuestion(sample[5]!.id, 0, cookie, now)).toMatchObject({ code: "daily_limit" });
-  expect(gradeGuestQuestion(sample[0]!.id, sample[0]!.answer, cookie, now)).toMatchObject({
-    isCorrect: true,
-  });
-  expect(
-    gradeGuestQuestion(sample[5]!.id, 0, cookie, new Date("2026-12-02T15:00:00Z")),
-  ).toMatchObject({
-    questionId: sample[5]!.id,
-    isCorrect: sample[5]!.answer === 0,
-  });
-  expect(gradeGuestQuestion("inexistente", 0, cookie, now)).toMatchObject({
-    code: "unknown_question",
-  });
 });
 
 describe("account calendar and daily mission", () => {

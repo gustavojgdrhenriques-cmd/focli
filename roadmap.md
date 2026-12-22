@@ -35,3 +35,7 @@
 
 - [x] Apply the authorized Arena prerequisite and compatible question rewards; all nine hosted 0017 checks are true.
 - [ ] Reconcile fresh-database migration history: 0008 and applied 0018 both create Arena tables (requires an authorized history-repair mechanism; do not rewrite applied migrations).
+
+- [x] Fix only selected guest answer-key finding: deny guest correction, preserve public browsing; 71 tests and browser account-entry/cookie-reset checks passed.
+- [ ] Publish the account-required question correction (requires owner publication approval).
+- [ ] Open draft PR for account-required correction (requires repository PR integration).

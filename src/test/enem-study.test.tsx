@@ -52,6 +52,30 @@ function practice(children: ReactNode, hasPlus = false, remote: PracticeRemote |
   );
 }
 
+// Synthetic account fixture: storage here is test transport, not guest authorization.
+function AccountPractice({ children, hasPlus }: { children: ReactNode; hasPlus: boolean }) {
+  const [attempts, setAttempts] = useState(() => readAttempts(window.localStorage, owner));
+  const remote: PracticeRemote = {
+    ready: true, error: null, hasPlus, attempts, reload: () => {},
+    record: async (attempt) => {
+      const full = QUESTIONS_BY_ID.get(attempt.questionId)!;
+      const saved = { ...attempt, correct: attempt.selected === full.answer };
+      const next = [...attempts, saved];
+      writeAttempts(window.localStorage, owner, next);
+      setAttempts(next);
+      return { answerIndex: full.answer, explanation: hasPlus ? full.explanation : null, correct: saved.correct };
+    },
+    solution: async (id) => {
+      const full = QUESTIONS_BY_ID.get(id)!;
+      return { answerIndex: full.answer, explanation: full.explanation };
+    },
+  };
+  return practice(children, hasPlus, remote);
+}
+function accountPractice(children: ReactNode, hasPlus = false) {
+  return <AccountPractice hasPlus={hasPlus}>{children}</AccountPractice>;
+}
+
 function BankHarness() {
   const [view, setView] = useState(() => createBankView());
   return <Bank view={view} onViewChange={setView} />;
@@ -67,7 +91,7 @@ describe("prática do ENEM", () => {
   afterEach(cleanup);
 
   it("só revela o gabarito e grava a tentativa após verificar a resposta", async () => {
-    render(practice(<Quiz question={question} />));
+    render(accountPractice(<Quiz question={question} />));
 
     const submit = await screen.findByRole("button", { name: /verificar resposta/i });
     expect(submit).toBeDisabled();
@@ -78,7 +102,7 @@ describe("prática do ENEM", () => {
     selectAnswer(question.options[wrong]);
     fireEvent.click(submit);
 
-    const explanation = screen.getByRole("region", { name: /gabarito da questão/i });
+    const explanation = await screen.findByRole("region", { name: /gabarito da questão/i });
     expect(within(explanation).getByText("Resposta incorreta")).toBeInTheDocument();
     expect(within(explanation).getByRole("heading", { name: /gabarito b/i })).toBeInTheDocument();
     expect(within(explanation).getByRole("link", { name: /abrir prova oficial/i })).toHaveAttribute(
@@ -161,18 +185,19 @@ describe("prática do ENEM", () => {
   });
 
   it("preserva a questão no histórico Plus depois de consultar a explicação e refazer certo", async () => {
-    const { rerender } = render(practice(<Quiz question={question} />, true));
+    const { rerender } = render(accountPractice(<Quiz question={question} />, true));
     const submit = await screen.findByRole("button", { name: /verificar resposta/i });
     selectAnswer(question.options[wrong]);
     fireEvent.click(submit);
 
-    rerender(practice(<Notebook />, true));
+    await screen.findByText(/Veja como resolver|Confira a alternativa/);
+    rerender(accountPractice(<Notebook />, true));
     let row = await screen.findByRole("listitem");
     expect(within(row).getByText("Para revisar")).toBeInTheDocument();
     const explain = within(row).getByRole("button", { name: "Ver explicação" });
     expect(explain).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(explain);
-    expect(within(row).getByRole("region", { name: /gabarito da questão/i })).toBeInTheDocument();
+    expect(await within(row).findByRole("region", { name: /gabarito da questão/i })).toBeInTheDocument();
     const material = within(row).getByRole("link", { name: "Estudar esta matéria" });
     const studyUrl = new URL(material.getAttribute("href")!, "https://focli.com.br");
     expect(studyUrl.pathname).toBe("/materiais");
@@ -183,7 +208,7 @@ describe("prática do ENEM", () => {
       `/questoes?questao=${question.id}&sessao=revisao`,
     );
 
-    rerender(practice(<Quiz question={question} retry />, true));
+    rerender(accountPractice(<Quiz question={question} retry />, true));
     expect(
       screen.getAllByRole("radio").every((radio) => !(radio as HTMLInputElement).checked),
     ).toBe(true);
@@ -192,9 +217,9 @@ describe("prática do ENEM", () => {
     ).not.toBeInTheDocument();
     selectAnswer(question.options[question.answer]);
     fireEvent.click(screen.getByRole("button", { name: /verificar nova tentativa/i }));
-    expect(screen.getByText("Você acertou!")).toBeInTheDocument();
+    expect(await screen.findByText("Você acertou!")).toBeInTheDocument();
 
-    rerender(practice(<Notebook />, true));
+    rerender(accountPractice(<Notebook />, true));
     row = await screen.findByRole("listitem");
     expect(within(row).getByRole("heading", { name: question.title })).toBeInTheDocument();
     expect(within(row).getByText("Acertada ao refazer")).toBeInTheDocument();
@@ -253,7 +278,7 @@ describe("prática do ENEM", () => {
     const official = QUESTIONS_BY_ID.get("2022-digital-d2-cd5-91");
     if (!official) throw new Error("Questão 91 ausente");
     expect(official.exam).toMatch(/2022_PV_digital_D2_CD5\.pdf#page=7$/);
-    const { rerender } = render(practice(<Quiz question={official} />, true));
+    const { rerender } = render(accountPractice(<Quiz question={official} />, true));
     expect(screen.getByRole("link", { name: /abrir prova oficial/i })).toHaveAttribute(
       "href",
       official.exam,
@@ -261,14 +286,14 @@ describe("prática do ENEM", () => {
     expect(screen.queryByRole("link", { name: /gabarito do inep/i })).not.toBeInTheDocument();
     selectAnswer("Alternativa A");
     fireEvent.click(screen.getByRole("button", { name: /verificar resposta/i }));
-    expect(screen.getByRole("heading", { name: "Gabarito E" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Gabarito E" })).toBeInTheDocument();
     expect(
       screen.getByText(/resolução comentada desta questão ainda não está disponível/i),
     ).toBeInTheDocument();
 
-    rerender(practice(<Notebook />, true));
+    rerender(accountPractice(<Notebook />, true));
     fireEvent.click(await screen.findByRole("button", { name: "Ver gabarito" }));
-    expect(screen.getByRole("region", { name: "Gabarito da questão" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Gabarito da questão" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Refazer" })).toHaveAttribute(
       "href",
       "/questoes?questao=2022-digital-d2-cd5-91&sessao=revisao",

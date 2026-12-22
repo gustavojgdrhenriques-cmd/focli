@@ -153,7 +153,7 @@ export function EnemLanding() {
                   <ArrowRight size={17} aria-hidden />
                 </button>
                 <p className="mt-3 text-xs text-[var(--enem-muted)]">
-                  5 questões grátis por dia • Sem cadastro obrigatório • Funciona no celular e PC
+                  5 questões grátis por dia com conta gratuita • Funciona no celular e PC
                 </p>
                 <p className="mt-4 text-sm text-[var(--enem-muted)]">
                   <Link to="/plano-de-estudos-enem" className="enem-link font-semibold">

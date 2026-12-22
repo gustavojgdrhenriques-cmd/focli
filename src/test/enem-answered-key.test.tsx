@@ -72,6 +72,13 @@ describe("enemAnsweredKey", () => {
       expect(screen.queryByText("Carregando questões relacionadas.")).not.toBeInTheDocument(),
     );
     expect(enemAnsweredKey).not.toHaveBeenCalled();
+    expect(screen.getByRole("link", { name: "Criar conta gratuita" })).toHaveAttribute(
+      "href", "/cadastro?next=%2Fquestoes%3Fsessao%3Dmissao",
+    );
+    expect(screen.queryByRole("button", { name: /verificar resposta/i })).not.toBeInTheDocument();
+    for (const radio of screen.getAllByRole("radio")) expect(radio).toBeDisabled();
+    expect(screen.queryByRole("region", { name: /gabarito da questão/i })).not.toBeInTheDocument();
+
   });
 
   it("consulta o gabarito salvo quando a conta já respondeu e a questão não traz answer", async () => {

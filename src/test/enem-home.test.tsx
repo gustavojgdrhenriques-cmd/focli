@@ -46,7 +46,7 @@ describe("ENEM homepage identity-safe entry", () => {
       );
       expect(
         screen.getByText(
-          "5 questões grátis por dia • Sem cadastro obrigatório • Funciona no celular e PC",
+          "5 questões grátis por dia com conta gratuita • Funciona no celular e PC",
         ),
       ).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(

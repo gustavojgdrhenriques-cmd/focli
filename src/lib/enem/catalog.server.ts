@@ -9,7 +9,6 @@ import {
 import { missionForDay } from "./mission";
 import { relatedPractice } from "./related-practice";
 import { buildStudyMaterialPractice } from "./study-material-practice";
-import { quotaAllows, readQuotaIds, writeQuotaCookie } from "./guest-quota";
 
 export const QUESTIONS = publicQuestions as unknown as readonly Question[];
 export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
@@ -167,27 +166,15 @@ export function studyPracticeMap() {
   ].map(([url, practice]) => ({ url, ...practice }));
 }
 
+// Retired guest correction: even forged or deleted quota cookies reveal no answer.
 export function gradeGuestQuestion(
-  questionId: string,
-  selected: number,
-  cookie: string | undefined,
-  now = new Date(),
+  _questionId: string,
+  _selected: number,
+  _cookie: string | undefined,
+  _now = new Date(),
 ) {
-  const question = QUESTIONS_BY_ID.get(questionId);
-  if (!question || selected < 0 || selected > 4)
-    return { error: "Questão indisponível.", code: "unknown_question" as const };
-  const usedIds = readQuotaIds(cookie, now);
-  if (!quotaAllows(usedIds, questionId))
-    return {
-      error: "Você atingiu o limite de cinco questões de hoje. Volte amanhã ou conheça o Plus.",
-      code: "daily_limit" as const,
-    };
-  const quotaIds = usedIds.includes(questionId) ? usedIds : [...usedIds, questionId];
   return {
-    questionId,
-    selectedOption: selected,
-    isCorrect: selected === question.answer,
-    correctAnswer: question.answer,
-    cookie: writeQuotaCookie(quotaIds, now),
+    error: "Entre ou crie uma conta gratuita para verificar sua resposta.",
+    code: "auth_required" as const,
   };
 }

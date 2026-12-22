@@ -98,30 +98,7 @@ export const enemAnsweredKey = createServerFn({ method: "POST" })
 
 export const enemGradeGuestAttempt = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => gradeInput.parse(input))
-  .handler(async ({ data }) => {
-    const { getCookie, setCookie } = await import("@tanstack/react-start/server");
-    const { gradeGuestQuestion } = await import("./enem/catalog.server");
-    const { GUEST_QUOTA_COOKIE } = await import("./enem/guest-quota");
-    let cookie: string | undefined;
-    try {
-      cookie = getCookie(GUEST_QUOTA_COOKIE);
-    } catch {
-      cookie = undefined;
-    }
-    const graded = gradeGuestQuestion(data.questionId, data.selectedOption, cookie);
-    if ("cookie" in graded) {
-      try {
-        setCookie(GUEST_QUOTA_COOKIE, graded.cookie, {
-          httpOnly: true,
-          sameSite: "lax",
-          path: "/",
-          maxAge: 60 * 60 * 48,
-        });
-      } catch {
-        /* Tests and non-request calls still return the grade. */
-      }
-      const { cookie: _cookie, ...result } = graded;
-      return result;
-    }
-    return graded;
-  });
+  .handler(async () => ({
+    error: "Entre ou crie uma conta gratuita para verificar sua resposta.",
+    code: "auth_required" as const,
+  }));

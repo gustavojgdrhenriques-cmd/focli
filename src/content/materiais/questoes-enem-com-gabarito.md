@@ -1,6 +1,6 @@
 # Questões do ENEM com gabarito: como praticar online
 
-> **Resposta rápida:** Você pode praticar questões do ENEM com gabarito na Focli, direto no navegador: são 3.100+ questões das provas do Inep. Responda primeiro, veja o gabarito na hora e acompanhe seu progresso por área. No plano gratuito, são até 5 questões por dia, sem cadastro obrigatório.
+> **Resposta rápida:** Você pode praticar questões do ENEM com gabarito na Focli, direto no navegador: são 3.100+ questões das provas do Inep. Responda primeiro, veja o gabarito na hora e acompanhe seu progresso por área. No plano gratuito, são até 5 questões por dia, com conta gratuita.
 
 Quem estuda para o ENEM sabe: ler a matéria dá a sensação de progresso, mas é resolvendo questão que você descobre o que realmente ficou. O problema é que achar questões oficiais, com gabarito confiável e sem perder meia hora procurando PDF, atrapalha a rotina. Este guia mostra onde estão as questões oficiais, como usar o gabarito a seu favor e o que a Focli oferece de graça.
 
@@ -18,7 +18,7 @@ A vantagem dos PDFs: é o material original. A desvantagem: você baixa a prova 
 
 É aqui que entra a Focli. Você responde uma questão por vez, vê o gabarito logo depois de responder e acompanha seu progresso por área. O banco reúne 3.100+ questões oficiais do ENEM, com referência à prova e ao gabarito do Inep. Em algumas questões, o enunciado completo fica no PDF oficial.
 
-**Quer testar agora?** [Resolva sua primeira questão grátis](https://focli.com.br/questoes?sessao=missao). São até 5 por dia, sem cadastro obrigatório.
+**Quer testar agora?** [Resolva sua primeira questão grátis](https://focli.com.br/questoes?sessao=missao). São até 5 por dia, com conta gratuita.
 
 ## Como praticar sem só "fazer por fazer"
 
@@ -71,7 +71,7 @@ Sim. No plano gratuito da Focli você responde até 5 questões por dia e vê o 
 
 ### Preciso criar conta para resolver as questões?
 
-Não é obrigatório para começar: você pode explorar como visitante. Nesse modo, suas respostas ficam salvas só no navegador. Com conta, as novas respostas vão para o histórico da conta e podem ser acessadas em outros aparelhos.
+Sim, para responder e receber a correção é preciso entrar ou criar uma conta gratuita. Visitantes podem consultar o banco. As respostas corrigidas ficam no histórico da conta e podem ser acessadas em outros aparelhos.
 
 ### A Focli tem todas as questões de todas as provas do ENEM?
 

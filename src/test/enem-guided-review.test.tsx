@@ -7,10 +7,11 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { useState, type ReactNode } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
 import { TestQuery } from "@/test/query-client";
-import { keyFor, writeAttempts, type Attempt } from "@/lib/enem/attempts";
+import { keyFor, readAttempts, writeAttempts, type Attempt } from "@/lib/enem/attempts";
 import type { Question } from "@/lib/enem/catalog";
 import { DAILY_MISSION, QUESTIONS } from "@/lib/enem/catalog.server";
 import { Route as NotebookRoute } from "@/routes/_volta.caderno-de-erros";
@@ -21,6 +22,25 @@ vi.mock("@/lib/volta-store", () => ({
 }));
 
 const owner = "user:guided-review-test";
+
+function SyntheticAccount({ children }: { children: ReactNode }) {
+  const [attempts, setAttempts] = useState(() => readAttempts(window.localStorage, owner));
+  return <PracticeProvider owner={owner} hasPlus remote={{
+    ready: true, error: null, hasPlus: true, attempts, reload: () => {},
+    record: async (attempt) => {
+      const full = QUESTIONS.find((q) => q.id === attempt.questionId)!;
+      const saved = { ...attempt, correct: attempt.selected === full.answer };
+      const next = [...attempts, saved];
+      writeAttempts(window.localStorage, owner, next);
+      setAttempts(next);
+      return { answerIndex: full.answer, explanation: full.explanation, correct: saved.correct };
+    },
+    solution: async (id) => {
+      const full = QUESTIONS.find((q) => q.id === id)!;
+      return { answerIndex: full.answer, explanation: full.explanation };
+    },
+  }}>{children}</PracticeProvider>;
+}
 
 afterEach(() => {
   cleanup();
@@ -53,9 +73,9 @@ it("revisa as pendências filtradas uma vez e volta ao caderno no mesmo recorte"
     staticData: { sitemap: false },
     component: () => (
       <TestQuery>
-        <PracticeProvider owner={owner} hasPlus>
+        <SyntheticAccount>
           <Outlet />
-        </PracticeProvider>
+        </SyntheticAccount>
       </TestQuery>
     ),
   });

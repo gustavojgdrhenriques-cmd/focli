@@ -24,7 +24,7 @@ Responda as questões do bloco sem consultar nada. Se travar, marque a alternati
 
 Na Focli, o gabarito aparece logo depois de responder. Use esse momento para entender a diferença entre sua resposta e a correta. Se a questão tiver comentário disponível, leia; nem toda questão do catálogo tem. Quando não tiver, volte ao assunto no seu material de estudo.
 
-**Quer montar sua primeira sessão?** [Comece agora](https://focli.com.br/questoes?sessao=missao): são até 5 questões grátis por dia, sem cadastro obrigatório.
+**Quer montar sua primeira sessão?** [Comece agora](https://focli.com.br/questoes?sessao=missao): são até 5 questões grátis por dia, com conta gratuita.
 
 ### 4. Separe os erros para revisar
 
