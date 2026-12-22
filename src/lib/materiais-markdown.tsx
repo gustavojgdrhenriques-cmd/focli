@@ -1,30 +1,42 @@
 import { Link } from "@tanstack/react-router";
 import { Fragment, type ReactNode } from "react";
 import { Mascot } from "@/components/volta/Mascot";
-import { materiaisArticleByline } from "@/lib/materiais-articles";
+import { materiaisArticleByline, type MateriaisArticle } from "@/lib/materiais-articles";
 import { SITE_ORIGIN } from "@/lib/seo";
 
 type Inline =
   | { type: "text"; text: string }
   | { type: "bold"; children: Inline[] }
+  | { type: "italic"; children: Inline[] }
   | { type: "link"; href: string; children: Inline[] };
 
 type Block =
   | { type: "h1"; text: string }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
+  | { type: "h4"; text: string }
   | { type: "p"; inlines: Inline[] }
   | { type: "quote"; inlines: Inline[] }
   | { type: "ul"; items: Inline[][] }
-  | { type: "ol"; items: Inline[][] };
+  | { type: "ol"; items: Inline[][] }
+  | { type: "table"; headers: Inline[][]; rows: Inline[][][] }
+  | { type: "img"; alt: string; src: string };
 
 type InternalLink =
   | { kind: "home" }
   | { kind: "materiais" }
   | { kind: "premium" }
   | { kind: "timer" }
-  | { kind: "questoes"; sessao?: "missao" | "revisao" }
+  | { kind: "plano" }
+  | { kind: "questoes"; sessao?: "missao" | "revisao"; origem?: string }
   | { kind: "article"; slug: string };
+
+const ARTICLE_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
+  "/materiais/melhor-site-questoes-enem/print-1.webp": { width: 585, height: 1266 },
+  "/materiais/melhor-site-questoes-enem/print-2.webp": { width: 585, height: 1266 },
+  "/materiais/melhor-site-questoes-enem/print-3.webp": { width: 585, height: 1266 },
+  "/materiais/melhor-site-questoes-enem/print-4.webp": { width: 585, height: 1266 },
+};
 
 function safeHttpUrl(href: string): URL | null {
   try {
@@ -38,6 +50,26 @@ function safeHttpUrl(href: string): URL | null {
   }
 }
 
+function hrefUrl(href: string): URL | null {
+  if (
+    href.startsWith("/") &&
+    !href.startsWith("//") &&
+    !href.includes("\\") &&
+    !href.includes(" ")
+  ) {
+    try {
+      return new URL(href, SITE_ORIGIN);
+    } catch {
+      return null;
+    }
+  }
+  return safeHttpUrl(href);
+}
+
+function isSafeHref(href: string): boolean {
+  return hrefUrl(href) !== null;
+}
+
 function internalLink(url: URL): InternalLink | null {
   if (url.origin !== SITE_ORIGIN) return null;
   const path = url.pathname.replace(/\/$/, "") || "/";
@@ -45,11 +77,14 @@ function internalLink(url: URL): InternalLink | null {
   if (path === "/materiais") return { kind: "materiais" };
   if (path === "/premium") return { kind: "premium" };
   if (path === "/guia-timer-de-estudo") return { kind: "timer" };
+  if (path === "/plano-de-estudos-enem") return { kind: "plano" };
   if (path === "/questoes") {
     const sessao = url.searchParams.get("sessao");
+    const origem = url.searchParams.get("origem");
     return {
       kind: "questoes",
       ...(sessao === "missao" || sessao === "revisao" ? { sessao } : {}),
+      ...(origem ? { origem } : {}),
     };
   }
   const article = /^\/materiais\/([^/]+)$/.exec(path);
@@ -75,12 +110,21 @@ function parseInline(text: string): Inline[] {
         continue;
       }
     }
+    if (text[index] === "*" && text[index + 1] !== "*") {
+      const end = text.indexOf("*", index + 1);
+      if (end !== -1 && text[end + 1] !== "*" && text[index + 1] !== " " && text[end - 1] !== " ") {
+        flush();
+        nodes.push({ type: "italic", children: parseInline(text.slice(index + 1, end)) });
+        index = end + 1;
+        continue;
+      }
+    }
     if (text[index] === "[") {
       const labelEnd = text.indexOf("]", index + 1);
       if (labelEnd !== -1 && text[labelEnd + 1] === "(") {
         const hrefEnd = text.indexOf(")", labelEnd + 2);
         const href = hrefEnd === -1 ? "" : text.slice(labelEnd + 2, hrefEnd);
-        if (hrefEnd !== -1 && safeHttpUrl(href)) {
+        if (hrefEnd !== -1 && isSafeHref(href)) {
           flush();
           nodes.push({
             type: "link",
@@ -99,8 +143,30 @@ function parseInline(text: string): Inline[] {
   return nodes;
 }
 
+function isTableRow(line: string): boolean {
+  const trimmed = line.trim();
+  return trimmed.startsWith("|") && trimmed.endsWith("|") && trimmed.length > 2;
+}
+
+function isTableSeparator(line: string): boolean {
+  return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line.trim());
+}
+
+function splitTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+}
+
+function isImageLine(line: string): boolean {
+  return /^!\[[^\]]*\]\([^)]+\)$/.test(line.trim());
+}
+
 function isBlockStart(line: string): boolean {
-  return /^(#{1,3} |> |- |\d+\. )/.test(line);
+  return /^(#{1,4} |> |- |\d+\. )/.test(line) || isTableRow(line) || isImageLine(line);
 }
 
 function parseBlocks(markdown: string): Block[] {
@@ -113,12 +179,13 @@ function parseBlocks(markdown: string): Block[] {
       index += 1;
       continue;
     }
-    const heading = /^(#{1,3}) (.+)$/.exec(line);
+    const heading = /^(#{1,4}) (.+)$/.exec(line);
     if (heading?.[1] && heading[2]) {
       const text = heading[2];
       if (heading[1].length === 1) blocks.push({ type: "h1", text });
       else if (heading[1].length === 2) blocks.push({ type: "h2", text });
-      else blocks.push({ type: "h3", text });
+      else if (heading[1].length === 3) blocks.push({ type: "h3", text });
+      else blocks.push({ type: "h4", text });
       index += 1;
       continue;
     }
@@ -149,6 +216,23 @@ function parseBlocks(markdown: string): Block[] {
       blocks.push({ type: "ol", items });
       continue;
     }
+    if (isTableRow(line) && isTableSeparator(lines[index + 1] ?? "")) {
+      const headers = splitTableRow(line).map((cell) => parseInline(cell));
+      index += 2;
+      const rows: Inline[][][] = [];
+      while (isTableRow(lines[index] ?? "") && !isTableSeparator(lines[index] ?? "")) {
+        rows.push(splitTableRow(lines[index] ?? "").map((cell) => parseInline(cell)));
+        index += 1;
+      }
+      blocks.push({ type: "table", headers, rows });
+      continue;
+    }
+    const image = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line.trim());
+    if (image) {
+      blocks.push({ type: "img", alt: image[1] ?? "", src: image[2] ?? "" });
+      index += 1;
+      continue;
+    }
     const paragraph: string[] = [];
     while (
       index < lines.length &&
@@ -176,10 +260,19 @@ function headingId(text: string, used: Map<string, number>): string {
   return count === 0 ? base : `${base}-${count + 1}`;
 }
 
+function inlineText(nodes: Inline[]): string {
+  return nodes
+    .map((node) => {
+      if (node.type === "text") return node.text;
+      return inlineText(node.children);
+    })
+    .join("");
+}
+
 const LINK_CLASS = "enem-link font-semibold";
 
 function InlineLink({ href, children }: { href: string; children: ReactNode }) {
-  const url = safeHttpUrl(href);
+  const url = hrefUrl(href);
   const target = url ? internalLink(url) : null;
   if (!target) {
     const fallback = url?.origin === SITE_ORIGIN ? `${url.pathname}${url.search}` : href;
@@ -217,7 +310,25 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
       </Link>
     );
   }
+  if (target.kind === "plano") {
+    return (
+      <Link to="/plano-de-estudos-enem" className={LINK_CLASS}>
+        {children}
+      </Link>
+    );
+  }
   if (target.kind === "questoes") {
+    if (target.sessao && target.origem) {
+      return (
+        <Link
+          to="/questoes"
+          search={{ sessao: target.sessao, origem: target.origem }}
+          className={LINK_CLASS}
+        >
+          {children}
+        </Link>
+      );
+    }
     return target.sessao ? (
       <Link to="/questoes" search={{ sessao: target.sessao }} className={LINK_CLASS}>
         {children}
@@ -245,6 +356,13 @@ function InlineNodes({ nodes }: { nodes: Inline[] }) {
         </strong>
       );
     }
+    if (node.type === "italic") {
+      return (
+        <em key={index}>
+          <InlineNodes nodes={node.children} />
+        </em>
+      );
+    }
     return (
       <InlineLink key={index} href={node.href}>
         <InlineNodes nodes={node.children} />
@@ -257,11 +375,12 @@ const HEADING_CLASS = {
   h1: "font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl",
   h2: "text-2xl font-bold tracking-normal text-foreground",
   h3: "text-xl font-bold tracking-normal text-foreground",
+  h4: "text-lg font-bold tracking-normal text-foreground",
 } as const;
 
 function renderBlocks(blocks: Block[], used: Map<string, number>): ReactNode[] {
   return blocks.map((block, index) => {
-    if (block.type === "h1" || block.type === "h2" || block.type === "h3") {
+    if (block.type === "h1" || block.type === "h2" || block.type === "h3" || block.type === "h4") {
       const id = headingId(block.text, used);
       const Heading = block.type;
       return (
@@ -294,6 +413,63 @@ function renderBlocks(blocks: Block[], used: Map<string, number>): ReactNode[] {
         </List>
       );
     }
+    if (block.type === "table") {
+      const label = block.headers.map((header) => inlineText(header)).join(", ");
+      return (
+        <div
+          key={index}
+          className="overflow-x-auto"
+          role="region"
+          aria-label={label || "Tabela"}
+          tabIndex={0}
+        >
+          <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+            <thead>
+              <tr>
+                {block.headers.map((header, headerIndex) => (
+                  <th
+                    key={headerIndex}
+                    scope="col"
+                    className="border-b border-border px-3 py-2 font-semibold text-foreground"
+                  >
+                    <InlineNodes nodes={header} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex} className="border-b border-border px-3 py-2 align-top">
+                      <InlineNodes nodes={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+    if (block.type === "img") {
+      const size = ARTICLE_IMAGE_SIZES[block.src];
+      const safeSrc =
+        block.src.startsWith("/") && !block.src.startsWith("//") ? block.src : undefined;
+      if (!safeSrc || !block.alt) return null;
+      return (
+        <figure key={index} className="mx-auto w-full max-w-[585px]">
+          <img
+            src={safeSrc}
+            alt={block.alt}
+            width={size?.width}
+            height={size?.height}
+            loading="lazy"
+            className="h-auto w-full rounded-xl border border-border"
+          />
+        </figure>
+      );
+    }
     return (
       <p key={index}>
         <InlineNodes nodes={block.inlines} />
@@ -302,7 +478,13 @@ function renderBlocks(blocks: Block[], used: Map<string, number>): ReactNode[] {
   });
 }
 
-export function MateriaisMarkdown({ source }: { source: string }) {
+export function MateriaisMarkdown({
+  source,
+  article,
+}: {
+  source: string;
+  article?: MateriaisArticle;
+}) {
   const blocks = parseBlocks(source);
   const lead: Block[] = [];
   const sections: Block[][] = [];
@@ -325,7 +507,7 @@ export function MateriaisMarkdown({ source }: { source: string }) {
         </div>
         <div className="mt-4 space-y-4">
           {title ? renderBlocks([title], used) : null}
-          <p>{materiaisArticleByline()}</p>
+          <p>{materiaisArticleByline(article)}</p>
           {renderBlocks(title ? lead.slice(1) : lead, used)}
         </div>
       </header>

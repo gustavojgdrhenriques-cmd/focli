@@ -136,7 +136,7 @@ function StudyLibrary() {
               >
                 <span className="font-display text-lg font-extrabold">{article.h1}</span>
                 <span className="text-sm leading-relaxed text-muted-foreground">
-                  {article.description}
+                  {article.hubDescription ?? article.description}
                 </span>
               </Link>
             </li>

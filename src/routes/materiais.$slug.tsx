@@ -10,7 +10,7 @@ import {
 import { MateriaisMarkdown } from "@/lib/materiais-markdown";
 import { pageSeo } from "@/lib/seo";
 
-// $ routes are ignored by sitemapStaticPaths. The three URLs are added in the sitemap handler.
+// $ routes are ignored by sitemapStaticPaths. Article URLs are added in the sitemap handler.
 export const Route = createFileRoute("/materiais/$slug")({
   staticData: { sitemap: false },
   loader: ({ params }) => {
@@ -32,6 +32,12 @@ function articleHead(article: MateriaisArticle) {
       { property: "og:title", content: article.title },
       { property: "og:description", content: article.description },
       { property: "og:type", content: "article" },
+      ...(article.ogImage
+        ? [
+            { property: "og:image", content: article.ogImage },
+            { name: "twitter:image", content: article.ogImage },
+          ]
+        : []),
       ...pageSeo(path).meta,
     ],
     links: pageSeo(path).links,
@@ -67,7 +73,7 @@ function MaterialArticlePage() {
         className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
       >
         <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
-          <MateriaisMarkdown source={article.body} />
+          <MateriaisMarkdown source={article.body} article={article} />
         </article>
       </main>
       <footer className="border-t border-border px-5 py-6 text-center text-sm text-muted-foreground">

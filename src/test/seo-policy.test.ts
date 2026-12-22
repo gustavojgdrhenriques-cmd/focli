@@ -64,7 +64,7 @@ describe("Public search visibility", () => {
     ]);
   });
 
-  it("allows discovery of the three study articles with self-referencing canonicals", () => {
+  it("allows discovery of the study articles with self-referencing canonicals", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const staticPaths = sitemapStaticPaths(router);
     const entries = [...sitemapEntries(staticPaths), ...materiaisSitemapEntries()];
@@ -80,7 +80,9 @@ describe("Public search visibility", () => {
       "<loc>https://focli.com.br/materiais/questoes-enem-com-gabarito</loc><lastmod>2026-12-12</lastmod>",
       "<loc>https://focli.com.br/materiais/caderno-de-erros-enem</loc><lastmod>2026-12-12</lastmod>",
       "<loc>https://focli.com.br/materiais/como-estudar-por-questoes-enem</loc><lastmod>2026-12-12</lastmod>",
+      "<loc>https://focli.com.br/materiais/melhor-site-questoes-enem</loc><lastmod>2026-12-22</lastmod>",
     ]);
+    expect(urls).toHaveLength(10);
     expect(urls.every((url) => url?.includes("<lastmod>"))).toBe(true);
     for (const entry of materiaisSitemapEntries()) {
       expect(isIndexablePath(entry.path)).toBe(true);
@@ -90,7 +92,7 @@ describe("Public search visibility", () => {
       expect(JSON.stringify(pageSeo(entry.path).meta)).not.toContain("noindex");
       expect(staticPaths).not.toContain(entry.path);
       expect(xml).toContain(
-        `<loc>https://focli.com.br${entry.path}</loc><lastmod>2026-12-12</lastmod>`,
+        `<loc>https://focli.com.br${entry.path}</loc><lastmod>${entry.lastmod}</lastmod>`,
       );
     }
   });
