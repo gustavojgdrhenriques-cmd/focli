@@ -55,13 +55,15 @@ function MaterialArticlePage() {
       <main
         id="conteudo-principal"
         tabIndex={-1}
-        className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
+        className="mx-auto w-full max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
       >
-        <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
-          <MateriaisMarkdown source={article.body} article={article} />
-        </article>
+        <div className="enem-card enem-article-card p-5 sm:p-8">
+          <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
+            <MateriaisMarkdown source={article.body} article={article} />
+          </article>
+        </div>
       </main>
-      <footer className="border-t border-border px-5 py-6 text-center text-sm text-muted-foreground">
+      <footer className="border-t border-border px-5 py-6 text-center text-sm text-[var(--enem-muted)]">
         Focli · Uma tarefa por vez.
       </footer>
     </div>

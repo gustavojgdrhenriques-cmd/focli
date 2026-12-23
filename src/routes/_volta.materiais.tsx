@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bookmark, ExternalLink, FileText, Lightbulb, Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { ExamLibrary } from "@/components/enem/ExamLibrary";
-import { Chip, EnemHeading } from "@/components/enem/ui";
+import { Chip } from "@/components/enem/ui";
 import type { BankView } from "@/lib/enem/bank-view";
 import { AREAS, SUBJECTS, type Area } from "@/lib/enem/catalog";
 import {
@@ -93,11 +93,15 @@ function StudyLibrary() {
   return (
     <div className="space-y-7 sm:space-y-9">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <EnemHeading
-          label="Biblioteca aberta"
-          title="Materiais de estudo"
-          description="Escolha uma matéria, revise o conteúdo e coloque o que aprendeu em prática."
-        />
+        <header className="max-w-3xl space-y-2.5">
+          <p className="enem-kicker">Biblioteca aberta</p>
+          <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+            Materiais de estudo
+          </h1>
+          <p className="leading-relaxed text-[var(--enem-muted)]">
+            Escolha uma matéria, revise o conteúdo e coloque o que aprendeu em prática.
+          </p>
+        </header>
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -123,7 +127,7 @@ function StudyLibrary() {
       </div>
 
       <section aria-labelledby="guias-da-focli" className="space-y-3">
-        <h2 id="guias-da-focli" className="font-display text-2xl font-extrabold">
+        <h2 id="guias-da-focli" className="font-display text-2xl font-semibold tracking-[-0.03em]">
           Guias da Focli
         </h2>
         <ul className="grid gap-3 lg:grid-cols-3">
@@ -132,10 +136,12 @@ function StudyLibrary() {
               <Link
                 to="/materiais/$slug"
                 params={{ slug: article.slug }}
-                className="enem-card flex h-full flex-col gap-2 p-4 sm:p-5"
+                className="enem-card enem-hub-card flex h-full flex-col gap-2 p-4 sm:p-5"
               >
-                <span className="font-display text-lg font-extrabold">{article.h1}</span>
-                <span className="text-sm leading-relaxed text-muted-foreground">
+                <span className="font-display text-lg font-semibold tracking-[-0.03em]">
+                  {article.h1}
+                </span>
+                <span className="text-sm leading-relaxed text-[var(--enem-muted)]">
                   {article.hubDescription ?? article.description}
                 </span>
               </Link>
@@ -164,7 +170,9 @@ function StudyLibrary() {
             <Bookmark size={15} aria-hidden /> Salvos <span aria-hidden>({saved.size})</span>
           </button>
         </div>
-        <p className="text-xs text-muted-foreground">Os materiais ficam salvos neste navegador.</p>
+        <p className="text-xs text-[var(--enem-muted)]">
+          Os materiais ficam salvos neste navegador.
+        </p>
         <p
           role="status"
           className={visibleNotice?.failed ? "w-full text-sm font-semibold" : "sr-only"}
@@ -233,10 +241,13 @@ function StudyLibrary() {
 
       <section aria-labelledby="materiais-title" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="materiais-title" className="font-display text-2xl font-extrabold">
+          <h2
+            id="materiais-title"
+            className="font-display text-2xl font-semibold tracking-[-0.03em]"
+          >
             {savedOnly ? "Materiais salvos" : "Explore por assunto"}
           </h2>
-          <p aria-live="polite" className="text-sm text-muted-foreground">
+          <p aria-live="polite" className="text-sm text-[var(--enem-muted)]">
             {materials.length} {materials.length === 1 ? "material" : "materiais"}
           </p>
         </div>
@@ -248,18 +259,18 @@ function StudyLibrary() {
                 <li key={item.url} className="enem-card flex min-w-0 flex-col gap-3 p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Chip>{item.subject}</Chip>
-                    <span className="text-xs font-semibold text-muted-foreground">
+                    <span className="text-xs font-semibold text-[var(--enem-muted)]">
                       {item.format}
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-display text-lg font-extrabold break-words">
+                    <h3 className="font-display text-lg font-semibold tracking-[-0.03em] break-words">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm font-semibold text-muted-foreground">
+                    <p className="mt-1 text-sm font-semibold text-[var(--enem-muted)]">
                       {item.topic} · {item.provider}
                     </p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
                       {item.description}
                     </p>
                   </div>
@@ -306,7 +317,7 @@ function StudyLibrary() {
           </ul>
         ) : (
           <div className="enem-card p-5">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-[var(--enem-muted)]">
               {savedOnly && !saved.size
                 ? "Nenhum material salvo ainda. Escolha um recurso e use Salvar para voltar a ele depois."
                 : "Nenhum material corresponde a esses filtros."}
@@ -338,7 +349,7 @@ function StudyLibrary() {
       <section id="dicas" aria-labelledby="dicas-title" className="space-y-4 scroll-mt-20">
         <h2
           id="dicas-title"
-          className="flex items-center gap-2 font-display text-2xl font-extrabold"
+          className="flex items-center gap-2 font-display text-2xl font-semibold tracking-[-0.03em]"
         >
           <Lightbulb size={22} aria-hidden /> Dicas de estudo
         </h2>
@@ -346,8 +357,8 @@ function StudyLibrary() {
           {tips.map((tip) => (
             <li key={tip.area} className="enem-card space-y-2 p-4 sm:p-5">
               <p className="enem-kicker">{tip.area}</p>
-              <h3 className="font-bold">{tip.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{tip.description}</p>
+              <h3 className="font-semibold">{tip.title}</h3>
+              <p className="text-sm leading-relaxed text-[var(--enem-muted)]">{tip.description}</p>
             </li>
           ))}
         </ul>

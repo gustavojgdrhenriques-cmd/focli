@@ -49,17 +49,17 @@ function StudyTimerGuide() {
       <main
         id="conteudo-principal"
         tabIndex={-1}
-        className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
+        className="mx-auto w-full max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
       >
-        <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
-          <header className="border-b border-border pb-8 pt-4">
+        <article className="enem-card enem-article-card space-y-8 p-5 text-base leading-relaxed text-[var(--enem-muted)] sm:space-y-10 sm:p-8">
+          <header className="border-b border-border pb-8 pt-1">
             <div className="flex items-center justify-between gap-4">
               <p className="enem-kicker flex items-center gap-2">
                 <Clock className="size-4 shrink-0" aria-hidden /> Guia de estudo · Focli
               </p>
               <Mascot float={false} alt="" className="hidden w-20 shrink-0 sm:block" />
             </div>
-            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-4 font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em] text-foreground">
               Como usar um timer de estudo em sessões curtas
             </h1>
             <p className="mt-5">
@@ -78,7 +78,10 @@ function StudyTimerGuide() {
           </header>
 
           <section aria-labelledby="tarefa">
-            <h2 id="tarefa" className="text-2xl font-bold tracking-normal text-foreground">
+            <h2
+              id="tarefa"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground"
+            >
               1. Troque “estudar tudo” por uma tarefa
             </h2>
             <p className="mt-4">
@@ -100,7 +103,10 @@ function StudyTimerGuide() {
           </section>
 
           <section aria-labelledby="duracao">
-            <h2 id="duracao" className="text-2xl font-bold tracking-normal text-foreground">
+            <h2
+              id="duracao"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground"
+            >
               2. Escolha o tempo que cabe agora
             </h2>
             <p className="mt-4">
@@ -131,7 +137,7 @@ function StudyTimerGuide() {
                 ],
               ].map(([minutes, title, text]) => (
                 <div key={minutes} className="grid gap-1 py-5 sm:grid-cols-[6rem_1fr] sm:gap-4">
-                  <dt className="font-display text-xl font-bold text-primary">{minutes} min</dt>
+                  <dt className="font-display text-xl font-semibold text-primary">{minutes} min</dt>
                   <dd>
                     <p className="font-semibold text-foreground">{title}</p>
                     <p className="mt-1">{text}</p>
@@ -146,7 +152,10 @@ function StudyTimerGuide() {
           </section>
 
           <section aria-labelledby="sessao">
-            <h2 id="sessao" className="text-2xl font-bold tracking-normal text-foreground">
+            <h2
+              id="sessao"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground"
+            >
               3. Inicie, pause e retome no seu ritmo
             </h2>
             <ol className="mt-4 list-decimal space-y-3 pl-6">
@@ -172,7 +181,10 @@ function StudyTimerGuide() {
           </section>
 
           <section aria-labelledby="pausa">
-            <h2 id="pausa" className="text-2xl font-bold tracking-normal text-foreground">
+            <h2
+              id="pausa"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground"
+            >
               4. Faça uma pausa e escolha o próximo passo
             </h2>
             <p className="mt-4">
@@ -193,7 +205,10 @@ function StudyTimerGuide() {
           </section>
 
           <section aria-labelledby="progresso">
-            <h2 id="progresso" className="text-2xl font-bold tracking-normal text-foreground">
+            <h2
+              id="progresso"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground"
+            >
               5. Consulte seus registros, sem confundir XP com aprendizagem
             </h2>
             <p className="mt-4">
@@ -209,7 +224,10 @@ function StudyTimerGuide() {
           </section>
 
           <section aria-labelledby="experimentar" className="border-t border-border pt-8">
-            <h2 id="experimentar" className="text-2xl font-bold tracking-normal text-foreground">
+            <h2
+              id="experimentar"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-foreground"
+            >
               Seu primeiro recorte pode caber em 5 minutos
             </h2>
             <p className="mb-5 mt-4">
@@ -246,7 +264,7 @@ function StudyTimerGuide() {
           </nav>
         </article>
       </main>
-      <footer className="border-t border-border px-5 py-6 text-center text-sm text-muted-foreground">
+      <footer className="border-t border-border px-5 py-6 text-center text-sm text-[var(--enem-muted)]">
         Focli · Uma tarefa por vez.
       </footer>
     </div>
