@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthLayout, Divider, SocialButtons } from "@/components/volta/AuthLayout";
+import { useVolta } from "@/lib/volta-store";
 import { pageSeo } from "@/lib/seo";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/entrar")({
 });
 
 function Entrar() {
+  const { startGuest } = useVolta();
   const navigate = useNavigate();
   const next = oauthReturnPath(Route.useSearch().next);
   const [email, setEmail] = useState("");
@@ -117,6 +119,17 @@ function Entrar() {
       </form>
       <Divider label="ou continue com" />
       <SocialButtons next={next} />
+      <Divider label="ou, sem preencher nada" />
+      <button
+        type="button"
+        onClick={() => {
+          startGuest({ origin: "/entrar" });
+          navigate({ to: "/hoje" });
+        }}
+        className="btn-outline w-full py-3.5 text-[0.95rem]"
+      >
+        Explorar como visitante <ArrowRight className="h-4 w-4" />
+      </button>
       <p className="mt-8 text-center text-xs text-[var(--enem-muted)]">
         Primeira vez por aqui?{" "}
         <Link

@@ -436,3 +436,68 @@ describe("logged-in mission day", () => {
     expect(observed.state.missions).toHaveLength(1);
   });
 });
+
+describe("legacy mascot name fallback", () => {
+  const guestState = (mascot_name: string) =>
+    JSON.stringify({
+      profile: { display_name: "Visitante", mascot_name, mascot_color: "lavanda" },
+      sessions: [],
+      missions: [],
+      journeys: {},
+    });
+
+  it.each(["Volti", "volti", "  VOLTI  "])(
+    "maps legacy guest mascot_name %j to Mascote without touching the account database",
+    async (legacyName) => {
+      localStorage.setItem("volta-guest", "1");
+      localStorage.setItem("volta-guest-state", guestState(legacyName));
+      render(
+        <VoltaProvider>
+          <Observe />
+        </VoltaProvider>,
+      );
+      await waitFor(() => expect(observed.mode).toBe("guest"));
+      expect(observed.state.profile.mascot_name).toBe("Mascote");
+      expect(
+        mock.calls.some((call) => call.table === "profiles" && call.operation === "update"),
+      ).toBe(false);
+    },
+  );
+
+  it("preserves a custom guest mascot name", async () => {
+    localStorage.setItem("volta-guest", "1");
+    localStorage.setItem("volta-guest-state", guestState("Capivara"));
+    render(
+      <VoltaProvider>
+        <Observe />
+      </VoltaProvider>,
+    );
+    await waitFor(() => expect(observed.mode).toBe("guest"));
+    expect(observed.state.profile.mascot_name).toBe("Capivara");
+  });
+
+  it("maps a legacy account mascot_name to Mascote in memory only", async () => {
+    await mount();
+    await signIn("A");
+    await waitFor(() => expect(observed.mode).toBe("user"));
+    expect(observed.state.profile.mascot_name).toBe("Mascote");
+    expect(
+      mock.calls.some((call) => call.table === "profiles" && call.operation === "update"),
+    ).toBe(false);
+  });
+
+  it("preserves a custom account mascot name", async () => {
+    mock.read.mockImplementation((table: string) =>
+      table === "profiles"
+        ? {
+            data: { display_name: "Você", mascot_name: "Capivara", mascot_color: "lavanda" },
+            error: null,
+          }
+        : emptyRead(table),
+    );
+    await mount();
+    await signIn("A");
+    await waitFor(() => expect(observed.mode).toBe("user"));
+    expect(observed.state.profile.mascot_name).toBe("Capivara");
+  });
+});
