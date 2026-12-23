@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { CheckoutModal, PaymentTestModeBanner } from "@/components/volta/Checkout";
-import { Faq, PricingCards } from "@/components/volta/Pricing";
+import { Faq } from "@/components/volta/Pricing";
 import {
   createCaktoCheckout,
   getCaktoMembership,
@@ -25,11 +25,11 @@ function premiumReturn(origem: PremiumOrigin | undefined) {
   return origem ? `/premium?origem=${origem}` : "/premium";
 }
 
-const enemBenefits = [
-  "Questões ilimitadas do ENEM todos os dias (sem limite de 5/dia)",
-  "Explicações passo a passo das questões",
-  "Caderno de Erros completo com refazer questões",
-  "Histórico contínuo de evolução",
+const plusPlanFeatures = [
+  "Caderno de Erros exclusivo",
+  "Comentários disponíveis nas questões",
+  "Progresso e histórico por área",
+  "Pix ou cartão",
 ];
 
 type CaktoOffer = Extract<PremiumCheckoutOptions, { provider: "cakto" }>["offers"][number];
@@ -218,6 +218,9 @@ function PremiumPlans({
     }
   };
 
+  const monthlyEquivalent = (priceCents: number, months: number) =>
+    formatBrl.format(priceCents / 100 / months);
+
   return (
     <div className="text-center">
       {options.provider === "stripe" && (
@@ -228,27 +231,44 @@ function PremiumPlans({
       {stripeCheckout && (
         <CheckoutModal priceId={stripeCheckout} onClose={() => setStripeCheckout(null)} />
       )}
-      <p className="eyebrow">Focli Plus</p>
-      <h1 className="mt-4 text-3xl font-bold leading-tight md:text-[2.3rem]">
-        Mais prática para o ENEM
+      <p className="enem-kicker-plus">Focli Plus · Planos de estudo</p>
+      <h1 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight md:text-[2.6rem]">
+        Focli Plus para revisar seus erros no ENEM
       </h1>
-      <p className="mt-4 text-sm text-muted-foreground">
-        Pratique sem limite e organize sua revisão no Caderno de Erros.
+      <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[var(--enem-muted)] sm:text-base">
+        Mantenha 5 questões grátis e o progresso por área, ou desbloqueie o Caderno de Erros e
+        comentários disponíveis nas questões, com Pix ou cartão.
       </p>
-      <ul className="mx-auto mt-6 grid max-w-3xl list-disc gap-2 pl-5 text-left text-sm text-muted-foreground sm:grid-cols-2">
-        {enemBenefits.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+
+      <div className="mx-auto mt-8 grid max-w-4xl gap-3 text-left sm:grid-cols-2">
+        <section className="enem-card p-4 sm:p-5">
+          <p className="w-fit rounded-full border border-[var(--enem-line)] px-2.5 py-1 text-[0.7rem] font-bold">
+            Gratuito
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">
+            5 questões por dia • Progresso por área • Gabarito com conta gratuita
+          </p>
+        </section>
+        <section className="enem-card-highlight p-4 sm:p-5">
+          <p className="w-fit rounded-full border border-[var(--enem-highlight-border)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--enem-highlight-border)]">
+            Focli Plus
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">
+            Caderno de Erros exclusivo • Comentários disponíveis nas questões • Progresso e
+            histórico por área
+          </p>
+        </section>
+      </div>
+
       {!userId && mode !== "loading" && (
         <section
           aria-label="Entrar para assinar"
-          className="card-soft mx-auto mt-6 max-w-xl p-5 text-left"
+          className="enem-card mx-auto mt-6 max-w-xl p-5 text-left"
         >
           <h2 className="font-display text-lg font-semibold">
             Entre para vincular o Plus à sua conta
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm text-[var(--enem-muted)]">
             O pagamento precisa de uma conta. Depois do login você volta para esta página.
           </p>
           <div className="mt-4">
@@ -258,14 +278,14 @@ function PremiumPlans({
             <Link
               to="/entrar"
               search={{ next: returnTo }}
-              className="btn-primary inline-flex min-h-11 items-center px-4 text-sm"
+              className="enem-button inline-flex min-h-11 items-center px-4 text-sm"
             >
               Entrar com e-mail
             </Link>
             <Link
               to="/cadastro"
               search={{ next: returnTo }}
-              className="btn-outline inline-flex min-h-11 items-center px-4 text-sm"
+              className="enem-button enem-button-secondary inline-flex min-h-11 items-center px-4 text-sm"
             >
               Criar conta
             </Link>
@@ -274,33 +294,72 @@ function PremiumPlans({
       )}
 
       {options.provider === "cakto" && (
-        <>
-          <div
-            aria-label="Planos Plus"
-            className="mx-auto grid max-w-3xl gap-4 text-left sm:grid-cols-3"
-          >
-            {options.offers.map((offer) => (
+        <div
+          aria-label="Planos Plus"
+          className="mx-auto mt-8 grid max-w-5xl gap-4 text-left lg:grid-cols-3"
+        >
+          {options.offers.map((offer) => {
+            const featured = offer.plan === "premium_quarterly";
+            const months =
+              offer.plan === "premium_yearly" ? 12 : offer.plan === "premium_quarterly" ? 3 : 1;
+            return (
               <section
                 key={offer.plan}
                 className={
-                  "card-soft relative flex flex-col gap-3 p-5 " +
-                  (offer.plan === "premium_quarterly" ? "ring-2 ring-primary" : "")
+                  "enem-plan-card relative flex flex-col gap-3 p-5 sm:p-6 " +
+                  (featured ? "enem-plan-featured" : "")
                 }
               >
-                {offer.plan === "premium_quarterly" && (
-                  <p className="w-fit rounded-full bg-primary px-2.5 py-1 text-[0.7rem] font-bold text-primary-foreground">
-                    Mais escolhido • Pix na hora
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="enem-kicker">{planLabels[offer.plan]}</h2>
+                  {featured && (
+                    <p className="rounded-full bg-[var(--enem-highlight)] px-2.5 py-1 text-[0.7rem] font-bold text-[var(--enem-highlight-border)]">
+                      Mais escolhido
+                    </p>
+                  )}
+                  {offer.plan === "premium_yearly" && (
+                    <p className="rounded-full border border-[var(--enem-line)] px-2.5 py-1 text-[0.7rem] font-bold">
+                      Melhor custo-benefício
+                    </p>
+                  )}
+                </div>
+                <p className="font-display text-3xl font-semibold tracking-tight">
+                  {formatBrl.format(offer.priceCents / 100)}
+                  <span className="ml-1 text-base font-medium text-[var(--enem-muted)]">
+                    {offer.plan === "premium_monthly"
+                      ? "/mês"
+                      : offer.plan === "premium_quarterly"
+                        ? " trimestral"
+                        : " anual"}
+                  </span>
+                </p>
+                {months > 1 && (
+                  <p className="text-sm text-[var(--enem-muted)]">
+                    Equivale a {monthlyEquivalent(offer.priceCents, months)}/mês
                   </p>
                 )}
-                <h2 className="font-display text-xl font-bold">{planLabels[offer.plan]}</h2>
-                <p className="text-2xl font-bold">{formatBrl.format(offer.priceCents / 100)}</p>
-                <p className="text-sm text-muted-foreground">Renovação a cada {offer.days} dias</p>
-                <p className="text-sm font-semibold">Pix na hora ou Cartão</p>
+                <p className="text-sm text-[var(--enem-muted)]">
+                  Renovação a cada {offer.days} dias
+                </p>
+                <p className="text-sm font-semibold">Pix ou cartão</p>
+                <ul className="space-y-2 text-sm">
+                  {plusPlanFeatures.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span aria-hidden>•</span>
+                      {item}
+                    </li>
+                  ))}
+                  {featured && <li>Economia de 16% em relação ao mensal</li>}
+                  {offer.plan === "premium_yearly" && <li>Economia de 37% em relação ao mensal</li>}
+                </ul>
                 <button
                   type="button"
                   disabled={isPremium || mode === "loading" || pendingOffer !== null}
                   onClick={() => void subscribe(offer)}
-                  className="btn-primary mt-2 min-h-11 w-full px-3 py-2 text-sm disabled:opacity-60"
+                  className={
+                    "mt-2 min-h-11 w-full px-3 py-2 text-sm disabled:opacity-60 " +
+                    (featured ? "enem-button" : "enem-button enem-button-secondary")
+                  }
                 >
                   {isPremium
                     ? "Você já é Plus"
@@ -308,23 +367,21 @@ function PremiumPlans({
                       ? "Abrindo checkout…"
                       : `Assinar ${planLabels[offer.plan].toLowerCase()} · Pix ou cartão`}
                 </button>
-                <p className="text-xs text-muted-foreground">
-                  Liberação imediata no Pix • Sem surpresas
-                </p>
+                <p className="text-xs text-[var(--enem-muted)]">Liberação imediata no Pix</p>
               </section>
-            ))}
-          </div>
-        </>
+            );
+          })}
+        </div>
       )}
 
       {options.provider === "stripe" && (
         <>
-          <div className="mx-auto mb-10 mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-xl border border-border bg-muted p-1 sm:mb-12">
+          <div className="mx-auto mb-8 mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-xl border border-[var(--enem-line)] bg-[var(--enem-soft)] p-1">
             <button
               type="button"
               aria-pressed={!annual}
               onClick={() => setAnnual(false)}
-              className={`min-h-11 rounded-lg px-3 py-2 text-sm sm:px-5 ${!annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}
+              className={`min-h-11 rounded-lg px-3 py-2 text-sm sm:px-5 ${!annual ? "bg-[var(--enem-surface)] font-semibold text-[var(--enem-blue)]" : "text-[var(--enem-muted)]"}`}
             >
               Mensal
             </button>
@@ -332,22 +389,48 @@ function PremiumPlans({
               type="button"
               aria-pressed={annual}
               onClick={() => setAnnual(true)}
-              className={`min-h-11 rounded-lg px-3 py-2 text-sm sm:px-5 ${annual ? "bg-card font-semibold text-primary shadow-sm" : "text-muted-foreground"}`}
+              className={`min-h-11 rounded-lg px-3 py-2 text-sm sm:px-5 ${annual ? "bg-[var(--enem-surface)] font-semibold text-[var(--enem-blue)]" : "text-[var(--enem-muted)]"}`}
             >
               Anual{" "}
-              <span className="ml-1 rounded bg-mint px-1.5 py-0.5 text-[0.6rem] text-mint-foreground">
+              <span className="ml-1 rounded bg-[var(--enem-soft)] px-1.5 py-0.5 text-[0.6rem]">
                 Economize 37%
               </span>
             </button>
           </div>
           <h2 className="sr-only">Planos</h2>
-          <div className="text-left">
-            <PricingCards
-              annual={annual}
-              inApp
-              onSubscribe={() => void subscribe()}
-              isPremium={isPremium}
-            />
+          <div className="mx-auto grid max-w-3xl gap-4 text-left md:grid-cols-2">
+            <section className="enem-plan-card flex flex-col p-6">
+              <p className="enem-kicker">Gratuito</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold">Seu primeiro passo</h3>
+              <p className="mt-2 text-sm text-[var(--enem-muted)]">
+                O essencial para começar. E continuar.
+              </p>
+              <p className="mt-6 font-display text-3xl font-semibold">Grátis</p>
+              <Link to="/hoje" className="enem-button enem-button-secondary mt-8 w-full">
+                Continuar no gratuito
+              </Link>
+            </section>
+            <section className="enem-plan-card enem-plan-featured flex flex-col p-6">
+              <p className="enem-kicker-plus">Plus</p>
+              <h3 className="mt-3 font-display text-2xl font-semibold">Focli Plus</h3>
+              <p className="mt-2 text-sm text-[var(--enem-muted)]">
+                Caderno de Erros exclusivo e comentários disponíveis nas questões.
+              </p>
+              <p className="mt-6 font-display text-3xl font-semibold">
+                {annual ? "R$ 149,90" : "R$ 19,90"}
+                <span className="ml-1 text-base font-medium text-[var(--enem-muted)]">
+                  {annual ? "/ ano" : "/ mês"}
+                </span>
+              </p>
+              <button
+                type="button"
+                onClick={() => void subscribe()}
+                disabled={isPremium}
+                className="enem-button mt-8 w-full disabled:opacity-60"
+              >
+                {isPremium ? "Você já é Plus" : "Assinar o Plus"}
+              </button>
+            </section>
           </div>
         </>
       )}
@@ -372,14 +455,14 @@ function PremiumPlans({
               <button
                 type="button"
                 onClick={() => void membership.refetch()}
-                className="min-h-11 text-sm text-primary underline"
+                className="enem-link min-h-11 text-sm"
               >
                 Tentar novamente
               </button>
             </>
           ) : membership.data ? (
             <>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-[var(--enem-muted)]">
                 Plano {planLabels[membership.data.plan].toLowerCase()} · Acesso pago até{" "}
                 {formatDate.format(new Date(membership.data.paidUntil))}
               </p>
@@ -387,7 +470,7 @@ function PremiumPlans({
                 href={caktoSubscriptions}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-sm text-primary underline"
+                className="enem-link inline-flex min-h-11 items-center text-sm"
               >
                 Gerenciar assinatura na Cakto
               </a>
@@ -397,7 +480,7 @@ function PremiumPlans({
               type="button"
               disabled={managing}
               onClick={() => void manageStripe()}
-              className="min-h-11 text-sm text-primary underline disabled:opacity-60"
+              className="enem-link min-h-11 text-sm disabled:opacity-60"
             >
               {managing ? "Abrindo gerenciamento…" : "Gerenciar assinatura"}
             </button>
@@ -407,24 +490,21 @@ function PremiumPlans({
 
       {!isPremium && userId && options.provider === "cakto" && (
         <div className="mt-6">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-[var(--enem-muted)]">
             O Plus é liberado após a confirmação do pagamento.
           </p>
           <button
             type="button"
             disabled={refreshing}
             onClick={() => void refreshAccess()}
-            className="min-h-11 text-sm text-primary underline disabled:opacity-60"
+            className="enem-link min-h-11 text-sm disabled:opacity-60"
           >
             {refreshing ? "Verificando acesso…" : "Já paguei. Atualizar acesso"}
           </button>
         </div>
       )}
       {options.provider === "cakto" && !isPremium && (
-        <Link
-          to="/hoje"
-          className="mt-4 inline-flex min-h-11 items-center text-sm text-primary underline"
-        >
+        <Link to="/hoje" className="enem-link mt-4 inline-flex min-h-11 items-center text-sm">
           Continuar no gratuito
         </Link>
       )}
@@ -434,14 +514,21 @@ function PremiumPlans({
             href={caktoSubscriptions}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center text-sm text-primary underline"
+            className="enem-link inline-flex min-h-11 items-center text-sm"
           >
             Consultar pagamentos na Cakto
           </a>
         </div>
       )}
 
-      <h2 className="mb-8 mt-12 text-2xl font-bold">Dúvidas sobre a assinatura</h2>
+      <p className="mx-auto mt-10 max-w-3xl text-xs leading-relaxed text-[var(--enem-muted)]">
+        Liberação imediata via Pix • Pix ou cartão • Cancelamento das próximas cobranças • Dúvidas?{" "}
+        <a className="enem-link" href="mailto:suporte@focli.com.br">
+          suporte@focli.com.br
+        </a>
+      </p>
+
+      <h2 className="mb-8 mt-12 font-display text-2xl font-semibold">Dúvidas sobre a assinatura</h2>
       <div className="text-left">
         <Faq
           items={[

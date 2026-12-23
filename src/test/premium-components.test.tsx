@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { useState, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
@@ -111,6 +113,19 @@ describe('authenticated component simulations (not hosted auth)', () => {
   expect(screen.queryByRole('button', { name: 'Aplicar paleta' })).not.toBeInTheDocument();
   expect(screen.queryByText('Uma cor para combinar com vocês')).not.toBeInTheDocument();
  });
+  it("keeps the Plus page copy free of Premium and legacy palette claims", () => {
+    const source = readFileSync(path.resolve("src/routes/_volta.premium.tsx"), "utf8");
+    expect(source).toContain("Focli Plus para revisar seus erros no ENEM");
+    expect(source).toContain("Comentários disponíveis nas questões");
+    expect(source).toContain("Caderno de Erros exclusivo");
+    expect(source).toContain("Progresso e histórico por área");
+    expect(source).not.toContain("Mascote básico com duas cores");
+    expect(source).not.toContain("Sem anúncios");
+    expect(source).not.toContain("Comentários em todas as questões");
+    expect(source).not.toMatch(/simulados/i);
+    expect(source).not.toMatch(/>\s*Premium\s*</);
+    expect(source).not.toMatch(/["']Premium["']/);
+  });
  it('A cannot reach exclusive actions and never requests private statistics', async () => {
   identity = 'A'; mount(<><CustomJourneys /><WeeklyPlanning /><AdvancedStatistics /></>);
   expect(screen.queryByRole('button', { name: /Nova jornada/ })).not.toBeInTheDocument();

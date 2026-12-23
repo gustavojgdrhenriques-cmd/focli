@@ -165,7 +165,13 @@ describe("internal study links and public copy", () => {
     expect(link.closest("p")).toHaveTextContent(answer ?? "");
     expect(screen.getAllByText(/3\.100\+ questões/).length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toContain("600 questões");
-    expect(screen.getByText(/Caderno de Erros automático no\s+Plus/)).toBeInTheDocument();
+    expect(screen.getByText(/Caderno de Erros automático no Plus/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "5 questões do ENEM em ~10 min",
+    );
+    expect(screen.getByRole("button", { name: "Começar 5 questões grátis" })).toBeInTheDocument();
+    expectNoPremium();
+    expect(document.body.textContent).not.toMatch(/simulados/i);
 
     const head = renderToStaticMarkup(
       <RouterContextProvider router={router}>
@@ -206,7 +212,21 @@ describe("rendered Plus copy", () => {
     harness.mode = "none";
     await show("/premium");
     expect(screen.getAllByText("Focli Plus").length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Focli Plus para revisar seus erros no ENEM",
+    );
     expect(screen.getByLabelText("Planos Plus")).toBeInTheDocument();
+    expect(screen.getByText("Mais escolhido")).toBeInTheDocument();
+    expect(screen.getByText("Melhor custo-benefício")).toBeInTheDocument();
+    expect(screen.getAllByText("Comentários disponíveis nas questões").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "suporte@focli.com.br" })).toHaveAttribute(
+      "href",
+      "mailto:suporte@focli.com.br",
+    );
+    expect(document.body.textContent).not.toMatch(/Sem anúncios/);
+    expect(document.body.textContent).not.toMatch(/Comentários em todas as questões/);
+    expect(document.body.textContent).not.toMatch(/simulados/i);
+    expect(document.body.textContent).not.toMatch(/Mascote básico/);
     fireEvent.click(screen.getByRole("button", { name: /Assinar mensal/ }));
     expect(await screen.findByText("O Plus fica ligado à sua conta.")).toBeInTheDocument();
     expectNoPremium();

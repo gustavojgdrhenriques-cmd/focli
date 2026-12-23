@@ -49,7 +49,7 @@ describe("ENEM homepage identity-safe entry", () => {
       harness.mode = mode;
       render(<EnemLanding />);
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-        "Pratique questões reais do ENEM e corrija seus erros sem perder tempo.",
+        "5 questões do ENEM em ~10 min",
       );
       expect(
         screen.getByText("5 questões grátis por dia com conta gratuita • Funciona no celular e PC"),
@@ -58,7 +58,12 @@ describe("ENEM homepage identity-safe entry", () => {
         "href",
         "/entrar",
       );
-      const start = screen.getByRole("button", { name: "Resolver 1ª questão grátis" });
+      expect(screen.getByRole("link", { name: "Página inicial do Focli" })).toHaveAttribute(
+        "href",
+        "/",
+      );
+      expect(screen.queryByRole("link", { name: "Guias" })).not.toBeInTheDocument();
+      const start = screen.getByRole("button", { name: "Começar 5 questões grátis" });
       if (mode === "loading") {
         expect(start).toBeDisabled();
         fireEvent.click(start);
@@ -77,4 +82,29 @@ describe("ENEM homepage identity-safe entry", () => {
       else expect(harness.startGuest).not.toHaveBeenCalled();
     },
   );
+
+  it("mostra a questão oficial de exemplo e o card do Caderno de Erros sem copy falsa", () => {
+    harness.mode = "none";
+    render(<EnemLanding />);
+    expect(screen.getAllByText(/3\.100\+ questões oficiais/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/ENEM 2024 • Questão 140/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Confirmar resposta" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "Ver prova oficial do Inep" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("download.inep.gov.br"),
+    );
+    expect(screen.getByText(/Caderno de Erros automático no Plus/)).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/R\$ 19,90\/mês, R\$ 49,90 trimestral ou R\$ 149,90 anual/).length,
+    ).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/Premium/);
+    expect(document.body.textContent).not.toMatch(/simulados/i);
+    expect(document.body.textContent).not.toMatch(/Sem anúncios/);
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar resposta" }));
+    expect(harness.navigate).toHaveBeenCalledExactlyOnceWith({
+      to: "/questoes",
+      search: { sessao: "missao" },
+    });
+    expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "home" });
+  });
 });
