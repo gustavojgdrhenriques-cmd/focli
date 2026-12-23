@@ -223,7 +223,8 @@
   cursor: pointer;
 }
 
-.enem-filter-pill[aria-pressed="true"] {
+.enem-filter-pill[aria-pressed="true"],
+.enem-filter-pill[aria-selected="true"] {
   border-color: var(--enem-ink);
   background: var(--enem-ink);
   color: var(--enem-surface);

@@ -31,7 +31,7 @@ export function RankingsPanel({
             role="tab"
             aria-selected={scope === item.id}
             onClick={() => setScope(item.id)}
-            className="enem-filter-pill inline-flex max-w-full items-center aria-selected:border-[var(--enem-ink)] aria-selected:bg-[var(--enem-ink)] aria-selected:text-[var(--enem-surface)]"
+            className="enem-filter-pill inline-flex max-w-full items-center"
           >
             {item.label}
           </button>

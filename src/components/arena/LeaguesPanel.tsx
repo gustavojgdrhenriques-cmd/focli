@@ -34,15 +34,17 @@ export function LeaguesPanel({ userId }: { userId: string | null }) {
 
   return (
     <div className="min-w-0 space-y-5">
-      <section className={`${arenaCard} relative min-w-0 overflow-hidden p-6 sm:p-7`}>
+      <section className={`${arenaCard} relative min-w-0 overflow-hidden p-6 sm:p-7 sm:pr-24`}>
         <p className="enem-kicker">Temporadas</p>
-        <h2 className="mt-3 font-display text-2xl font-semibold">Sua evolução tem capítulos.</h2>
+        <h2 className="mt-3 max-w-[calc(100%-0.5rem)] font-display text-2xl font-semibold">
+          Sua evolução tem capítulos.
+        </h2>
         <p className="mt-3 max-w-lg text-sm leading-6 text-[var(--enem-muted)]">
           {seasonNotice ??
             "A temporada ativa usa a regra publicada no servidor. A promoção só acontece no encerramento oficial."}
         </p>
         <CalendarDays
-          className="absolute right-7 top-7 h-16 w-16 text-[var(--enem-line)]"
+          className="pointer-events-none absolute right-5 top-5 hidden h-12 w-12 text-[var(--enem-line)] sm:block sm:h-16 sm:w-16"
           aria-hidden
         />
       </section>
