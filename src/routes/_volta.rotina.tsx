@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Sparkle } from "@/components/volta/Logo";
 import { Mascot } from "@/components/volta/Mascot";
-import { Bar, PageHead, XpBadge, toneClass } from "@/components/volta/ui";
+import { XpBadge, toneClass } from "@/components/volta/ui";
 import { JOURNEYS, MISSIONS, levelInfo, stageOf, STAGES, todayKey } from "@/lib/volta-data";
 import { victoryErrorMessage } from "@/lib/mission-errors";
 import { useVolta } from "@/lib/volta-store";
@@ -81,44 +81,46 @@ function Hoje() {
   };
 
   return (
-    <>
-      <PageHead
-        title={`Oi, ${state.profile.display_name}! Um passo de cada vez.`}
-        sub="Hoje é um bom dia para uma pequena vitória."
-        right={
-          <p className="flex items-center gap-2 text-[0.72rem] text-muted-foreground">
-            <Sun className="h-4 w-4" strokeWidth={1.5} /> {date}
+    <div className="space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="max-w-3xl space-y-2.5">
+          <p className="enem-kicker">Rotina de foco</p>
+          <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+            Oi, {state.profile.display_name}! Um passo de cada vez.
+          </h1>
+          <p className="leading-relaxed text-[var(--enem-muted)]">
+            Hoje é um bom dia para uma pequena vitória.
           </p>
-        }
-      />
+        </div>
+        <p className="flex items-center gap-2 text-sm text-[var(--enem-muted)]">
+          <Sun className="h-4 w-4" strokeWidth={1.5} /> {date}
+        </p>
+      </header>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_308px]">
-        <section className="relative grid items-center gap-4 overflow-hidden rounded-3xl border border-primary/15 bg-primary-soft/70 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,230px)] sm:p-7 md:p-8">
+        <section className="enem-card relative grid items-center gap-4 overflow-hidden p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,230px)] sm:p-7 md:p-8">
           <div>
-            <p className="eyebrow flex items-center gap-2 !text-[0.6rem] !text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Seu momento de recomeçar
-            </p>
-            <h2 className="mt-5 text-[1.8rem] font-bold leading-[1.2]">
+            <p className="enem-kicker">Seu momento de recomeçar</p>
+            <h2 className="mt-5 font-display text-[1.8rem] font-semibold leading-[1.2]">
               Não precisa fazer tudo.
               <br />
-              Só precisa <span className="text-primary">começar.</span>
+              Só precisa começar.
             </h2>
-            <p className="mt-5 text-[0.75rem] leading-5 text-muted-foreground">
+            <p className="mt-5 text-sm leading-6 text-[var(--enem-muted)]">
               {state.profile.mascot_name} está aqui para te acompanhar.
               <br />
               Que tal responder uma questão?
             </p>
-            <Link to="/questoes" className="btn-primary mt-6 px-5 py-3 text-[0.8rem]">
+            <Link to="/questoes" className="enem-button mt-6">
               <Play className="h-4 w-4" /> Responder uma questão <ArrowRight className="h-4 w-4" />
             </Link>
-            <p className="mt-4 text-[0.65rem] text-subtle">Sem pressão. No seu ritmo.</p>
+            <p className="mt-4 text-xs text-[var(--enem-muted)]">Sem pressão. No seu ritmo.</p>
           </div>
           <div className="relative text-center">
-            <span className="absolute left-1/2 top-0 z-[1] -translate-x-1/2 -rotate-3 rounded-lg bg-card px-3 py-1.5 text-[0.62rem] text-muted-foreground shadow-sm">
+            <span className="absolute left-1/2 top-0 z-[1] -translate-x-1/2 -rotate-3 rounded-lg border border-[var(--enem-line)] bg-card px-3 py-1.5 text-xs text-[var(--enem-muted)]">
               Eu acredito em você!
             </span>
-            <div className="mx-auto mt-6 aspect-square w-full max-w-[200px] rounded-full bg-primary-softer/60 p-2">
+            <div className="mx-auto mt-6 w-full max-w-[200px]">
               <Mascot
                 stage={stage}
                 color={state.profile.mascot_color}
@@ -127,63 +129,71 @@ function Hoje() {
                 className="h-full w-full"
               />
             </div>
-            <p className="mt-1 text-[0.7rem]">
+            <p className="mt-1 text-sm">
               <b>{state.profile.mascot_name}</b>{" "}
-              <span className="text-subtle">{STAGES[stage - 1]?.name}</span>
+              <span className="text-[var(--enem-muted)]">{STAGES[stage - 1]?.name}</span>
             </p>
           </div>
         </section>
 
-        <section className="card-soft flex flex-col overflow-hidden">
+        <section className="enem-card flex flex-col overflow-hidden">
           <div className="flex-1 p-6">
             <div className="flex items-start justify-between">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary-soft text-primary">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-[var(--enem-soft)] text-[var(--enem-blue)]">
                 <Sparkle className="h-5 w-5" />
               </span>
-              <span className="rounded-md border border-primary/20 bg-primary-softer px-2 py-1 text-[0.58rem] font-bold uppercase tracking-wider text-primary">
+              <span className="rounded-md border border-[var(--enem-line)] bg-[var(--enem-soft)] px-2 py-1 text-xs font-bold text-[var(--enem-ink)]">
                 Nível {lv.level}
               </span>
             </div>
-            <h3 className="mt-6 text-lg font-bold">Crescendo juntos</h3>
-            <p className="mt-1 text-[0.7rem] text-muted-foreground">
+            <h3 className="mt-6 font-display text-lg font-semibold">Crescendo juntos</h3>
+            <p className="mt-1 text-sm text-[var(--enem-muted)]">
               Cada pequena ação faz a diferença.
             </p>
-            <div className="mt-6 flex items-end justify-between text-[0.65rem] text-subtle">
+            <div className="mt-6 flex items-end justify-between text-xs text-[var(--enem-muted)]">
               <p>
                 <b className="font-display text-base text-foreground">{lv.inLevel}</b> / 100 XP
               </p>
               <p>Próximo nível</p>
             </div>
-            <div className="mt-3">
-              <Bar value={lv.inLevel} max={100} />
-            </div>
-            <p className="mt-3 flex items-center gap-2 text-[0.62rem] text-subtle">
+            <progress
+              className="enem-mission-progress mt-3"
+              value={lv.inLevel}
+              max={100}
+              aria-label="Progresso do nível"
+            />
+            <p className="mt-3 flex items-center gap-2 text-xs text-[var(--enem-muted)]">
               <Leaf className="h-4 w-4" /> Mais {lv.toNext} XP para a próxima conquista!
             </p>
           </div>
-          <div className="flex items-center gap-3 border-t border-border bg-gold/50 px-6 py-4">
-            <Flame className="h-5 w-5 text-peach-foreground" strokeWidth={1.6} />
+          <div className="flex items-center gap-3 border-t border-[var(--enem-line)] bg-[var(--enem-highlight)] px-6 py-4">
+            <Flame className="h-5 w-5 text-[var(--enem-highlight-border)]" strokeWidth={1.6} />
             <div>
-              <p className="text-[0.68rem] font-semibold">
+              <p className="text-sm font-semibold">
                 {xp === 0 ? "Seu primeiro dia começa aqui" : `${xp} XP de pequenas vitórias`}
               </p>
-              <p className="text-[0.6rem] text-subtle">O importante é sempre voltar.</p>
+              <p className="text-xs text-[var(--enem-muted)]">O importante é sempre voltar.</p>
             </div>
           </div>
         </section>
       </div>
 
-      <div className="mb-5 mt-10 flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold">Suas missões de hoje</h2>
-          <p className="mt-1 text-[0.7rem] text-muted-foreground">
+          <h2 className="font-display text-xl font-semibold">Suas missões de hoje</h2>
+          <p className="mt-1 text-sm text-[var(--enem-muted)]">
             Pequenos desafios. Uma versão mais leve do seu dia.
           </p>
         </div>
-        <div className="flex items-center gap-3 text-[0.65rem] text-subtle">
-          <b className="text-primary">{done}</b> de 3 concluídas{" "}
+        <div className="flex items-center gap-3 text-sm text-[var(--enem-muted)]">
+          <b className="text-[var(--enem-progress)]">{done}</b> de 3 concluídas
           <div className="w-14">
-            <Bar value={done} max={3} />
+            <progress
+              className="enem-mission-progress"
+              value={done}
+              max={3}
+              aria-label="Missões concluídas hoje"
+            />
           </div>
         </div>
       </div>
@@ -194,7 +204,7 @@ function Hoje() {
           return (
             <article
               key={m.key}
-              className={`card-soft flex flex-col p-5 ${isDone ? "border-mint-foreground/30 bg-mint/40" : ""}`}
+              className={`enem-card flex flex-col p-5 ${isDone ? "border-[var(--enem-progress)]" : ""}`}
             >
               <div className="flex items-start justify-between">
                 <span
@@ -204,29 +214,28 @@ function Hoje() {
                 </span>
                 <XpBadge xp={m.xp} />
               </div>
-              <p className="mt-6 text-[0.58rem] uppercase tracking-[0.15em] text-subtle">
-                Missão {m.n}
-              </p>
-              <h3 className="mt-2 text-lg font-bold">{m.title}</h3>
-              <p className="mt-2 flex-1 text-[0.72rem] leading-5 text-muted-foreground">{m.text}</p>
-              <p className="mt-6 flex items-center gap-2 text-[0.62rem] text-subtle">
+              <p className="enem-kicker mt-6">Missão {m.n}</p>
+              <h3 className="mt-2 font-display text-lg font-semibold">{m.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-[var(--enem-muted)]">{m.text}</p>
+              <p className="mt-6 flex items-center gap-2 text-xs text-[var(--enem-muted)]">
                 <Clock className="h-3.5 w-3.5" /> {m.time} <span>·</span> {m.tag}
               </p>
               {isDone ? (
-                <span className="mt-4 inline-flex items-center justify-center gap-2 rounded-[11px] bg-mint py-2.5 text-[0.72rem] font-semibold text-mint-foreground">
+                <span className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--enem-progress)] py-2.5 text-sm font-semibold text-white">
                   <Check className="h-4 w-4" /> Concluída
                 </span>
               ) : m.key === "ciclo_questoes" ? (
                 <button
+                  type="button"
                   onClick={() => setVictory(true)}
-                  className="btn-outline mt-4 justify-between px-3 py-2.5 text-[0.72rem]"
+                  className="enem-button enem-button-secondary mt-4 justify-between"
                 >
                   {m.cta} <ArrowRight className="h-4 w-4" />
                 </button>
               ) : (
                 <Link
                   to="/questoes"
-                  className="btn-outline mt-4 justify-between px-3 py-2.5 text-[0.72rem]"
+                  className="enem-button enem-button-secondary mt-4 justify-between"
                 >
                   {m.cta} <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -236,55 +245,55 @@ function Hoje() {
         })}
       </div>
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-2">
-        <section className="card-soft p-6">
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className="enem-card p-6">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold">Um pouquinho a cada dia</h3>
-            <Link to="/progresso" className="text-[0.7rem] text-primary">
+            <h3 className="font-display text-lg font-semibold">Um pouquinho a cada dia</h3>
+            <Link to="/progresso" className="enem-link text-sm">
               Ver progresso
             </Link>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-muted p-4">
-              <p className="font-display text-2xl font-bold">{week.minutes}</p>
-              <p className="text-[0.65rem] text-subtle">min de foco</p>
+            <div className="rounded-xl bg-[var(--enem-soft)] p-4">
+              <p className="font-display text-2xl font-semibold">{week.minutes}</p>
+              <p className="text-xs text-[var(--enem-muted)]">min de foco</p>
             </div>
-            <div className="rounded-2xl bg-muted p-4">
-              <p className="font-display text-2xl font-bold">{week.missions}</p>
-              <p className="text-[0.65rem] text-subtle">missões concluídas</p>
+            <div className="rounded-xl bg-[var(--enem-soft)] p-4">
+              <p className="font-display text-2xl font-semibold">{week.missions}</p>
+              <p className="text-xs text-[var(--enem-muted)]">missões concluídas</p>
             </div>
           </div>
           <div className="mt-5 grid grid-cols-7 justify-items-center gap-1">
             {week.days.map((d, i) => (
               <span
                 key={d}
-                className={`grid aspect-square w-full max-w-8 place-items-center rounded-full text-xs ${week.active.has(d) ? "bg-primary text-primary-foreground" : d === todayKey() ? "border border-primary text-primary" : "bg-muted text-subtle"}`}
+                className={`grid aspect-square w-full max-w-8 place-items-center rounded-full text-xs ${week.active.has(d) ? "bg-[var(--enem-progress)] text-white" : d === todayKey() ? "border border-[var(--enem-blue)] text-[var(--enem-blue)]" : "bg-muted text-muted-foreground"}`}
               >
                 {WEEK[i]}
               </span>
             ))}
           </div>
-          <p className="mt-4 text-[0.65rem] text-subtle">
+          <p className="mt-4 text-xs text-[var(--enem-muted)]">
             Seu próximo pequeno passo já pode mudar esta semana.
           </p>
         </section>
-        <section className="card-soft p-6">
-          <p className="eyebrow !text-[0.58rem]">Um caminho, não uma corrida</p>
-          <h3 className="mt-2 font-bold">Seu foco tem uma jornada.</h3>
+        <section className="enem-card p-6">
+          <p className="enem-kicker">Um caminho, não uma corrida</p>
+          <h3 className="mt-2 font-display text-lg font-semibold">Seu foco tem uma jornada.</h3>
           <div className="mt-4 space-y-3">
             {JOURNEYS.filter((j) => !j.premium).map((j) => (
               <Link
                 key={j.key}
                 to="/jornadas"
-                className="flex items-center justify-between gap-3 rounded-2xl bg-muted p-4 hover:bg-primary-softer"
+                className="flex items-center justify-between gap-3 rounded-xl border border-[var(--enem-line)] bg-[var(--enem-soft)] p-4 hover:bg-[var(--enem-highlight)]"
               >
                 <div>
-                  <p className="text-[0.78rem] font-semibold">{j.title}</p>
-                  <p className="text-[0.62rem] text-subtle">
+                  <p className="text-sm font-semibold">{j.title}</p>
+                  <p className="text-xs text-[var(--enem-muted)]">
                     {state.journeys[j.key] ?? 0} de {j.days} passos
                   </p>
                 </div>
-                <ArrowRight className="h-4 w-4 text-primary" />
+                <ArrowRight className="h-4 w-4 text-[var(--enem-blue)]" />
               </Link>
             ))}
           </div>
@@ -298,7 +307,10 @@ function Hoje() {
           onClick={() => setVictory(false)}
         >
           <div
-            className="card-soft w-full max-w-md p-5 sm:p-7"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rotina-vitoria-titulo"
+            className="enem-card w-full max-w-md p-5 sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between">
@@ -306,15 +318,18 @@ function Hoje() {
                 <Pencil className="h-5 w-5" />
               </span>
               <button
+                type="button"
                 onClick={() => setVictory(false)}
                 aria-label="Fechar"
                 className="grid size-11 place-items-center rounded-md"
               >
-                <X className="h-5 w-5 text-subtle" />
+                <X className="h-5 w-5 text-[var(--enem-muted)]" />
               </button>
             </div>
-            <h3 className="mt-5 text-xl font-bold">Qual foi sua pequena vitória?</h3>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <h3 id="rotina-vitoria-titulo" className="mt-5 font-display text-xl font-semibold">
+              Qual foi sua pequena vitória?
+            </h3>
+            <p className="mt-1 text-sm text-[var(--enem-muted)]">
               Pode ser simples. Toda vitória conta.
             </p>
             <textarea
@@ -323,14 +338,14 @@ function Hoje() {
               maxLength={200}
               rows={3}
               placeholder="Hoje eu consegui..."
-              className="field mt-5 resize-none"
+              className="enem-input mt-5 w-full resize-none py-2"
             />
-            <button onClick={saveVictory} className="btn-primary mt-5 w-full py-3 text-sm">
+            <button type="button" onClick={saveVictory} className="enem-button mt-5 w-full">
               Registrar vitória <Sparkle className="h-4 w-4" />
             </button>
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -259,7 +259,7 @@
   border-color: var(--enem-ink);
 }
 
-.enem-shell :is(a, button, select, input, summary):focus-visible {
+.enem-shell :is(a, button, select, input, textarea, summary):focus-visible {
   outline: 2px solid var(--enem-focus, var(--enem-blue));
   outline-offset: 3px;
 }
