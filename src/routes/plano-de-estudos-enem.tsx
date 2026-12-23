@@ -179,180 +179,185 @@ export function StudyPlanPage() {
         tabIndex={-1}
         className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12"
       >
-        <p className="enem-kicker">Gratuito · sem conta</p>
-        <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-          Plano de estudos para o ENEM
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-          Escolha o curso, o prazo e quantas horas cabem no dia. O Focli monta as semanas com regras
-          fixas, usando as 3.100+ questões do banco. O plano não promete nota, vaga nem aprovação.
-        </p>
+        <div className="min-w-0 space-y-6">
+          <header className="max-w-3xl space-y-3">
+            <p className="enem-kicker">Gratuito · sem conta</p>
+            <h1 className="font-display text-[clamp(2rem,4.6vw,3.15rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-balance">
+              Plano de estudos para o ENEM
+            </h1>
+            <p className="text-base leading-relaxed text-[var(--enem-muted)]">
+              Escolha o curso, o prazo e quantas horas cabem no dia. O Focli monta as semanas com
+              regras fixas, usando as 3.100+ questões do banco. O plano não promete nota, vaga nem
+              aprovação.
+            </p>
+          </header>
 
-        <form className="mt-8 space-y-6" onSubmit={onSubmit}>
-          <div>
-            <label htmlFor="curso" className="text-sm font-semibold">
-              Curso
-            </label>
-            <input
-              id="curso"
-              className="mt-2 min-h-11 w-full rounded-md border border-border bg-card px-3"
-              role="combobox"
-              aria-expanded={matches.length > 0}
-              aria-controls="curso-lista"
-              aria-autocomplete="list"
-              placeholder="Busque Medicina, Direito, Engenharia..."
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                if (selected && event.target.value !== selected.nome) setCourseId("");
-              }}
-            />
-            <ul
-              id="curso-lista"
-              role="listbox"
-              aria-label="Cursos do Sisu 2026"
-              className="mt-2 max-h-64 overflow-auto rounded-md border border-border"
-            >
-              {matches.map((course) => (
-                <li key={course.id} role="option" aria-selected={course.id === courseId}>
-                  <button
-                    type="button"
-                    className="min-h-11 w-full px-3 text-left text-sm hover:bg-muted"
-                    onClick={() => {
-                      setCourseId(course.id);
-                      setQuery(course.nome);
-                    }}
+          <form className="enem-card space-y-6 p-5 sm:p-7" onSubmit={onSubmit}>
+            <div>
+              <label htmlFor="curso" className="text-sm font-semibold">
+                Curso
+              </label>
+              <input
+                id="curso"
+                className="enem-input mt-2 w-full"
+                role="combobox"
+                aria-expanded={matches.length > 0}
+                aria-controls="curso-lista"
+                aria-autocomplete="list"
+                placeholder="Busque Medicina, Direito, Engenharia..."
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  if (selected && event.target.value !== selected.nome) setCourseId("");
+                }}
+              />
+              <ul
+                id="curso-lista"
+                role="listbox"
+                aria-label="Cursos do Sisu 2026"
+                className="mt-2 max-h-64 overflow-auto rounded-lg border border-[var(--enem-line)] bg-card"
+              >
+                {matches.map((course) => (
+                  <li key={course.id} role="option" aria-selected={course.id === courseId}>
+                    <button
+                      type="button"
+                      className="min-h-11 w-full px-3 text-left text-sm hover:bg-muted"
+                      onClick={() => {
+                        setCourseId(course.id);
+                        setQuery(course.nome);
+                      }}
+                    >
+                      {course.nome}
+                      {course.destaque ? (
+                        <span className="ml-2 text-xs text-[var(--enem-muted)]">em destaque</span>
+                      ) : null}
+                    </button>
+                  </li>
+                ))}
+                {matches.length === 0 ? (
+                  <li className="px-3 py-3 text-sm text-[var(--enem-muted)]">
+                    Nenhum curso com esse nome.
+                  </li>
+                ) : null}
+              </ul>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--enem-muted)]">
+                {query.trim()
+                  ? "Busca nos 625 cursos."
+                  : "Os 41 cursos com mais ofertas aparecem primeiro. Digite para ver os demais."}{" "}
+                Pesos: mediana das ofertas. {STUDY_PLAN_CATALOG.weightsSourceLabel}. Coleta em{" "}
+                {STUDY_PLAN_CATALOG.collectedAt}.
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="prazo" className="text-sm font-semibold">
+                  Data da prova
+                </label>
+                <input
+                  id="prazo"
+                  type="date"
+                  required
+                  min={today}
+                  value={deadline}
+                  onChange={(event) => setDeadline(event.target.value)}
+                  className="enem-input mt-2 w-full"
+                />
+                <p className="mt-2 text-xs text-[var(--enem-muted)]">
+                  Use a data do ENEM ou outra data que você escolher.
+                </p>
+              </div>
+              <div>
+                <label htmlFor="horas" className="text-sm font-semibold">
+                  Horas por dia
+                </label>
+                <input
+                  id="horas"
+                  type="number"
+                  min={0.5}
+                  max={12}
+                  step={0.5}
+                  required
+                  value={hoursPerDay}
+                  onChange={(event) => setHoursPerDay(Number(event.target.value))}
+                  className="enem-input mt-2 w-full"
+                />
+                <p className="mt-2 text-xs text-[var(--enem-muted)]">
+                  Cerca de 4 minutos por questão, já com a correção.
+                </p>
+              </div>
+            </div>
+
+            <fieldset>
+              <legend className="text-sm font-semibold">Dias da semana</legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {WEEKDAYS.map((day) => (
+                  <label
+                    key={day.value}
+                    className="enem-option inline-flex min-h-11 items-center gap-2 px-3 text-sm"
                   >
-                    {course.nome}
-                    {course.destaque ? (
-                      <span className="ml-2 text-xs text-muted-foreground">em destaque</span>
-                    ) : null}
-                  </button>
-                </li>
-              ))}
-              {matches.length === 0 ? (
-                <li className="px-3 py-3 text-sm text-muted-foreground">
-                  Nenhum curso com esse nome.
-                </li>
-              ) : null}
-            </ul>
-            <p className="mt-2 text-xs text-muted-foreground">
-              {query.trim()
-                ? "Busca nos 625 cursos."
-                : "Os 41 cursos com mais ofertas aparecem primeiro. Digite para ver os demais."}{" "}
-              Pesos: mediana das ofertas. {STUDY_PLAN_CATALOG.weightsSourceLabel}. Coleta em{" "}
-              {STUDY_PLAN_CATALOG.collectedAt}.
-            </p>
-          </div>
+                    <input
+                      type="checkbox"
+                      checked={weekdays.includes(day.value)}
+                      onChange={() => toggleWeekday(day.value)}
+                    />
+                    {day.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+            <fieldset>
+              <legend className="text-sm font-semibold">
+                Áreas que você quer reforçar (opcional)
+              </legend>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {PLAN_AREAS.map((area) => (
+                  <label
+                    key={area}
+                    className="enem-option inline-flex min-h-11 items-center gap-2 px-3 text-sm"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={weakAreas.includes(area)}
+                      onChange={() => toggleWeak(area)}
+                    />
+                    {AREA_LABEL[area]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
             <div>
-              <label htmlFor="prazo" className="text-sm font-semibold">
-                Data da prova
+              <label htmlFor="meta" className="text-sm font-semibold">
+                Meta (opcional)
               </label>
-              <input
-                id="prazo"
-                type="date"
-                required
-                min={today}
-                value={deadline}
-                onChange={(event) => setDeadline(event.target.value)}
-                className="mt-2 min-h-11 w-full rounded-md border border-border bg-card px-3"
+              <textarea
+                id="meta"
+                maxLength={280}
+                value={goal}
+                onChange={(event) => setGoal(event.target.value)}
+                className="enem-input mt-2 min-h-24 w-full py-2"
               />
-              <p className="mt-2 text-xs text-muted-foreground">
-                Use a data do ENEM ou outra data que você escolher.
+              <p className="mt-2 text-xs text-[var(--enem-muted)]">
+                Fica só neste navegador. Não entra em estatísticas.
               </p>
             </div>
-            <div>
-              <label htmlFor="horas" className="text-sm font-semibold">
-                Horas por dia
-              </label>
-              <input
-                id="horas"
-                type="number"
-                min={0.5}
-                max={12}
-                step={0.5}
-                required
-                value={hoursPerDay}
-                onChange={(event) => setHoursPerDay(Number(event.target.value))}
-                className="mt-2 min-h-11 w-full rounded-md border border-border bg-card px-3"
-              />
-              <p className="mt-2 text-xs text-muted-foreground">
-                Cerca de 4 minutos por questão, já com a correção.
+
+            {error ? (
+              <p role="alert" className="text-sm font-semibold">
+                {error}
               </p>
-            </div>
-          </div>
+            ) : null}
+            <button type="submit" className="enem-button">
+              Gerar plano <ArrowRight size={16} aria-hidden />
+            </button>
+          </form>
 
-          <fieldset>
-            <legend className="text-sm font-semibold">Dias da semana</legend>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {WEEKDAYS.map((day) => (
-                <label
-                  key={day.value}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm"
-                >
-                  <input
-                    type="checkbox"
-                    checked={weekdays.includes(day.value)}
-                    onChange={() => toggleWeekday(day.value)}
-                  />
-                  {day.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className="text-sm font-semibold">
-              Áreas que você quer reforçar (opcional)
-            </legend>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {PLAN_AREAS.map((area) => (
-                <label
-                  key={area}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm"
-                >
-                  <input
-                    type="checkbox"
-                    checked={weakAreas.includes(area)}
-                    onChange={() => toggleWeak(area)}
-                  />
-                  {AREA_LABEL[area]}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <div>
-            <label htmlFor="meta" className="text-sm font-semibold">
-              Meta (opcional)
-            </label>
-            <textarea
-              id="meta"
-              maxLength={280}
-              value={goal}
-              onChange={(event) => setGoal(event.target.value)}
-              className="mt-2 min-h-24 w-full rounded-md border border-border bg-card px-3 py-2"
-            />
-            <p className="mt-2 text-xs text-muted-foreground">
-              Fica só neste navegador. Não entra em estatísticas.
-            </p>
-          </div>
-
-          {error ? (
-            <p role="alert" className="text-sm font-semibold">
-              {error}
-            </p>
+          {plan ? (
+            <PlanResult plan={plan} saved={saved} userType={userType} onRecalculate={recalculate} />
           ) : null}
-          <button type="submit" className="enem-button">
-            Gerar plano <ArrowRight size={16} aria-hidden />
-          </button>
-        </form>
-
-        {plan ? (
-          <PlanResult plan={plan} saved={saved} userType={userType} onRecalculate={recalculate} />
-        ) : null}
+        </div>
       </main>
     </div>
   );
@@ -371,10 +376,11 @@ function PlanResult({
 }) {
   const percents = percentLabels(plan.shares);
   return (
-    <section className="mt-10 space-y-6 border-t border-border pt-8" aria-live="polite">
-      <header>
-        <h2 className="font-display text-2xl font-extrabold">{plan.courseName}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <section className="space-y-6" aria-live="polite">
+      <header className="enem-card p-5 sm:p-7">
+        <p className="enem-kicker">Plano gerado</p>
+        <h2 className="mt-2 font-display text-2xl font-semibold">{plan.courseName}</h2>
+        <p className="mt-2 text-sm text-[var(--enem-muted)]">
           {plan.weeks.length} {plan.weeks.length === 1 ? "semana" : "semanas"} ·{" "}
           {plan.questionsPerDay} questões por dia de estudo
           {saved ? " · salvo neste navegador" : ""}
@@ -394,14 +400,14 @@ function PlanResult({
 
       {plan.exceedsFreeLimit ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          <article className="enem-card p-4">
+          <article className="enem-card p-4 sm:p-5">
             <h3 className="font-bold">Gratuito</h3>
             <p className="mt-2 text-sm leading-relaxed">
               Até 5 questões por dia. A revisão é refazer os erros manualmente.
             </p>
             <p className="mt-2 text-sm font-semibold">Caderno de Erros: só no Plus.</p>
           </article>
-          <article className="enem-card p-4">
+          <article className="enem-card-highlight p-4 sm:p-5">
             <h3 className="font-bold">Plus</h3>
             <p className="mt-2 text-sm leading-relaxed">
               O volume deste plano: {plan.questionsPerDay} questões por dia, nas 3.100+ questões.
@@ -420,7 +426,7 @@ function PlanResult({
           </article>
         </div>
       ) : (
-        <p className="text-sm leading-relaxed">
+        <p className="enem-card p-4 text-sm leading-relaxed sm:p-5">
           Este ritmo cabe nas 5 questões por dia do gratuito. O Caderno de Erros continua só no
           Plus.
         </p>
@@ -432,17 +438,17 @@ function PlanResult({
         </p>
       ) : null}
 
-      <div>
-        <h3 className="font-bold">Por que essa divisão</h3>
-        <ul className="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
+      <div className="enem-card p-5 sm:p-6">
+        <h3 className="font-display text-xl font-semibold">Por que essa divisão</h3>
+        <ul className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
           {PLAN_AREAS.map((area) => (
-            <li key={area} className="rounded-md border border-border px-2 py-2">
+            <li key={area} className="rounded-lg border border-[var(--enem-line)] px-2 py-2">
               <span className="block font-semibold">{AREA_LABEL[area]}</span>
-              {percents[area]}%
+              <span className="text-[var(--enem-progress)]">{percents[area]}%</span>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">
           Na TRI, Matemática, Ciências da Natureza e Redação costumam separar mais os candidatos.
           Por isso o plano dá mais espaço a elas, ajustado ao peso do curso. Comece pelas questões
           fáceis e médias: acertar as fáceis e errar as difíceis pode derrubar a nota na TRI. O
@@ -452,17 +458,20 @@ function PlanResult({
         </p>
       </div>
 
-      {plan.goal ? <p className="text-sm">Sua meta, só neste navegador: {plan.goal}</p> : null}
+      {plan.goal ? (
+        <p className="enem-card p-4 text-sm sm:p-5">Sua meta, só neste navegador: {plan.goal}</p>
+      ) : null}
       {plan.weeks.length === 0 ? (
-        <p role="status" className="text-sm">
+        <p role="status" className="enem-card p-4 text-sm sm:p-5">
           Nenhum dia de estudo entre hoje e a data escolhida. Marque o dia de hoje ou avance a data.
         </p>
       ) : (
         <div className="space-y-3">
+          <h3 className="font-display text-xl font-semibold">Semanas do plano</h3>
           {plan.weeks.map((week) => (
             <details
               key={week.index}
-              className="rounded-md border border-border px-3 py-2"
+              className="enem-card px-4 py-3 sm:px-5"
               open={week.index === 1}
             >
               <summary className="min-h-11 cursor-pointer font-semibold">
@@ -472,18 +481,18 @@ function PlanResult({
               </summary>
               <ol className="mt-3 space-y-4">
                 {week.days.map((day) => (
-                  <li key={day.date}>
+                  <li key={day.date} className="rounded-lg border border-[var(--enem-line)] p-3">
                     <p className="text-sm font-semibold">
                       {formatDay(day.date)} · {KIND_LABEL[day.kind]}
                     </p>
                     {day.kind === "revisao" || day.kind === "revisao_geral" ? (
-                      <p className="mt-1 text-sm text-muted-foreground">
+                      <p className="mt-1 text-sm text-[var(--enem-muted)]">
                         Refaça os erros deste bloco manualmente. O Caderno de Erros, que junta isso
                         na conta, é só do Plus.
                       </p>
                     ) : null}
                     {day.kind === "reta_final" || day.kind === "revisao_geral" ? (
-                      <p className="mt-1 text-sm text-muted-foreground">
+                      <p className="mt-1 text-sm text-[var(--enem-muted)]">
                         Simulado por área com questões de provas anteriores.
                       </p>
                     ) : null}
@@ -517,7 +526,7 @@ function PlanResult({
                       ))}
                     </ul>
                     {plan.exceedsFreeLimit ? (
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-xs text-[var(--enem-muted)]">
                         Neste dia o plano pede {day.questions} questões. No gratuito, o teto é{" "}
                         {day.freeQuestions}.
                       </p>
@@ -533,7 +542,7 @@ function PlanResult({
       <button type="button" className="enem-button enem-button-secondary" onClick={onRecalculate}>
         Recalcular a partir de hoje
       </button>
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-xs leading-relaxed text-[var(--enem-muted)]">
         {STUDY_PLAN_CATALOG.triSourceLabel}. Pesos: {STUDY_PLAN_CATALOG.weightsSourceLabel},
         coletados em {STUDY_PLAN_CATALOG.collectedAt}. Cada área fica com pelo menos 8% do tempo, e
         uma área marcada como fraca ganha prioridade maior.
