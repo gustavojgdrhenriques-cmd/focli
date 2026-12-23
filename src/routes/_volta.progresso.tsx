@@ -13,7 +13,8 @@ export const Route = createFileRoute("/_volta/progresso")({
       { title: "Meu progresso — Focli" },
       {
         name: "description",
-        content: "Olha o quanto você já caminhou: minutos de foco, missões e conquistas.",
+        content:
+          "Olha o quanto você já caminhou: minutos registrados (histórico), missões e conquistas.",
       },
       { property: "og:title", content: "Meu progresso — Focli" },
       {
@@ -118,9 +119,9 @@ function Progresso() {
       </header>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {[
-          [data.minutes, "minutos de foco"],
+          [data.minutes, "minutos registrados (histórico)"],
           [data.missions, "missões concluídas"],
-          [data.sessions, "sessões de foco"],
+          [data.sessions, "sessões registradas"],
           [data.xp, "XP conquistados"],
         ].map(([v, l]) => (
           <div key={l as string} className="enem-card min-w-0 p-3 sm:p-5">
@@ -133,7 +134,9 @@ function Progresso() {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="enem-card min-w-0 p-4 sm:p-6">
           <h2 className="font-display text-xl font-semibold">Seu ritmo de foco</h2>
-          <p className="text-sm text-[var(--enem-muted)]">Minutos de foco nesta semana</p>
+          <p className="text-sm text-[var(--enem-muted)]">
+            Minutos registrados (histórico) nesta semana
+          </p>
           <div className="mt-6 grid h-44 grid-cols-7 items-end gap-1 sm:gap-3">
             {data.perDay.map((m, i) => (
               <div key={i} className="flex min-w-0 flex-col items-center gap-2">
@@ -148,7 +151,7 @@ function Progresso() {
           </div>
           {data.perDay.every((m) => !m) && (
             <p className="mt-4 text-center text-sm text-[var(--enem-muted)]">
-              Sua próxima sessão vai dar vida a este gráfico.
+              Responda questões ou registre uma missão para acompanhar seu avanço.
             </p>
           )}
         </section>
@@ -179,8 +182,8 @@ function Progresso() {
             })}
           </div>
           <p className="mt-4 flex items-center gap-2 text-xs text-[var(--enem-muted)]">
-            <span className="h-2.5 w-2.5 rounded bg-[var(--enem-progress)]" /> Dias com uma sessão
-            de foco
+            <span className="h-2.5 w-2.5 rounded bg-[var(--enem-progress)]" /> Dias com sessão
+            registrada
           </p>
         </section>
       </div>

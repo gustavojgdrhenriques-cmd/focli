@@ -42,6 +42,13 @@ const emptyState = (name = "Visitante"): VoltaState => ({
   missions: [],
   journeys: {},
 });
+function displayMascotName(name: string) {
+  return name.trim().toLowerCase() === "volti" ? "Mascote" : name;
+}
+function withDisplayMascotName(profile: Profile): Profile {
+  const mascot_name = displayMascotName(profile.mascot_name);
+  return mascot_name === profile.mascot_name ? profile : { ...profile, mascot_name };
+}
 const guestSchema = z.object({
   profile: z.object({
     display_name: z.string(),
@@ -58,7 +65,8 @@ const guestSchema = z.object({
 });
 function readGuest() {
   const raw = localStorage.getItem(GUEST_STATE);
-  return raw ? guestSchema.parse(JSON.parse(raw)) : emptyState();
+  const saved = raw ? guestSchema.parse(JSON.parse(raw)) : emptyState();
+  return { ...saved, profile: withDisplayMascotName(saved.profile) };
 }
 type Mode = "loading" | "none" | "guest" | "user";
 type Ctx = {
@@ -177,7 +185,7 @@ export function VoltaProvider({ children }: { children: ReactNode }) {
           setState((previous) =>
             current(epoch)
               ? {
-                  profile: (p.data as Profile | null) ?? previous.profile,
+                  profile: p.data ? withDisplayMascotName(p.data as Profile) : previous.profile,
                   sessions: s.data,
                   missions: m.data,
                   journeys: Object.fromEntries(

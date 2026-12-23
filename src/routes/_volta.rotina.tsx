@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Sparkle } from "@/components/volta/Logo";
 import { Mascot } from "@/components/volta/Mascot";
 import { XpBadge, toneClass } from "@/components/volta/ui";
-import { JOURNEYS, MISSIONS, levelInfo, stageOf, STAGES, todayKey } from "@/lib/volta-data";
+import { JOURNEYS, MISSIONS, levelInfo, stageOf, todayKey } from "@/lib/volta-data";
 import { victoryErrorMessage } from "@/lib/mission-errors";
 import { useVolta } from "@/lib/volta-store";
 import { pageSeo } from "@/lib/seo";
@@ -130,8 +130,7 @@ function Hoje() {
               />
             </div>
             <p className="mt-1 text-sm">
-              <b>{state.profile.mascot_name}</b>{" "}
-              <span className="text-[var(--enem-muted)]">{STAGES[stage - 1]?.name}</span>
+              <b>{state.profile.mascot_name}</b>
             </p>
           </div>
         </section>
@@ -256,7 +255,7 @@ function Hoje() {
           <div className="mt-5 grid grid-cols-2 gap-4">
             <div className="rounded-xl bg-[var(--enem-soft)] p-4">
               <p className="font-display text-2xl font-semibold">{week.minutes}</p>
-              <p className="text-xs text-[var(--enem-muted)]">min de foco</p>
+              <p className="text-xs text-[var(--enem-muted)]">min registrados (histórico)</p>
             </div>
             <div className="rounded-xl bg-[var(--enem-soft)] p-4">
               <p className="font-display text-2xl font-semibold">{week.missions}</p>

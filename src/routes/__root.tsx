@@ -14,32 +14,37 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import studyCss from "../components/enem/study.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { PublicSiteHeader } from "@/components/site/PublicSiteHeader";
 import { Mascot } from "@/components/volta/Mascot";
 import { VoltaProvider } from "@/lib/volta-store";
 
 function NotFoundComponent() {
   return (
-    <main
-      id="conteudo-principal"
-      tabIndex={-1}
-      className="enem-shell grid min-h-dvh place-items-center p-4 sm:p-6"
-    >
-      <div className="enem-card w-full max-w-md p-6 text-center sm:p-8">
-        <Mascot alt="" size={88} className="mx-auto" />
-        <p className="enem-kicker mt-4">Erro 404</p>
-        <h1 className="mt-3 font-display text-[clamp(1.7rem,4vw,2.15rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
-          Página não encontrada
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
-          Esse caminho não existe. Mas sempre dá para voltar.
-        </p>
-        <div className="mt-6">
-          <Link to="/" className="enem-button w-full sm:w-auto">
-            Voltar ao início
-          </Link>
+    <div className="enem-shell min-h-dvh">
+      <title>Página não encontrada — Focli</title>
+      <PublicSiteHeader />
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="grid min-h-[calc(100dvh-4rem)] place-items-center p-4 sm:p-6"
+      >
+        <div className="enem-card w-full max-w-md p-6 text-center sm:p-8">
+          <Mascot alt="" size={88} className="mx-auto" />
+          <p className="enem-kicker mt-4">Erro 404</p>
+          <h1 className="mt-3 font-display text-[clamp(1.7rem,4vw,2.15rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+            Página não encontrada
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
+            Esse caminho não existe. Mas sempre dá para voltar.
+          </p>
+          <div className="mt-6">
+            <Link to="/" className="enem-button w-full sm:w-auto">
+              Voltar ao início
+            </Link>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 
