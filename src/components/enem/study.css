@@ -270,6 +270,13 @@
   background: var(--enem-highlight);
 }
 
+.enem-notice {
+  min-width: 0;
+  border: 1px solid var(--enem-highlight-border);
+  border-radius: 12px;
+  background: var(--enem-highlight);
+}
+
 @media (hover: hover) {
   .enem-button:not(:disabled):hover {
     background: #1a3fb3;

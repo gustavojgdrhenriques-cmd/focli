@@ -8,8 +8,9 @@ import {
 } from "@/lib/enem/use-enem-catalog";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Check } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowRight, BookOpen, Check, Lock } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { practiceStreak, summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
 import {
@@ -25,15 +26,7 @@ import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
 import { SaveQuestionButton } from "./SaveQuestionButton";
-import {
-  AreaProgressRail,
-  Chip,
-  EnemHeading,
-  FilterBar,
-  PlusGate,
-  PlusStudyCard,
-  Solution,
-} from "./ui";
+import { AreaProgressRail, Chip, FilterBar, PlusStudyCard, Solution } from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
 const BANK_PAGE_SIZE = 20;
@@ -561,6 +554,83 @@ export function Bank({
   );
 }
 
+function NotebookLocked() {
+  const { source } = usePractice();
+  const tracked = useRef(false);
+  useEffect(() => {
+    if (tracked.current) return;
+    tracked.current = true;
+    trackEvent("free_limit_reached", {
+      user_type: source === "account" ? "authenticated" : "guest",
+      trigger: "caderno_erros",
+    });
+  }, [source]);
+
+  return (
+    <div className="space-y-5">
+      <p className="enem-kicker-plus">EXCLUSIVO FOCLI PLUS</p>
+      <section
+        className="enem-card-highlight space-y-4 p-4 sm:p-5"
+        aria-labelledby="caderno-plus-lock-title"
+      >
+        <h2
+          id="caderno-plus-lock-title"
+          className="text-sm font-semibold text-[var(--enem-highlight-border)]"
+        >
+          Recurso exclusivo do Focli Plus
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <article className="enem-card space-y-2 p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <Check size={16} className="shrink-0 text-[var(--enem-progress)]" aria-hidden />
+              Retentativa de erros
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
+              Refaça as questões do ENEM que você errou nos treinos.
+            </p>
+          </article>
+          <article className="enem-card space-y-2 p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <BookOpen size={16} className="shrink-0" aria-hidden />
+              Comentários disponíveis
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
+              Consulte as explicações disponíveis, passo a passo, para cada item.
+            </p>
+          </article>
+          <article className="enem-card space-y-2 p-4">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <Lock size={16} className="shrink-0" aria-hidden />
+              Referência oficial do Inep
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
+              Identifique a matriz de competências e habilidades cobradas.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section className="enem-card space-y-4 p-5">
+        <p className="flex items-start gap-2 text-sm font-semibold">
+          <Lock size={16} className="mt-0.5 shrink-0" aria-hidden />
+          Ver comentários e refazer é exclusivo do Focli Plus.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/premium" search={{ origem: "caderno_erros" }} className="enem-button">
+            Conhecer o Focli Plus
+          </Link>
+          <Link to="/questoes" className="enem-button enem-button-secondary">
+            Praticar questões grátis
+          </Link>
+        </div>
+        <p className="text-xs leading-relaxed text-[var(--enem-muted)]">
+          O progresso por área continua no plano grátis. A correção pelo gabarito pede conta
+          gratuita.
+        </p>
+      </section>
+    </div>
+  );
+}
+
 export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefined } = {}) {
   const { attempts, hasPlus, ready, error, source, solution } = usePractice();
   const [filters, setFilters] = useState(reviewFilters ?? EMPTY_FILTERS);
@@ -604,195 +674,207 @@ export function Notebook({ reviewFilters }: { reviewFilters?: Filters | undefine
   const study = firstPending ? studyFromPendingErrors(rows, candidates) : undefined;
 
   return (
-    <div className="space-y-5">
-      <EnemHeading
-        label="Sua revisão / Focli Plus"
-        title="Caderno de Erros"
-        description="Reúna as questões que errou, consulte os comentários disponíveis e tente de novo."
-      />
-      {!ready || error || (errorIds.length > 0 && loadedErrors.isPending) ? (
-        <PracticeFeedback />
-      ) : !hasPlus ? (
-        <PlusGate />
-      ) : (
-        <>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              { title: "Erros no histórico", value: errors.length },
-              { title: "Para revisar", value: errors.length - corrected },
-              { title: "Acertadas ao refazer", value: corrected },
-            ].map((item) => (
-              <div className="enem-card p-5" key={item.title}>
-                <p className="font-display text-[26px] font-extrabold">{item.value}</p>
-                <p className="text-sm text-muted-foreground">{item.title}</p>
-              </div>
-            ))}
-          </div>
-          {study && (
-            <aside
-              aria-label="Sugestão de estudo"
-              className="enem-card flex flex-wrap items-start gap-3 p-4 sm:items-center sm:p-5"
-            >
-              <BookOpen size={21} className="mt-1 shrink-0" aria-hidden />
-              <div className="min-w-[10rem] flex-1">
-                <p className="enem-kicker">Sua próxima revisão</p>
-                <h2 className="mt-1 text-lg font-extrabold">
-                  Revise {study.subject ?? study.area}
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Você tem {study.count} questões dessa {study.subject ? "matéria" : "área"} para
-                  revisar nesta seleção.
-                </p>
-              </div>
-              <Link
-                to="/materiais"
-                search={{ area: study.area, materia: study.subject }}
-                className="enem-button enem-button-secondary"
+    <div className="enem-study-grid">
+      <div className="min-w-0 space-y-5">
+        <header className="max-w-3xl space-y-2.5">
+          <p className="enem-kicker">Início / Caderno de Erros</p>
+          <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+            Caderno de Erros no Focli Plus
+          </h1>
+          <p className="leading-relaxed text-[var(--enem-muted)]">
+            Refaça questões do ENEM que você errou e acesse comentários disponíveis, com referência
+            oficial do Inep.
+          </p>
+        </header>
+        {!ready || error || (errorIds.length > 0 && loadedErrors.isPending) ? (
+          <PracticeFeedback />
+        ) : !hasPlus ? (
+          <NotebookLocked />
+        ) : (
+          <>
+            <p className="enem-kicker-plus">Exclusivo Focli Plus</p>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                { title: "Erros no histórico", value: errors.length },
+                { title: "Para revisar", value: errors.length - corrected },
+                { title: "Acertadas ao refazer", value: corrected },
+              ].map((item) => (
+                <div className="enem-card p-5" key={item.title}>
+                  <p className="font-display text-[26px] font-semibold">{item.value}</p>
+                  <p className="text-sm text-muted-foreground">{item.title}</p>
+                </div>
+              ))}
+            </div>
+            {study && (
+              <aside
+                aria-label="Sugestão de estudo"
+                className="enem-card flex flex-wrap items-start gap-3 p-4 sm:items-center sm:p-5"
               >
-                Abrir materiais <ArrowRight size={15} aria-hidden />
-              </Link>
-            </aside>
-          )}
-          <FilterBar filters={filters} setFilters={setFilters} years={catalogYears.data ?? []}>
-            <label className="enem-filter">
-              Revisão
-              <select value={status} onChange={(event) => setStatus(event.target.value)}>
-                <option value="">Todas</option>
-                <option value="pending">Para revisar</option>
-                <option value="corrected">Acertadas ao refazer</option>
-              </select>
-            </label>
-          </FilterBar>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-display text-[22px] font-extrabold">Seu histórico de erros</h2>
-            {firstPending && (
-              <Link
-                to="/questoes"
-                search={{ questao: firstPending.id, sessao: "revisao" }}
-                state={{ focliEnemReview: filters }}
-                className="enem-button"
-              >
-                Revisar pendências →
-              </Link>
+                <BookOpen size={21} className="mt-1 shrink-0" aria-hidden />
+                <div className="min-w-[10rem] flex-1">
+                  <p className="enem-kicker">Sua próxima revisão</p>
+                  <h2 className="mt-1 text-lg font-extrabold">
+                    Revise {study.subject ?? study.area}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Você tem {study.count} questões dessa {study.subject ? "matéria" : "área"} para
+                    revisar nesta seleção.
+                  </p>
+                </div>
+                <Link
+                  to="/materiais"
+                  search={{ area: study.area, materia: study.subject }}
+                  className="enem-button enem-button-secondary"
+                >
+                  Abrir materiais <ArrowRight size={15} aria-hidden />
+                </Link>
+              </aside>
             )}
-          </div>
-          {rows.length === 0 && (
-            <div className="enem-card space-y-3 p-5">
-              <p>
-                {errors.length === 0
-                  ? "Nenhuma questão errada por enquanto. Suas próximas tentativas aparecem aqui."
-                  : "Nenhum erro corresponde aos filtros."}
-              </p>
-              {errors.length === 0 && (
-                <Link to="/questoes" className="enem-button">
-                  Praticar questões
+            <FilterBar filters={filters} setFilters={setFilters} years={catalogYears.data ?? []}>
+              <label className="enem-filter">
+                Revisão
+                <select value={status} onChange={(event) => setStatus(event.target.value)}>
+                  <option value="">Todas</option>
+                  <option value="pending">Para revisar</option>
+                  <option value="corrected">Acertadas ao refazer</option>
+                </select>
+              </label>
+            </FilterBar>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display text-[22px] font-semibold">Seu histórico de erros</h2>
+              {firstPending && (
+                <Link
+                  to="/questoes"
+                  search={{ questao: firstPending.id, sessao: "revisao" }}
+                  state={{ focliEnemReview: filters }}
+                  className="enem-button"
+                >
+                  Revisar pendências →
                 </Link>
               )}
             </div>
-          )}
-          <ul className="space-y-3">
-            {rows.map((entry) => {
-              const question = byId.get(entry.questionId);
-              if (!question) return null;
-              const open = expanded === question.id;
-              const loaded = solutions[question.id];
-              return (
-                <li className="enem-card space-y-3 p-4" key={question.id}>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <h3 className="text-base font-bold">{question.title}</h3>
-                      <p className="text-xs text-muted-foreground">
-                        {origin(question)} · {entry.wrongCount}{" "}
-                        {entry.wrongCount === 1 ? "erro" : "erros"}
-                      </p>
+            {rows.length === 0 && (
+              <div className="enem-card space-y-3 p-5">
+                <p>
+                  {errors.length === 0
+                    ? "Nenhuma questão errada por enquanto. Suas próximas tentativas aparecem aqui."
+                    : "Nenhum erro corresponde aos filtros."}
+                </p>
+                {errors.length === 0 && (
+                  <Link to="/questoes" className="enem-button">
+                    Praticar questões
+                  </Link>
+                )}
+              </div>
+            )}
+            <ul className="space-y-3">
+              {rows.map((entry) => {
+                const question = byId.get(entry.questionId);
+                if (!question) return null;
+                const open = expanded === question.id;
+                const loaded = solutions[question.id];
+                return (
+                  <li className="enem-card space-y-3 p-4" key={question.id}>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <h3 className="text-base font-bold">{question.title}</h3>
+                        <p className="text-xs text-muted-foreground">
+                          {origin(question)} · {entry.wrongCount}{" "}
+                          {entry.wrongCount === 1 ? "erro" : "erros"}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Chip>
+                          {entry.lastAttempt.correct && <Check size={14} aria-hidden />}
+                          {entry.lastAttempt.correct ? "Acertada ao refazer" : "Para revisar"}
+                        </Chip>
+                        <button
+                          type="button"
+                          className="enem-button enem-button-secondary"
+                          aria-expanded={open}
+                          onClick={() => {
+                            setExpanded(open ? null : question.id);
+                            if (
+                              !open &&
+                              source === "account" &&
+                              solutions[question.id]?.status !== "ready"
+                            ) {
+                              void loadSolution(question.id);
+                            }
+                          }}
+                        >
+                          {open
+                            ? "Fechar"
+                            : hasReviewedExplanation(question)
+                              ? "Ver explicação"
+                              : "Ver gabarito"}
+                        </button>
+                        <Link
+                          to="/questoes"
+                          search={{ questao: question.id, sessao: "revisao" }}
+                          className="enem-button"
+                        >
+                          Refazer
+                        </Link>
+                      </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Chip>
-                        {entry.lastAttempt.correct && <Check size={14} aria-hidden />}
-                        {entry.lastAttempt.correct ? "Acertada ao refazer" : "Para revisar"}
-                      </Chip>
-                      <button
-                        type="button"
-                        className="enem-button enem-button-secondary"
-                        aria-expanded={open}
-                        onClick={() => {
-                          setExpanded(open ? null : question.id);
-                          if (
-                            !open &&
-                            source === "account" &&
-                            solutions[question.id]?.status !== "ready"
-                          ) {
-                            void loadSolution(question.id);
-                          }
-                        }}
-                      >
-                        {open
-                          ? "Fechar"
-                          : hasReviewedExplanation(question)
-                            ? "Ver explicação"
-                            : "Ver gabarito"}
-                      </button>
-                      <Link
-                        to="/questoes"
-                        search={{ questao: question.id, sessao: "revisao" }}
-                        className="enem-button"
-                      >
-                        Refazer
-                      </Link>
-                    </div>
-                  </div>
-                  {open && (
-                    <div className="space-y-2">
-                      {source === "browser" ? (
-                        <Solution
-                          question={question}
-                          selected={entry.firstError.selected}
-                          correction={(() => {
-                            const storedAnswer =
-                              entry.lastAttempt.correctAnswer ?? entry.firstError.correctAnswer;
-                            return storedAnswer === undefined
-                              ? undefined
-                              : { answerIndex: storedAnswer, explanation: null };
-                          })()}
-                        />
-                      ) : loaded?.status === "ready" ? (
-                        <Solution
-                          question={question}
-                          selected={entry.firstError.selected}
-                          correction={loaded.correction}
-                        />
-                      ) : loaded?.status === "error" ? (
-                        <div className="space-y-3">
-                          <p role="alert">
-                            Não foi possível carregar a explicação. Tente novamente.
-                          </p>
-                          <button
-                            type="button"
-                            className="enem-button enem-button-secondary"
-                            onClick={() => void loadSolution(question.id)}
-                          >
-                            Tentar carregar explicação novamente
-                          </button>
-                        </div>
-                      ) : (
-                        <p role="status">Carregando explicação…</p>
-                      )}
-                      <Link
-                        to="/materiais"
-                        search={{ area: question.area, materia: question.subject }}
-                        className="enem-link inline-flex min-h-11 items-center gap-2 px-1 text-sm font-bold"
-                      >
-                        {question.subject ? "Estudar esta matéria" : "Estudar esta área"}
-                        <ArrowRight size={15} aria-hidden />
-                      </Link>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+                    {open && (
+                      <div className="space-y-2">
+                        {source === "browser" ? (
+                          <Solution
+                            question={question}
+                            selected={entry.firstError.selected}
+                            correction={(() => {
+                              const storedAnswer =
+                                entry.lastAttempt.correctAnswer ?? entry.firstError.correctAnswer;
+                              return storedAnswer === undefined
+                                ? undefined
+                                : { answerIndex: storedAnswer, explanation: null };
+                            })()}
+                          />
+                        ) : loaded?.status === "ready" ? (
+                          <Solution
+                            question={question}
+                            selected={entry.firstError.selected}
+                            correction={loaded.correction}
+                          />
+                        ) : loaded?.status === "error" ? (
+                          <div className="space-y-3">
+                            <p role="alert">
+                              Não foi possível carregar a explicação. Tente novamente.
+                            </p>
+                            <button
+                              type="button"
+                              className="enem-button enem-button-secondary"
+                              onClick={() => void loadSolution(question.id)}
+                            >
+                              Tentar carregar explicação novamente
+                            </button>
+                          </div>
+                        ) : (
+                          <p role="status">Carregando explicação…</p>
+                        )}
+                        <Link
+                          to="/materiais"
+                          search={{ area: question.area, materia: question.subject }}
+                          className="enem-link inline-flex min-h-11 items-center gap-2 px-1 text-sm font-bold"
+                        >
+                          {question.subject ? "Estudar esta matéria" : "Estudar esta área"}
+                          <ArrowRight size={15} aria-hidden />
+                        </Link>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+      </div>
+      <aside className="min-w-0 space-y-4">
+        <AreaProgressRail />
+        <PlusStudyCard notebookLink={false} />
+      </aside>
     </div>
   );
 }
