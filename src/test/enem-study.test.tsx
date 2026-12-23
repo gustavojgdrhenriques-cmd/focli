@@ -142,9 +142,20 @@ describe("prática do ENEM", () => {
     const { rerender } = render(practice(<Notebook />));
 
     expect(await screen.findByText("EXCLUSIVO FOCLI PLUS")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Caderno de Erros no Focli Plus" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Conhecer o Focli Plus" })).toHaveAttribute(
+      "href",
+      "/premium?origem=caderno_erros",
+    );
     expect(screen.queryByText(question.title)).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Refazer" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Estudar esta matéria" })).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/Premium/);
+    expect(document.body.textContent).not.toMatch(/Redação/);
+    expect(document.body.textContent).not.toMatch(/simulados/i);
+    expect(document.body.textContent).not.toMatch(/professores/i);
 
     rerender(practice(<Quiz question={question} retry />));
 
