@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { Mascot } from "@/components/volta/Mascot";
 import { lovable } from "@/integrations/lovable/index";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { useVolta } from "@/lib/volta-store";
@@ -39,26 +40,35 @@ export function AuthLayout({
     <div className="enem-shell min-h-screen">
       <SiteHeader />
       <div className="mx-auto flex min-h-screen max-w-[1280px] flex-col px-5 sm:px-8 lg:px-14">
-        <div className="grid flex-1 gap-6 py-7 md:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-10">
-          <aside className="enem-hero hidden flex-col justify-between gap-16 rounded-xl p-8 md:flex lg:p-10">
-            <p className="enem-kicker !text-[var(--enem-inverse-muted)]">Estude para o ENEM</p>
+        <div className="grid flex-1 items-start gap-6 py-7 md:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-10">
+          <aside className="hidden min-w-0 flex-col justify-center gap-8 py-4 md:flex lg:gap-10">
+            <div className="flex items-center gap-3">
+              <Mascot alt="" size={72} className="shrink-0" />
+              <p className="enem-kicker">Estude para o ENEM</p>
+            </div>
             <div className="max-w-md">
-              <p className="text-4xl leading-tight font-semibold tracking-tight lg:text-5xl">
-                Um pouco de prática <em className="font-serif font-normal">todo dia.</em>
+              <p className="font-display text-[clamp(2rem,4vw,3.15rem)] leading-[1.08] font-semibold tracking-[-0.04em]">
+                Um pouco de prática <em className="font-normal not-italic">todo dia.</em>
               </p>
-              <p className="mt-4 max-w-xs leading-relaxed text-[var(--enem-inverse-muted)]">
+              <p className="mt-4 max-w-sm leading-relaxed text-[var(--enem-muted)]">
                 Responda questões oficiais e acompanhe seu progresso a cada tentativa.
               </p>
             </div>
-            <p className="text-xs text-[var(--enem-inverse-muted)]">Questões das provas do Inep</p>
+            <p className="text-xs text-[var(--enem-muted)]">Questões das provas do Inep</p>
           </aside>
 
           <main
             id="conteudo-principal"
             tabIndex={-1}
-            className="enem-card flex min-w-0 items-center px-5 py-9 sm:px-10 sm:py-12 [--color-input:#8a8a8a] [--color-primary:var(--enem-ink)] [--color-primary-soft:var(--enem-soft)] [--color-primary-softer:var(--enem-paper)] [--color-ring:var(--enem-ink)] [--color-subtle:var(--enem-muted)] [--foreground:var(--enem-ink)] [--muted:var(--enem-soft)] [--muted-foreground:var(--enem-muted)] [--primary:var(--enem-ink)] [--shadow-primary:none] [--subtle:var(--enem-muted)] [&_.btn-outline]:min-h-11 [&_.btn-primary]:min-h-11 [&_.btn-primary:hover]:transform-none [&_.field]:min-h-11 [&_.field]:text-base"
+            className="enem-card flex min-w-0 px-5 py-9 sm:px-10 sm:py-12 [--color-input:var(--enem-control)] [--color-subtle:var(--enem-muted)] [--foreground:var(--enem-ink)] [--muted:var(--enem-soft)] [--muted-foreground:var(--enem-muted)] [--subtle:var(--enem-muted)] [&_.btn-outline]:min-h-11 [&_.btn-primary]:min-h-11 [&_.btn-primary:hover]:transform-none [&_.field]:min-h-11 [&_.field]:text-base"
           >
-            <div className="mx-auto w-full max-w-[390px]">{children}</div>
+            <div className="mx-auto w-full max-w-[390px]">
+              <div className="mb-6 flex items-center gap-3 md:hidden">
+                <Mascot alt="" size={48} className="shrink-0" />
+                <p className="enem-kicker">Estude para o ENEM</p>
+              </div>
+              {children}
+            </div>
           </main>
         </div>
       </div>

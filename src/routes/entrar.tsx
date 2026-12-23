@@ -70,12 +70,14 @@ function Entrar() {
 
   return (
     <AuthLayout next={next}>
-      <h1 className="text-[2rem] font-bold leading-tight">Entre no Focli</h1>
-      <p className="mt-3 text-sm text-muted-foreground">
+      <h1 className="font-display text-[clamp(1.85rem,4vw,2.35rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+        Entre no Focli
+      </h1>
+      <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">
         Continue de onde parou e acompanhe seu progresso no ENEM.
       </p>
       <form onSubmit={submit} className="mt-8 space-y-5">
-        <label htmlFor="login-email" className="block text-xs font-medium text-muted-foreground">
+        <label htmlFor="login-email" className="block text-xs font-medium text-[var(--enem-muted)]">
           E-mail
           <input
             id="login-email"
@@ -87,7 +89,10 @@ function Entrar() {
             className="field mt-2"
           />
         </label>
-        <label htmlFor="login-password" className="block text-xs font-medium text-muted-foreground">
+        <label
+          htmlFor="login-password"
+          className="block text-xs font-medium text-[var(--enem-muted)]"
+        >
           Senha
           <input
             id="login-password"
@@ -112,7 +117,7 @@ function Entrar() {
       </form>
       <Divider label="ou continue com" />
       <SocialButtons next={next} />
-      <p className="mt-8 text-center text-xs text-muted-foreground">
+      <p className="mt-8 text-center text-xs text-[var(--enem-muted)]">
         Primeira vez por aqui?{" "}
         <Link
           to="/cadastro"

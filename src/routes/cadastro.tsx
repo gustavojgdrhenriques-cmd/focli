@@ -58,16 +58,16 @@ function Cadastro() {
   return (
     <AuthLayout>
       <>
-          <h1 className="text-[2rem] font-bold leading-tight">Crie sua conta</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Pratique com questões oficiais e acompanhe seu progresso no ENEM.</p>
+          <h1 className="font-display text-[clamp(1.85rem,4vw,2.35rem)] leading-[1.12] font-semibold tracking-[-0.04em]">Crie sua conta</h1>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--enem-muted)]">Pratique com questões oficiais e acompanhe seu progresso no ENEM.</p>
           <form onSubmit={submit} className="mt-8 space-y-5">
-            <label htmlFor="signup-name" className="block text-xs font-medium text-muted-foreground">Como podemos chamar você?
+            <label htmlFor="signup-name" className="block text-xs font-medium text-[var(--enem-muted)]">Como podemos chamar você?
               <input id="signup-name" required value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="Seu primeiro nome" className="field mt-2" />
             </label>
-            <label htmlFor="signup-email" className="block text-xs font-medium text-muted-foreground">E-mail
+            <label htmlFor="signup-email" className="block text-xs font-medium text-[var(--enem-muted)]">E-mail
               <input id="signup-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" className="field mt-2" />
             </label>
-            <label htmlFor="signup-password" className="block text-xs font-medium text-muted-foreground">Senha
+            <label htmlFor="signup-password" className="block text-xs font-medium text-[var(--enem-muted)]">Senha
               <input id="signup-password" required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Pelo menos 6 caracteres" className="field mt-2" />
             </label>
             <button disabled={busy} className="btn-primary w-full py-3.5 text-[0.95rem]">{busy ? "Criando..." : "Criar minha conta"} <ArrowRight className="h-4 w-4" /></button>
@@ -76,8 +76,8 @@ function Cadastro() {
           <SocialButtons next={next} />
           <Divider label="ou, sem preencher nada" />
           <button onClick={() => { startGuest({ origin: "/cadastro" }); navigate({ to: "/hoje" }); }} className="btn-outline w-full py-3.5 text-[0.95rem]">Explorar como visitante <ArrowRight className="h-4 w-4" /></button>
-          <p className="mt-6 text-center text-xs text-muted-foreground">Já tem conta? <Link to="/entrar" search={next !== "/" ? { next } : {}} className="font-semibold text-primary">Entrar</Link></p>
-          <div className="mt-8 flex gap-3 rounded-2xl border border-border bg-muted p-4 text-[0.7rem] leading-5 text-muted-foreground">
+          <p className="mt-6 text-center text-xs text-[var(--enem-muted)]">Já tem conta? <Link to="/entrar" search={next !== "/" ? { next } : {}} className="font-semibold text-primary">Entrar</Link></p>
+          <div className="mt-8 flex gap-3 rounded-2xl border border-border bg-muted p-4 text-[0.7rem] leading-5 text-[var(--enem-muted)]">
             <Info className="h-4 w-4 shrink-0 text-subtle" />
             No modo visitante, seu progresso fica apenas neste navegador e não é transferido automaticamente para uma conta. Com uma conta, os novos avanços ficam salvos para acessar em outros aparelhos.
           </div>

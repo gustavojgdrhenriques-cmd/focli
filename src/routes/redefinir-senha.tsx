@@ -34,9 +34,26 @@ function Reset() {
   };
   return (
     <AuthLayout stay>
-      <h1 className="text-[2rem] font-bold">Uma nova senha.</h1>
+      <h1 className="font-display text-[clamp(1.85rem,4vw,2.35rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+        Uma nova senha.
+      </h1>
       <form onSubmit={submit} className="mt-8 space-y-5">
-        <input aria-label="Nova senha" required type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Nova senha" className="field" />
+        <label
+          htmlFor="reset-password"
+          className="block text-xs font-medium text-[var(--enem-muted)]"
+        >
+          Nova senha
+          <input
+            id="reset-password"
+            required
+            type="password"
+            minLength={6}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Nova senha"
+            className="field mt-2"
+          />
+        </label>
         <button className="btn-primary w-full py-3.5">Salvar senha</button>
       </form>
     </AuthLayout>
