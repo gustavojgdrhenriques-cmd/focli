@@ -1,19 +1,9 @@
 import { createFileRoute, Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
-import {
-  BarChart3,
-  BookOpen,
-  CalendarDays,
-  Home,
-  LibraryBig,
-  ListChecks,
-  LogOut,
-  MoreHorizontal,
-  Sparkles,
-  User,
-} from "lucide-react";
+import { BookOpen, Home, ListChecks, MoreHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PracticeProvider } from "@/components/enem/PracticeContext";
-import { EnemBrand } from "@/components/enem/ui";
+import { AppSubNav } from "@/components/site/AppSubNav";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
 
@@ -26,13 +16,13 @@ const PRIMARY = [
   { to: "/hoje", label: "Hoje", short: "Hoje", icon: Home },
   { to: "/questoes", label: "Questões", short: "Questões", icon: ListChecks },
   { to: "/caderno-de-erros", label: "Caderno de Erros", short: "Erros", icon: BookOpen },
-  { to: "/progresso-enem", label: "Progresso", icon: BarChart3 },
+  { to: "/progresso-enem", label: "Progresso" },
 ] as const;
 
 const SUPPORT = [
-  { to: "/materiais", label: "Materiais", icon: LibraryBig },
-  { to: "/plano-de-estudos-enem", label: "Plano de estudos", icon: CalendarDays },
-  { to: "/premium", label: "Upgrade / Plus", icon: Sparkles },
+  { to: "/materiais", label: "Materiais" },
+  { to: "/plano-de-estudos-enem", label: "Plano de estudos" },
+  { to: "/premium", label: "Upgrade / Plus" },
 ] as const;
 
 const MOBILE_PRIMARY = PRIMARY.filter((item) => item.to !== "/progresso-enem");
@@ -54,8 +44,6 @@ function AppShell() {
   const {
     mode,
     session,
-    state,
-    signOut,
     isPremium,
     premiumError,
     dataError,
@@ -129,128 +117,11 @@ function AppShell() {
     );
   }
 
-  const accountPending = mode === "none" || mode === "loading";
-  const name = state.profile.display_name || "Você";
-  const initial = name.charAt(0).toUpperCase();
-
   return (
-    <div className="enem-shell min-h-dvh md:flex">
-      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col overflow-y-auto border-r border-border bg-card px-5 py-7 md:flex">
-        <Link
-          to="/"
-          aria-label="Página inicial do Focli"
-          className="inline-flex min-h-11 w-fit items-center"
-        >
-          <EnemBrand />
-        </Link>
-        <p className="enem-kicker mt-6">Seu espaço de estudo</p>
-        <nav className="mt-2 space-y-1" aria-label="Navegação principal">
-          {PRIMARY.map(({ to, label, icon: Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted"
-              activeProps={ACTIVE_LINK}
-            >
-              <Icon className="size-[18px] shrink-0" strokeWidth={1.6} aria-hidden /> {label}
-            </Link>
-          ))}
-        </nav>
-
-        <p className="enem-kicker mt-5 px-2">Apoio</p>
-        <nav className="mt-1 space-y-1" aria-label="Apoio">
-          {SUPPORT.map(({ to, label, icon: Icon }) => (
-            <Link
-              key={to}
-              to={to}
-              className={
-                "flex min-h-11 items-center gap-2 rounded-lg px-2.5 py-2 text-sm hover:bg-muted " +
-                (to === "/premium"
-                  ? "bg-(--enem-soft) font-bold text-(--enem-ink)"
-                  : "text-muted-foreground")
-              }
-              activeProps={ACTIVE_LINK}
-            >
-              <Icon className="size-[18px] shrink-0" strokeWidth={1.6} aria-hidden /> {label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="mt-auto flex shrink-0 items-center gap-3 border-t border-border pt-4">
-          <span
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-muted font-bold"
-            aria-hidden
-          >
-            {accountPending ? <User size={16} /> : initial}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-semibold">{accountPending ? "Visitante" : name}</p>
-            {!accountPending && (
-              <p className="mt-0.5 text-[0.65rem] text-muted-foreground">
-                {mode === "guest" ? "Modo visitante" : isPremium ? "Focli Plus" : "Plano gratuito"}
-              </p>
-            )}
-          </div>
-          {accountPending ? (
-            <Link
-              to="/entrar"
-              className="flex min-h-11 items-center rounded-lg px-2 text-xs font-bold hover:bg-muted"
-            >
-              Entrar
-            </Link>
-          ) : (
-            <button
-              type="button"
-              aria-label="Sair"
-              title="Sair"
-              className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-muted"
-              onClick={async () => {
-                await signOut();
-                void navigate({ to: "/" });
-              }}
-            >
-              <LogOut size={17} aria-hidden />
-            </button>
-          )}
-        </div>
-      </aside>
-
-      <div className="min-w-0 flex-1 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
-        <header className="sticky top-0 z-10 flex min-h-14 items-center justify-between gap-2 border-b border-border bg-card px-4 sm:px-6 md:hidden">
-          <Link
-            to="/"
-            aria-label="Página inicial do Focli"
-            className="inline-flex min-h-11 shrink-0 items-center"
-          >
-            <EnemBrand />
-          </Link>
-          <div className="flex min-w-0 items-center gap-2">
-            {mode === "guest" && (
-              <Link
-                to="/cadastro"
-                className="enem-link inline-flex min-h-11 items-center px-2 text-xs font-semibold"
-              >
-                <span className="sm:hidden">Salvar progresso</span>
-                <span className="hidden sm:inline">Modo visitante · salvar progresso</span>
-              </Link>
-            )}
-            {accountPending ? (
-              <Link
-                to="/entrar"
-                className="inline-flex min-h-11 items-center px-2 text-xs font-bold"
-              >
-                Entrar
-              </Link>
-            ) : (
-              <Link
-                to="/premium"
-                className="inline-flex min-h-11 items-center px-2 text-xs font-bold"
-              >
-                Plus
-              </Link>
-            )}
-          </div>
-        </header>
+    <div className="enem-shell min-h-dvh">
+      <SiteHeader />
+      <AppSubNav />
+      <div className="min-w-0 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
         <main
           id="conteudo-principal"
           tabIndex={-1}
@@ -322,7 +193,7 @@ function AppShell() {
           className="absolute inset-x-0 bottom-full max-h-[55dvh] overflow-y-auto border-t border-border bg-card p-3"
         >
           <div className="grid grid-cols-2 gap-2">
-            {MOBILE_MORE.map(({ to, label, icon: Icon }) => (
+            {MOBILE_MORE.map(({ to, label }) => (
               <Link
                 key={to}
                 to={to}
@@ -333,7 +204,7 @@ function AppShell() {
                 className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold hover:bg-muted"
                 activeProps={ACTIVE_LINK}
               >
-                <Icon className="size-4 shrink-0" strokeWidth={1.6} aria-hidden /> {label}
+                {label}
               </Link>
             ))}
           </div>

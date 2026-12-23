@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { EnemBrand } from "@/components/enem/ui";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { trackEvent } from "@/lib/analytics";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 import {
@@ -173,18 +173,7 @@ export function StudyPlanPage() {
 
   return (
     <div className="enem-shell min-h-dvh">
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
-        <Link
-          to="/"
-          aria-label="Página inicial do Focli"
-          className="inline-flex min-h-11 items-center"
-        >
-          <EnemBrand />
-        </Link>
-        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-          <ArrowLeft size={16} aria-hidden /> Início
-        </Link>
-      </header>
+      <SiteHeader />
       <main
         id="conteudo-principal"
         tabIndex={-1}

@@ -1,8 +1,7 @@
-import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
-import { EnemBrand } from "@/components/enem/ui";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { lovable } from "@/integrations/lovable/index";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { useVolta } from "@/lib/volta-store";
@@ -38,16 +37,8 @@ export function AuthLayout({
 
   return (
     <div className="enem-shell min-h-screen">
+      <SiteHeader />
       <div className="mx-auto flex min-h-screen max-w-[1280px] flex-col px-5 sm:px-8 lg:px-14">
-        <header className="flex items-center justify-between gap-4 border-b border-[var(--enem-line)] py-4 sm:py-5">
-          <Link to="/" aria-label="Focli, página inicial" className="rounded-md">
-            <EnemBrand />
-          </Link>
-          <Link to="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm">
-            <ArrowLeft size={16} aria-hidden /> Voltar ao início
-          </Link>
-        </header>
-
         <div className="grid flex-1 gap-6 py-7 md:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-10">
           <aside className="enem-hero hidden flex-col justify-between gap-16 rounded-xl p-8 md:flex lg:p-10">
             <p className="enem-kicker !text-[var(--enem-inverse-muted)]">Estude para o ENEM</p>

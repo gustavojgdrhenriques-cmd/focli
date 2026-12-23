@@ -205,7 +205,7 @@ describe("rendered Plus copy", () => {
     PremiumRoute.options.loader = () => caktoOffers;
     harness.mode = "none";
     await show("/premium");
-    expect(screen.getByText("Focli Plus")).toBeInTheDocument();
+    expect(screen.getAllByText("Focli Plus").length).toBeGreaterThan(0);
     expect(screen.getByLabelText("Planos Plus")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Assinar mensal/ }));
     expect(await screen.findByText("O Plus fica ligado à sua conta.")).toBeInTheDocument();

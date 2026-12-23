@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Manrope", ui-sans-serif, sans-serif;
+  --font-display: "Source Serif 4", ui-serif, Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -63,42 +63,45 @@
   --volti-ocean-b: #A2CDDF;
   --volti-ocean-c: #78ADC7;
   --radius: 0.75rem;
-  --background: oklch(0.982 0.005 300);
-  --foreground: oklch(0.27 0.03 290);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.27 0.03 290);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.27 0.03 290);
-  --primary: oklch(0.49 0.17 287);
-  --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.945 0.028 298);
-  --primary-softer: oklch(0.975 0.012 300);
-  --secondary: oklch(0.96 0.015 298);
-  --secondary-foreground: oklch(0.45 0.12 287);
-  --muted: oklch(0.965 0.008 300);
-  --muted-foreground: oklch(0.47 0.03 290);
-  --subtle: oklch(0.47 0.025 290);
-  --accent: oklch(0.945 0.028 298);
-  --accent-foreground: oklch(0.5 0.15 287);
-  --mint: oklch(0.95 0.03 160);
-  --mint-foreground: oklch(0.43 0.09 160);
-  --gold: oklch(0.97 0.04 90);
-  --gold-foreground: oklch(0.43 0.1 75);
-  --peach: oklch(0.955 0.03 65);
-  --peach-foreground: oklch(0.43 0.1 55);
+  --background: #f6f1eb;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #1f4ed8;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e8eefc;
+  --primary-softer: #f5f2eb;
+  --secondary: #efeae3;
+  --secondary-foreground: #1c1917;
+  --muted: #efeae3;
+  --muted-foreground: #5c564e;
+  --subtle: #5c564e;
+  --accent: #e7f3eb;
+  --accent-foreground: #1a6b3c;
+  --mint: #e7f3eb;
+  --mint-foreground: #1a6b3c;
+  --gold: #f8efe4;
+  --gold-foreground: #ac5112;
+  --peach: #f8efe4;
+  --peach-foreground: #ac5112;
   --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.93 0.012 298);
-  --input: oklch(0.92 0.015 298);
-  --ring: oklch(0.58 0.17 287);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.45 0.03 290);
-  --sidebar-primary: oklch(0.58 0.17 287);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.945 0.028 298);
-  --sidebar-accent-foreground: oklch(0.5 0.15 287);
-  --sidebar-border: oklch(0.93 0.012 298);
-  --sidebar-ring: oklch(0.58 0.17 287);
+  --border: #e4ddd4;
+  --input: #cfc6bb;
+  --ring: #1f4ed8;
+  --progress: #2f7d4a;
+  --highlight: #f5f2eb;
+  --highlight-border: #ac5112;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #5c564e;
+  --sidebar-primary: #1f4ed8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8eefc;
+  --sidebar-accent-foreground: #1f4ed8;
+  --sidebar-border: #e4ddd4;
+  --sidebar-ring: #1f4ed8;
   --shadow-primary: 0 10px 24px -10px color-mix(in oklab, var(--primary) 60%, transparent);
   --shadow-card: 0 18px 40px -24px color-mix(in oklab, var(--primary) 35%, transparent);
 }
@@ -109,6 +112,8 @@
   }
   body {
     background-color: var(--color-background);
+    background-image: radial-gradient(circle, rgb(28 25 23 / 0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -133,6 +138,12 @@
   border-radius: calc(var(--radius) + 10px);
 }
 
+@utility card-highlight {
+  background: var(--highlight);
+  border: 1px solid var(--highlight-border);
+  border-radius: calc(var(--radius) + 4px);
+}
+
 @utility btn-primary {
   display: inline-flex;
   align-items: center;
@@ -147,6 +158,15 @@
   &:hover { filter: brightness(1.06); transform: translateY(-1px); }
   &:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 3px; }
   &:disabled { opacity: 0.6; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary {
+    transition: none;
+  }
+  .btn-primary:hover {
+    transform: none;
+  }
 }
 
 @utility btn-outline {

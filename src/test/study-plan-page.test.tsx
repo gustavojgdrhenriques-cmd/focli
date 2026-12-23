@@ -14,6 +14,7 @@ vi.mock("@tanstack/react-router", async () => {
       to,
       className,
       onClick,
+      ...rest
     }: {
       children: ReactNode;
       to: string;
@@ -27,13 +28,22 @@ vi.mock("@tanstack/react-router", async () => {
           event.preventDefault();
           onClick?.();
         }}
+        {...rest}
       >
         {children}
       </a>
     ),
+    useLocation: () => ({ pathname: "/plano-de-estudos-enem", search: {} }),
+    useNavigate: () => vi.fn(),
   };
 });
-vi.mock("@/lib/volta-store", () => ({ useVolta: () => ({ mode: "guest" }) }));
+vi.mock("@/lib/volta-store", () => ({
+  useVolta: () => ({
+    mode: "guest",
+    state: { profile: { display_name: "Visitante" } },
+    signOut: vi.fn(),
+  }),
+}));
 vi.mock("@/lib/analytics", () => ({ trackEvent: vi.fn() }));
 
 afterEach(() => {

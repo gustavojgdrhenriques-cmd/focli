@@ -8,9 +8,16 @@ const harness = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
-vi.mock("@/lib/volta-store", () => ({ useVolta: () => harness }));
+vi.mock("@/lib/volta-store", () => ({
+  useVolta: () => ({
+    ...harness,
+    state: { profile: { display_name: "Ana" } },
+    signOut: vi.fn(),
+  }),
+}));
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => harness.navigate,
+  useLocation: () => ({ pathname: "/", search: {} }),
   Link: ({
     children,
     to,
@@ -45,9 +52,7 @@ describe("ENEM homepage identity-safe entry", () => {
         "Pratique questões reais do ENEM e corrija seus erros sem perder tempo.",
       );
       expect(
-        screen.getByText(
-          "5 questões grátis por dia com conta gratuita • Funciona no celular e PC",
-        ),
+        screen.getByText("5 questões grátis por dia com conta gratuita • Funciona no celular e PC"),
       ).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(
         "href",

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
-import { EnemBrand } from "@/components/enem/ui";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { HOME_FAQ } from "@/lib/faq";
 import { useVolta } from "@/lib/volta-store";
 import "@/components/enem/study.css";
@@ -79,7 +79,6 @@ function HomeFaqAnswer({ answer }: { answer: string }) {
 export function EnemLanding() {
   const { mode, startGuest } = useVolta();
   const navigate = useNavigate();
-  const inside = mode === "guest" || mode === "user";
 
   function openStudy(to: "/questoes" | "/hoje" | "/premium") {
     if (mode === "loading") return;
@@ -95,36 +94,8 @@ export function EnemLanding() {
 
   return (
     <div className="enem-shell min-h-screen">
+      <SiteHeader />
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-14">
-        <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-[var(--enem-line)] py-3.5 sm:py-5">
-          <Link to="/" aria-label="Focli, página inicial" className="rounded-md">
-            <EnemBrand />
-          </Link>
-          <nav
-            aria-label="Seções da página"
-            className="order-3 flex w-full flex-wrap items-center gap-x-5 text-sm text-[var(--enem-muted)] md:order-none md:w-auto md:gap-x-7"
-          >
-            <a className="inline-flex min-h-11 items-center hover:underline" href="#como-funciona">
-              Como funciona
-            </a>
-            <a className="inline-flex min-h-11 items-center hover:underline" href="#questoes">
-              Questões
-            </a>
-            <Link to="/materiais" className="inline-flex min-h-11 items-center hover:underline">
-              Materiais
-            </Link>
-            <a className="inline-flex min-h-11 items-center hover:underline" href="#planos">
-              Planos
-            </a>
-          </nav>
-          <Link
-            to={inside ? "/hoje" : "/entrar"}
-            className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold"
-          >
-            {inside ? "Ir para Hoje" : "Entrar"} <ArrowRight size={16} aria-hidden />
-          </Link>
-        </header>
-
         <main id="conteudo-principal" tabIndex={-1}>
           <section
             aria-labelledby="enem-home-title"

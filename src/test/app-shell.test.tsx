@@ -42,11 +42,14 @@ vi.mock("@tanstack/react-router", () => ({
 vi.mock("@/lib/volta-store", () => ({
   useVolta: () => ({
     mode: harness.mode,
+    session: harness.mode === "user" ? { user: { id: "user-1" } } : null,
     state: { profile: { display_name: "Ana" } },
     signOut: vi.fn(),
     isPremium: false,
+    premiumError: null,
     dataError: harness.dataError,
     refreshData: vi.fn(),
+    enemPractice: null,
     startGuest: harness.startGuest,
   }),
 }));
@@ -83,8 +86,10 @@ describe("AppShell", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Carregando...");
   });
 
-  it("marca a navegação atual e encurta o convite de visitante no mobile", () => {
+  it("marca a navegação atual e mantém o menu Mais no mobile", () => {
     render(<AppShell />);
+    expect(screen.getByRole("navigation", { name: "Navegação do site" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Áreas do app" })).toBeInTheDocument();
     expect(
       screen.getAllByRole("navigation", { name: "Navegação principal" }).length,
     ).toBeGreaterThan(0);
@@ -92,17 +97,20 @@ describe("AppShell", () => {
       "aria-current",
       "page",
     );
-    expect(screen.getByText("Salvar progresso")).toBeInTheDocument();
-    expect(screen.getByText("Modo visitante · salvar progresso")).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Meu mascote" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Arena" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Jornadas" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/entrar");
+    expect(screen.queryByRole("link", { name: "Guias" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Rotina de foco" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Progresso de foco" })).not.toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: "Questões" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Caderno de Erros" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Plano de estudos" }).length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("link", { name: "Upgrade / Plus" }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "Plano de Estudos" })).toHaveAttribute(
+      "href",
+      "/plano-de-estudos-enem",
+    );
+    expect(screen.getByRole("link", { name: "Arena" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Jornadas" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Mascote" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Focli Plus" })).toHaveAttribute("href", "/premium");
     expect(screen.getByRole("button", { name: /Mais/i })).toBeInTheDocument();
   });
 
