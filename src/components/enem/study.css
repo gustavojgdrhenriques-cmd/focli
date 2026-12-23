@@ -113,6 +113,26 @@
   text-transform: uppercase;
 }
 
+.enem-kicker-plus {
+  color: var(--enem-highlight-border);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.enem-plan-card {
+  min-width: 0;
+  border: 1px solid var(--enem-line);
+  border-radius: 12px;
+  background: var(--enem-surface);
+}
+
+.enem-plan-featured {
+  border-color: var(--enem-line);
+  border-top: 3px solid var(--enem-highlight-border);
+}
+
 .enem-button {
   display: inline-flex;
   min-height: 44px;
