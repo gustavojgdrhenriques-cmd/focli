@@ -19,7 +19,7 @@ export const Route = createFileRoute("/entrar")({
         content: "Entre no Focli para continuar sua preparação para o ENEM.",
       },
       { property: "og:title", content: "Entrar — Focli" },
-      { property: "og:description", content: "Continue de onde parou com o Volti." },
+      { property: "og:description", content: "Continue de onde parou com o mascote do Focli." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       ...pageSeo("/entrar").meta,

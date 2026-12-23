@@ -274,9 +274,11 @@ describe("rendered Plus copy", () => {
     expect(screen.getByRole("button", { name: /Assinar o Plus/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Você já é Plus" })).toBeInTheDocument();
     expect(screen.getByText(/por dia no Plus/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Prévia dourado" }));
-    expect(screen.getByRole("link", { name: "Aplicar com Plus" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Mais cores no Plus")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Mascote capivara do Focli" })).toHaveAttribute(
+      "src",
+      "/mascote-capivara.webp",
+    );
+    expect(screen.queryByRole("button", { name: "Prévia dourado" })).not.toBeInTheDocument();
     expectNoPremium(view.container);
   });
 });

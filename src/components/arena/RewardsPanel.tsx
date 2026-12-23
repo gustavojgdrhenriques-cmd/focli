@@ -55,6 +55,7 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
         <Mascot
           stage={3}
           float={false}
+          alt=""
           className="pointer-events-none absolute -bottom-8 -right-6 hidden w-[160px] opacity-70 motion-reduce:opacity-80 sm:block"
         />
       </section>

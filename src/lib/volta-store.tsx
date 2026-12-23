@@ -37,7 +37,7 @@ type VoltaState = {
 const GUEST_FLAG = "volta-guest";
 const GUEST_STATE = "volta-guest-state";
 const emptyState = (name = "Visitante"): VoltaState => ({
-  profile: { display_name: name, mascot_name: "Volti", mascot_color: "lavanda" },
+  profile: { display_name: name, mascot_name: "Mascote", mascot_color: "lavanda" },
   sessions: [],
   missions: [],
   journeys: {},

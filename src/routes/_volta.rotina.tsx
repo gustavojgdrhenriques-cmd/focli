@@ -16,7 +16,10 @@ export const Route = createFileRoute("/_volta/rotina")({
   head: () => ({
     meta: [
       { title: "Rotina de foco — Focli" },
-      { name: "description", content: "Suas missões de hoje, seu nível e o Volti te esperando." },
+      {
+        name: "description",
+        content: "Suas missões de hoje, seu nível e o mascote do Focli te esperando.",
+      },
       { property: "og:title", content: "Rotina de foco — Focli" },
       { property: "og:description", content: "Não precisa fazer tudo. Só precisa começar." },
       { property: "og:type", content: "website" },
@@ -116,7 +119,13 @@ function Hoje() {
               Eu acredito em você!
             </span>
             <div className="mx-auto mt-6 aspect-square w-full max-w-[200px] rounded-full bg-primary-softer/60 p-2">
-              <Mascot stage={stage} color={state.profile.mascot_color} />
+              <Mascot
+                stage={stage}
+                color={state.profile.mascot_color}
+                loading="eager"
+                alt=""
+                className="h-full w-full"
+              />
             </div>
             <p className="mt-1 text-[0.7rem]">
               <b>{state.profile.mascot_name}</b>{" "}
