@@ -296,7 +296,7 @@ function PremiumPlans({
       {options.provider === "cakto" && (
         <div
           aria-label="Planos Plus"
-          className="mx-auto mt-8 grid max-w-5xl gap-4 text-left md:grid-cols-3"
+          className="mx-auto mt-8 grid max-w-5xl gap-4 text-left lg:grid-cols-3"
         >
           {options.offers.map((offer) => {
             const featured = offer.plan === "premium_quarterly";
