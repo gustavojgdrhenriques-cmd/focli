@@ -72,17 +72,20 @@ function practice(children: ReactNode, remote?: PracticeRemote) {
 
 function AccountMission() {
   const [attempts, setAttempts] = useState(() => readAttempts(window.localStorage, owner));
-  return practice(<Mission />, account({
-    attempts,
-    record: async (attempt) => {
-      const full = QUESTIONS.find((q) => q.id === attempt.questionId)!;
-      const saved = { ...attempt, correct: attempt.selected === full.answer };
-      const next = [...attempts, saved];
-      writeAttempts(window.localStorage, owner, next);
-      setAttempts(next);
-      return { answerIndex: full.answer, explanation: null, correct: saved.correct };
-    },
-  }));
+  return practice(
+    <Mission />,
+    account({
+      attempts,
+      record: async (attempt) => {
+        const full = QUESTIONS.find((q) => q.id === attempt.questionId)!;
+        const saved = { ...attempt, correct: attempt.selected === full.answer };
+        const next = [...attempts, saved];
+        writeAttempts(window.localStorage, owner, next);
+        setAttempts(next);
+        return { answerIndex: full.answer, explanation: null, correct: saved.correct };
+      },
+    }),
+  );
 }
 
 describe("continuidade da missão diária", () => {
@@ -110,6 +113,17 @@ describe("continuidade da missão diária", () => {
       "href",
       "/questoes?sessao=missao",
     );
+    expect(
+      screen.getByRole("heading", { name: /Missão de hoje: 5 questões do ENEM/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("5 questões grátis por dia")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Abrir caderno" })).toHaveAttribute(
+      "href",
+      "/caderno-de-erros",
+    );
+    expect(document.body.textContent).not.toMatch(/Premium/);
+    expect(document.body.textContent).not.toMatch(/professores/i);
+    expect(document.body.textContent).not.toMatch(/simulados/i);
 
     rerender(practice(<Today />, { ...remote, attempts: [answered(first), answered(third)] }));
     expect(progress()).toHaveAttribute("value", "2");

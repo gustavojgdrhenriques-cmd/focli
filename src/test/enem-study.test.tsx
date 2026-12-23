@@ -56,14 +56,22 @@ function practice(children: ReactNode, hasPlus = false, remote: PracticeRemote |
 function AccountPractice({ children, hasPlus }: { children: ReactNode; hasPlus: boolean }) {
   const [attempts, setAttempts] = useState(() => readAttempts(window.localStorage, owner));
   const remote: PracticeRemote = {
-    ready: true, error: null, hasPlus, attempts, reload: () => {},
+    ready: true,
+    error: null,
+    hasPlus,
+    attempts,
+    reload: () => {},
     record: async (attempt) => {
       const full = QUESTIONS_BY_ID.get(attempt.questionId)!;
       const saved = { ...attempt, correct: attempt.selected === full.answer };
       const next = [...attempts, saved];
       writeAttempts(window.localStorage, owner, next);
       setAttempts(next);
-      return { answerIndex: full.answer, explanation: hasPlus ? full.explanation : null, correct: saved.correct };
+      return {
+        answerIndex: full.answer,
+        explanation: hasPlus ? full.explanation : null,
+        correct: saved.correct,
+      };
     },
     solution: async (id) => {
       const full = QUESTIONS_BY_ID.get(id)!;
@@ -197,7 +205,9 @@ describe("prática do ENEM", () => {
     const explain = within(row).getByRole("button", { name: "Ver explicação" });
     expect(explain).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(explain);
-    expect(await within(row).findByRole("region", { name: /gabarito da questão/i })).toBeInTheDocument();
+    expect(
+      await within(row).findByRole("region", { name: /gabarito da questão/i }),
+    ).toBeInTheDocument();
     const material = within(row).getByRole("link", { name: "Estudar esta matéria" });
     const studyUrl = new URL(material.getAttribute("href")!, "https://focli.com.br");
     expect(studyUrl.pathname).toBe("/materiais");
@@ -465,7 +475,10 @@ describe("prática do ENEM", () => {
     expect(
       screen.getByRole("heading", { name: "Você completou as 5 questões grátis de hoje." }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/5 questões grátis por dia/)).toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/Premium/);
+    expect(document.body.textContent).not.toMatch(/10 questões gratuitas/i);
   });
 
   it("carrega a explicação Plus no servidor e permite tentar outra vez após falha", async () => {

@@ -16,7 +16,7 @@ export function ExamLibrary() {
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-xl space-y-1">
-          <h2 id="exam-library-title" className="font-display text-2xl font-extrabold">
+          <h2 id="exam-library-title" className="font-display text-2xl font-semibold">
             Provas e gabaritos
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -39,7 +39,7 @@ export function ExamLibrary() {
             <li key={exam.id} className="enem-card min-w-0 space-y-3 p-4 sm:p-5">
               <div className="space-y-1">
                 <Chip>{exam.day}º dia</Chip>
-                <h3 className="font-display text-lg font-extrabold">{exam.booklet}</h3>
+                <h3 className="font-display text-lg font-semibold">{exam.booklet}</h3>
                 <p className="text-sm font-semibold text-muted-foreground">{exam.application}</p>
               </div>
               <div className="flex flex-wrap gap-2">

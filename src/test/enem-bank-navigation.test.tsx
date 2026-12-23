@@ -72,7 +72,10 @@ it("mantém os filtros e a página ao abrir uma questão e voltar ao banco", asy
   });
 
   render(<RouterProvider router={router} />);
-  await screen.findByRole("heading", { name: "Banco de questões" });
+  await screen.findByRole("heading", { name: "Banco de questões oficiais do ENEM" });
+  expect(screen.getByText(/3\.100\+ questões/)).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Redação" })).not.toBeInTheDocument();
+  expect(document.body.textContent).not.toMatch(/Premium/);
 
   const area = screen.getByRole("combobox", { name: "Área" });
   const year = screen.getByRole("combobox", { name: "Ano" });

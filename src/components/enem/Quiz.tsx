@@ -16,7 +16,15 @@ import { SaveQuestionButton } from "./SaveQuestionButton";
 import { trackEvent, type AnalyticsUserType } from "@/lib/analytics";
 import { useVolta } from "@/lib/volta-store";
 import { enemAnsweredKey } from "@/lib/enem-catalog.functions";
-import { Chip, EnemHeading, PlusGate, Solution, SourceLinks } from "./ui";
+import {
+  AreaProgressRail,
+  Chip,
+  EnemHeading,
+  PlusGate,
+  PlusStudyCard,
+  Solution,
+  SourceLinks,
+} from "./ui";
 
 const FREE_LIMIT = 5;
 
@@ -55,12 +63,13 @@ export function Quiz({
   const previousError = attempts.some(
     (attempt) => attempt.questionId === question.id && !attempt.correct,
   );
-  const result = source === "browser" ? null : submitted ?? (!hasPlus ? (existing?.selected ?? null) : null);
-  const atLimit =
-    source === "account" && !hasPlus &&
-    (source === "account"
+  const result =
+    source === "browser" ? null : (submitted ?? (!hasPlus ? (existing?.selected ?? null) : null));
+  const usedToday =
+    source === "account"
       ? answeredToday.length
-      : new Set(answeredToday.map((attempt) => attempt.questionId)).size) >= FREE_LIMIT;
+      : new Set(answeredToday.map((attempt) => attempt.questionId)).size;
+  const atLimit = source === "account" && !hasPlus && usedToday >= FREE_LIMIT;
 
   const knownAnswer = "answer" in question ? question.answer : undefined;
   const storedAnswer = existing?.correctAnswer;
@@ -152,220 +161,256 @@ export function Quiz({
           </div>
         )}
       </div>
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2.2fr)_minmax(16rem,1fr)]">
-        <form
-          className="enem-card min-w-0 space-y-5 p-5 sm:p-8"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (source !== "account" || selected === null || result !== null || pending || !ready) return;
-            const attempt = requestAttempt ?? {
-              questionId: question.id,
-              selected,
-              correct: knownAnswer !== undefined && selected === knownAnswer,
-              at: new Date().toISOString(),
-              ...(knownAnswer !== undefined ? { correctAnswer: knownAnswer } : {}),
-            };
-            setSaveFailed(null);
-            if (source === "account") {
-              setRequestAttempt(attempt);
-              setPending(true);
-            }
-            const failed = (cause?: unknown) => {
-              if (cause instanceof PendingAttemptConflict) {
-                setSelected(cause.selected);
-                setRequestAttempt({
-                  ...attempt,
-                  selected: cause.selected,
-                  correct: knownAnswer !== undefined && cause.selected === knownAnswer,
-                });
+      <div className="enem-study-grid">
+        <div className="min-w-0 space-y-5">
+          <form
+            className="enem-card enem-quiz min-w-0 space-y-5 p-5 sm:p-8"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (source !== "account" || selected === null || result !== null || pending || !ready)
+                return;
+              const attempt = requestAttempt ?? {
+                questionId: question.id,
+                selected,
+                correct: knownAnswer !== undefined && selected === knownAnswer,
+                at: new Date().toISOString(),
+                ...(knownAnswer !== undefined ? { correctAnswer: knownAnswer } : {}),
+              };
+              setSaveFailed(null);
+              if (source === "account") {
+                setRequestAttempt(attempt);
+                setPending(true);
               }
-              setSaveFailed(
-                source === "account"
-                  ? cause instanceof Error
-                    ? cause.message
-                    : "Não foi possível confirmar o envio. Tente novamente para salvar a mesma resposta."
-                  : "O navegador não conseguiu salvar esta tentativa. Tente novamente.",
-              );
-              setPending(false);
-            };
-            const confirmed = (saved: boolean | PracticeCorrection) => {
-              if (!saved) return failed();
-              if (typeof saved !== "boolean") setCorrection(saved);
-              setSubmitted(attempt.selected);
-              setPending(false);
-              const isCorrect = typeof saved === "boolean" ? attempt.correct : saved.correct;
-              const countedToday =
-                source === "account"
-                  ? answeredToday.length
-                  : new Set(answeredToday.map((item) => item.questionId)).size;
-              const alreadyCounted =
-                source !== "account" &&
-                answeredToday.some((item) => item.questionId === attempt.questionId);
-              const dailyCount = alreadyCounted ? countedToday : countedToday + 1;
-              trackEvent("enem_question_answered", {
-                user_type: source === "account" ? "authenticated" : "guest",
-                area: question.area,
-                is_correct: isCorrect,
-                daily_count: dailyCount,
-              });
-              if (source === "account") void refreshAccountProgress?.();
-            };
-            try {
-              const saved = record(attempt, requestId);
-              if (typeof saved === "boolean") confirmed(saved);
-              else void saved.then(confirmed, failed);
-            } catch (cause) {
-              failed(cause);
-            }
-          }}
-        >
-          <EnemHeading label={origin(question)} title={question.title} />
-          {question.prompt ? (
-            <>
-              <p className="text-xs text-muted-foreground">
-                Enunciado resumido · Consulte a prova para ler o original.
-              </p>
-              {question.passage && (
-                <p
-                  lang={
-                    question.subject === "Inglês"
-                      ? "en"
-                      : question.subject === "Espanhol"
-                        ? "es"
-                        : undefined
-                  }
-                  className="max-w-[65ch] border-l-2 border-[var(--enem-line)] pl-4 leading-relaxed"
-                >
-                  {question.passage}
+              const failed = (cause?: unknown) => {
+                if (cause instanceof PendingAttemptConflict) {
+                  setSelected(cause.selected);
+                  setRequestAttempt({
+                    ...attempt,
+                    selected: cause.selected,
+                    correct: knownAnswer !== undefined && cause.selected === knownAnswer,
+                  });
+                }
+                setSaveFailed(
+                  source === "account"
+                    ? cause instanceof Error
+                      ? cause.message
+                      : "Não foi possível confirmar o envio. Tente novamente para salvar a mesma resposta."
+                    : "O navegador não conseguiu salvar esta tentativa. Tente novamente.",
+                );
+                setPending(false);
+              };
+              const confirmed = (saved: boolean | PracticeCorrection) => {
+                if (!saved) return failed();
+                if (typeof saved !== "boolean") setCorrection(saved);
+                setSubmitted(attempt.selected);
+                setPending(false);
+                const isCorrect = typeof saved === "boolean" ? attempt.correct : saved.correct;
+                const countedToday =
+                  source === "account"
+                    ? answeredToday.length
+                    : new Set(answeredToday.map((item) => item.questionId)).size;
+                const alreadyCounted =
+                  source !== "account" &&
+                  answeredToday.some((item) => item.questionId === attempt.questionId);
+                const dailyCount = alreadyCounted ? countedToday : countedToday + 1;
+                trackEvent("enem_question_answered", {
+                  user_type: source === "account" ? "authenticated" : "guest",
+                  area: question.area,
+                  is_correct: isCorrect,
+                  daily_count: dailyCount,
+                });
+                if (source === "account") void refreshAccountProgress?.();
+              };
+              try {
+                const saved = record(attempt, requestId);
+                if (typeof saved === "boolean") confirmed(saved);
+                else void saved.then(confirmed, failed);
+              } catch (cause) {
+                failed(cause);
+              }
+            }}
+          >
+            <EnemHeading label={origin(question)} title={question.title} />
+            {question.prompt ? (
+              <>
+                <p className="text-xs text-muted-foreground">
+                  Enunciado resumido · Consulte a prova para ler o original.
                 </p>
-              )}
-              <p className="max-w-[65ch] leading-relaxed">{question.prompt}</p>
-              {question.note && <p className="rounded-xl bg-muted p-3 text-sm">{question.note}</p>}
-            </>
-          ) : (
-            <div className="space-y-2.5 rounded-xl bg-muted p-4">
-              <p className="text-sm leading-relaxed">
-                Leia a questão {question.number} na página {question.page} do caderno oficial.
-                Depois, volte e marque a letra escolhida.
-              </p>
-              <SourceLinks question={question} includeKey={false} />
-            </div>
-          )}
-          <fieldset className="space-y-2.5" disabled={source !== "account" || result !== null || choicesLocked}>
-            <legend className="sr-only">Escolha uma alternativa</legend>
-            {question.options.map((option, index) => {
-              const chosen = (result ?? selected) === index;
-              const state =
-                result !== null && index === answerIndex
-                  ? "correct"
-                  : result !== null && chosen
-                    ? "incorrect"
-                    : chosen
-                      ? "selected"
-                      : "default";
-              return (
-                <label
-                  key={option}
-                  data-state={state}
-                  className="enem-option flex min-h-12 flex-wrap items-center gap-2.5 px-3 py-2.5 has-[input:enabled]:cursor-pointer"
-                >
-                  <input
-                    type="radio"
-                    name={name}
-                    checked={chosen}
-                    onChange={() => setSelected(index)}
-                    className="size-4 shrink-0"
-                  />
-                  <span className="rounded-md bg-muted px-2 py-1 text-sm font-bold">
-                    {String.fromCharCode(65 + index)}
-                  </span>
-                  <span className="min-w-0 flex-1">{option}</span>
-                  {state === "correct" && (
-                    <Chip>
-                      <Check size={14} aria-hidden /> Gabarito
-                    </Chip>
-                  )}
-                  {state === "incorrect" && (
-                    <Chip>
-                      <X size={14} aria-hidden /> Sua resposta
-                    </Chip>
-                  )}
-                </label>
-              );
-            })}
-          </fieldset>
-          {source !== "account" ? (
-            <section className="space-y-3" aria-label="Correção com conta gratuita">
-              <p>Entre ou crie uma conta gratuita para verificar sua resposta.</p>
-              <div className="flex flex-wrap gap-3">
-                <Link to="/cadastro" search={{ next: "/questoes?sessao=missao" }} className="enem-button">
-                  Criar conta gratuita
-                </Link>
-                <Link to="/entrar" search={{ next: "/questoes?sessao=missao" }} className="enem-button enem-button-secondary">
-                  Já tenho conta
-                </Link>
-              </div>
-            </section>
-          ) : result === null ? (
-            <button type="submit" className="enem-button" disabled={selected === null || pending}>
-              {pending
-                ? "Salvando resposta…"
-                : saveFailed
-                  ? "Tentar salvar novamente"
-                  : `Verificar ${retry ? "nova tentativa" : "resposta"} →`}
-            </button>
-          ) : (
-            <div role="status" className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-bold">
-                {result === answerIndex
-                  ? "Você acertou!"
-                  : (correction ? correction.explanation?.length : question.explanation.length)
-                    ? "Veja como resolver na explicação."
-                    : "Confira a alternativa do gabarito oficial."}
-              </span>
-              {onNext && (
-                <button type="button" className="enem-button" onClick={onNext}>
-                  Continuar →
-                </button>
-              )}
-              {retry && (
-                <>
-                  {reviewFilters && submitted !== null && (
-                    <ReviewNext questionId={question.id} filters={reviewFilters} />
-                  )}
-                  <Link
-                    {...notebookReturn}
-                    className={reviewFilters ? "enem-button enem-button-secondary" : "enem-button"}
+                {question.passage && (
+                  <p
+                    lang={
+                      question.subject === "Inglês"
+                        ? "en"
+                        : question.subject === "Espanhol"
+                          ? "es"
+                          : undefined
+                    }
+                    className="max-w-[65ch] border-l-2 border-[var(--enem-line)] pl-4 leading-relaxed"
                   >
-                    Voltar ao caderno →
+                    {question.passage}
+                  </p>
+                )}
+                <p className="max-w-[65ch] leading-relaxed">{question.prompt}</p>
+                {question.note && (
+                  <p className="rounded-xl bg-muted p-3 text-sm">{question.note}</p>
+                )}
+              </>
+            ) : (
+              <div className="space-y-2.5 rounded-xl bg-muted p-4">
+                <p className="text-sm leading-relaxed">
+                  Leia a questão {question.number} na página {question.page} do caderno oficial.
+                  Depois, volte e marque a letra escolhida.
+                </p>
+                <SourceLinks question={question} includeKey={false} />
+              </div>
+            )}
+            {source !== "account" && (
+              <section className="space-y-3" aria-label="Correção com conta gratuita">
+                <p>
+                  Entre ou crie uma conta gratuita para marcar a alternativa e verificar sua
+                  resposta.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/cadastro"
+                    search={{ next: "/questoes?sessao=missao" }}
+                    className="enem-button"
+                  >
+                    Criar conta gratuita
                   </Link>
-                </>
-              )}
-            </div>
-          )}
-          {saveFailed && (
-            <p
-              role="alert"
-              className="border-l-2 border-foreground bg-muted py-2 pl-3 text-sm font-medium"
+                  <Link
+                    to="/entrar"
+                    search={{ next: "/questoes?sessao=missao" }}
+                    className="enem-button enem-button-secondary"
+                  >
+                    Já tenho conta
+                  </Link>
+                </div>
+              </section>
+            )}
+            <fieldset
+              className="space-y-2.5"
+              disabled={source !== "account" || result !== null || choicesLocked}
             >
-              {saveFailed}
-            </p>
+              <legend className="sr-only">Escolha uma alternativa</legend>
+              {question.options.map((option, index) => {
+                const chosen = (result ?? selected) === index;
+                const state =
+                  result !== null && index === answerIndex
+                    ? "correct"
+                    : result !== null && chosen
+                      ? "incorrect"
+                      : chosen
+                        ? "selected"
+                        : "default";
+                return (
+                  <label
+                    key={option}
+                    data-state={state}
+                    className="enem-option flex min-h-12 flex-wrap items-center gap-2.5 px-3 py-2.5 has-[input:enabled]:cursor-pointer has-[input:focus-visible]:outline has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-[var(--enem-blue)]"
+                  >
+                    <input
+                      type="radio"
+                      name={name}
+                      checked={chosen}
+                      onChange={() => setSelected(index)}
+                      className="size-4 shrink-0"
+                    />
+                    <span className="rounded-md bg-muted px-2 py-1 text-sm font-bold">
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    <span className="min-w-0 flex-1">{option}</span>
+                    {state === "correct" && (
+                      <Chip>
+                        <Check size={14} aria-hidden /> Gabarito
+                      </Chip>
+                    )}
+                    {state === "incorrect" && (
+                      <Chip>
+                        <X size={14} aria-hidden /> Sua resposta
+                      </Chip>
+                    )}
+                  </label>
+                );
+              })}
+            </fieldset>
+            {source !== "account" ? null : result === null ? (
+              <button type="submit" className="enem-button" disabled={selected === null || pending}>
+                {pending
+                  ? "Salvando resposta…"
+                  : saveFailed
+                    ? "Tentar salvar novamente"
+                    : `Verificar ${retry ? "nova tentativa" : "resposta"} →`}
+              </button>
+            ) : (
+              <div role="status" className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-bold">
+                  {result === answerIndex
+                    ? "Você acertou!"
+                    : (correction ? correction.explanation?.length : question.explanation.length)
+                      ? "Veja como resolver na explicação."
+                      : "Confira a alternativa do gabarito oficial."}
+                </span>
+                {onNext && (
+                  <button type="button" className="enem-button" onClick={onNext}>
+                    Continuar →
+                  </button>
+                )}
+                {retry && (
+                  <>
+                    {reviewFilters && submitted !== null && (
+                      <ReviewNext questionId={question.id} filters={reviewFilters} />
+                    )}
+                    <Link
+                      {...notebookReturn}
+                      className={
+                        reviewFilters ? "enem-button enem-button-secondary" : "enem-button"
+                      }
+                    >
+                      Voltar ao caderno →
+                    </Link>
+                  </>
+                )}
+              </div>
+            )}
+            {saveFailed && (
+              <p
+                role="alert"
+                className="border-l-2 border-foreground bg-muted py-2 pl-3 text-sm font-medium"
+              >
+                {saveFailed}
+              </p>
+            )}
+          </form>
+          {result !== null && (
+            <Solution question={question} selected={result} correction={solution} />
           )}
-        </form>
-        {result !== null ? (
-          <Solution question={question} selected={result} correction={solution} />
-        ) : (
-          <aside className="enem-card space-y-3 p-5">
+        </div>
+        <aside className="min-w-0 space-y-4">
+          <section className="enem-card space-y-3 p-5">
             <p className="enem-kicker">Questão oficial</p>
-            <h2 className="font-display text-xl font-extrabold">Sobre esta questão</h2>
+            <h2 className="font-display text-xl font-semibold">Sobre esta questão</h2>
             <p className="text-sm text-muted-foreground">
               {question.subject && question.subject !== question.area
                 ? question.area + " · " + question.subject
                 : question.area}
             </p>
-            {question.prompt && <SourceLinks question={question} includeKey={false} />}
-          </aside>
-        )}
+            {question.prompt && <SourceLinks question={question} includeKey={result !== null} />}
+            <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
+              {hasPlus
+                ? "No Plus, a prática no banco disponível é ilimitada."
+                : `${usedToday} de ${FREE_LIMIT} questões grátis respondidas hoje.`}
+            </p>
+            {!hasPlus && (
+              <p className="text-xs leading-relaxed text-[var(--enem-muted)]">
+                O plano gratuito inclui 5 questões grátis por dia. A correção pelo gabarito pede
+                conta gratuita.
+              </p>
+            )}
+          </section>
+          <AreaProgressRail />
+          <PlusStudyCard />
+        </aside>
       </div>
       {!onNext && <RelatedPractice question={question} bankView={bankView} />}
     </div>
@@ -406,24 +451,23 @@ function DailyLimitPaywall({
     trackEvent("free_limit_reached", { user_type: userType, trigger: "daily_limit" });
   }, [userType]);
   return (
-    <div className="space-y-5">
-      <section className="enem-hero space-y-4 rounded-xl p-6 sm:p-8">
-        <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+    <div className="enem-study-grid">
+      <section className="enem-card space-y-4 p-6 sm:p-8">
+        <h2 className="font-display text-2xl font-semibold sm:text-3xl">
           Você completou as 5 questões grátis de hoje.
         </h2>
-        <p className="max-w-xl leading-relaxed text-[color:var(--enem-inverse-muted)]">
-          Não esfrie seu ritmo: libere prática ilimitada, explicações detalhadas e refaça seus erros
-          agora.
+        <p className="max-w-xl leading-relaxed text-[var(--enem-muted)]">
+          O plano gratuito inclui 5 questões grátis por dia. No Plus, a prática no banco disponível
+          é ilimitada, com comentários disponíveis e o Caderno de Erros.
         </p>
-        <Link
-          to="/premium"
-          search={{ origem: "daily_limit" }}
-          className="enem-button enem-button-inverse"
-        >
-          Liberar Focli Plus (Pix ou Cartão)
+        <Link to="/premium" search={{ origem: "daily_limit" }} className="enem-button">
+          Conhecer o Focli Plus
         </Link>
       </section>
-      {extra}
+      <aside className="min-w-0 space-y-4">
+        {extra}
+        <PlusStudyCard />
+      </aside>
     </div>
   );
 }
@@ -544,6 +588,11 @@ function MissionSession({
           max={mission.length}
           aria-label="Progresso da missão diária"
         />
+        {!hasPlus && (
+          <p className="text-xs text-[var(--enem-muted)]">
+            5 questões grátis por dia no plano gratuito.
+          </p>
+        )}
       </div>
       <Quiz
         key={current.id}

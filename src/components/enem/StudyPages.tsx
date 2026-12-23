@@ -25,16 +25,17 @@ import { useSavedQuestions } from "@/lib/enem/saved-questions";
 import { useVolta } from "@/lib/volta-store";
 import { PracticeFeedback, usePractice, type PracticeSolution } from "./PracticeContext";
 import { SaveQuestionButton } from "./SaveQuestionButton";
-import { Chip, EnemHeading, FilterBar, PlusGate, Solution } from "./ui";
+import {
+  AreaProgressRail,
+  Chip,
+  EnemHeading,
+  FilterBar,
+  PlusGate,
+  PlusStudyCard,
+  Solution,
+} from "./ui";
 
 const EMPTY_FILTERS: Filters = { query: "", area: "", subject: "", year: "", application: "" };
-const AREA_SYMBOLS = ["÷", "Aa", "↗", "◎"];
-const AREA_DETAILS = [
-  "Porcentagem e funções",
-  "Interpretação e idiomas",
-  "Biologia, Física e Química",
-  "História, sociedade e geografia",
-];
 const BANK_PAGE_SIZE = 20;
 
 export function Today() {
@@ -86,83 +87,95 @@ export function Today() {
     );
   }
 
+  const answeredIds = new Set(progress.answered.map((attempt) => attempt.questionId));
+  const todayTitle = exhausted
+    ? "Você explorou o banco disponível"
+    : progress.finished
+      ? "Missão de hoje concluída"
+      : progress.limitReached
+        ? "Você já praticou hoje"
+        : "Missão de hoje: 5 questões do ENEM em ~10 min";
+  const todayDescription = exhausted
+    ? "Você já respondeu às questões disponíveis. O banco continua em expansão."
+    : progress.finished
+      ? "Você concluiu a missão de hoje. Confira seu resumo."
+      : progress.limitReached
+        ? "Você atingiu o limite gratuito de 5 questões grátis por dia. Volte amanhã ou pratique mais com o Plus."
+        : progress.completed > 0
+          ? "Continue de onde parou. Uma questão por vez, com prova e gabarito do Inep."
+          : "A missão abre no navegador, com referência de prova e gabarito do Inep. Para marcar a resposta e ver a correção, entre com uma conta gratuita.";
+
   return (
-    <div className="space-y-8 sm:space-y-10">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <EnemHeading
-          label="Missão diária"
-          title={firstName ? `Oi, ${firstName}! Bora praticar?` : "Seu próximo acerto começa aqui."}
-          description={
-            exhausted
-              ? "Você já respondeu às questões disponíveis. O banco continua em expansão."
-              : progress.finished
-                ? "Você concluiu a missão de hoje. Confira seu resumo."
-                : progress.limitReached
-                  ? "Você atingiu o limite gratuito de respostas de hoje."
-                  : progress.completed > 0
-                    ? "Continue de onde parou. Uma questão por vez."
-                    : "A missão de hoje já está pronta."
-          }
-        />
-        <Chip>
-          {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
-        </Chip>
-      </div>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.75fr)_minmax(15rem,1fr)]">
-        <section className="enem-hero rounded-xl p-6 sm:p-8">
-          <div className="space-y-4">
-            <p className="enem-kicker">Sua missão de hoje</p>
-            <h2 className="font-display text-[28px] font-extrabold leading-tight sm:text-[32px]">
-              {exhausted
-                ? "Você explorou o banco disponível"
-                : progress.finished
-                  ? "Missão de hoje concluída!"
-                  : progress.limitReached
-                    ? "Você já praticou hoje"
-                    : "Do cálculo à interpretação."}
-            </h2>
-            <p className="max-w-lg leading-relaxed text-[color:var(--enem-inverse-muted)]">
-              {exhausted
-                ? "Consulte as provas oficiais e acompanhe as próximas questões do catálogo."
-                : progress.finished
-                  ? "Mais uma missão no seu histórico. Seus erros também podem virar revisão."
-                  : progress.limitReached
-                    ? "As respostas no banco também contam no limite diário. Volte amanhã ou pratique mais com o Plus."
-                    : "Resolva questões que já caíram nas quatro áreas objetivas do ENEM."}
+    <div className="enem-study-grid">
+      <div className="min-w-0 space-y-6">
+        <header className="max-w-xl space-y-3">
+          <p className="enem-kicker">Rotina diária · ENEM</p>
+          <h1 className="font-display text-[clamp(2rem,4.6vw,3.15rem)] leading-[1.08] font-semibold tracking-[-0.04em] text-balance">
+            {todayTitle}
+          </h1>
+          {firstName && (
+            <p className="text-sm text-[var(--enem-muted)]">
+              Oi, {firstName}. Sua missão já está pronta.
             </p>
-            <div className="flex flex-wrap gap-2">
-              {!exhausted && <Chip>{mission.length} questões</Chip>}
-              {!exhausted && !progress.finished && !progress.limitReached && (
-                <Chip>≈ 10 minutos</Chip>
-              )}
-            </div>
-            {!exhausted && (
-              <div className="max-w-lg space-y-2 py-1">
-                <p className="text-sm text-[color:var(--enem-inverse-muted)]">
-                  {progress.completed} de {mission.length} questões respondidas na missão
-                </p>
-                <progress
-                  className="enem-mission-progress"
-                  value={progress.completed}
-                  max={mission.length}
-                  aria-label="Progresso da missão diária"
-                />
-              </div>
-            )}
-            <Link
-              to="/questoes"
-              search={exhausted ? {} : { sessao: "missao" }}
-              className="enem-button enem-button-inverse w-full sm:w-fit"
-            >
-              {missionAction} <ArrowRight size={16} aria-hidden />
-            </Link>
+          )}
+          <p className="text-base leading-relaxed text-[var(--enem-muted)]">{todayDescription}</p>
+        </header>
+        <div className="flex flex-wrap gap-2">
+          <Chip>5 questões grátis por dia</Chip>
+          {!exhausted && !progress.finished && !progress.limitReached && <Chip>≈ 10 minutos</Chip>}
+          <Chip>
+            {streak} {streak === 1 ? "dia seguido" : "dias seguidos"}
+          </Chip>
+        </div>
+        {!exhausted && (
+          <div className="max-w-lg space-y-2">
+            <p className="text-sm text-[var(--enem-muted)]">
+              {progress.completed} de {mission.length} questões respondidas na missão
+            </p>
+            <progress
+              className="enem-mission-progress"
+              value={progress.completed}
+              max={mission.length}
+              aria-label="Progresso da missão diária"
+            />
           </div>
-        </section>
-        <section className="enem-card space-y-4 p-6 sm:p-8">
+        )}
+        <div>
+          <Link
+            to="/questoes"
+            search={exhausted ? {} : { sessao: "missao" }}
+            className="enem-button w-full sm:w-fit"
+          >
+            {missionAction} <ArrowRight size={16} aria-hidden />
+          </Link>
+          <p className="mt-3 text-xs text-[var(--enem-muted)]">
+            {source === "account"
+              ? "A missão usa o dia de São Paulo da sua conta."
+              : "Você pode abrir a missão no navegador. A correção pelo gabarito pede conta gratuita."}
+          </p>
+        </div>
+        <ul className="space-y-2.5 border-t border-[var(--enem-line)] pt-6 text-sm leading-relaxed text-[var(--enem-muted)]">
+          <li className="flex items-start gap-2.5">
+            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <span>Questões selecionadas de edições recentes do ENEM</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <span>Gabarito oficial do Inep e estatísticas de acerto</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <span>Comentários disponíveis no Plus, depois de responder</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <Check size={16} className="mt-0.5 shrink-0 text-[var(--enem-progress)]" aria-hidden />
+            <span>Estudo focado, uma questão por vez</span>
+          </li>
+        </ul>
+        <section className="enem-card space-y-3 p-5">
           <p className="enem-kicker">Constância, sem pressa</p>
-          <h2 className="font-display text-[26px] font-extrabold">Sua semana.</h2>
-          <p className="text-sm text-muted-foreground">Cada dia de prática conta.</p>
-          <ol aria-label="Dias de prática na semana" className="grid grid-cols-7 gap-1.5 py-2">
+          <h2 className="font-display text-xl font-semibold">Sua semana</h2>
+          <ol aria-label="Dias de prática na semana" className="grid grid-cols-7 gap-1.5 py-1">
             {week.map((day) => (
               <li
                 key={day.key}
@@ -188,48 +201,39 @@ export function Today() {
           />
         </section>
       </div>
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-[22px] font-extrabold">Escolha o que praticar</h2>
-          <Link
-            to="/questoes"
-            className="enem-link inline-flex min-h-11 items-center text-sm font-semibold"
-          >
-            Ver banco de questões
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {AREAS.map((area, index) => (
-            <Link
-              key={area}
-              to="/questoes"
-              search={{ area }}
-              className="flex min-w-0 flex-col items-start gap-2 border-t border-border py-4 hover:border-foreground"
-            >
-              <span className="mb-1 font-serif text-2xl leading-none" aria-hidden>
-                {AREA_SYMBOLS[index]}
-              </span>
-              <span className="font-bold">{area}</span>
-              <span className="text-sm text-muted-foreground">{AREA_DETAILS[index]}</span>
-              <span className="enem-link mt-auto pt-2 text-sm font-semibold" aria-hidden>
-                Praticar →
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <section className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-6">
-        <div className="space-y-2">
-          <p className="enem-kicker">Focli Plus</p>
-          <h2 className="text-lg font-bold">Um erro também pode ser um começo.</h2>
-          <p className="text-sm text-muted-foreground">
-            Confira os comentários disponíveis e refaça questões no Caderno de Erros.
-          </p>
-        </div>
-        <Link to="/caderno-de-erros" className="enem-button enem-button-secondary">
-          Abrir caderno
-        </Link>
-      </section>
+      <aside className="min-w-0 space-y-4">
+        <section className="enem-card p-5 sm:p-6" aria-labelledby="hoje-mission-preview-title">
+          <p className="enem-kicker">Preview da missão de hoje</p>
+          <h2 id="hoje-mission-preview-title" className="sr-only">
+            Questões da missão de hoje
+          </h2>
+          {exhausted ? (
+            <p className="mt-4 text-sm text-[var(--enem-muted)]">
+              Não há questões pendentes na missão de hoje.
+            </p>
+          ) : (
+            <ol className="mt-4 divide-y divide-[var(--enem-line)]">
+              {mission.map((question, index) => (
+                <li key={question.id} className="flex items-start justify-between gap-3 py-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold">
+                      {String(index + 1).padStart(2, "0")} · {question.area} · ENEM {question.year}
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--enem-muted)]">
+                      [{question.booklet} · Q. {question.number}]
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-xs font-semibold text-[var(--enem-muted)]">
+                    {answeredIds.has(question.id) ? "Respondida" : "Disponível"}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+        <AreaProgressRail />
+        <PlusStudyCard />
+      </aside>
     </div>
   );
 }
@@ -297,186 +301,262 @@ export function Bank({
   const visibleResults = results;
   const years = list.data?.years ?? [];
   return (
-    <div className="space-y-5">
-      <EnemHeading
-        label="Banco oficial / Inep"
-        title="Banco de questões"
-        description="Filtre as provas do ENEM por matéria, edição e aplicação."
-      />
-      <Link
-        to="/materiais"
-        hash="provas-e-gabaritos"
-        className="enem-link inline-flex min-h-11 items-center gap-2 text-sm font-bold"
-      >
-        <BookOpen size={16} aria-hidden /> Provas e gabaritos completos
-      </Link>
-      <SupplementalQuestions />
-      <FilterBar
-        filters={filters}
-        setFilters={(next) =>
-          onViewChange({
-            ...view,
-            filters: { ...next, commented: next.commented ?? false },
-            page: 1,
-          })
-        }
-        years={years}
-        additionalOptions={
-          <>
-            <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
-              <input
-                type="checkbox"
-                checked={inAppPrompt}
-                onChange={(event) =>
-                  onViewChange({ ...view, inAppPrompt: event.target.checked, page: 1 })
-                }
-                className="size-4"
-              />
-              Com enunciado no Focli
-            </label>
-            <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
-              <input
-                ref={savedFilter}
-                type="checkbox"
-                checked={savedOnly}
-                onChange={(event) =>
-                  onViewChange({ ...view, savedOnly: event.target.checked, page: 1 })
-                }
-                className="size-4"
-              />
-              Salvas
-            </label>
-          </>
-        }
-      >
-        <label className="enem-filter">
-          Dia
-          <select
-            value={day}
-            onChange={(event) => onViewChange({ ...view, day: event.target.value, page: 1 })}
-          >
-            <option value="">Ambos os dias</option>
-            <option value="1">1º dia</option>
-            <option value="2">2º dia</option>
-          </select>
-        </label>
-        <label className="enem-filter">
-          Status
-          <select
-            value={status}
-            onChange={(event) => onViewChange({ ...view, status: event.target.value, page: 1 })}
-          >
-            <option value="">Todas</option>
-            <option value="new">Não respondidas</option>
-            <option value="answered">Respondidas</option>
-          </select>
-        </label>
-      </FilterBar>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-[22px] font-extrabold">
-          {savedOnly ? "Questões salvas" : "Questões para praticar"}
-        </h2>
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-          {list.data?.total ?? 0} de {list.data?.catalogSize ?? 0} questões
-        </p>
-      </div>
-      {savedOnly && (
-        <p className="text-sm text-muted-foreground">
-          Suas questões salvas ficam disponíveis neste navegador.
-        </p>
-      )}
-      {(list.data?.total ?? 0) === 0 && (
-        <div className="enem-card space-y-3 p-5 text-sm">
-          <p>
-            {savedOnly && savedQuestions.size === 0
-              ? "Você ainda não salvou nenhuma questão."
-              : "Nenhuma questão corresponde aos filtros. Tente escolher a área em vez da matéria."}
+    <div className="enem-study-grid">
+      <div className="min-w-0 space-y-5">
+        <header className="max-w-3xl space-y-2.5">
+          <p className="enem-kicker">Banco oficial / Inep</p>
+          <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+            Banco de questões oficiais do ENEM
+          </h1>
+          <p className="leading-relaxed text-[var(--enem-muted)]">
+            3.100+ questões com referência e link para prova e gabarito do Inep. A correção pelo
+            gabarito pede conta gratuita.
           </p>
-          {savedOnly && (
+        </header>
+        <div
+          className="flex flex-wrap gap-x-4 gap-y-1 border-b border-[var(--enem-line)]"
+          role="group"
+          aria-label="Filtrar por área"
+        >
+          {["", ...AREAS].map((area) => (
             <button
+              key={area || "todas"}
               type="button"
-              className="enem-button enem-button-secondary"
-              onClick={() => {
-                savedFilter.current?.focus();
-                onViewChange({ ...view, savedOnly: false, page: 1 });
-              }}
+              className="enem-area-tab"
+              aria-pressed={filters.area === area}
+              onClick={() =>
+                onViewChange({
+                  ...view,
+                  filters: { ...filters, area, subject: "" },
+                  page: 1,
+                })
+              }
             >
-              Mostrar também as demais questões
+              {area || "Todas"}
             </button>
-          )}
+          ))}
         </div>
-      )}
-      <ul className="divide-y divide-border border-y border-border">
-        {visibleResults.map((question) => {
-          const attempt = latest.get(question.id);
-          return (
-            <li
-              key={question.id}
-              className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-5"
+        <Link
+          to="/materiais"
+          hash="provas-e-gabaritos"
+          className="enem-link inline-flex min-h-11 items-center gap-2 text-sm font-bold"
+        >
+          <BookOpen size={16} aria-hidden /> Provas e gabaritos completos
+        </Link>
+        <SupplementalQuestions />
+        <FilterBar
+          filters={filters}
+          setFilters={(next) =>
+            onViewChange({
+              ...view,
+              filters: { ...next, commented: next.commented ?? false },
+              page: 1,
+            })
+          }
+          years={years}
+          additionalOptions={
+            <>
+              <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
+                <input
+                  type="checkbox"
+                  checked={inAppPrompt}
+                  onChange={(event) =>
+                    onViewChange({ ...view, inAppPrompt: event.target.checked, page: 1 })
+                  }
+                  className="size-4"
+                />
+                Com enunciado no Focli
+              </label>
+              <label className="flex min-h-11 w-fit cursor-pointer items-center gap-2 text-sm font-semibold">
+                <input
+                  ref={savedFilter}
+                  type="checkbox"
+                  checked={savedOnly}
+                  onChange={(event) =>
+                    onViewChange({ ...view, savedOnly: event.target.checked, page: 1 })
+                  }
+                  className="size-4"
+                />
+                Salvas
+              </label>
+            </>
+          }
+        >
+          <label className="enem-filter">
+            Dia
+            <select
+              value={day}
+              onChange={(event) => onViewChange({ ...view, day: event.target.value, page: 1 })}
             >
-              <div className="min-w-0 basis-full space-y-1.5 lg:basis-auto lg:flex-1">
+              <option value="">Ambos os dias</option>
+              <option value="1">1º dia</option>
+              <option value="2">2º dia</option>
+            </select>
+          </label>
+          <label className="enem-filter">
+            Status
+            <select
+              value={status}
+              onChange={(event) => onViewChange({ ...view, status: event.target.value, page: 1 })}
+            >
+              <option value="">Todas</option>
+              <option value="new">Não respondidas</option>
+              <option value="answered">Respondidas</option>
+            </select>
+          </label>
+        </FilterBar>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-[22px] font-semibold">
+            {savedOnly ? "Questões salvas" : "Questões para praticar"}
+          </h2>
+          <p aria-live="polite" className="text-sm text-muted-foreground">
+            {list.data?.total ?? 0} de {list.data?.catalogSize ?? 0} questões
+          </p>
+        </div>
+        {savedOnly && (
+          <p className="text-sm text-muted-foreground">
+            Suas questões salvas ficam disponíveis neste navegador.
+          </p>
+        )}
+        {(list.data?.total ?? 0) === 0 && (
+          <div className="enem-card space-y-3 p-5 text-sm">
+            <p>
+              {savedOnly && savedQuestions.size === 0
+                ? "Você ainda não salvou nenhuma questão."
+                : "Nenhuma questão corresponde aos filtros. Tente escolher a área em vez da matéria."}
+            </p>
+            {savedOnly && (
+              <button
+                type="button"
+                className="enem-button enem-button-secondary"
+                onClick={() => {
+                  savedFilter.current?.focus();
+                  onViewChange({ ...view, savedOnly: false, page: 1 });
+                }}
+              >
+                Mostrar também as demais questões
+              </button>
+            )}
+          </div>
+        )}
+        <ul className="space-y-3">
+          {visibleResults.map((question) => {
+            const attempt = latest.get(question.id);
+            return (
+              <li key={question.id} className="enem-question-card space-y-3 p-4 sm:p-5">
+                <p className="text-xs leading-relaxed text-[var(--enem-muted)]">
+                  {origin(question)} · {question.area}
+                </p>
                 <h3 className="text-lg font-bold">{question.title}</h3>
-                <p className="text-sm text-muted-foreground">{origin(question)}</p>
+                {question.prompt && (
+                  <p className="line-clamp-3 text-sm leading-relaxed text-[var(--enem-ink)]">
+                    {question.prompt}
+                  </p>
+                )}
                 {question.topic && <p className="text-sm font-semibold">{question.topic}</p>}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+                  <a className="enem-source" href={question.exam} target="_blank" rel="noreferrer">
+                    Prova oficial Inep
+                  </a>
+                  <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
+                    Gabarito oficial
+                  </a>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
                   <Chip>{question.subject ?? question.area}</Chip>
                   {!question.prompt && <Chip>Enunciado no PDF</Chip>}
                   {hasReviewedExplanation(question) && <Chip>Comentada</Chip>}
                   <Chip>{attempt ? "Respondida" : "Não respondida"}</Chip>
                 </div>
-              </div>
-              <div className="flex flex-wrap items-start gap-2">
-                <Link
-                  to="/questoes"
-                  search={{ questao: question.id }}
-                  state={{ focliEnemBank: { ...view, page: currentPage } }}
-                  className="enem-button enem-button-secondary"
-                  aria-label={`Resolver: ${question.title}`}
-                >
-                  Resolver <ArrowRight size={16} aria-hidden />
-                </Link>
-                <SaveQuestionButton
-                  owner={owner}
-                  question={question}
-                  saved={savedQuestions.has(question.id)}
-                  onRemove={() => {
-                    if (savedOnly) savedFilter.current?.focus();
-                  }}
-                />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {pages > 1 && (
-        <nav
-          className="flex flex-wrap items-center justify-between gap-3"
-          aria-label="Páginas de questões"
-        >
-          <button
-            type="button"
-            className="enem-button enem-button-secondary"
-            disabled={currentPage === 1}
-            onClick={() => onViewChange({ ...view, page: currentPage - 1 })}
+                <div className="flex flex-wrap items-start gap-2">
+                  <Link
+                    to="/questoes"
+                    search={{ questao: question.id }}
+                    state={{ focliEnemBank: { ...view, page: currentPage } }}
+                    className="enem-button"
+                    aria-label={`Resolver: ${question.title}`}
+                  >
+                    Resolver <ArrowRight size={16} aria-hidden />
+                  </Link>
+                  <SaveQuestionButton
+                    owner={owner}
+                    question={question}
+                    saved={savedQuestions.has(question.id)}
+                    onRemove={() => {
+                      if (savedOnly) savedFilter.current?.focus();
+                    }}
+                  />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {pages > 1 && (
+          <nav
+            className="flex flex-wrap items-center justify-between gap-3"
+            aria-label="Páginas de questões"
           >
-            ← Anterior
-          </button>
-          <span className="text-sm text-muted-foreground" aria-live="polite">
-            Página {currentPage} de {pages}
-          </span>
-          <button
-            type="button"
-            className="enem-button enem-button-secondary"
-            disabled={currentPage === pages}
-            onClick={() => onViewChange({ ...view, page: currentPage + 1 })}
-          >
-            Próxima →
-          </button>
-        </nav>
-      )}
-      <p className="text-xs text-muted-foreground">
-        PPL e 2ª aplicação podem compartilhar itens. O enunciado original está na prova do Inep.
-      </p>
+            <button
+              type="button"
+              className="enem-button enem-button-secondary"
+              disabled={currentPage === 1}
+              onClick={() => onViewChange({ ...view, page: currentPage - 1 })}
+            >
+              ← Anterior
+            </button>
+            <span className="text-sm text-muted-foreground" aria-live="polite">
+              Página {currentPage} de {pages}
+            </span>
+            <button
+              type="button"
+              className="enem-button enem-button-secondary"
+              disabled={currentPage === pages}
+              onClick={() => onViewChange({ ...view, page: currentPage + 1 })}
+            >
+              Próxima →
+            </button>
+          </nav>
+        )}
+        <p className="text-xs text-muted-foreground">
+          PPL e 2ª aplicação podem compartilhar itens. O enunciado original está na prova do Inep.
+        </p>
+      </div>
+      <aside className="min-w-0 space-y-4">
+        <AreaProgressRail />
+        <PlusStudyCard />
+        <section className="enem-card space-y-3 p-5" aria-labelledby="bank-year-filter-title">
+          <h2 id="bank-year-filter-title" className="text-sm font-semibold">
+            Filtrar por edição do ENEM
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="enem-filter-pill"
+              aria-pressed={filters.year === ""}
+              onClick={() => onViewChange({ ...view, filters: { ...filters, year: "" }, page: 1 })}
+            >
+              Todas
+            </button>
+            {years.map((year) => (
+              <button
+                key={year}
+                type="button"
+                className="enem-filter-pill"
+                aria-pressed={filters.year === String(year)}
+                onClick={() =>
+                  onViewChange({
+                    ...view,
+                    filters: { ...filters, year: String(year) },
+                    page: 1,
+                  })
+                }
+              >
+                {year}
+              </button>
+            ))}
+          </div>
+        </section>
+      </aside>
     </div>
   );
 }
