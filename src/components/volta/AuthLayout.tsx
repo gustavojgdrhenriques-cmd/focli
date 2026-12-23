@@ -40,7 +40,7 @@ export function AuthLayout({
     <div className="enem-shell min-h-screen">
       <SiteHeader />
       <div className="mx-auto flex min-h-screen max-w-[1280px] flex-col px-5 sm:px-8 lg:px-14">
-        <div className="grid flex-1 gap-6 py-7 md:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-10">
+        <div className="grid flex-1 items-start gap-6 py-7 md:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:py-10">
           <aside className="hidden min-w-0 flex-col justify-center gap-8 py-4 md:flex lg:gap-10">
             <div className="flex items-center gap-3">
               <Mascot alt="" size={72} className="shrink-0" />
@@ -60,7 +60,7 @@ export function AuthLayout({
           <main
             id="conteudo-principal"
             tabIndex={-1}
-            className="enem-card flex min-w-0 items-center px-5 py-9 sm:px-10 sm:py-12 [--color-input:var(--enem-control)] [--color-subtle:var(--enem-muted)] [--foreground:var(--enem-ink)] [--muted:var(--enem-soft)] [--muted-foreground:var(--enem-muted)] [--subtle:var(--enem-muted)] [&_.btn-outline]:min-h-11 [&_.btn-primary]:min-h-11 [&_.btn-primary:hover]:transform-none [&_.field]:min-h-11 [&_.field]:text-base"
+            className="enem-card flex min-w-0 px-5 py-9 sm:px-10 sm:py-12 [--color-input:var(--enem-control)] [--color-subtle:var(--enem-muted)] [--foreground:var(--enem-ink)] [--muted:var(--enem-soft)] [--muted-foreground:var(--enem-muted)] [--subtle:var(--enem-muted)] [&_.btn-outline]:min-h-11 [&_.btn-primary]:min-h-11 [&_.btn-primary:hover]:transform-none [&_.field]:min-h-11 [&_.field]:text-base"
           >
             <div className="mx-auto w-full max-w-[390px]">
               <div className="mb-6 flex items-center gap-3 md:hidden">

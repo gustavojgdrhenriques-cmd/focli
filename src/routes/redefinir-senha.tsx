@@ -38,7 +38,10 @@ function Reset() {
         Uma nova senha.
       </h1>
       <form onSubmit={submit} className="mt-8 space-y-5">
-        <label htmlFor="reset-password" className="block text-xs font-medium text-[var(--enem-muted)]">
+        <label
+          htmlFor="reset-password"
+          className="block text-xs font-medium text-[var(--enem-muted)]"
+        >
           Nova senha
           <input
             id="reset-password"

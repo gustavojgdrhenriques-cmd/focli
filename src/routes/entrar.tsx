@@ -89,7 +89,10 @@ function Entrar() {
             className="field mt-2"
           />
         </label>
-        <label htmlFor="login-password" className="block text-xs font-medium text-[var(--enem-muted)]">
+        <label
+          htmlFor="login-password"
+          className="block text-xs font-medium text-[var(--enem-muted)]"
+        >
           Senha
           <input
             id="login-password"
