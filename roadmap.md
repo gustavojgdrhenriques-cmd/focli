@@ -39,3 +39,6 @@
 - [x] Fix only selected guest answer-key finding: deny guest correction, preserve public browsing; 71 tests and browser account-entry/cookie-reset checks passed.
 - [ ] Publish the account-required question correction (requires owner publication approval).
 - [ ] Open draft PR for account-required correction (requires repository PR integration).
+- [x] Use the owner's supplied Focli mark in the homepage header, favicon, share image and Organization search metadata.
+- [ ] Publish the homepage logo update (requires owner publication approval).
+- [ ] Open draft PR for the homepage logo update (requires available repository PR integration; branch switching is platform-managed).
