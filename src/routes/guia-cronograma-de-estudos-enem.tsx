@@ -41,7 +41,7 @@ export const Route = createFileRoute("/guia-cronograma-de-estudos-enem")({
   component: EnemScheduleGuide,
 });
 
-const H2 = "text-2xl font-bold tracking-normal text-foreground";
+const H2 = "font-display text-2xl font-semibold tracking-[-0.03em] text-foreground";
 
 function EnemScheduleGuide() {
   return (
@@ -50,14 +50,14 @@ function EnemScheduleGuide() {
       <main
         id="conteudo-principal"
         tabIndex={-1}
-        className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
+        className="mx-auto w-full max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
       >
-        <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
-          <header className="border-b border-border pb-8 pt-4">
+        <article className="enem-card enem-article-card space-y-8 p-5 text-base leading-relaxed text-[var(--enem-muted)] sm:space-y-10 sm:p-8">
+          <header className="border-b border-border pb-8 pt-1">
             <p className="enem-kicker flex items-center gap-2">
               <CalendarDays className="size-4 shrink-0" aria-hidden /> Guia de estudo · Focli
             </p>
-            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-4 font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em] text-foreground">
               {HEADLINE}
             </h1>
             <p className="mt-5">
@@ -107,7 +107,7 @@ function EnemScheduleGuide() {
                 ["Domingo", "Descanso ou reposição"],
               ].map(([day, focus]) => (
                 <div key={day} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                  <dt className="font-display font-bold text-primary">{day}</dt>
+                  <dt className="font-display font-semibold text-primary">{day}</dt>
                   <dd className="text-foreground">{focus}</dd>
                 </div>
               ))}
@@ -226,7 +226,7 @@ function EnemScheduleGuide() {
           </section>
         </article>
       </main>
-      <footer className="border-t border-border px-5 py-6 text-center text-sm text-muted-foreground">
+      <footer className="border-t border-border px-5 py-6 text-center text-sm text-[var(--enem-muted)]">
         Focli · Um pouco de ENEM todo dia.
       </footer>
     </div>
