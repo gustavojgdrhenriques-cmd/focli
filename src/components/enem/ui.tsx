@@ -5,6 +5,7 @@ import { trackEvent } from "@/lib/analytics";
 import { usePractice } from "./PracticeContext";
 import { Check, NotebookPen, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { useEnemQuestionsByIds } from "@/lib/enem/use-enem-catalog";
 import {
   APPLICATIONS,
   AREAS,
@@ -48,6 +49,86 @@ export function Chip({ children }: { children: ReactNode }) {
     <span className="enem-chip inline-flex w-fit items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold">
       {children}
     </span>
+  );
+}
+
+export function PlusStudyCard({ notebookLink = true }: { notebookLink?: boolean }) {
+  return (
+    <aside className="enem-card-highlight p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <h2 className="font-display text-lg font-semibold">Caderno de Erros — Focli Plus</h2>
+        <span
+          className="mt-1 h-0.5 w-10 shrink-0 rounded-full bg-[var(--enem-highlight-border)]"
+          aria-hidden
+        />
+      </div>
+      <p className="mt-3 text-sm leading-relaxed">
+        Caderno de Erros no Focli Plus • R$ 19,90/mês, R$ 49,90 trimestral ou R$ 149,90 anual (Pix,
+        liberação imediata)
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-[var(--enem-muted)]">
+        No Plus, salve as questões erradas e revise com os comentários disponíveis.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+        {notebookLink && (
+          <Link
+            to="/caderno-de-erros"
+            className="enem-link inline-flex min-h-11 items-center text-sm font-semibold"
+          >
+            Abrir caderno
+          </Link>
+        )}
+        <Link
+          to="/premium"
+          className="enem-link inline-flex min-h-11 items-center text-sm font-semibold"
+        >
+          Conhecer o Plus
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
+export function AreaProgressRail() {
+  const { attempts } = usePractice();
+  const ids = [...new Set(attempts.map((attempt) => attempt.questionId))];
+  const catalog = useEnemQuestionsByIds(ids);
+  const areaById = new Map(
+    (catalog.data?.items ?? []).map((question) => [question.id, question.area]),
+  );
+  return (
+    <section className="enem-card space-y-3 p-5" aria-labelledby="enem-area-progress-title">
+      <h2 id="enem-area-progress-title" className="text-sm font-semibold">
+        Progresso por área · Grátis
+      </h2>
+      {AREAS.map((area) => {
+        const entries = attempts.filter((attempt) => areaById.get(attempt.questionId) === area);
+        const correct = entries.filter((attempt) => attempt.correct).length;
+        const percent = entries.length ? Math.round((100 * correct) / entries.length) : 0;
+        return (
+          <div key={area} className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-3 text-sm">
+              <Link to="/questoes" search={{ area }} className="enem-source font-semibold">
+                {area}
+              </Link>
+              <span className="tabular-nums text-[var(--enem-muted)]">
+                {correct} / {entries.length} ({percent}%)
+              </span>
+            </div>
+            <progress
+              className="enem-mission-progress"
+              value={percent}
+              max={100}
+              aria-label={`Progresso em ${area}`}
+            />
+          </div>
+        );
+      })}
+      <p className="text-xs leading-relaxed text-[var(--enem-muted)]">
+        Os acertos por área aparecem depois que você pratica. O plano gratuito inclui 5 questões
+        grátis por dia.
+      </p>
+    </section>
   );
 }
 
@@ -263,7 +344,7 @@ export function FilterBar({
           value={filters.query}
           onChange={(event) => setFilters({ ...filters, query: event.target.value })}
           className="enem-input w-full"
-          placeholder="Buscar por assunto, questão ou palavra do enunciado"
+          placeholder="Assunto ou palavra-chave"
         />
       </label>
       <div className="grid grid-cols-2 gap-3 lg:flex lg:flex-wrap">

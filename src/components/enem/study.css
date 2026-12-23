@@ -187,6 +187,11 @@
   font-size: 1rem;
 }
 
+.enem-input::placeholder {
+  color: var(--enem-muted);
+  opacity: 1;
+}
+
 .enem-input-with-icon {
   padding-inline-start: 2.25rem;
 }
@@ -289,4 +294,53 @@
   .enem-button {
     transition: none;
   }
+}
+
+.enem-study-grid {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .enem-study-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(17.5rem, 0.85fr);
+    gap: 2rem;
+  }
+}
+
+.enem-area-tab {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0.4rem 0.15rem;
+  color: var(--enem-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.enem-area-tab[aria-pressed="true"] {
+  border-bottom-color: var(--enem-blue);
+  color: var(--enem-ink);
+}
+
+.enem-quiz .enem-option[data-state="selected"] {
+  border-color: var(--enem-blue);
+  background: #eef3ff;
+  box-shadow: inset 0 0 0 1px var(--enem-blue);
+}
+
+.enem-quiz fieldset:disabled .enem-option {
+  cursor: not-allowed;
+  background: var(--enem-soft);
+  color: var(--enem-muted);
+}
+
+.enem-question-card {
+  min-width: 0;
+  border: 1px solid var(--enem-line);
+  border-radius: 12px;
+  background: var(--enem-surface);
 }

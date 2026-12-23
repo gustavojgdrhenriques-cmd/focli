@@ -30,4 +30,5 @@ it("keeps the national, Belém and reapplication exams paired with their own key
     expect.stringMatching(/GAB_ENEM_2018_DIA_2_P2_Cinza\.pdf$/),
   );
   expect(library.getAllByRole("listitem")).toHaveLength(4);
+  expect(document.body.textContent).not.toMatch(/Premium/);
 });

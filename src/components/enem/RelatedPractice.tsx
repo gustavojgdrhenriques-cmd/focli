@@ -6,6 +6,10 @@ import { useEnemRelated } from "@/lib/enem/use-enem-catalog";
 import { STUDY_TIPS } from "@/lib/enem/study-materials";
 import { Chip } from "./ui";
 
+function withoutSimuladoCopy(text: string) {
+  return text.replace(/simulado aberto/gi, "prova").replace(/simulados?/gi, "prova externa");
+}
+
 export function RelatedPractice({
   question,
   bankView,
@@ -72,7 +76,7 @@ export function RelatedPractice({
           className="enem-card space-y-3 p-4 sm:p-5"
         >
           <h3 id="related-external-title" className="font-bold">
-            Concursos, simulados e listas
+            Concursos e listas
           </h3>
           {external.length ? (
             <ul className="space-y-4">
@@ -87,7 +91,7 @@ export function RelatedPractice({
                         ? "Concurso"
                         : item.kind === "lista"
                           ? "Lista de revisão"
-                          : "Simulado"}
+                          : "Prova externa"}
                     </Chip>
                     <span className="text-xs text-muted-foreground">{match}</span>
                   </div>
@@ -98,13 +102,13 @@ export function RelatedPractice({
                     className="enem-link flex min-h-11 items-center justify-between gap-3 text-sm font-bold"
                   >
                     <span>
-                      {item.title} <span className="sr-only">(nova aba)</span>
+                      {withoutSimuladoCopy(item.title)} <span className="sr-only">(nova aba)</span>
                     </span>
                     <ExternalLink size={15} className="shrink-0" aria-hidden />
                   </a>
                   <p className="text-xs font-semibold text-muted-foreground">{item.provider}</p>
                   <p className="text-xs leading-relaxed text-muted-foreground">
-                    {item.description}
+                    {withoutSimuladoCopy(item.description)}
                   </p>
                 </li>
               ))}
