@@ -17,7 +17,7 @@ export const Route = createFileRoute("/cadastro")({
       { title: "Criar conta — Focli" },
       { name: "description", content: "Crie uma conta Focli para praticar para o ENEM e acompanhar seu progresso." },
       { property: "og:title", content: "Criar conta — Focli" },
-      { property: "og:description", content: "Comece sua jornada com o Volti." },
+      { property: "og:description", content: "Comece sua jornada com o mascote do Focli." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       ...pageSeo("/cadastro").meta,

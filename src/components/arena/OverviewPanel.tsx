@@ -67,8 +67,8 @@ export function OverviewPanel({
             <span className="text-primary">quando evoluímos juntos.</span>
           </h2>
           <p className="relative z-[1] mt-3 max-w-[330px] break-words text-sm leading-relaxed text-muted-foreground">
-            Pequenos passos, grandes vitórias. Responda a próxima questão com o Volti, {displayName}
-            .
+            Pequenos passos, grandes vitórias. Responda a próxima questão com o mascote do Focli,{" "}
+            {displayName}.
           </p>
           <Link
             to="/questoes"
@@ -79,7 +79,8 @@ export function OverviewPanel({
           <Mascot
             stage={2}
             float={false}
-            className="pointer-events-none absolute -bottom-10 right-1 hidden w-[190px] opacity-70 sm:block xl:w-[230px]"
+            alt=""
+            className="pointer-events-none absolute bottom-3 right-3 hidden w-[150px] opacity-80 sm:block xl:w-[180px]"
           />
         </section>
 

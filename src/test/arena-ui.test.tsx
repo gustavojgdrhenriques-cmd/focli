@@ -123,7 +123,7 @@ describe("Arena UI", () => {
   });
   afterEach(cleanup);
 
-  it("mostra visão geral com Volti, adesão e estados vazios honestos", async () => {
+  it("mostra visão geral com o mascote, adesão e estados vazios honestos", async () => {
     render(<ArenaPage />);
     expect(screen.getByRole("heading", { name: "A Arena é sua!" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Entrar na Arena/i })).toBeInTheDocument();

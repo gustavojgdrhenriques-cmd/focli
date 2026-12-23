@@ -102,16 +102,14 @@ describe('authenticated component simulations (not hosted auth)', () => {
   fireEvent.change(screen.getByLabelText('Período das estatísticas'), { target: { value: '30' } });
   await waitFor(() => expect(statRequests).toContain(30));
  });
- it('B applies every Premium palette and remount retains the choice; A cannot apply it', async () => {
+ it('renders the single capybara mascot without color palette controls', async () => {
   const Page = MascotRoute.options.component;
   if (typeof Page !== 'function') throw new Error('Mascot page missing');
   mount(<Page />);
-  for (const color of ['dourado', 'rosa', 'oceano'] as const) { fireEvent.click(screen.getByRole('button', { name: `Prévia ${color}` })); fireEvent.click(screen.getByRole('button', { name: 'Aplicar paleta' })); await waitFor(() => expect(records.color).toBe(color)); await waitFor(() => expect(screen.queryByRole('button', { name: 'Aplicar paleta' })).not.toBeInTheDocument()); }
-  cleanup(); mount(<Page />); expect(records.color).toBe('oceano');
-  identity = 'A'; cleanup(); mount(<Page />);
-  fireEvent.click(screen.getByRole('button', { name: 'Prévia rosa' }));
+  expect(screen.getByRole('img', { name: 'Mascote capivara do Focli' })).toHaveAttribute('src', '/mascote-capivara.webp');
+  expect(screen.queryByRole('button', { name: /Prévia / })).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Aplicar paleta' })).not.toBeInTheDocument();
-  expect(records.color).toBe('oceano');
+  expect(screen.queryByText('Uma cor para combinar com vocês')).not.toBeInTheDocument();
  });
  it('A cannot reach exclusive actions and never requests private statistics', async () => {
   identity = 'A'; mount(<><CustomJourneys /><WeeklyPlanning /><AdvancedStatistics /></>);

@@ -57,7 +57,7 @@ function StudyTimerGuide() {
               <p className="enem-kicker flex items-center gap-2">
                 <Clock className="size-4 shrink-0" aria-hidden /> Guia de estudo · Focli
               </p>
-              <Mascot float={false} className="hidden w-20 shrink-0 sm:block" />
+              <Mascot float={false} alt="" className="hidden w-20 shrink-0 sm:block" />
             </div>
             <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-foreground sm:text-4xl">
               Como usar um timer de estudo em sessões curtas

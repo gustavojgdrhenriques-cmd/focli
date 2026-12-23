@@ -503,7 +503,7 @@ export function MateriaisMarkdown({
       <header className="border-b border-border pb-8 pt-4">
         <div className="flex items-center justify-between gap-4">
           <p className="enem-kicker">Guia de estudo · Focli</p>
-          <Mascot float={false} className="hidden w-20 shrink-0 sm:block" />
+          <Mascot float={false} alt="" className="hidden w-20 shrink-0 sm:block" />
         </div>
         <div className="mt-4 space-y-4">
           {title ? renderBlocks([title], used) : null}
