@@ -30,7 +30,10 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
 
   if (!userId) {
     return (
-      <section className={`${arenaCard} p-6`} aria-labelledby="arena-season-standings-title">
+      <section
+        className={`${arenaCard} min-w-0 p-6`}
+        aria-labelledby="arena-season-standings-title"
+      >
         <SeasonHeader />
         <ArenaEmptyState
           icon={Crown}
@@ -54,7 +57,10 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
 
   if (!member) {
     return (
-      <section className={`${arenaCard} p-6`} aria-labelledby="arena-season-standings-title">
+      <section
+        className={`${arenaCard} min-w-0 p-6`}
+        aria-labelledby="arena-season-standings-title"
+      >
         <SeasonHeader />
         <ArenaEmptyState
           icon={Crown}
@@ -67,7 +73,10 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
 
   if (result?.status === "error" || result?.status === "unavailable") {
     return (
-      <section className={`${arenaCard} p-6`} aria-labelledby="arena-season-standings-title">
+      <section
+        className={`${arenaCard} min-w-0 p-6`}
+        aria-labelledby="arena-season-standings-title"
+      >
         <SeasonHeader />
         <ArenaErrorNotice message={result.message} onRetry={reload} />
       </section>
@@ -77,7 +86,10 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
   const standings = result?.data ?? null;
   if (!standings) {
     return (
-      <section className={`${arenaCard} p-6`} aria-labelledby="arena-season-standings-title">
+      <section
+        className={`${arenaCard} min-w-0 p-6`}
+        aria-labelledby="arena-season-standings-title"
+      >
         <SeasonHeader />
         <ArenaEmptyState
           icon={Crown}
@@ -97,12 +109,12 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
   const title = seasonName ?? "Temporada ativa";
 
   return (
-    <section className={`${arenaCard} p-6`} aria-labelledby="arena-season-standings-title">
+    <section className={`${arenaCard} min-w-0 p-6`} aria-labelledby="arena-season-standings-title">
       <SeasonHeader />
       <div className="mt-5 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-xl font-extrabold">{title}</h3>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          <h3 className="font-display text-xl font-semibold">{title}</h3>
+          <p className="mt-2 text-sm leading-6 text-[var(--enem-muted)]">
             {formatSeasonPeriod(standings.startsAt, standings.endsAt)}
           </p>
         </div>
@@ -140,7 +152,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
       </div>
 
       {standings.myPoints != null && standings.pointsToEligibility != null && (
-        <p className="mt-4 text-xs leading-6 text-muted-foreground">
+        <p className="mt-4 text-sm leading-6 text-[var(--enem-muted)]">
           Mínimo para disputar promoção: {standings.minimumPromotionPoints} pts.
           {standings.pointsToEligibility > 0
             ? ` Faltam ${standings.pointsToEligibility} pontos.`
@@ -152,7 +164,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
         {eligibility.map((message) => (
           <li
             key={message}
-            className="rounded-xl border border-primary/15 bg-primary-softer px-4 py-3 text-xs leading-6 text-muted-foreground"
+            className="rounded-xl border border-[var(--enem-line)] bg-[var(--enem-soft)] px-4 py-3 text-sm leading-6 text-[var(--enem-muted)]"
           >
             {message}
           </li>
@@ -161,7 +173,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
 
       {myZone !== "none" && myZone !== "middle" && (
         <p
-          className={`mt-4 flex items-start gap-2 rounded-xl px-4 py-3 text-xs leading-6 ${
+          className={`mt-4 flex items-start gap-2 rounded-xl px-4 py-3 text-sm leading-6 ${
             myZone === "promotion"
               ? "bg-mint text-mint-foreground"
               : "bg-peach text-peach-foreground"
@@ -186,7 +198,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
           description="A temporada está ativa, mas não há linhas para mostrar neste intervalo. Sua posição oficial, se existir, continua acima."
         />
       ) : (
-        <ol className="mt-6 divide-y divide-border rounded-2xl border border-border">
+        <ol className="mt-6 divide-y divide-border rounded-xl border border-border">
           {standings.rows.map((row) => {
             const zone = standingZoneForRank(row.rank, standings);
             const isMe = row.userId === userId;
@@ -205,7 +217,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-3">
-                  <span className="w-7 text-center font-display font-bold text-primary">
+                  <span className="w-7 text-center font-display font-semibold text-primary">
                     {row.rank}
                   </span>
                   <span className="truncate font-semibold">@{row.handle}</span>
@@ -218,7 +230,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
                     </StatusBadge>
                   ) : null}
                 </span>
-                <span className="font-display font-bold">{row.points} pts</span>
+                <span className="font-display font-semibold">{row.points} pts</span>
               </li>
             );
           })}
@@ -226,22 +238,22 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
       )}
 
       {standings.myRank != null && !standings.rows.some((row) => row.rank === standings.myRank) && (
-        <p className="mt-3 text-xs leading-6 text-muted-foreground">
+        <p className="mt-3 text-sm leading-6 text-[var(--enem-muted)]">
           Sua colocação oficial é #{standings.myRank}
           {standings.myPoints != null ? ` com ${standings.myPoints} pts` : ""}, fora desta página.
         </p>
       )}
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[0.7rem] text-muted-foreground">
+        <p className="text-xs text-[var(--enem-muted)]">
           {standings.visibleTotal > 0
             ? `Mostrando ${pageStart}–${pageEnd} de ${standings.visibleTotal} na classificação visível`
             : "Nenhum participante visível nesta página"}
         </p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className="btn-outline inline-flex min-h-11 items-center gap-1 px-3 text-xs disabled:opacity-50"
+            className="enem-button enem-button-secondary disabled:opacity-50"
             disabled={!canPrev}
             aria-label="Página anterior da classificação"
             onClick={() =>
@@ -252,7 +264,7 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
           </button>
           <button
             type="button"
-            className="btn-outline inline-flex min-h-11 items-center gap-1 px-3 text-xs disabled:opacity-50"
+            className="enem-button enem-button-secondary disabled:opacity-50"
             disabled={!canNext}
             aria-label="Próxima página da classificação"
             onClick={() => setOffset((current) => current + SEASON_STANDINGS_PAGE_SIZE)}
@@ -268,13 +280,11 @@ export function SeasonStandingsPanel({ userId }: { userId: string | null }) {
 function SeasonHeader() {
   return (
     <div>
-      <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.17em] text-primary">
-        Temporada acumulada
-      </p>
-      <h2 id="arena-season-standings-title" className="mt-2 font-display text-lg font-extrabold">
+      <p className="enem-kicker">Temporada acumulada</p>
+      <h2 id="arena-season-standings-title" className="mt-2 font-display text-lg font-semibold">
         Classificação ao vivo
       </h2>
-      <p className="mt-2 text-xs leading-6 text-muted-foreground">
+      <p className="mt-2 text-sm leading-6 text-[var(--enem-muted)]">
         Pontuação da temporada (após adesão, na janela oficial). É distinta do ranking semanal e do
         histórico de temporadas encerradas.
       </p>
@@ -292,14 +302,14 @@ function Stat({
   tone?: "primary" | "mint" | "gold";
 }) {
   const map = {
-    primary: "border-border bg-primary-softer",
+    primary: "border-border bg-[var(--enem-soft)]",
     mint: "border-mint/30 bg-mint/30",
     gold: "border-gold/30 bg-gold/25",
   };
   return (
-    <div className={`rounded-2xl border px-4 py-3 ${map[tone]}`}>
-      <p className="text-[0.65rem] text-muted-foreground">{label}</p>
-      <p className="mt-1 font-display text-base font-extrabold">{value}</p>
+    <div className={`rounded-xl border px-4 py-3 ${map[tone]}`}>
+      <p className="text-xs text-[var(--enem-muted)]">{label}</p>
+      <p className="mt-1 font-display text-base font-semibold">{value}</p>
     </div>
   );
 }

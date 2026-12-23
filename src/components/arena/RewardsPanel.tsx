@@ -40,15 +40,13 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
   const locked = items.filter((item) => !item.unlocked);
 
   return (
-    <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-[1.7rem] bg-mint p-7">
-        <p className="text-[0.65rem] font-bold uppercase tracking-widest text-mint-foreground">
-          Recompensas da Arena
-        </p>
-        <h2 className="mt-3 max-w-xl font-display text-2xl font-extrabold">
-          Celebre cada conquista. ✦
+    <div className="min-w-0 space-y-5">
+      <section className={`${arenaCard} relative min-w-0 overflow-hidden p-6 sm:p-7`}>
+        <p className="enem-kicker">Recompensas da Arena</p>
+        <h2 className="mt-3 max-w-xl font-display text-2xl font-semibold">
+          Celebre cada conquista.
         </h2>
-        <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
+        <p className="mt-3 max-w-lg text-sm leading-6 text-[var(--enem-muted)]">
           Quatro recompensas cosméticas reais no contrato V1. Sem XP geral, sem Plus e sem cobrança.
           Propostas futuras ficam separadas.
         </p>
@@ -62,10 +60,10 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
 
       <section>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-lg font-extrabold">Recompensas V1</h2>
+          <h2 className="font-display text-lg font-semibold">Recompensas V1</h2>
           <StatusBadge tone="mint">Contrato real</StatusBadge>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm text-[var(--enem-muted)]">
           {unlocked.length === 0
             ? "Nenhuma recompensa concedida ainda — o servidor entrega o inventário de forma idempotente."
             : `${unlocked.length} desbloqueada(s) no inventário.`}
@@ -79,7 +77,7 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
 
       {locked.length > 0 && (
         <section className={`${arenaCard} p-6`}>
-          <h2 className="font-display text-lg font-extrabold">Regras de desbloqueio (V1)</h2>
+          <h2 className="font-display text-lg font-semibold">Regras de desbloqueio (V1)</h2>
           <ul className="mt-4 space-y-3">
             {locked.map((item) => (
               <li
@@ -89,7 +87,9 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
                 <div>
                   <p className="font-semibold">{item.title}</p>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{item.unlockRule}</p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--enem-muted)]">
+                    {item.unlockRule}
+                  </p>
                 </div>
               </li>
             ))}
@@ -99,10 +99,10 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
 
       <section>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-display text-lg font-extrabold">Propostas futuras</h2>
+          <h2 className="font-display text-lg font-semibold">Propostas futuras</h2>
           <StatusBadge>Fora do inventário V1</StatusBadge>
         </div>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm text-[var(--enem-muted)]">
           Ideias de produto ainda não implementadas no backend — não são concedidas.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -120,19 +120,19 @@ function RewardCard({ item, future = false }: { item: RewardItem; future?: boole
   const tone = item.unlocked ? "bg-primary-soft text-primary" : "bg-muted text-muted-foreground";
 
   return (
-    <article className={`${arenaCard} p-6 ${item.unlocked ? "" : "opacity-90"}`}>
-      <span className={`grid h-14 w-14 place-items-center rounded-2xl ${tone}`}>
+    <article className={`${arenaCard} min-w-0 p-6 ${item.unlocked ? "" : "opacity-90"}`}>
+      <span className={`grid h-14 w-14 place-items-center rounded-xl ${tone}`}>
         {item.unlocked ? (
           <Icon className="h-7 w-7" aria-hidden />
         ) : (
           <Lock className="h-6 w-6" aria-hidden />
         )}
       </span>
-      <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-wider text-subtle">
+      <p className="mt-4 text-[0.65rem] font-bold uppercase tracking-wider text-[var(--enem-muted)]">
         {KIND_LABEL[item.kind]}
       </p>
-      <h3 className="mt-2 font-display text-lg font-extrabold">{item.title}</h3>
-      <p className="mt-2 text-xs leading-6 text-muted-foreground">{item.description}</p>
+      <h3 className="mt-2 font-display text-lg font-semibold">{item.title}</h3>
+      <p className="mt-2 text-sm leading-6 text-[var(--enem-muted)]">{item.description}</p>
       <div className="mt-4">
         <StatusBadge tone={item.unlocked ? "mint" : future ? "gold" : "muted"}>
           {item.unlocked ? "Desbloqueada" : future ? "Proposta futura" : "Bloqueada · contrato V1"}

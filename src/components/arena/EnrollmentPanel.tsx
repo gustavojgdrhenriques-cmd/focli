@@ -56,16 +56,16 @@ export function EnrollmentPanel({
   };
 
   return (
-    <section className={`${arenaCard} p-6`} aria-labelledby="arena-enroll-title">
+    <section className={`${arenaCard} min-w-0 p-6`} aria-labelledby="arena-enroll-title">
       <div className="flex items-start gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-soft text-primary">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary">
           <Shield className="h-5 w-5" aria-hidden />
         </span>
-        <div>
-          <h2 id="arena-enroll-title" className="font-display text-xl font-extrabold">
+        <div className="min-w-0">
+          <h2 id="arena-enroll-title" className="font-display text-xl font-semibold">
             {member ? "Privacidade na Arena" : "Entrar na Arena"}
           </h2>
-          <p className="mt-2 text-xs leading-6 text-muted-foreground">
+          <p className="mt-2 text-sm leading-6 text-[var(--enem-muted)]">
             A adesão é voluntária. Privacidade começa desligada: você escolhe aparecer no ranking,
             ser encontrado na busca e aceitar duelos.
           </p>
@@ -80,7 +80,7 @@ export function EnrollmentPanel({
       )}
 
       {!isAccount ? (
-        <p className="mt-5 text-sm text-muted-foreground">
+        <p className="mt-5 text-sm text-[var(--enem-muted)]">
           Entre na sua conta para criar um handle e participar.
         </p>
       ) : (
@@ -99,10 +99,10 @@ export function EnrollmentPanel({
               placeholder="ex.: focli_ana"
               autoComplete="off"
               spellCheck={false}
-              className="mt-2 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="enem-input mt-2 w-full"
               aria-describedby="arena-handle-hint"
             />
-            <span id="arena-handle-hint" className="mt-1 block text-[0.7rem] text-subtle">
+            <span id="arena-handle-hint" className="mt-1 block text-xs text-[var(--enem-muted)]">
               3–20 caracteres: a-z, 0-9 e _
             </span>
           </label>
@@ -128,11 +128,7 @@ export function EnrollmentPanel({
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {valid ? (
-              <button
-                type="submit"
-                className="btn-primary min-h-11 px-5 text-xs"
-                disabled={pending}
-              >
+              <button type="submit" className="enem-button" disabled={pending}>
                 {pending ? "Salvando..." : member ? "Salvar privacidade" : "Salvar adesão"}
               </button>
             ) : (
@@ -145,7 +141,7 @@ export function EnrollmentPanel({
           {feedback && (
             <p
               role={feedbackTone === "error" ? "alert" : "status"}
-              className={`text-xs ${feedbackTone === "error" ? "text-[oklch(0.48_0.12_25)]" : "text-muted-foreground"}`}
+              className={`text-sm ${feedbackTone === "error" ? "text-[oklch(0.48_0.12_25)]" : "text-[var(--enem-muted)]"}`}
             >
               {feedback}
             </p>
@@ -173,11 +169,11 @@ function PrivacyToggle({
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-1 h-4 w-4 rounded border-border text-primary focus-visible:ring-2 focus-visible:ring-ring"
+        className="mt-1 h-4 w-4 rounded border-border text-primary"
       />
       <span>
         <span className="block text-sm font-semibold">{label}</span>
-        <span className="mt-1 block text-[0.7rem] leading-5 text-muted-foreground">{hint}</span>
+        <span className="mt-1 block text-xs leading-5 text-[var(--enem-muted)]">{hint}</span>
       </span>
     </label>
   );

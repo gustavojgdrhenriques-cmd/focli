@@ -97,15 +97,15 @@ export function DuelsPanel({ userId }: { userId: string | null }) {
           : "";
 
   return (
-    <div className="space-y-5">
-      <section className={`${arenaCard} p-6`}>
+    <div className="min-w-0 space-y-5">
+      <section className={`${arenaCard} min-w-0 p-6`}>
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-peach text-peach-foreground">
             <Swords className="h-5 w-5" aria-hidden />
           </span>
-          <div>
-            <h2 className="font-display text-xl font-extrabold">Duelo de foco</h2>
-            <p className="text-xs text-muted-foreground">
+          <div className="min-w-0">
+            <h2 className="font-display text-xl font-semibold">Duelo de foco</h2>
+            <p className="text-sm text-[var(--enem-muted)]">
               Estude junto, avance no seu ritmo — sem apostas. Os dois precisam permitir duelos.
             </p>
           </div>
@@ -130,13 +130,12 @@ export function DuelsPanel({ userId }: { userId: string | null }) {
               });
           }}
         >
-          <label className="rounded-2xl border border-border bg-primary-softer p-4 text-xs">
-            <span className="font-bold text-primary">Escolher amigo</span>
+          <label className="enem-filter rounded-xl border border-border bg-[var(--enem-soft)] p-4">
+            <span>Escolher amigo</span>
             <select
               value={opponentId}
               onChange={(event) => setOpponentId(event.target.value)}
               disabled={!canCreate}
-              className="mt-2 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-sm"
             >
               <option value="">Selecione</option>
               {accepted.map((friend) => (
@@ -146,8 +145,8 @@ export function DuelsPanel({ userId }: { userId: string | null }) {
               ))}
             </select>
           </label>
-          <label className="rounded-2xl border border-border bg-primary-softer p-4 text-xs">
-            <span className="font-bold text-primary">Meta de foco</span>
+          <label className="enem-filter rounded-xl border border-border bg-[var(--enem-soft)] p-4">
+            <span>Meta de foco</span>
             <input
               type="number"
               min={5}
@@ -155,14 +154,14 @@ export function DuelsPanel({ userId }: { userId: string | null }) {
               value={goalMinutes}
               disabled={!canCreate}
               onChange={(event) => setGoalMinutes(Number(event.target.value))}
-              className="mt-2 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-sm"
+              className="enem-input w-full"
             />
-            <span className="mt-2 block text-[0.7rem] text-muted-foreground">
+            <span className="mt-2 block text-xs font-normal text-[var(--enem-muted)]">
               Entre 5 e 240 minutos.
             </span>
           </label>
-          <label className="rounded-2xl border border-border bg-primary-softer p-4 text-xs">
-            <span className="font-bold text-primary">Prazo</span>
+          <label className="enem-filter rounded-xl border border-border bg-[var(--enem-soft)] p-4">
+            <span>Prazo</span>
             <input
               type="number"
               min={1}
@@ -170,27 +169,27 @@ export function DuelsPanel({ userId }: { userId: string | null }) {
               value={durationHours}
               disabled={!canCreate}
               onChange={(event) => setDurationHours(Number(event.target.value))}
-              className="mt-2 min-h-11 w-full rounded-xl border border-border bg-card px-3 text-sm"
+              className="enem-input w-full"
             />
-            <span className="mt-2 block text-[0.7rem] text-muted-foreground">
+            <span className="mt-2 block text-xs font-normal text-[var(--enem-muted)]">
               De 1 a 168 horas. Convites expiram em 48 horas.
             </span>
           </label>
           <div className="md:col-span-3">
             <button
               type="submit"
-              className="btn-primary min-h-11 px-5 text-xs"
+              className="enem-button"
               disabled={!canCreate || creating || !opponentId}
             >
               {creating ? "Enviando convite..." : "Criar duelo"}
             </button>
-            {!canCreate && <p className="mt-2 text-[0.7rem] text-subtle">{createReason}</p>}
+            {!canCreate && <p className="mt-2 text-xs text-[var(--enem-muted)]">{createReason}</p>}
           </div>
         </form>
         {feedback && (
           <p
             role={feedbackError ? "alert" : "status"}
-            className="mt-4 text-xs text-muted-foreground"
+            className="mt-4 text-sm text-[var(--enem-muted)]"
           >
             {feedback}
           </p>
@@ -261,25 +260,25 @@ function DuelList({
   onFinish?: (id: string) => void;
 }) {
   return (
-    <section className={`${arenaCard} p-6`}>
-      <h2 className="font-display text-lg font-extrabold">{title}</h2>
+    <section className={`${arenaCard} min-w-0 p-6`}>
+      <h2 className="font-display text-lg font-semibold">{title}</h2>
       {items.length === 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">{empty}</p>
+        <p className="mt-3 text-sm text-[var(--enem-muted)]">{empty}</p>
       ) : (
         <ul className="mt-4 space-y-3">
           {items.map((duel) => {
             const busy = pendingId === duel.id;
             return (
-              <li key={duel.id} className="rounded-2xl border border-border p-4">
+              <li key={duel.id} className="rounded-xl border border-border p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="font-display text-base font-bold">
+                  <div className="min-w-0">
+                    <p className="font-display text-base font-semibold">
                       Você ×{" "}
                       {duel.opponent.displayName === "Participante"
                         ? "Participante"
                         : `@${duel.opponent.displayName}`}
                     </p>
-                    <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                    <p className="mt-1 flex items-center gap-2 text-xs text-[var(--enem-muted)]">
                       <Clock3 className="h-3.5 w-3.5" aria-hidden />
                       Meta: {duel.goalMinutes} min
                       {duel.durationHours ? ` · ${duel.durationHours} h` : ""}
@@ -293,7 +292,7 @@ function DuelList({
                   </StatusBadge>
                 </div>
                 {(duel.myProgressMinutes != null || duel.opponentProgressMinutes != null) && (
-                  <p className="mt-3 text-xs text-muted-foreground">
+                  <p className="mt-3 text-xs text-[var(--enem-muted)]">
                     Progresso confirmado: você {duel.myProgressMinutes ?? "—"} min ·{" "}
                     {duel.opponent.displayName} {duel.opponentProgressMinutes ?? "—"} min
                   </p>
@@ -302,7 +301,7 @@ function DuelList({
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      className="btn-primary min-h-11 px-4 text-xs"
+                      className="enem-button"
                       disabled={busy}
                       onClick={() => onRespond(duel.id, "accept")}
                     >
@@ -310,7 +309,7 @@ function DuelList({
                     </button>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       disabled={busy}
                       onClick={() => onRespond(duel.id, "decline")}
                     >
@@ -322,7 +321,7 @@ function DuelList({
                   <div className="mt-3">
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       disabled={busy}
                       onClick={() => onCancel(duel.id)}
                     >
@@ -334,7 +333,7 @@ function DuelList({
                   <div className="mt-3">
                     <button
                       type="button"
-                      className="btn-primary min-h-11 px-4 text-xs"
+                      className="enem-button"
                       disabled={busy}
                       onClick={() => onFinish(duel.id)}
                     >
