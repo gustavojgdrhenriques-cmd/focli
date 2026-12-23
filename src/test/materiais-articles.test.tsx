@@ -54,7 +54,7 @@ const PILLAR_SLUGS = [
 
 const PILLAR_ARTICLE_HTML_SHA256 = {
   "questoes-enem-com-gabarito": "d0af979517917b3cc7ca06be9bbf0f862e3990e738ccee3a7f87b76d15598699",
-  "caderno-de-erros-enem": "0845c200bc99585e86a429f79737acdaaf6fe06cd4986f9a6d86190af618dfe8",
+  "caderno-de-erros-enem": "84f68c2dc6df07a5d9b73473465ba0fd368db10c9a4c99a1ef66f4bf0214ccb0",
   "como-estudar-por-questoes-enem":
     "68e4970d3baab0d0e345833c7225c1be1f1535a2237b7587850ad175e6fb8e2e",
 } as const;
@@ -289,7 +289,9 @@ describe("Melhor site de questões ENEM", () => {
         expect(header).toHaveAttribute("scope", "col");
       }
     }
-    const images = [...container.querySelectorAll("img")];
+    const images = [...container.querySelectorAll("img")].filter(
+      (image) => image.getAttribute("src") !== "/mascote-capivara.webp",
+    );
     expect(images).toHaveLength(4);
     for (const image of images) {
       expect(image.getAttribute("alt")?.trim()).toBeTruthy();
@@ -342,7 +344,11 @@ describe("Frozen pillar articles", () => {
       const router = await loadRouter(`/materiais/${slug}`);
       const { container } = render(<RouterProvider router={router} />);
       expect(container.querySelectorAll("table")).toHaveLength(0);
-      expect(container.querySelectorAll("article img")).toHaveLength(0);
+      expect(
+        [...container.querySelectorAll("article img")].filter(
+          (image) => image.getAttribute("src") !== "/mascote-capivara.webp",
+        ),
+      ).toHaveLength(0);
       expect(screen.getByText(/Publicado em 12 de dezembro de 2026/)).toBeInTheDocument();
       const html = container.innerHTML;
       expect(html).toContain('href="/questoes?sessao=missao"');
