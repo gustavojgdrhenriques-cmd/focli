@@ -1,12 +1,16 @@
 .enem-shell {
-  --enem-ink: #171717;
-  --enem-muted: #5c5c5c;
-  --enem-paper: #fafafa;
+  --enem-ink: #1c1917;
+  --enem-muted: #5c564e;
+  --enem-paper: #f6f1eb;
   --enem-surface: #fff;
-  --enem-soft: #f1f1f1;
-  --enem-line: #ddd;
-  --enem-control: #888;
+  --enem-soft: #efeae3;
+  --enem-line: #e4ddd4;
+  --enem-control: #8a8178;
   --enem-inverse-muted: #d0d0d0;
+  --enem-blue: #1f4ed8;
+  --enem-progress: #2f7d4a;
+  --enem-highlight: #f5f2eb;
+  --enem-highlight-border: #ac5112;
 
   --background: var(--enem-paper);
   --foreground: var(--enem-ink);
@@ -16,35 +20,40 @@
   --popover-foreground: var(--enem-ink);
   --secondary: var(--enem-soft);
   --secondary-foreground: var(--enem-ink);
-  --accent: var(--enem-soft);
-  --accent-foreground: var(--enem-ink);
-  --mint: var(--enem-soft);
-  --mint-foreground: var(--enem-ink);
-  --gold: var(--enem-soft);
-  --gold-foreground: var(--enem-ink);
-  --peach: var(--enem-soft);
-  --peach-foreground: var(--enem-ink);
-  --primary: var(--enem-ink);
+  --accent: #e7f3eb;
+  --accent-foreground: #1a6b3c;
+  --mint: #e7f3eb;
+  --mint-foreground: #1a6b3c;
+  --gold: #f8efe4;
+  --gold-foreground: #ac5112;
+  --peach: #f8efe4;
+  --peach-foreground: #ac5112;
+  --primary: var(--enem-blue);
   --primary-foreground: var(--enem-surface);
-  --primary-soft: var(--enem-soft);
-  --primary-softer: #f6f6f6;
+  --primary-soft: #e8eefc;
+  --primary-softer: var(--enem-highlight);
   --muted: var(--enem-soft);
   --muted-foreground: var(--enem-muted);
   --subtle: var(--enem-muted);
   --border: var(--enem-line);
   --input: var(--enem-control);
-  --ring: var(--enem-ink);
+  --ring: var(--enem-blue);
+  --progress: var(--enem-progress);
+  --highlight: var(--enem-highlight);
+  --highlight-border: var(--enem-highlight-border);
   --sidebar: var(--enem-surface);
   --sidebar-foreground: var(--enem-muted);
-  --sidebar-accent: var(--enem-soft);
-  --sidebar-accent-foreground: var(--enem-ink);
+  --sidebar-accent: #e8eefc;
+  --sidebar-accent-foreground: var(--enem-blue);
   --sidebar-border: var(--enem-line);
   --shadow-primary: none;
   --shadow-card: none;
 
-  background: var(--enem-paper);
+  background-color: var(--enem-paper);
+  background-image: radial-gradient(circle, rgb(28 25 23 / 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
   color: var(--enem-ink);
-  accent-color: var(--enem-ink);
+  accent-color: var(--enem-blue);
 }
 
 .enem-card {
@@ -65,7 +74,7 @@
 }
 
 .enem-mission-progress {
-  --mission-progress-color: var(--enem-ink);
+  --mission-progress-color: var(--enem-progress);
   display: block;
   width: 100%;
   height: 0.25rem;
@@ -110,9 +119,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
-  border: 1px solid var(--enem-ink);
+  border: 1px solid var(--enem-blue);
   border-radius: 8px;
-  background: var(--enem-ink);
+  background: var(--enem-blue);
   padding: 0.625rem 1rem;
   color: var(--enem-surface);
   font-size: 0.875rem;
@@ -226,13 +235,19 @@
 }
 
 .enem-shell :is(a, button, select, input, summary):focus-visible {
-  outline: 2px solid var(--enem-focus, var(--enem-ink));
+  outline: 2px solid var(--enem-focus, var(--enem-blue));
   outline-offset: 3px;
+}
+
+.enem-card-highlight {
+  border: 1px solid var(--enem-highlight-border);
+  border-radius: 12px;
+  background: var(--enem-highlight);
 }
 
 @media (hover: hover) {
   .enem-button:not(:disabled):hover {
-    background: #333;
+    background: #1a3fb3;
   }
 
   :is(.enem-button-secondary, .enem-button-inverse):not(:disabled):hover {
@@ -247,5 +262,11 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .enem-button {
     transition: background-color 140ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enem-button {
+    transition: none;
   }
 }

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
-import { EnemBrand } from "@/components/enem/ui";
+import { ArrowRight, CalendarDays } from "lucide-react";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 
 const PATH = "/guia-cronograma-de-estudos-enem";
@@ -46,15 +46,12 @@ const H2 = "text-2xl font-bold tracking-normal text-foreground";
 function EnemScheduleGuide() {
   return (
     <div className="enem-shell min-h-dvh">
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
-        <Link to="/" aria-label="Página inicial do Focli" className="inline-flex min-h-11 items-center">
-          <EnemBrand />
-        </Link>
-        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-          <ArrowLeft size={16} aria-hidden /> Início
-        </Link>
-      </header>
-      <main id="conteudo-principal" tabIndex={-1} className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
+      <SiteHeader />
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="mx-auto max-w-3xl px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10"
+      >
         <article className="space-y-8 text-base leading-relaxed text-muted-foreground sm:space-y-10">
           <header className="border-b border-border pb-8 pt-4">
             <p className="enem-kicker flex items-center gap-2">
@@ -64,9 +61,9 @@ function EnemScheduleGuide() {
               {HEADLINE}
             </h1>
             <p className="mt-5">
-              Um cronograma útil não é o mais cheio: é o que você consegue repetir. Em vez de planejar
-              todas as matérias de uma vez, decida quando você estuda, o que entra em cada dia e como
-              vai conferir o que errou.
+              Um cronograma útil não é o mais cheio: é o que você consegue repetir. Em vez de
+              planejar todas as matérias de uma vez, decida quando você estuda, o que entra em cada
+              dia e como vai conferir o que errou.
             </p>
             <p className="mt-3">
               Este guia mostra um jeito simples de montar a semana. Ele organiza a rotina; não
@@ -75,11 +72,13 @@ function EnemScheduleGuide() {
           </header>
 
           <section aria-labelledby="horarios">
-            <h2 id="horarios" className={H2}>1. Comece pelos horários que você realmente tem</h2>
+            <h2 id="horarios" className={H2}>
+              1. Comece pelos horários que você realmente tem
+            </h2>
             <p className="mt-4">
               Anote os dias e horários livres da sua semana antes de pensar em conteúdo. Conte
-              escola, trabalho, deslocamento e descanso. Um bloco curto que acontece vale mais do que
-              um bloco longo que fica só no papel.
+              escola, trabalho, deslocamento e descanso. Um bloco curto que acontece vale mais do
+              que um bloco longo que fica só no papel.
             </p>
             <p className="mt-3">
               Deixe pelo menos um espaço sem nada marcado. Ele serve para repor um dia que não deu
@@ -88,7 +87,9 @@ function EnemScheduleGuide() {
           </section>
 
           <section aria-labelledby="areas">
-            <h2 id="areas" className={H2}>2. Distribua as quatro áreas e a redação</h2>
+            <h2 id="areas" className={H2}>
+              2. Distribua as quatro áreas e a redação
+            </h2>
             <p className="mt-4">
               As provas objetivas do ENEM cobrem quatro áreas: Matemática, Linguagens, Ciências da
               Natureza e Ciências Humanas. Além delas, há a redação. Espalhe as áreas pela semana
@@ -112,13 +113,15 @@ function EnemScheduleGuide() {
               ))}
             </dl>
             <p className="mt-4">
-              É só um ponto de partida. Se uma área pesa mais para você, dê a ela um segundo bloco na
-              semana em vez de alongar um único dia.
+              É só um ponto de partida. Se uma área pesa mais para você, dê a ela um segundo bloco
+              na semana em vez de alongar um único dia.
             </p>
           </section>
 
           <section aria-labelledby="blocos">
-            <h2 id="blocos" className={H2}>3. Transforme cada dia em uma tarefa pequena</h2>
+            <h2 id="blocos" className={H2}>
+              3. Transforme cada dia em uma tarefa pequena
+            </h2>
             <p className="mt-4">
               “Estudar Matemática” é difícil de começar e impossível de conferir. Escreva o que cabe
               no bloco: ler um assunto delimitado, resolver algumas questões ou refazer as que você
@@ -134,7 +137,9 @@ function EnemScheduleGuide() {
           </section>
 
           <section aria-labelledby="questoes">
-            <h2 id="questoes" className={H2}>4. Reserve espaço para questões de provas anteriores</h2>
+            <h2 id="questoes" className={H2}>
+              4. Reserve espaço para questões de provas anteriores
+            </h2>
             <p className="mt-4">
               <Link
                 to="/materiais/$slug"
@@ -161,7 +166,9 @@ function EnemScheduleGuide() {
           </section>
 
           <section aria-labelledby="revisao">
-            <h2 id="revisao" className={H2}>5. Marque um dia para rever o que errou</h2>
+            <h2 id="revisao" className={H2}>
+              5. Marque um dia para rever o que errou
+            </h2>
             <p className="mt-4">
               Errar faz parte do estudo, desde que o erro volte para o cronograma. Escolha um dia da
               semana para refazer as questões que você errou e anotar por que errou: conteúdo,
@@ -182,7 +189,9 @@ function EnemScheduleGuide() {
           </section>
 
           <section aria-labelledby="ajuste">
-            <h2 id="ajuste" className={H2}>6. Ajuste o cronograma toda semana</h2>
+            <h2 id="ajuste" className={H2}>
+              6. Ajuste o cronograma toda semana
+            </h2>
             <p className="mt-4">
               No fim da semana, olhe o que aconteceu de verdade. Se você pulou os mesmos blocos mais
               de uma vez, eles estão no horário errado ou grandes demais: diminua ou mude de lugar.
@@ -195,17 +204,22 @@ function EnemScheduleGuide() {
           </section>
 
           <section aria-labelledby="comecar" className="border-t border-border pt-8">
-            <h2 id="comecar" className={H2}>Comece com um bloco hoje</h2>
+            <h2 id="comecar" className={H2}>
+              Comece com um bloco hoje
+            </h2>
             <p className="mb-5 mt-4">
-              Escolha uma área, separe um horário e resolva algumas questões. O cronograma melhora
-              a cada semana em que você o usa.
+              Escolha uma área, separe um horário e resolva algumas questões. O cronograma melhora a
+              cada semana em que você o usa.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/" className="enem-button w-full sm:w-auto">
                 Conhecer a prática diária do Focli
                 <ArrowRight size={16} className="shrink-0" aria-hidden />
               </Link>
-              <Link to="/materiais" className="enem-link inline-flex min-h-11 items-center font-semibold">
+              <Link
+                to="/materiais"
+                className="enem-link inline-flex min-h-11 items-center font-semibold"
+              >
                 Ver materiais de estudo
               </Link>
             </div>

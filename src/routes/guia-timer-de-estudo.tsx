@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { EnemBrand } from "@/components/enem/ui";
+import { ArrowRight, Clock } from "lucide-react";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { Mascot } from "@/components/volta/Mascot";
 import { pageSeo, SITE_ORIGIN } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
@@ -45,18 +45,7 @@ function StudyTimerGuide() {
   const { mode } = useVolta();
   return (
     <div className="enem-shell min-h-dvh">
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-6">
-        <Link
-          to="/"
-          aria-label="Página inicial do Focli"
-          className="inline-flex min-h-11 items-center"
-        >
-          <EnemBrand />
-        </Link>
-        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
-          <ArrowLeft size={16} aria-hidden /> Início
-        </Link>
-      </header>
+      <SiteHeader />
       <main
         id="conteudo-principal"
         tabIndex={-1}
