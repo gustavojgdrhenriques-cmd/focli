@@ -12,7 +12,6 @@ import type { ArenaSection } from "@/lib/arena/types";
 import { ArenaRefreshProvider, useArenaOverview } from "@/lib/arena/use-arena-data";
 import { pageSeo } from "@/lib/seo";
 import { useVolta } from "@/lib/volta-store";
-import { EnemHeading } from "@/components/enem/ui";
 
 export const Route = createFileRoute("/_volta/arena")({
   staticData: { sitemap: false },
@@ -68,16 +67,23 @@ function ArenaPageBody() {
   };
 
   return (
-    <div className="space-y-7 pb-7">
-      <EnemHeading
-        label="Espaço competitivo"
-        title="A Arena é sua!"
-        description="Acompanhe seu progresso no ranking, explore as ligas e desafie seus amigos."
-      />
+    <div className="min-w-0 space-y-7 pb-7">
+      <header className="max-w-3xl space-y-2.5">
+        <p className="enem-kicker">Espaço competitivo</p>
+        <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
+          A Arena é sua!
+        </h1>
+        <p className="leading-relaxed text-[var(--enem-muted)]">
+          Acompanhe seu progresso no ranking, explore as ligas e desafie seus amigos.
+        </p>
+      </header>
 
       <EnrollmentPanel isAccount={isAccount} member={member} />
 
-      <nav aria-label="Seções da Arena" className="flex flex-wrap gap-2">
+      <nav
+        aria-label="Seções da Arena"
+        className="flex max-w-full flex-wrap gap-x-4 gap-y-1 border-b border-[var(--enem-line)]"
+      >
         {ARENA_SECTIONS.map(({ id, label, icon: Icon }) => {
           const active = section === id;
           return (
@@ -87,7 +93,7 @@ function ArenaPageBody() {
               onClick={() => goTo(id)}
               aria-current={active ? "page" : undefined}
               aria-pressed={active}
-              className="enem-filter-pill inline-flex max-w-full items-center gap-2"
+              className="enem-area-tab inline-flex max-w-full items-center gap-2"
             >
               <Icon className="size-4 shrink-0" aria-hidden />
               {label}
@@ -97,8 +103,8 @@ function ArenaPageBody() {
       </nav>
 
       {!isAccount && (
-        <div className="flex flex-wrap items-center justify-between gap-3 enem-card p-4">
-          <p className="text-xs leading-5 text-muted-foreground">
+        <div className="enem-notice flex flex-wrap items-center justify-between gap-3 p-4">
+          <p className="text-sm leading-6 text-[var(--enem-muted)]">
             Entre na sua conta para participar da Arena. O modo visitante não participa de rankings
             ou desafios sociais.
           </p>

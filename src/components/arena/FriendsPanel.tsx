@@ -90,15 +90,15 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
   const signedIn = userId != null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-      <section className={`${arenaCard} p-6`}>
+    <div className="grid min-w-0 gap-5 lg:grid-cols-[1.2fr_1fr]">
+      <section className={`${arenaCard} min-w-0 p-6`}>
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint text-mint-foreground">
             <Users className="h-5 w-5" aria-hidden />
           </span>
-          <div>
-            <h2 className="font-display text-xl font-extrabold">Foco em companhia</h2>
-            <p className="text-xs text-muted-foreground">
+          <div className="min-w-0">
+            <h2 className="font-display text-xl font-semibold">Foco em companhia</h2>
+            <p className="text-sm text-[var(--enem-muted)]">
               Conexões com privacidade. A busca só encontra quem permitiu descoberta.
             </p>
           </div>
@@ -123,11 +123,14 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                 onChange={(event) => setQuery(event.target.value.toLowerCase())}
                 disabled={!signedIn}
                 placeholder={signedIn ? "Prefixo do handle" : "Entre para pesquisar"}
-                className="min-h-11 w-full rounded-xl border border-border bg-card pl-10 pr-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted disabled:text-muted-foreground"
+                className="enem-input enem-input-with-icon w-full disabled:bg-muted disabled:text-muted-foreground"
                 aria-describedby="arena-friends-search-hint"
               />
             </span>
-            <span id="arena-friends-search-hint" className="mt-2 block text-[0.7rem] text-subtle">
+            <span
+              id="arena-friends-search-hint"
+              className="mt-2 block text-xs text-[var(--enem-muted)]"
+            >
               {signedIn
                 ? "3–20 caracteres: a-z, 0-9 e _. O resultado traz no máximo dez handles."
                 : "A busca exige uma conta autenticada."}
@@ -135,7 +138,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
           </label>
           <button
             type="submit"
-            className="btn-outline mt-3 min-h-11 px-4 text-xs"
+            className="enem-button enem-button-secondary mt-3"
             disabled={!signedIn || searching}
           >
             {searching ? "Buscando..." : "Buscar"}
@@ -145,22 +148,22 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
         {feedback && (
           <p
             role={feedbackError ? "alert" : "status"}
-            className="mt-3 text-xs text-muted-foreground"
+            className="mt-3 text-sm text-[var(--enem-muted)]"
           >
             {feedback}
           </p>
         )}
 
         {confirmBlock && (
-          <div className="mt-4 rounded-xl border border-border bg-primary-softer p-4 text-xs">
+          <div className="enem-notice mt-4 p-4 text-sm">
             <p className="font-semibold">Bloquear @{confirmBlock.displayName}?</p>
-            <p className="mt-1 text-muted-foreground">
+            <p className="mt-1 text-[var(--enem-muted)]">
               A amizade será removida e os duelos abertos serão cancelados.
             </p>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                className="btn-primary min-h-11 px-4"
+                className="enem-button"
                 disabled={pendingId === confirmBlock.id}
                 onClick={() =>
                   void mutate(confirmBlock.id, () => arenaService.blockUser(confirmBlock.id))
@@ -170,7 +173,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
               </button>
               <button
                 type="button"
-                className="btn-outline min-h-11 px-4"
+                className="enem-button enem-button-secondary"
                 onClick={() => setConfirmBlock(null)}
               >
                 Cancelar
@@ -180,9 +183,11 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
         )}
 
         {results && (
-          <ul className="mt-4 divide-y divide-border rounded-2xl border border-border">
+          <ul className="mt-4 divide-y divide-border rounded-xl border border-border">
             {results.length === 0 ? (
-              <li className="px-4 py-3 text-sm text-muted-foreground">Nenhum handle encontrado.</li>
+              <li className="px-4 py-3 text-sm text-[var(--enem-muted)]">
+                Nenhum handle encontrado.
+              </li>
             ) : (
               results.map((person) => (
                 <li
@@ -190,10 +195,10 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                   className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
                 >
                   <span className="text-sm font-semibold">@{person.displayName}</span>
-                  <span className="flex gap-2">
+                  <span className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      className="btn-primary min-h-11 px-4 text-xs"
+                      className="enem-button"
                       disabled={pendingId === person.id}
                       onClick={() =>
                         void mutate(person.id, () => arenaService.inviteFriend(person.id))
@@ -203,7 +208,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                     </button>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       onClick={() => setConfirmBlock(person)}
                     >
                       Bloquear
@@ -222,23 +227,23 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
             description="Convites aceitos aparecem aqui. Não há uma lista de exemplo."
           />
         ) : (
-          <ul className="mt-6 divide-y divide-border rounded-2xl border border-border">
+          <ul className="mt-6 divide-y divide-border rounded-xl border border-border">
             {friends.map((friend) => (
               <li
                 key={friend.id}
                 className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
               >
-                <span className="flex items-center gap-3 text-sm font-semibold">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary">
+                <span className="flex min-w-0 items-center gap-3 text-sm font-semibold">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
                     {friend.user.displayName.charAt(0).toUpperCase()}
                   </span>
-                  @{friend.user.displayName}
+                  <span className="min-w-0 break-words">@{friend.user.displayName}</span>
                 </span>
                 {confirmRemove === friend.user.id ? (
                   <span className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      className="btn-primary min-h-11 px-4 text-xs"
+                      className="enem-button"
                       disabled={pendingId === friend.user.id}
                       onClick={() =>
                         void mutate(friend.user.id, () => arenaService.removeFriend(friend.user.id))
@@ -248,24 +253,24 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                     </button>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       onClick={() => setConfirmRemove(null)}
                     >
                       Cancelar
                     </button>
                   </span>
                 ) : (
-                  <span className="flex gap-2">
+                  <span className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       onClick={() => setConfirmRemove(friend.user.id)}
                     >
                       Remover
                     </button>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       onClick={() => setConfirmBlock(friend.user)}
                     >
                       Bloquear
@@ -278,11 +283,13 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
         )}
       </section>
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
         <section className={`${arenaCard} p-6`}>
-          <h2 className="font-display text-lg font-extrabold">Solicitações recebidas</h2>
+          <h2 className="font-display text-lg font-semibold">Solicitações recebidas</h2>
           {incoming.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">Nenhuma solicitação por enquanto.</p>
+            <p className="mt-3 text-sm text-[var(--enem-muted)]">
+              Nenhuma solicitação por enquanto.
+            </p>
           ) : (
             <ul className="mt-4 space-y-3">
               {incoming.map((item) => (
@@ -291,7 +298,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      className="btn-primary min-h-11 px-4 text-xs"
+                      className="enem-button"
                       disabled={pendingId === item.user.id}
                       onClick={() =>
                         void mutate(item.user.id, () =>
@@ -303,7 +310,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                     </button>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       disabled={pendingId === item.user.id}
                       onClick={() =>
                         void mutate(item.user.id, () =>
@@ -315,7 +322,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
                     </button>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       onClick={() => setConfirmBlock(item.user)}
                     >
                       Bloquear
@@ -328,22 +335,22 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
         </section>
 
         <section className={`${arenaCard} p-6`}>
-          <h2 className="font-display text-lg font-extrabold">Solicitações enviadas</h2>
+          <h2 className="font-display text-lg font-semibold">Solicitações enviadas</h2>
           {outgoing.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">Nenhum convite pendente.</p>
+            <p className="mt-3 text-sm text-[var(--enem-muted)]">Nenhum convite pendente.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {outgoing.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
                 >
                   <span className="font-semibold">@{item.user.displayName}</span>
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
                     <StatusBadge>Pendente</StatusBadge>
                     <button
                       type="button"
-                      className="btn-outline min-h-11 px-4 text-xs"
+                      className="enem-button enem-button-secondary"
                       onClick={() => setConfirmBlock(item.user)}
                     >
                       Bloquear
@@ -356,20 +363,20 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
         </section>
 
         <section className={`${arenaCard} p-6`}>
-          <h2 className="font-display text-lg font-extrabold">Participantes bloqueados</h2>
+          <h2 className="font-display text-lg font-semibold">Participantes bloqueados</h2>
           {blockedUsers.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">Ninguém bloqueado.</p>
+            <p className="mt-3 text-sm text-[var(--enem-muted)]">Ninguém bloqueado.</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {blockedUsers.map((person) => (
                 <li
                   key={person.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"
                 >
                   <span>@{person.displayName}</span>
                   <button
                     type="button"
-                    className="btn-outline min-h-11 px-4 text-xs"
+                    className="enem-button enem-button-secondary"
                     disabled={pendingId === person.id}
                     onClick={() =>
                       void mutate(person.id, () => arenaService.unblockUser(person.id))
@@ -384,7 +391,7 @@ export function FriendsPanel({ userId }: { userId: string | null }) {
         </section>
 
         <section className={`${arenaCard} p-5`}>
-          <p className="text-xs leading-6 text-muted-foreground">
+          <p className="text-sm leading-6 text-[var(--enem-muted)]">
             Privacidade: perfis só entram em listas de amigos e rankings sociais com consentimento
             explícito. Visitantes não participam da Arena social.
           </p>

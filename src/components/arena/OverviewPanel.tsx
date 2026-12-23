@@ -55,25 +55,20 @@ export function OverviewPanel({
   const consistencyLabel = data?.consistencyLabel ?? "Sem série nesta versão";
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-5">
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-        <section className="enem-card relative overflow-hidden p-5 sm:min-h-[260px] sm:p-9">
-          <span className="inline-flex rounded-full bg-card px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-wider text-primary">
-            ✦ Arena Focli
-          </span>
-          <h2 className="relative z-[1] mt-6 max-w-[440px] font-display text-2xl font-extrabold leading-tight tracking-tight md:text-3xl">
+        <section className="enem-card relative min-w-0 overflow-hidden p-5 sm:min-h-[260px] sm:p-8">
+          <p className="enem-kicker">Arena Focli</p>
+          <h2 className="relative z-[1] mt-5 max-w-[440px] font-display text-[clamp(1.6rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.03em]">
             A prática fica melhor
             <br />
-            <span className="text-primary">quando evoluímos juntos.</span>
+            quando evoluímos juntos.
           </h2>
-          <p className="relative z-[1] mt-3 max-w-[330px] break-words text-sm leading-relaxed text-muted-foreground">
+          <p className="relative z-[1] mt-3 max-w-[330px] break-words text-sm leading-relaxed text-[var(--enem-muted)]">
             Pequenos passos, grandes vitórias. Responda a próxima questão com o mascote do Focli,{" "}
             {displayName}.
           </p>
-          <Link
-            to="/questoes"
-            className="btn-primary relative z-[1] mt-5 min-h-11 px-5 py-3 text-xs"
-          >
+          <Link to="/questoes" className="enem-button relative z-[1] mt-5">
             Praticar questões <ArrowRight className="h-4 w-4" />
           </Link>
           <Mascot
@@ -84,13 +79,13 @@ export function OverviewPanel({
           />
         </section>
 
-        <section className={`${arenaCard} flex flex-col justify-between p-6`}>
+        <section className={`${arenaCard} flex min-w-0 flex-col justify-between p-6`}>
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1.5 text-[0.65rem] font-bold text-gold-foreground">
+            <p className="enem-kicker-plus inline-flex items-center gap-2">
               <Medal className="h-3.5 w-3.5" aria-hidden /> Sua próxima liga
-            </span>
-            <h2 className="mt-5 font-display text-2xl font-extrabold">Uma conquista por vez</h2>
-            <p className="mt-3 text-xs leading-6 text-muted-foreground">
+            </p>
+            <h2 className="mt-5 font-display text-2xl font-semibold">Uma conquista por vez</h2>
+            <p className="mt-3 text-sm leading-6 text-[var(--enem-muted)]">
               {data?.member
                 ? `Liga ${data.member.leagueId}. A promoção acontece no encerramento da temporada.`
                 : "Sua liga aparece depois da adesão. Não mostramos placares fictícios."}
@@ -100,7 +95,7 @@ export function OverviewPanel({
           <button
             type="button"
             onClick={() => onNavigate("ligas")}
-            className="mt-6 flex min-h-11 items-center justify-between text-left text-xs font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-6 flex min-h-11 items-center justify-between text-left text-sm font-semibold text-primary"
           >
             Conhecer as ligas <ChevronRight className="h-4 w-4" aria-hidden />
           </button>
@@ -119,13 +114,13 @@ export function OverviewPanel({
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-        <section className={arenaCard}>
+        <section className={`${arenaCard} min-w-0`}>
           <div className="flex flex-wrap items-start justify-between gap-3 p-4 pb-0 sm:p-6 sm:pb-0">
             <div>
-              <h2 className="font-display text-xl font-extrabold tracking-tight">
+              <h2 className="font-display text-xl font-semibold tracking-tight">
                 Ranking da semana
               </h2>
-              <p className="mt-2 text-xs text-muted-foreground">
+              <p className="mt-2 text-sm text-[var(--enem-muted)]">
                 Pontos novos vêm de questões respondidas. O histórico de foco validado continua no
                 placar.
               </p>
@@ -133,7 +128,7 @@ export function OverviewPanel({
             <button
               type="button"
               onClick={() => onNavigate("ranking")}
-              className="min-h-11 text-xs font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-11 text-sm font-semibold text-primary"
             >
               Ver ranking <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
             </button>
@@ -151,7 +146,7 @@ export function OverviewPanel({
                     </span>
                     <span className="min-w-0 break-words">{entry.user.displayName}</span>
                   </span>
-                  <span className="shrink-0 font-display font-bold">{entry.score}</span>
+                  <span className="shrink-0 font-display font-semibold">{entry.score}</span>
                 </li>
               ))}
             </ol>
@@ -165,19 +160,19 @@ export function OverviewPanel({
           )}
         </section>
 
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <section className={`${arenaCard} p-4 sm:p-6`}>
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-peach text-peach-foreground">
               <Swords className="h-5 w-5" aria-hidden />
             </span>
-            <h2 className="mt-4 font-display text-lg font-extrabold">Duelo de foco</h2>
-            <p className="mt-2 text-xs leading-6 text-muted-foreground">
+            <h2 className="mt-4 font-display text-lg font-semibold">Duelo de foco</h2>
+            <p className="mt-2 text-sm leading-6 text-[var(--enem-muted)]">
               Desafie amigos para uma meta de foco — sem apostas, só evolução.
             </p>
             <button
               type="button"
               onClick={() => onNavigate("duelos")}
-              className="mt-5 min-h-11 text-xs font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-5 min-h-11 text-sm font-semibold text-primary"
             >
               Conhecer duelos <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
             </button>
@@ -187,22 +182,22 @@ export function OverviewPanel({
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint text-mint-foreground">
               <Heart className="h-5 w-5" aria-hidden />
             </span>
-            <h2 className="mt-4 font-display text-lg font-extrabold">Crescer em companhia</h2>
-            <p className="mt-2 text-xs leading-6 text-muted-foreground">
+            <h2 className="mt-4 font-display text-lg font-semibold">Crescer em companhia</h2>
+            <p className="mt-2 text-sm leading-6 text-[var(--enem-muted)]">
               Convites e amizades ficam nesta Arena, só com quem aceitou ser encontrado.
             </p>
             <button
               type="button"
               onClick={() => onNavigate("amigos")}
-              className="mt-5 min-h-11 text-xs font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-5 min-h-11 text-sm font-semibold text-primary"
             >
               Ver amigos <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
             </button>
           </section>
 
           <section className={`${arenaCard} p-4 sm:p-6`}>
-            <h2 className="font-display text-base font-extrabold">Constância</h2>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <h2 className="font-display text-base font-semibold">Constância</h2>
+            <p className="mt-2 text-sm text-[var(--enem-muted)]">
               Grade de presença competitiva — preenchida só com eventos validados.
             </p>
             <div className="mt-4">
