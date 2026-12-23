@@ -80,7 +80,7 @@ export function OverviewPanel({
             stage={2}
             float={false}
             alt=""
-            className="pointer-events-none absolute -bottom-10 right-1 hidden w-[190px] opacity-70 sm:block xl:w-[230px]"
+            className="pointer-events-none absolute bottom-3 right-3 hidden w-[150px] opacity-80 sm:block xl:w-[180px]"
           />
         </section>
 

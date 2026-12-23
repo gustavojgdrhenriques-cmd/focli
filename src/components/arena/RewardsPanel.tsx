@@ -56,7 +56,7 @@ export function RewardsPanel({ userId }: { userId: string | null }) {
           stage={3}
           float={false}
           alt=""
-          className="pointer-events-none absolute -bottom-8 -right-6 hidden w-[160px] opacity-70 motion-reduce:opacity-80 sm:block"
+          className="pointer-events-none absolute bottom-3 right-3 hidden w-[140px] opacity-80 motion-reduce:opacity-90 sm:block"
         />
       </section>
 
