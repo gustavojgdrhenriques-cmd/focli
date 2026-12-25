@@ -64,7 +64,7 @@ export function origin(
   question: Pick<Question, "year" | "applications" | "day" | "booklet" | "number">,
 ) {
   if (isStyleQuestion(question)) {
-    return `Estilo ENEM · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
+    return `Questão inédita estilo ENEM · ${question.day}º dia`;
   }
   return `ENEM ${question.year} · ${question.applications.join(" / ")} · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
 }
@@ -95,7 +95,8 @@ export function filterQuestionList<T extends PublicQuestion>(
     if (filters.commented && !hasReviewedExplanation(question)) return false;
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
-    if (filters.year && String(question.year) !== filters.year) return false;
+    if (filters.year && (isStyleQuestion(question) || String(question.year) !== filters.year))
+      return false;
     if (filters.application && !question.applications.some((app) => app === filters.application))
       return false;
     if (!query) return true;

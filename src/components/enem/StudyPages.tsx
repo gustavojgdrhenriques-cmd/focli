@@ -17,6 +17,7 @@ import {
   AREAS,
   filterQuestionList,
   hasReviewedExplanation,
+  isStyleQuestion,
   origin,
   type Filters,
 } from "@/lib/enem/catalog";
@@ -292,19 +293,32 @@ export function Bank({
   const pages = list.data?.totalPages ?? 1;
   const currentPage = list.data?.page ?? 1;
   const visibleResults = results;
-  const years = list.data?.years ?? [];
+  const years = (list.data?.years ?? []).filter((year) => year > 0);
+  const onlyStyle = filters.application === "Estilo ENEM";
+  const onlyOfficial =
+    (filters.application !== "" && filters.application !== "Estilo ENEM") || filters.year !== "";
+  const bankKicker = onlyStyle
+    ? "Questões inéditas · Focli"
+    : onlyOfficial
+      ? "Banco oficial / Inep"
+      : "Provas oficiais do Inep + inéditas estilo ENEM";
+  const bankHeading = onlyStyle
+    ? "Questões inéditas estilo ENEM"
+    : onlyOfficial
+      ? "Banco de questões oficiais do ENEM"
+      : "Banco de questões do ENEM";
   return (
     <div className="enem-study-grid">
       <div className="min-w-0 space-y-5">
         <header className="max-w-3xl space-y-2.5">
-          <p className="enem-kicker">Banco oficial / Inep</p>
+          <p className="enem-kicker">{bankKicker}</p>
           <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
-            Banco de questões oficiais do ENEM
+            {bankHeading}
           </h1>
           <p className="leading-relaxed text-[var(--enem-muted)]">
             3.100+ questões oficiais com referência e link para prova e gabarito do Inep, além de
-            10.000 questões no estilo ENEM divididas entre todas as matérias. A correção pelo
-            gabarito pede conta gratuita.
+            140 questões inéditas estilo ENEM revisadas nas 14 matérias. A correção pelo gabarito
+            pede conta gratuita.
           </p>
         </header>
         <div
@@ -448,14 +462,26 @@ export function Bank({
                   </p>
                 )}
                 {question.topic && <p className="text-sm font-semibold">{question.topic}</p>}
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-                  <a className="enem-source" href={question.exam} target="_blank" rel="noreferrer">
-                    Prova oficial Inep
-                  </a>
-                  <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
-                    Gabarito oficial
-                  </a>
-                </div>
+                {isStyleQuestion(question) ? (
+                  <p className="text-xs font-medium text-[var(--enem-muted)]">
+                    Questão inédita estilo ENEM · Material autoral (fora das provas oficiais do
+                    Inep)
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+                    <a
+                      className="enem-source"
+                      href={question.exam}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Prova oficial Inep
+                    </a>
+                    <a className="enem-source" href={question.key} target="_blank" rel="noreferrer">
+                      Gabarito oficial
+                    </a>
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-2">
                   <Chip>{question.subject ?? question.area}</Chip>
                   {!question.prompt && <Chip>Enunciado no PDF</Chip>}

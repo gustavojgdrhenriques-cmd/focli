@@ -2,6 +2,7 @@ import publicQuestions from "./public-catalog.json";
 import { getPublicStyleQuestions } from "./style";
 import {
   hasReviewedExplanation,
+  isStyleQuestion,
   origin,
   type Filters,
   type PublicQuestion,
@@ -59,14 +60,15 @@ export function filterQuestions(filters: Filters, questions = QUESTIONS) {
     if (filters.commented && !hasReviewedExplanation(question)) return false;
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
-    if (filters.year && String(question.year) !== filters.year) return false;
+    if (filters.year && (isStyleQuestion(question) || String(question.year) !== filters.year))
+      return false;
     if (filters.application && !question.applications.some((app) => app === filters.application))
       return false;
     return !query || Boolean(searchIndex.get(question.id)?.includes(query));
   });
 }
 
-export const CATALOG_YEARS = [...new Set(QUESTIONS.map((question) => question.year))].sort(
+export const CATALOG_YEARS = [...new Set(OFFICIAL_QUESTIONS.map((question) => question.year))].sort(
   (left, right) => right - left,
 );
 export const CATALOG_SIZE = QUESTIONS.length;
@@ -147,7 +149,7 @@ export function missionQuestions(input: {
     input.source,
     input.hasPlus,
     input.now ? new Date(input.now) : new Date(),
-    QUESTIONS,
+    OFFICIAL_QUESTIONS,
     DAILY_MISSION,
   );
   return { questions: mission.map(toPublic) };

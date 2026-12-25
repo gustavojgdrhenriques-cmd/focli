@@ -158,7 +158,7 @@ export function Quiz({
             (retry
               ? "NOVA TENTATIVA · PLUS"
               : isStyleQuestion(question)
-                ? "PRÁTICA NO ESTILO ENEM"
+                ? "QUESTÃO INÉDITA ESTILO ENEM"
                 : "PRÁTICA COM QUESTÕES OFICIAIS")}
         </Chip>
         {retry ? (
@@ -246,7 +246,7 @@ export function Quiz({
               <>
                 <p className="text-xs text-muted-foreground">
                   {isStyleQuestion(question)
-                    ? "Questão autoral no estilo da Matriz de Referência do ENEM."
+                    ? "Questão inédita estilo ENEM · Material autoral (não faz parte de prova oficial do Inep)."
                     : "Enunciado resumido · Consulte a prova para ler o original."}
                 </p>
                 {question.passage && (
@@ -402,7 +402,7 @@ export function Quiz({
         <aside className="min-w-0 space-y-4">
           <section className="enem-card space-y-3 p-5">
             <p className="enem-kicker">
-              {isStyleQuestion(question) ? "Estilo ENEM" : "Questão oficial"}
+              {isStyleQuestion(question) ? "Questão inédita estilo ENEM" : "Questão oficial"}
             </p>
             <h2 className="font-display text-xl font-semibold">Sobre esta questão</h2>
             <p className="text-sm text-muted-foreground">

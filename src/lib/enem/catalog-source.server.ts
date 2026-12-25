@@ -306,7 +306,7 @@ export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id,
 
 export function origin(question: Question) {
   if (question.applications.includes("Estilo ENEM")) {
-    return `Estilo ENEM · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
+    return `Questão inédita estilo ENEM · ${question.day}º dia`;
   }
   return `ENEM ${question.year} · ${question.applications.join(" / ")} · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
 }
@@ -351,7 +351,11 @@ export function filterQuestions(filters: Filters, questions = QUESTIONS) {
     if (filters.commented && question.explanation.length === 0) return false;
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
-    if (filters.year && String(question.year) !== filters.year) return false;
+    if (
+      filters.year &&
+      (question.applications.includes("Estilo ENEM") || String(question.year) !== filters.year)
+    )
+      return false;
     if (filters.application && !question.applications.some((app) => app === filters.application))
       return false;
     return !query || Boolean(searchIndex.get(question.id)?.includes(query));

@@ -143,7 +143,7 @@ export function SourceLinks({
   if (isStyleQuestion(question) || !question.exam) {
     return (
       <p className="text-xs font-medium text-[var(--enem-muted)]">
-        Questão autoral no estilo ENEM · Matriz de Referência Inep
+        Questão inédita estilo ENEM · Material autoral (fora das provas oficiais do Inep)
       </p>
     );
   }
@@ -387,9 +387,11 @@ export function FilterBar({
             onChange={(event) => setFilters({ ...filters, year: event.target.value })}
           >
             <option value="">Todos os anos</option>
-            {years.map((year) => (
-              <option key={year}>{year}</option>
-            ))}
+            {years
+              .filter((year) => year > 0)
+              .map((year) => (
+                <option key={year}>{year}</option>
+              ))}
           </select>
         </label>
         {children}
