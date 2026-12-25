@@ -150,6 +150,27 @@ function StudyLibrary() {
         </ul>
       </section>
 
+      <section aria-labelledby="assuntos-por-materia" className="enem-card space-y-3 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1">
+            <p className="enem-kicker">Biblioteca de revisão · 14 matérias</p>
+            <h2
+              id="assuntos-por-materia"
+              className="font-display text-xl font-semibold tracking-[-0.03em]"
+            >
+              1.000 assuntos do ENEM organizados por matéria
+            </h2>
+            <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
+              Resumos objetivos, como cada tema cai na prova, passo a passo de resolução e erros
+              comuns para todas as matérias do ENEM.
+            </p>
+          </div>
+          <Link to="/assuntos" className="enem-button shrink-0">
+            Explorar assuntos <ArrowRight size={16} aria-hidden />
+          </Link>
+        </div>
+      </section>
+
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <div role="group" aria-label="Exibição dos materiais" className="flex flex-wrap gap-2">
           <button
