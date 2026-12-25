@@ -45,10 +45,19 @@ function overlap(left: ReadonlySet<string>, right: ReadonlySet<string>) {
   return [...left].filter((word) => right.has(word)).length;
 }
 
+const termsCache = new WeakMap<readonly Question[], Map<string, Set<string>>>();
+
+function getQuestionTerms(questions: readonly Question[]) {
+  let cached = termsCache.get(questions);
+  if (!cached) {
+    cached = new Map(questions.map((item) => [item.id, terms([item.title, item.topic].join(" "))]));
+    termsCache.set(questions, cached);
+  }
+  return cached;
+}
+
 export function relatedPractice(question: Question, questions: readonly Question[]) {
-  const questionTerms = new Map(
-    questions.map((item) => [item.id, terms([item.title, item.topic].join(" "))]),
-  );
+  const questionTerms = getQuestionTerms(questions);
   const focus = terms([question.title, question.topic].join(" "));
   const context =
     " " +

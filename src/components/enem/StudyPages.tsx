@@ -302,7 +302,8 @@ export function Bank({
             Banco de questões oficiais do ENEM
           </h1>
           <p className="leading-relaxed text-[var(--enem-muted)]">
-            3.100+ questões com referência e link para prova e gabarito do Inep. A correção pelo
+            3.100+ questões oficiais com referência e link para prova e gabarito do Inep, além de
+            10.000 questões no estilo ENEM divididas entre todas as matérias. A correção pelo
             gabarito pede conta gratuita.
           </p>
         </header>

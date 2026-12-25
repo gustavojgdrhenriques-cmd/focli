@@ -8,7 +8,7 @@ const listInput = z
     year: z.string().max(8).optional(),
     subject: z.string().max(80).optional(),
     query: z.string().max(120).optional(),
-    page: z.number().int().min(1).max(1000).optional(),
+    page: z.number().int().min(1).max(2000).optional(),
     limit: z.number().int().min(1).max(4000).optional(),
     day: z.string().max(2).optional(),
     commented: z.boolean().optional(),

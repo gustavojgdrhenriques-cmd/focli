@@ -1,4 +1,5 @@
 import publicQuestions from "./public-catalog.json";
+import { getPublicStyleQuestions } from "./style";
 import {
   hasReviewedExplanation,
   origin,
@@ -10,7 +11,9 @@ import { missionForDay } from "./mission";
 import { relatedPractice } from "./related-practice";
 import { buildStudyMaterialPractice } from "./study-material-practice";
 
-export const QUESTIONS = publicQuestions as unknown as readonly Question[];
+export const OFFICIAL_QUESTIONS = publicQuestions as unknown as readonly Question[];
+export const STYLE_PUBLIC_QUESTIONS = getPublicStyleQuestions();
+export const QUESTIONS: readonly Question[] = [...OFFICIAL_QUESTIONS, ...STYLE_PUBLIC_QUESTIONS];
 export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
 const missionIds = [
   "2024-regular-d2-cd7-140",

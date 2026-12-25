@@ -11,6 +11,7 @@ import {
   AREAS,
   SUBJECTS,
   hasReviewedExplanation,
+  isStyleQuestion,
   type Filters,
   type PublicQuestion,
 } from "@/lib/enem/catalog";
@@ -139,6 +140,13 @@ export function SourceLinks({
   question: PublicQuestion;
   includeKey?: boolean;
 }) {
+  if (isStyleQuestion(question) || !question.exam) {
+    return (
+      <p className="text-xs font-medium text-[var(--enem-muted)]">
+        Questão autoral no estilo ENEM · Matriz de Referência Inep
+      </p>
+    );
+  }
   const verifiedPages = (pages.pages as Record<string, number[]>)[question.id];
   const firstPage = verifiedPages?.[0] ?? question.page;
   const source =

@@ -8,7 +8,7 @@ export const AREAS = [
 ] as const;
 export type Area = (typeof AREAS)[number];
 
-export const APPLICATIONS = ["Regular", "Digital", "PPL", "2ª aplicação"] as const;
+export const APPLICATIONS = ["Regular", "Digital", "PPL", "2ª aplicação", "Estilo ENEM"] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
 export const SUBJECTS: Record<Area, readonly string[]> = {
@@ -56,9 +56,16 @@ export function hasReviewedExplanation(question: {
 
 export type PublicQuestion = Omit<Question, "answer">;
 
+export function isStyleQuestion(question: Pick<Question, "applications">): boolean {
+  return question.applications.includes("Estilo ENEM");
+}
+
 export function origin(
   question: Pick<Question, "year" | "applications" | "day" | "booklet" | "number">,
 ) {
+  if (isStyleQuestion(question)) {
+    return `Estilo ENEM · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
+  }
   return `ENEM ${question.year} · ${question.applications.join(" / ")} · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
 }
 
