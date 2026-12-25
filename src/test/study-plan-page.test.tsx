@@ -55,6 +55,12 @@ afterEach(() => {
 describe("study plan page", () => {
   it("shows the free and Plus volumes without the word Premium", () => {
     render(<StudyPlanPage />);
+    expect(screen.queryByRole("checkbox", { name: "Redação" })).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Matemática" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Linguagens" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Ciências Humanas" })).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Ciências da Natureza" })).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole("button", { name: /^Medicina em destaque/ }));
     fireEvent.change(screen.getByLabelText("Data da prova"), { target: { value: "2027-06-30" } });
     fireEvent.click(screen.getByRole("button", { name: "Gerar plano" }));

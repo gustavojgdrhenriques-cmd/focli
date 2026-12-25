@@ -35,6 +35,7 @@ const GATED_PATHS = new Set<string>([
   "/jornadas",
   "/mascote",
 ]);
+const ALLOWED_DIRECT_ORIGINS = ["ig_bio"] as const;
 const ACTIVE_LINK = {
   className: "bg-(--enem-soft) font-bold !text-(--enem-ink)",
   "aria-current": "page" as const,
@@ -62,6 +63,15 @@ function AppShell() {
     search !== null &&
     "sessao" in search &&
     (search as { sessao?: unknown }).sessao === "missao";
+  const rawOrigin =
+    typeof search === "object" && search !== null && "origem" in search
+      ? (search as { origem?: unknown }).origem
+      : undefined;
+  const directOrigin =
+    typeof rawOrigin === "string" &&
+    (ALLOWED_DIRECT_ORIGINS as readonly string[]).includes(rawOrigin)
+      ? rawOrigin
+      : "link_direto";
   const owner =
     mode === "user" && session
       ? "user:" + session.user.id
@@ -74,11 +84,11 @@ function AppShell() {
   useEffect(() => {
     if (mode !== "none" || !privatePage || dataError) return;
     if (directMission) {
-      startGuest({ origin: "link_direto" });
+      startGuest({ origin: directOrigin });
       return;
     }
     void navigate({ to: "/entrar" });
-  }, [mode, privatePage, dataError, directMission, navigate, startGuest]);
+  }, [mode, privatePage, dataError, directMission, directOrigin, navigate, startGuest]);
 
   function retryData() {
     void refreshData();

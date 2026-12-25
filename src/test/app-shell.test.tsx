@@ -6,7 +6,7 @@ import { usePractice } from "@/components/enem/PracticeContext";
 const harness = vi.hoisted(() => ({
   mode: "guest" as "none" | "guest" | "user" | "loading",
   pathname: "/hoje",
-  search: {} as { sessao?: string },
+  search: {} as { sessao?: string; origem?: string },
   dataError: null as string | null,
   outlet: null as ComponentType | null,
   navigate: vi.fn(),
@@ -144,6 +144,22 @@ describe("AppShell", () => {
     expect(screen.getByRole("heading", { name: "Primeira questão" })).toBeInTheDocument();
     expect(harness.navigate).not.toHaveBeenCalled();
     expect(harness.startGuest).toHaveBeenCalledOnce();
+  });
+
+  it("repassa origem permitida (ig_bio) em startGuest e usa link_direto fora da allowlist", () => {
+    harness.mode = "none";
+    harness.pathname = "/questoes";
+    harness.search = { sessao: "missao", origem: "ig_bio" };
+    render(<AppShell />);
+    expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "ig_bio" });
+    expect(harness.navigate).not.toHaveBeenCalled();
+
+    cleanup();
+    harness.startGuest.mockClear();
+    harness.search = { sessao: "missao", origem: "campanha_desconhecida" };
+    render(<AppShell />);
+    expect(harness.startGuest).toHaveBeenCalledExactlyOnceWith({ origin: "link_direto" });
+    expect(harness.navigate).not.toHaveBeenCalled();
   });
 
   it("mantém a conta logada na missão direta", () => {
