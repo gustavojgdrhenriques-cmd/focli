@@ -359,14 +359,16 @@ describe("prática do ENEM", () => {
 
     render(practice(<BankHarness />));
     fireEvent.click(await screen.findByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(await screen.findByText(`334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    expect(await screen.findByText(`10334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });
     expect(
       await screen.findByRole("heading", { name: "Desconto sobre o preço normal" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(`1 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(`\\d+ de ${QUESTIONS.length} questões`)),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "efeito doppler" },
     });

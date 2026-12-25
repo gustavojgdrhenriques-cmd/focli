@@ -3,20 +3,26 @@ import { describe, it, expect } from "vitest";
 import {
   QUESTIONS,
   DAILY_MISSION,
+  OFFICIAL_QUESTIONS,
+  STYLE_PUBLIC_QUESTIONS,
   filterQuestions,
   gradeGuestQuestion,
   listQuestions,
   missionQuestions,
   relatedQuestions,
 } from "@/lib/enem/catalog.server";
+import { SUBJECTS } from "@/lib/enem/catalog";
+import { STYLE_SUBJECT_QUOTAS } from "@/lib/enem/style";
 import { writeQuotaCookie } from "@/lib/enem/guest-quota";
 import { QUESTIONS as source } from "@/lib/enem/catalog-source.server";
 import { practiceDay } from "@/lib/enem/contracts";
 import { missionForDay } from "@/lib/enem/mission";
 
-it("publishes the 3133 official questions without Plus explanation content and preserves filters", () => {
-  expect(QUESTIONS).toHaveLength(3133);
-  expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(3133);
+it("publishes the 3133 official + 10000 ENEM-style questions without Plus explanation content and preserves filters", () => {
+  expect(OFFICIAL_QUESTIONS).toHaveLength(3133);
+  expect(STYLE_PUBLIC_QUESTIONS).toHaveLength(10_000);
+  expect(QUESTIONS).toHaveLength(13_133);
+  expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(13_133);
   expect(QUESTIONS.every((q) => q.explanation.length === 0)).toBe(true);
   expect(
     filterQuestions({
@@ -27,7 +33,7 @@ it("publishes the 3133 official questions without Plus explanation content and p
       application: "",
       commented: true,
     }),
-  ).toHaveLength(334);
+  ).toHaveLength(10_334);
   const sourceById = new Map(source.map((question) => [question.id, question]));
   for (const question of QUESTIONS) {
     const original = sourceById.get(question.id)!;
@@ -39,8 +45,43 @@ it("publishes the 3133 official questions without Plus explanation content and p
   }
 });
 
+it("divides the 10000 ENEM-style questions across all 14 subjects with valid options, balanced answers and passages", () => {
+  const counts: Record<string, number> = {};
+  const answers = [0, 0, 0, 0, 0];
+  const promptKeys = new Set<string>();
+  const allSubjects = Object.values(SUBJECTS).flat();
+
+  for (const question of STYLE_PUBLIC_QUESTIONS) {
+    expect(question.subject).toBeTruthy();
+    expect(SUBJECTS[question.area]).toContain(question.subject);
+    expect(question.prompt?.trim().length).toBeGreaterThan(20);
+    expect(question.options).toHaveLength(5);
+    expect(new Set(question.options).size).toBe(5);
+    expect(question.answer).toBeGreaterThanOrEqual(0);
+    expect(question.answer).toBeLessThanOrEqual(4);
+    if (question.subject === "Inglês" || question.subject === "Espanhol") {
+      expect(question.passage?.trim().length).toBeGreaterThan(40);
+    }
+    counts[question.subject!] = (counts[question.subject!] ?? 0) + 1;
+    answers[question.answer]! += 1;
+    promptKeys.add(`${question.subject}||${question.passage ?? ""}||${question.prompt}`);
+  }
+
+  expect(Object.keys(counts).sort()).toEqual([...allSubjects].sort());
+  expect(counts).toEqual(STYLE_SUBJECT_QUOTAS);
+  expect(promptKeys.size).toBe(10_000);
+  for (const total of answers) {
+    expect(total).toBeGreaterThan(1700);
+    expect(total).toBeLessThan(2300);
+  }
+});
+
 it("seeds every public question with exactly the verified source answer and explanation", () => {
-  const rows = ["0012_enem_catalog", "0013_enem_archive_catalog"].flatMap((migration) => {
+  const rows = [
+    "0012_enem_catalog",
+    "0013_enem_archive_catalog",
+    "0019_enem_style_catalog",
+  ].flatMap((migration) => {
     const sql = readFileSync("drizzle/migrations/" + migration + ".sql", "utf8");
     return JSON.parse(sql.split("$enem_catalog$")[1]!);
   });
