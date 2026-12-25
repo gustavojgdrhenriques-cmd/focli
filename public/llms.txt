@@ -1,0 +1,40 @@
+# Focli — Plataforma de estudos e questões do ENEM
+
+> A Focli reúne banco de questões do ENEM com gabarito na hora, cronograma de revisão e uma biblioteca aberta com 1000 guias de assuntos divididos nas 14 matérias oficiais do exame.
+
+## Páginas principais
+
+- [Página inicial da Focli](https://focli.com.br/): Missão diária de questões do ENEM e acesso ao banco.
+- [Biblioteca de 1000 assuntos do ENEM](https://focli.com.br/assuntos): Índice completo por área do conhecimento e matéria.
+- [Materiais de estudo para o ENEM](https://focli.com.br/materiais): Guias práticos, provas anteriores do Inep e links recomendados.
+- [Plano de estudos para o ENEM](https://focli.com.br/plano-de-estudos-enem): Como organizar metas semanais e revisões.
+- [Guia de cronograma de estudos para o ENEM](https://focli.com.br/guia-cronograma-de-estudos-enem): Distribuição semanal por área e foco.
+- [Guia do timer de estudo](https://focli.com.br/guia-timer-de-estudo): Como usar blocos cronometrados com revisão ativa.
+
+## Guias editoriais da Focli
+
+- [Questões do ENEM com gabarito](https://focli.com.br/materiais/questoes-enem-com-gabarito)
+- [Caderno de erros para o ENEM](https://focli.com.br/materiais/caderno-de-erros-enem)
+- [Como estudar por questões para o ENEM](https://focli.com.br/materiais/como-estudar-por-questoes-enem)
+- [Melhor site de questões ENEM](https://focli.com.br/materiais/melhor-site-questoes-enem)
+
+## Assuntos do ENEM por matéria (1000 guias em 14 matérias)
+
+- [Matemática no ENEM (72 assuntos)](https://focli.com.br/assuntos/materia/matematica): Matemática, 2º dia — Resumos objetivos, fórmulas essenciais e estratégias de resolução para os 72 assuntos mais cobrados de Matemática e suas Tecnologias no ENEM.
+- [Português no ENEM (72 assuntos)](https://focli.com.br/assuntos/materia/portugues): Linguagens, 1º dia — Os 72 assuntos mais cobrados de Português no ENEM: Interpretação de Textos, Variação Linguística, Coesão, Funções e Figuras de Linguagem, Gêneros Textuais, Gramática Contextualizada e Redação.
+- [Literatura no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/literatura): Linguagens, 1º dia — Os 71 assuntos essenciais de Literatura no ENEM: Teoria Literária, Escolas Literárias do Trovadorismo ao Pós-Modernismo, Modernismo Brasileiro, Literatura Afro-Brasileira, Indígena e Contemporânea.
+- [Artes no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/artes): Linguagens, 1º dia — Os 71 assuntos essenciais de Artes no ENEM: Vanguardas, Arte Moderna e Contemporânea Brasileira, Arte Afro-Brasileira e Indígena, Música, Teatro, Dança, Cinema, Fotografia e Patrimônio.
+- [Educação Física no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/educacao-fisica): Linguagens, 1º dia — Os 71 assuntos mais cobrados de Educação Física no ENEM: Cultura Corporal, Saúde Coletiva, Esporte e Mídia, Gênero, Inclusão Paralímpica, Padrões Estéticos, Lutas, Danças, Jogos e Fisiologia do Exercício.
+- [Inglês no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/ingles): Linguagens, 1º dia — Os 71 assuntos mais cobrados de Inglês no ENEM: Estratégias de Leitura, Gêneros Textuais, Vocabulário e Falsos Cognatos, Conectores, Tempos Verbais, Voz Passiva e Cultura Anglófona.
+- [Espanhol no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/espanhol): Linguagens, 1º dia — Os 71 assuntos mais cobrados de Espanhol no ENEM: Heterossemânticos (Falsos Cognatos), Variação Hispano-Americana, Conectores, Gramática Contextualizada, Gêneros Textuais e Cultura Hispânica.
+- [Biologia no ENEM (72 assuntos)](https://focli.com.br/assuntos/materia/biologia): Ciências da Natureza, 2º dia — Os 72 tópicos essenciais de Biologia no ENEM: Ecologia, Genética, Citologia, Evolução, Fisiologia Humana, Botânica, Biotecnologia e Saúde Pública.
+- [Física no ENEM (72 assuntos)](https://focli.com.br/assuntos/materia/fisica): Ciências da Natureza, 2º dia — Os 72 assuntos essenciais de Física no ENEM: Mecânica, Eletrodinâmica, Ondulatória, Termologia, Óptica, Eletromagnetismo e Física Moderna.
+- [Química no ENEM (72 assuntos)](https://focli.com.br/assuntos/materia/quimica): Ciências da Natureza, 2º dia — Os 72 assuntos essenciais de Química no ENEM: Estequiometria, Soluções, Físico-Química, Química Orgânica, Eletroquímica e Química Ambiental.
+- [História no ENEM (72 assuntos)](https://focli.com.br/assuntos/materia/historia): Ciências Humanas, 1º dia — Os 72 tópicos essenciais de História no ENEM: Brasil Colônia, Império, República, Era Vargas, Ditadura, Antiguidade, Idade Média, Idade Moderna e Contemporânea.
+- [Geografia no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/geografia): Ciências Humanas, 1º dia — Os 71 assuntos mais cobrados de Geografia no ENEM: Urbanização, Demografia, Questão Agrária, Geopolítica, Globalização, Clima, Relevo, Cartografia e Meio Ambiente.
+- [Filosofia no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/filosofia): Ciências Humanas, 1º dia — Os 71 assuntos essenciais de Filosofia no ENEM: Filosofia Antiga, Medieval, Moderna, Contemporânea, Ética, Política, Epistemologia e Estética.
+- [Sociologia no ENEM (71 assuntos)](https://focli.com.br/assuntos/materia/sociologia): Ciências Humanas, 1º dia — Os 71 assuntos mais cobrados de Sociologia no ENEM: Clássicos (Durkheim, Weber, Marx), Cultura, Cidadania, Trabalho, Desigualdade, Raça, Gênero, Mídia e Movimentos Sociais.
+
+## Sitemap
+
+- [Sitemap XML completo](https://focli.com.br/sitemap.xml)
