@@ -34,13 +34,14 @@ vi.mock("@tanstack/react-start", async (importOriginal) => {
 });
 
 import {
-  assuntosSitemapEntries,
+  listCuratedAssuntos,
   loadAssuntoPage,
   loadAssuntoSubject,
   loadAssuntosHub,
 } from "@/lib/assuntos/loader.server";
+import { ASSUNTOS_SUBJECT_SLUGS } from "@/lib/assuntos/types";
 import { getAssuntoPage } from "@/lib/assuntos.functions";
-import { ASSUNTOS_SUBJECT_SLUGS } from "@/lib/seo";
+import { sitemapStaticPaths } from "@/lib/sitemap";
 import { routeTree } from "@/routeTree.gen";
 
 const CONTENT_DIR = resolve(process.cwd(), "src/content/assuntos");
@@ -87,10 +88,10 @@ function readHeadJsonLd(router: Awaited<ReturnType<typeof loadRouter>>["router"]
   return { head, scripts };
 }
 
-describe("1,000 SEO/AEO topic markdown corpus", () => {
-  it("contains exactly 1,000 markdown files across all 14 subjects matching runtime output byte-for-byte", () => {
+describe("Curated 14-topic ENEM pilot (noindex, zero Redação, zero template spam)", () => {
+  it("keeps exactly 14 hand-written markdown files (1 per subject) with clean Portuguese and Plus attribution", () => {
     const files = listMarkdownFiles(CONTENT_DIR);
-    expect(files).toHaveLength(1000);
+    expect(files).toHaveLength(14);
 
     const subjectDirs = readdirSync(CONTENT_DIR, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
@@ -98,60 +99,53 @@ describe("1,000 SEO/AEO topic markdown corpus", () => {
       .sort();
     expect(subjectDirs).toEqual([...ASSUNTOS_SUBJECT_SLUGS].sort());
 
-    const perSubjectCounts = new Map<string, number>();
-    const seenSlugs = new Set<string>();
+    const curated = listCuratedAssuntos();
+    expect(curated).toHaveLength(14);
 
-    for (const filePath of files) {
-      const raw = readFileSync(filePath, "utf8").replace(/\r\n/g, "\n");
-      const match = /^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/.exec(raw);
-      expect(match, `Missing frontmatter in ${filePath}`).not.toBeNull();
-      const frontmatter = match![1]!;
-      const fileBody = match![2]!.trimEnd();
-      const slugMatch = /^slug: "([^"]+)"$/m.exec(frontmatter);
-      const subjectSlugMatch = /^subjectSlug: "([^"]+)"$/m.exec(frontmatter);
-      expect(slugMatch?.[1]).toBeTruthy();
-      expect(subjectSlugMatch?.[1]).toBeTruthy();
+    for (const summary of curated) {
+      const page = loadAssuntoPage(summary.slug);
+      expect(page).not.toBeNull();
+      const { title, h1, description, body, faq } = page!;
 
-      const slug = slugMatch![1]!;
-      const subjectSlug = subjectSlugMatch![1]!;
-      expect(seenSlugs.has(slug)).toBe(false);
-      seenSlugs.add(slug);
-      perSubjectCounts.set(subjectSlug, (perSubjectCounts.get(subjectSlug) ?? 0) + 1);
+      // No duplicated "no ENEM" in titles or H1s
+      expect((title.match(/no ENEM/gi) ?? []).length).toBeLessThanOrEqual(1);
+      expect((h1.match(/no ENEM/gi) ?? []).length).toBeLessThanOrEqual(1);
 
-      const runtime = loadAssuntoPage(slug);
-      expect(runtime, `Missing runtime record for ${slug}`).not.toBeNull();
-      expect(runtime!.body).toBe(fileBody);
-      expect(runtime!.faq).toHaveLength(3);
-      for (const [q, a] of runtime!.faq) {
+      // No Redação content anywhere
+      expect(`${title}\n${h1}\n${description}\n${body}`).not.toMatch(/reda[cç][aã]o/i);
+
+      // No agreement defects from old template ("é cobrado")
+      expect(body).not.toMatch(/\bé cobrado\b/i);
+
+      // Every mention of Caderno de Erros explicitly notes Focli Plus
+      for (const line of body.split("\n")) {
+        if (/caderno de erros/i.test(line)) {
+          expect(line).toMatch(/Focli Plus/i);
+        }
+      }
+
+      // Clean plain-text FAQ (3 items, no angle brackets)
+      expect(faq).toHaveLength(3);
+      for (const [q, a] of faq) {
         expect(q).not.toMatch(/[<>]/);
         expect(a).not.toMatch(/[<>]/);
       }
     }
-
-    expect(seenSlugs.size).toBe(1000);
-    for (const subjectSlug of ASSUNTOS_SUBJECT_SLUGS) {
-      const count = perSubjectCounts.get(subjectSlug) ?? 0;
-      expect(count).toBeGreaterThanOrEqual(71);
-      expect(count).toBeLessThanOrEqual(72);
-    }
   });
 
-  it("publishes public/llms.txt indexing /assuntos, sitemap.xml, and all 14 subject hubs", () => {
+  it("keeps public/llms.txt free of Redação, removed timer guide, and unverified 1000-page claims", () => {
     const llms = readFileSync(LLMS_TXT_PATH, "utf8");
-    expect(llms).toContain("https://focli.com.br/assuntos");
     expect(llms).toContain("https://focli.com.br/sitemap.xml");
-    expect(llms).toContain("1000");
-    for (const subjectSlug of ASSUNTOS_SUBJECT_SLUGS) {
-      expect(llms).toContain(`https://focli.com.br/assuntos/materia/${subjectSlug}`);
-    }
+    expect(llms).toContain("Caderno de Erros exclusivo do Focli Plus");
+    expect(llms).not.toContain("/guia-timer-de-estudo");
+    expect(llms).not.toMatch(/reda[cç][aã]o/i);
+    expect(llms).not.toContain("1000");
   });
 
-  it("emits 1,014 unique dynamic sitemap entries (14 subject hubs + 1,000 topics)", () => {
-    const entries = assuntosSitemapEntries();
-    expect(entries).toHaveLength(1014);
-    const uniquePaths = new Set(entries.map((entry) => entry.path));
-    expect(uniquePaths.size).toBe(1014);
-    expect(entries.every((entry) => Boolean(entry.lastmod))).toBe(true);
+  it("keeps all /assuntos routes out of sitemap.xml", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const staticPaths = sitemapStaticPaths(router);
+    expect(staticPaths.some((path) => path.startsWith("/assuntos"))).toBe(false);
   });
 
   it("rejects malformed slugs in server input validation", async () => {
@@ -168,32 +162,23 @@ describe("1,000 SEO/AEO topic markdown corpus", () => {
   });
 });
 
-describe("SEO & AEO routes for /assuntos", () => {
+describe("Curated /assuntos routes (noindex, follow + structured data)", () => {
   afterEach(cleanup);
 
-  it("renders /assuntos hub with all 14 subjects, pagination, canonical, and JSON-LD", async () => {
+  it("renders /assuntos hub with 14 subjects, noindex, and JSON-LD", async () => {
     const hub = loadAssuntosHub();
-    expect(hub.totalTopics).toBe(1000);
+    expect(hub.totalTopics).toBe(14);
     expect(hub.subjects).toHaveLength(14);
-    expect(hub.topics).toHaveLength(48);
 
     const { router } = await loadRouter("/assuntos");
     render(<RouterProvider router={router} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Assuntos do ENEM por matéria",
     );
-    expect(screen.getByRole("link", { name: /Matemática no ENEM/ })).toHaveAttribute(
-      "href",
-      "/assuntos/materia/matematica",
-    );
-    expect(screen.getByRole("link", { name: /Espanhol no ENEM/ })).toHaveAttribute(
-      "href",
-      "/assuntos/materia/espanhol",
-    );
 
     const { head, scripts } = readHeadJsonLd(router);
+    expect(head).toContain('<meta name="robots" content="noindex, follow"/>');
     expect(head).toContain('<link rel="canonical" href="https://focli.com.br/assuntos"/>');
-    expect(head).not.toContain("noindex");
     expect(scripts.map((item) => item["@type"])).toEqual([
       "CollectionPage",
       "ItemList",
@@ -201,25 +186,19 @@ describe("SEO & AEO routes for /assuntos", () => {
     ]);
   });
 
-  it("renders a subject hub with all its crawlable topic links and 404s on unknown subject", async () => {
+  it("renders a subject page with noindex and 404s on unknown subject", async () => {
     const subject = loadAssuntoSubject("matematica");
-    expect(subject?.subject.count).toBe(72);
+    expect(subject?.subject.count).toBe(1);
 
     const { router } = await loadRouter("/assuntos/materia/matematica");
-    const { container } = render(<RouterProvider router={router} />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Matemática no ENEM: 72 assuntos completos",
-    );
-    const topicLinks = [...container.querySelectorAll('a[href^="/assuntos/"]')].filter(
-      (link) => !link.getAttribute("href")?.startsWith("/assuntos/materia/"),
-    );
-    expect(topicLinks).toHaveLength(72);
+    render(<RouterProvider router={router} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Matemática no ENEM");
 
     const { head, scripts } = readHeadJsonLd(router);
+    expect(head).toContain('<meta name="robots" content="noindex, follow"/>');
     expect(head).toContain(
       '<link rel="canonical" href="https://focli.com.br/assuntos/materia/matematica"/>',
     );
-    expect(head).not.toContain("noindex");
     expect(scripts.map((item) => item["@type"])).toEqual([
       "CollectionPage",
       "ItemList",
@@ -231,12 +210,12 @@ describe("SEO & AEO routes for /assuntos", () => {
   });
 
   for (const slug of [
-    "porcentagem",
-    "interpretacao-de-texto-e-ideia-central",
-    "cadeias-e-teias-alimentares",
-    "povos-indigenas-antes-de-1500",
+    "porcentagem-e-fatores-multiplicativos",
+    "variacao-linguistica-e-adequacao",
+    "ecologia-cadeias-alimentares-e-fluxo-de-energia",
+    "era-vargas-trabalho-e-estado-novo",
   ]) {
-    it(`renders /assuntos/${slug} with AEO answer, table, internal links, canonical, and 4 JSON-LD schemas`, async () => {
+    it(`renders /assuntos/${slug} with noindex, AEO answer, table, and 4 JSON-LD schemas`, async () => {
       const pageData = loadAssuntoPage(slug);
       expect(pageData).not.toBeNull();
 
@@ -245,20 +224,13 @@ describe("SEO & AEO routes for /assuntos", () => {
 
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(pageData!.h1);
       expect(container.querySelector("blockquote")).toHaveTextContent(/Resposta rápida:/);
-      const table = container.querySelector("table");
-      expect(table).not.toBeNull();
-      expect(table?.querySelectorAll("th[scope='col']").length).toBe(2);
-      expect(container.querySelectorAll("ol li").length).toBeGreaterThanOrEqual(4);
-      expect(
-        container.querySelector(`a[href="/assuntos/materia/${pageData!.subjectSlug}"]`),
-      ).not.toBeNull();
-      expect(container.querySelector('a[href^="/questoes?area="]')).not.toBeNull();
+      expect(container.querySelector("table")).not.toBeNull();
 
       const { head, scripts } = readHeadJsonLd(router);
+      expect(head).toContain('<meta name="robots" content="noindex, follow"/>');
       expect(head).toContain(
         `<link rel="canonical" href="https://focli.com.br/assuntos/${slug}"/>`,
       );
-      expect(head).not.toContain("noindex");
       expect(scripts.map((item) => item["@type"])).toEqual([
         "Article",
         "LearningResource",

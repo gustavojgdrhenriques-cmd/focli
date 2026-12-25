@@ -8,7 +8,6 @@ const BASE_URL = "https://focli.com.br";
 // Fixed dates for visible content. Home follows EnemLanding.tsx, which renders /.
 const SITEMAP_LASTMOD: Record<string, string> = {
   "/": "2026-12-10",
-  "/assuntos": "2026-12-25",
   "/guia-cronograma-de-estudos-enem": "2026-12-10",
   "/guia-timer-de-estudo": "2026-12-11",
   "/plano-de-estudos-enem": "2026-12-17",
@@ -37,8 +36,6 @@ export const Route = createFileRoute("/sitemap.xml")({
         const router = await getRouterInstance();
         const entries = sitemapEntries(sitemapStaticPaths(router));
         entries.push(...materiaisSitemapEntries());
-        const { assuntosSitemapEntries } = await import("@/lib/assuntos/loader.server");
-        entries.push(...assuntosSitemapEntries());
         // Add queries for dynamic pages selected for SEO, using sitemapPathForLocation.
         if (entries.length === 0) {
           return new Response(

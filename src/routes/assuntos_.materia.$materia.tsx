@@ -10,7 +10,7 @@ import {
 } from "@/lib/assuntos/types";
 import { pageSeo } from "@/lib/seo";
 
-// Dynamic subject hub URLs are emitted explicitly by /sitemap.xml.
+// Curated pilot stays out of sitemap.xml and keeps noindex, follow until manually promoted.
 export const Route = createFileRoute("/assuntos_/materia/$materia")({
   staticData: { sitemap: false },
   loader: async ({ params }) => {
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/assuntos_/materia/$materia")({
 
 function subjectHead(data: AssuntoSubjectPageData) {
   const path = assuntoSubjectPath(data.subject.subjectSlug);
-  const title = `${data.subject.subject} no ENEM: ${data.subject.count} assuntos para revisar | Focli`;
+  const title = `${data.subject.subject} no ENEM: guias revisados | Focli`;
   const description = data.subject.summary;
   const structured = assuntoSubjectStructuredData(data);
   return {
@@ -81,11 +81,12 @@ function AssuntoSubjectPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Chip>{subject.area}</Chip>
             <span className="text-xs font-semibold text-[var(--enem-muted)]">
-              {subject.count} assuntos · {subject.day}º dia do ENEM
+              {subject.count} {subject.count === 1 ? "guia revisado" : "guias revisados"} ·{" "}
+              {subject.day}º dia do ENEM
             </span>
           </div>
           <h1 className="font-display text-[clamp(1.85rem,4vw,2.6rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
-            {subject.subject} no ENEM: {subject.count} assuntos completos
+            {subject.subject} no ENEM
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-[var(--enem-muted)]">
             {subject.summary}

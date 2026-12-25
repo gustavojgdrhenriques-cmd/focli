@@ -153,20 +153,20 @@ function StudyLibrary() {
       <section aria-labelledby="assuntos-por-materia" className="enem-card space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
-            <p className="enem-kicker">Biblioteca de revisão · 14 matérias</p>
+            <p className="enem-kicker">Piloto editorial · 14 matérias objetivas</p>
             <h2
               id="assuntos-por-materia"
               className="font-display text-xl font-semibold tracking-[-0.03em]"
             >
-              1.000 assuntos do ENEM organizados por matéria
+              Guias revisados de assuntos do ENEM
             </h2>
             <p className="text-sm leading-relaxed text-[var(--enem-muted)]">
-              Resumos objetivos, como cada tema cai na prova, passo a passo de resolução e erros
-              comuns para todas as matérias do ENEM.
+              Seleção inicial com 14 guias revisados — um tema central por matéria objetiva, com
+              exemplos resolvidos, pegadinhas comuns e link para o banco de questões.
             </p>
           </div>
           <Link to="/assuntos" className="enem-button shrink-0">
-            Explorar assuntos <ArrowRight size={16} aria-hidden />
+            Ver piloto de assuntos <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
       </section>

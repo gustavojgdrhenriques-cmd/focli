@@ -6,7 +6,7 @@ import type { MateriaisArticle } from "@/lib/materiais-articles";
 import { MateriaisMarkdown } from "@/lib/materiais-markdown";
 import { pageSeo } from "@/lib/seo";
 
-// Dynamic topic URLs are emitted explicitly by /sitemap.xml.
+// Curated pilot pages stay out of sitemap.xml and keep noindex, follow until manually promoted.
 export const Route = createFileRoute("/assuntos_/$slug")({
   staticData: { sitemap: false },
   loader: async ({ params }) => {

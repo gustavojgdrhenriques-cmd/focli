@@ -4,13 +4,17 @@ import { useState, type FormEvent } from "react";
 import { Chip } from "@/components/enem/ui";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { getAssuntosHub } from "@/lib/assuntos.functions";
-import { assuntosHubStructuredData, type AssuntoHubData } from "@/lib/assuntos/types";
+import {
+  ASSUNTOS_SUBJECT_SLUGS,
+  assuntosHubStructuredData,
+  type AssuntoHubData,
+} from "@/lib/assuntos/types";
 import { AREAS, type Area } from "@/lib/enem/catalog";
-import { ASSUNTOS_SUBJECT_SLUGS, pageSeo } from "@/lib/seo";
+import { pageSeo } from "@/lib/seo";
 
-const TITLE = "Assuntos do ENEM por matéria: 1.000 guias de revisão — Focli";
+const TITLE = "Assuntos do ENEM por matéria (piloto curado) — Focli";
 const DESCRIPTION =
-  "Explore 1.000 assuntos do ENEM divididos nas 14 matérias oficiais: resumos objetivos, como cai na prova, passo a passo, erros comuns e questões.";
+  "Seleção piloto de 14 guias revisados de assuntos do ENEM — um tema essencial por matéria objetiva, com exemplos resolvidos e questões.";
 
 type AssuntosSearch = {
   area?: Area | undefined;
@@ -21,8 +25,9 @@ type AssuntosSearch = {
 
 const VALID_SUBJECTS = new Set<string>(ASSUNTOS_SUBJECT_SLUGS);
 
+// Curated pilot stays out of sitemap.xml and keeps noindex, follow until manually promoted.
 export const Route = createFileRoute("/assuntos")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): AssuntosSearch => {
     const area = AREAS.find((value) => value === search["area"]);
     const rawMateria = typeof search["materia"] === "string" ? search["materia"] : undefined;
@@ -107,14 +112,14 @@ function AssuntosHubPage() {
         </nav>
 
         <header className="space-y-3">
-          <p className="enem-kicker">Biblioteca SEO & AEO · {data.totalTopics} assuntos</p>
+          <p className="enem-kicker">Piloto editorial · {data.totalTopics} guias revisados</p>
           <h1 className="font-display text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.12] font-semibold tracking-[-0.04em]">
             Assuntos do ENEM por matéria
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-[var(--enem-muted)]">
-            Consulte resumos objetivos para os {data.totalTopics} tópicos mais cobrados nas 14
-            matérias do ENEM — com resposta rápida, perfil da matriz do Inep, passo a passo de
-            resolução, pegadinhas comuns e prática direta no banco de questões.
+            Seleção inicial com {data.totalTopics} guias revisados — um tema central por matéria nas
+            14 disciplinas objetivas do ENEM, com exemplos comentados, pegadinhas recorrentes e link
+            direto para praticar no banco de questões.
           </p>
         </header>
 
@@ -141,7 +146,7 @@ function AssuntosHubPage() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Chip>{subject.area}</Chip>
                     <span className="text-xs font-semibold text-[var(--enem-muted)]">
-                      {subject.count} assuntos · {subject.day}º dia
+                      {subject.count} {subject.count === 1 ? "guia" : "guias"} · {subject.day}º dia
                     </span>
                   </div>
                   <span className="font-display text-lg font-semibold tracking-[-0.03em]">
@@ -251,7 +256,7 @@ function AssuntosHubPage() {
                       <span className="text-xs text-[var(--enem-muted)]">{topic.eixo}</span>
                     </div>
                     <span className="font-display text-base font-semibold tracking-[-0.02em]">
-                      {topic.name} no ENEM
+                      {topic.name}
                     </span>
                     <span className="text-sm leading-relaxed text-[var(--enem-muted)]">
                       {topic.description}

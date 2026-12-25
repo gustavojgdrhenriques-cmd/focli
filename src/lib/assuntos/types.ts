@@ -1,52 +1,39 @@
 import type { Area } from "@/lib/enem/catalog";
-import { ASSUNTOS_SUBJECT_SLUGS, SITE_ORIGIN } from "@/lib/seo";
+import { SITE_ORIGIN } from "@/lib/seo";
 
-export { ASSUNTOS_SUBJECT_SLUGS };
+export const ASSUNTOS_SUBJECT_SLUGS = [
+  "matematica",
+  "portugues",
+  "literatura",
+  "artes",
+  "educacao-fisica",
+  "ingles",
+  "espanhol",
+  "biologia",
+  "fisica",
+  "quimica",
+  "historia",
+  "geografia",
+  "filosofia",
+  "sociologia",
+] as const;
 
 export type AssuntoSubjectSlug = (typeof ASSUNTOS_SUBJECT_SLUGS)[number];
 
 export type AssuntoSubjectSummary = {
   area: Area;
   subject: string;
-  subjectSlug: string;
+  subjectSlug: AssuntoSubjectSlug;
   day: 1 | 2;
   summary: string;
   count: number;
-};
-
-export type RawAssuntoCluster = {
-  eixo: string;
-  competency: string;
-  enemPattern: string;
-};
-
-export type RawAssuntoSubject = AssuntoSubjectSummary & {
-  clusters: RawAssuntoCluster[];
-};
-
-export type RawAssuntoTuple = [
-  slug: string,
-  name: string,
-  subjectIdx: number,
-  clusterIdx: number,
-  focus: string,
-  keyRule: string,
-  trap: string,
-  relatedIndices: [number, number, number, number],
-];
-
-export type RawAssuntosServerRecords = {
-  datePublished: string;
-  dateModified: string;
-  subjects: RawAssuntoSubject[];
-  topics: RawAssuntoTuple[];
 };
 
 export type AssuntoTopicSummary = {
   slug: string;
   name: string;
   subject: string;
-  subjectSlug: string;
+  subjectSlug: AssuntoSubjectSlug;
   area: Area;
   day: 1 | 2;
   eixo: string;
@@ -86,7 +73,7 @@ export type AssuntoPageData = {
   description: string;
   h1: string;
   subject: string;
-  subjectSlug: string;
+  subjectSlug: AssuntoSubjectSlug;
   area: Area;
   day: 1 | 2;
   eixo: string;
@@ -115,8 +102,8 @@ export function assuntosHubStructuredData(
     collection: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: `Assuntos do ENEM por matéria (${total} guias de estudo)`,
-      description: `Biblioteca completa com ${total} guias de assuntos do ENEM divididos nas 14 matérias oficiais das 4 áreas de conhecimento.`,
+      name: `Assuntos do ENEM por matéria (${total} guias em curadoria)`,
+      description: `Piloto editorial com ${total} guias revisados — um tema essencial por matéria nas 14 disciplinas objetivas do ENEM.`,
       url,
       inLanguage: "pt-BR",
       isPartOf: { "@type": "WebSite", name: "Focli", url: SITE_ORIGIN },
@@ -124,12 +111,12 @@ export function assuntosHubStructuredData(
     itemList: {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: "Matérias do ENEM na Focli",
+      name: "Matérias objetivas do ENEM na Focli",
       numberOfItems: subjects.length,
       itemListElement: subjects.map((subject, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: `${subject.subject} no ENEM (${subject.count} assuntos)`,
+        name: `${subject.subject} no ENEM`,
         url: `${SITE_ORIGIN}${assuntoSubjectPath(subject.subjectSlug)}`,
       })),
     },
@@ -152,7 +139,7 @@ export function assuntoSubjectStructuredData(data: AssuntoSubjectPageData) {
     collection: {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: `${data.subject.subject} no ENEM: ${data.subject.count} assuntos para revisar`,
+      name: `${data.subject.subject} no ENEM: guias revisados`,
       description: data.subject.summary,
       url,
       inLanguage: "pt-BR",
@@ -162,7 +149,7 @@ export function assuntoSubjectStructuredData(data: AssuntoSubjectPageData) {
     itemList: {
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: `Assuntos de ${data.subject.subject} no ENEM`,
+      name: `Guias de ${data.subject.subject} no ENEM`,
       numberOfItems: allTopics.length,
       itemListElement: allTopics.map((topic, index) => ({
         "@type": "ListItem",
