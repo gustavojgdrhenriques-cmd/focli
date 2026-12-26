@@ -109,7 +109,7 @@ export function StudyPlanPage() {
     setDeadline(stored.inputs.deadline);
     setHoursPerDay(stored.inputs.hoursPerDay);
     setWeekdays(stored.inputs.weekdays);
-    setWeakAreas(stored.inputs.weakAreas);
+    setWeakAreas(stored.inputs.weakAreas.filter((area) => area !== "redacao"));
     setGoal(stored.inputs.goal ?? "");
     setPlan(stored.plan);
     setSaved(true);
@@ -312,7 +312,7 @@ export function StudyPlanPage() {
                 Áreas que você quer reforçar (opcional)
               </legend>
               <div className="mt-2 flex flex-wrap gap-2">
-                {PLAN_AREAS.map((area) => (
+                {PLAN_AREAS.filter((area) => area !== "redacao").map((area) => (
                   <label
                     key={area}
                     className="enem-option inline-flex min-h-11 items-center gap-2 px-3 text-sm"

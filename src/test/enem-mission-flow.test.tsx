@@ -264,4 +264,27 @@ describe("continuidade da missão diária", () => {
     expect(record).toHaveBeenCalledTimes(1);
     expect(readAttempts(window.localStorage, owner)).toEqual([]);
   });
+
+  it("repassa origem no parametro next dos links de login e cadastro para visitante", async () => {
+    render(practice(<Mission origem="ig_bio" />));
+    expect(await screen.findByRole("link", { name: "Criar conta gratuita" })).toHaveAttribute(
+      "href",
+      "/cadastro?next=%2Fquestoes%3Fsessao%3Dmissao%26origem%3Dig_bio",
+    );
+    expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(
+      "href",
+      "/entrar?next=%2Fquestoes%3Fsessao%3Dmissao%26origem%3Dig_bio",
+    );
+
+    cleanup();
+    render(practice(<Mission />));
+    expect(await screen.findByRole("link", { name: "Criar conta gratuita" })).toHaveAttribute(
+      "href",
+      "/cadastro?next=%2Fquestoes%3Fsessao%3Dmissao",
+    );
+    expect(screen.getByRole("link", { name: "Já tenho conta" })).toHaveAttribute(
+      "href",
+      "/entrar?next=%2Fquestoes%3Fsessao%3Dmissao",
+    );
+  });
 });

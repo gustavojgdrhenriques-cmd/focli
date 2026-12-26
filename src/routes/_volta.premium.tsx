@@ -538,7 +538,7 @@ function PremiumPlans({
             ],
             [
               "Posso continuar gratuitamente?",
-              "Sim. Missões, timer de foco, XP e seu companheiro continuam gratuitos.",
+              "Sim. Missões, XP e seu companheiro continuam gratuitos.",
             ],
           ]}
         />

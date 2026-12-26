@@ -227,6 +227,7 @@ describe("rendered Plus copy", () => {
     expect(document.body.textContent).not.toMatch(/Comentários em todas as questões/);
     expect(document.body.textContent).not.toMatch(/simulados/i);
     expect(document.body.textContent).not.toMatch(/Mascote básico/);
+    expect(document.body.textContent).not.toMatch(/timer de foco/i);
     fireEvent.click(screen.getByRole("button", { name: /Assinar mensal/ }));
     expect(await screen.findByText("O Plus fica ligado à sua conta.")).toBeInTheDocument();
     expectNoPremium();

@@ -28,9 +28,17 @@ export const Route = createFileRoute("/_volta/questoes")({
   head: () => ({
     meta: [
       { title: "Questões do ENEM — Focli" },
-      { name: "description", content: "Pratique questões do ENEM por área no Focli e confira a correção de cada resposta." },
+      {
+        name: "description",
+        content:
+          "Pratique questões do ENEM por área no Focli e confira a correção de cada resposta.",
+      },
       { property: "og:title", content: "Questões do ENEM — Focli" },
-      { property: "og:description", content: "Pratique questões do ENEM por área no Focli e confira a correção de cada resposta." },
+      {
+        property: "og:description",
+        content:
+          "Pratique questões do ENEM por área no Focli e confira a correção de cada resposta.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -42,11 +50,13 @@ function QuestionRoute({
   retry,
   bankView,
   reviewFilters,
+  origem,
 }: {
   questionId: string;
   retry: boolean;
   bankView: ReturnType<typeof readBankView>;
   reviewFilters: ReturnType<typeof readReviewFilters>;
+  origem?: string | undefined;
 }) {
   const query = useEnemQuestion(questionId);
   if (query.isPending) return <PracticeFeedback />;
@@ -65,17 +75,18 @@ function QuestionRoute({
       retry={retry}
       bankView={bankView}
       reviewFilters={reviewFilters}
+      origem={origem}
     />
   );
 }
 
 function QuestionsPage() {
-  const { area, questao, sessao } = Route.useSearch();
+  const { area, questao, sessao, origem } = Route.useSearch();
   const navigate = Route.useNavigate();
   const storedBank = useLocation({ select: (location) => location.state.focliEnemBank });
   const storedReview = useLocation({ select: (location) => location.state.focliEnemReview });
   const bankView = readBankView(storedBank);
-  if (sessao === "missao") return <Mission />;
+  if (sessao === "missao") return <Mission origem={origem} />;
   if (questao) {
     return (
       <QuestionRoute
@@ -83,6 +94,7 @@ function QuestionsPage() {
         retry={sessao === "revisao"}
         bankView={sessao === "revisao" ? undefined : bankView}
         reviewFilters={sessao === "revisao" ? readReviewFilters(storedReview) : undefined}
+        origem={origem}
       />
     );
   }

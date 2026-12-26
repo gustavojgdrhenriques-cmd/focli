@@ -35,6 +35,7 @@ export function Quiz({
   position,
   bankView,
   reviewFilters,
+  origem,
 }: {
   question: PublicQuestion | Question;
   retry?: boolean;
@@ -42,6 +43,7 @@ export function Quiz({
   position?: string;
   bankView?: BankView | undefined;
   reviewFilters?: Filters | undefined;
+  origem?: string | undefined;
 }) {
   const { owner, attempts, record, ready, hasPlus, source, error } = usePractice();
   const refreshAccountProgress = useVolta().refreshData;
@@ -89,6 +91,15 @@ export function Quiz({
       ? { answerIndex, explanation: null }
       : undefined);
   const choicesLocked = pending || (source === "account" && requestAttempt !== null);
+
+  const resolvedOrigin =
+    origem ??
+    (typeof window !== "undefined"
+      ? (new URLSearchParams(window.location.search).get("origem") ?? undefined)
+      : undefined);
+  const authNext = resolvedOrigin
+    ? `/questoes?${new URLSearchParams({ sessao: "missao", origem: resolvedOrigin }).toString()}`
+    : "/questoes?sessao=missao";
 
   if (!ready || error) return <PracticeFeedback />;
 
@@ -271,16 +282,12 @@ export function Quiz({
                   resposta.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <Link
-                    to="/cadastro"
-                    search={{ next: "/questoes?sessao=missao" }}
-                    className="enem-button"
-                  >
+                  <Link to="/cadastro" search={{ next: authNext }} className="enem-button">
                     Criar conta gratuita
                   </Link>
                   <Link
                     to="/entrar"
-                    search={{ next: "/questoes?sessao=missao" }}
+                    search={{ next: authNext }}
                     className="enem-button enem-button-secondary"
                   >
                     Já tenho conta
@@ -472,7 +479,7 @@ function DailyLimitPaywall({
   );
 }
 
-export function Mission() {
+export function Mission({ origem }: { origem?: string | undefined } = {}) {
   const { attempts, source, hasPlus, ready, error } = usePractice();
   const missionQuery = useEnemMission(attempts, source, hasPlus);
   if (!ready || error || missionQuery.isPending) return <PracticeFeedback />;
@@ -490,6 +497,7 @@ export function Mission() {
       progress={progress}
       hasPlus={hasPlus}
       userType={source === "account" ? "authenticated" : "guest"}
+      origem={origem}
     />
   );
 }
@@ -498,10 +506,12 @@ function MissionSession({
   progress,
   hasPlus,
   userType,
+  origem,
 }: {
   progress: ReturnType<typeof progressForMission<PublicQuestion>>;
   hasPlus: boolean;
   userType: AnalyticsUserType;
+  origem?: string | undefined;
 }) {
   const { mission } = progress;
   // Keep the current correction visible until Continue, even after the history updates.
@@ -599,6 +609,7 @@ function MissionSession({
         question={current}
         position={`Questão ${mission.indexOf(current) + 1} de ${mission.length}`}
         onNext={() => setCurrentId(progress.limitReached ? null : (progress.next?.id ?? null))}
+        origem={origem}
       />
     </div>
   );
