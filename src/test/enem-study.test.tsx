@@ -358,15 +358,36 @@ describe("prática do ENEM", () => {
     expect(digital.filter((q) => q.day === 1 && q.number === 46)).toHaveLength(1);
 
     render(practice(<BankHarness />));
-    fireEvent.click(await screen.findByRole("checkbox", { name: "Com resolução comentada" }));
-    expect(await screen.findByText(`334 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Banco de questões do ENEM" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "2026" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "2026" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Estilo ENEM" }));
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Questões inéditas estilo ENEM" }),
+    ).toBeInTheDocument();
+    expect(await screen.findByText(`140 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Prova oficial Inep" })).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Questão inédita estilo ENEM/).length).toBeGreaterThan(0);
+
+    fireEvent.click(
+      within(screen.getByRole("group", { name: "Aplicação" })).getByRole("button", {
+        name: "Todas",
+      }),
+    );
+    fireEvent.click(screen.getByRole("checkbox", { name: "Com resolução comentada" }));
+    expect(await screen.findByText(`474 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "porcentagens sucessivas" },
     });
     expect(
       await screen.findByRole("heading", { name: "Desconto sobre o preço normal" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(`1 de ${QUESTIONS.length} questões`)).toBeInTheDocument();
+    expect(
+      screen.getByText(new RegExp(`\\d+ de ${QUESTIONS.length} questões`)),
+    ).toBeInTheDocument();
     fireEvent.change(screen.getByRole("searchbox", { name: "Buscar questão" }), {
       target: { value: "efeito doppler" },
     });

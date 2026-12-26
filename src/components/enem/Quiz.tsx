@@ -6,7 +6,13 @@ import { Check, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { summarizeErrors } from "@/lib/enem/attempts";
 import type { BankView } from "@/lib/enem/bank-view";
-import { origin, type Filters, type PublicQuestion, type Question } from "@/lib/enem/catalog";
+import {
+  isStyleQuestion,
+  origin,
+  type Filters,
+  type PublicQuestion,
+  type Question,
+} from "@/lib/enem/catalog";
 import { PendingAttemptConflict, practiceDay } from "@/lib/enem/contracts";
 import { nextPendingReview } from "@/lib/enem/review";
 import { useSavedQuestions } from "@/lib/enem/saved-questions";
@@ -159,7 +165,12 @@ export function Quiz({
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Chip>
-          {position ?? (retry ? "NOVA TENTATIVA · PLUS" : "PRÁTICA COM QUESTÕES OFICIAIS")}
+          {position ??
+            (retry
+              ? "NOVA TENTATIVA · PLUS"
+              : isStyleQuestion(question)
+                ? "QUESTÃO INÉDITA ESTILO ENEM"
+                : "PRÁTICA COM QUESTÕES OFICIAIS")}
         </Chip>
         {retry ? (
           <Link {...notebookReturn} className="enem-button enem-button-secondary">
@@ -245,7 +256,9 @@ export function Quiz({
             {question.prompt ? (
               <>
                 <p className="text-xs text-muted-foreground">
-                  Enunciado resumido · Consulte a prova para ler o original.
+                  {isStyleQuestion(question)
+                    ? "Questão inédita estilo ENEM · Material autoral (não faz parte de prova oficial do Inep)."
+                    : "Enunciado resumido · Consulte a prova para ler o original."}
                 </p>
                 {question.passage && (
                   <p
@@ -395,7 +408,9 @@ export function Quiz({
         </div>
         <aside className="min-w-0 space-y-4">
           <section className="enem-card space-y-3 p-5">
-            <p className="enem-kicker">Questão oficial</p>
+            <p className="enem-kicker">
+              {isStyleQuestion(question) ? "Questão inédita estilo ENEM" : "Questão oficial"}
+            </p>
             <h2 className="font-display text-xl font-semibold">Sobre esta questão</h2>
             <p className="text-sm text-muted-foreground">
               {question.subject && question.subject !== question.area

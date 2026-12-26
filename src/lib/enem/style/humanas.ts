@@ -1,0 +1,948 @@
+import type { StyleSeed } from "./types";
+
+export const HUMANAS_STYLE_SEEDS: readonly StyleSeed[] = [
+  // ===================== HISTÓRIA (10) =====================
+  {
+    id: "estilo-enem-his-001",
+    title: "Trabalho e propaganda durante o Estado Novo",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Era Vargas",
+    day: 1,
+    passage:
+      "Entre 1937 e 1945, cerimônias de 1º de Maio no estádio de São Januário celebravam direitos trabalhistas enquanto o Departamento de Imprensa e Propaganda censurava jornais e o Estado tutelava a estrutura sindical.",
+    prompt:
+      "A coexistência dessas medidas no Estado Novo evidencia uma estratégia governamental voltada para",
+    options: [
+      "assegurar autonomia sindical plena e estimular greves por categorias econômicas.",
+      "combinar legislação trabalhista com controle político e propaganda estatal.",
+      "substituir o trabalho urbano assalariado por cooperativas rurais independentes.",
+      "transferir a mediação de conflitos trabalhistas exclusivamente às empresas privadas.",
+      "ampliar o pluripartidarismo eleitoral nas capitais industriais do Sudeste.",
+    ],
+    answer: 1,
+    explanation: [
+      "O trabalhismo varguista no Estado Novo articulou concessão controlada de direitos urbanos com censura e tutela sobre os sindicatos.",
+      "Essa dupla face buscava legitimar o regime autoritário sem permitir mobilização operária autônoma.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-002",
+    title: "Resistência quilombola na América Portuguesa",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Brasil Colônia e escravidão",
+    day: 1,
+    passage:
+      "Localizado na Serra da Barriga, o Quilombo dos Palmares manteve por quase um século redes de agricultura diversificada, comércio clandestino com povoados vizinhos e alianças estratégicas entre africanos escravizados, indígenas e brancos pobres.",
+    prompt: "A organização de Palmares contraria a visão tradicional que reduz os quilombos a",
+    options: [
+      "espaços articulados com circuitos regionais de troca e produção de alimentos.",
+      "refúgios isolados, efêmeros e desconectados da economia colonial do entorno.",
+      "comunidades plurais marcadas por convivência entre diferentes grupos subalternos.",
+      "centros de organização política que ameaçavam a ordem escravista açucareira.",
+      "núcleos de resistência capazes de sustentar defesa militar por décadas.",
+    ],
+    answer: 1,
+    explanation: [
+      "A historiografia recente demonstra que quilombos como Palmares mantinham agricultura estável e relações comerciais com a sociedade colonial.",
+      "Isso desfaz o estereótipo de esconderijos isolados e passageiros sem vida econômica própria.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-003",
+    title: "Cidadania restrita na Atenas Clássica",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Antiguidade Clássica",
+    day: 1,
+    passage:
+      "Na Atenas do século V a.C., decisões sobre guerras, tributos e leis eram tomadas diretamente na Eclésia por cidadãos que exerciam o direito de fala pública em igualdade política.",
+    prompt:
+      "Apesar de pioneira na participação direta, a democracia ateniense apresentava como limite estrutural",
+    options: [
+      "a exclusão política de mulheres, estrangeiros metecos e pessoas escravizadas.",
+      "a obrigação de delegar todas as leis ao Senado vitalício de proprietários rurais.",
+      "a exigência de filiação a partidos políticos nacionais para votar nas assembleias.",
+      "o impedimento de que pequenos artesãos nascidos em Atenas discursassem na ágora.",
+      "a subordinação das decisões da Eclésia à aprovação prévia de sacerdotes reais.",
+    ],
+    answer: 0,
+    explanation: [
+      "Em Atenas, apenas homens livres, maiores de idade e filhos de pai e mãe atenienses gozavam de cidadania plena.",
+      "Mulheres, estrangeiros (metecos) e escravizados ficavam excluídos das decisões políticas.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-004",
+    title: "Revolta da Vacina e reforma urbana no Rio de Janeiro",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Primeira República",
+    day: 1,
+    passage:
+      "Em novembro de 1904, a obrigatoriedade da vacina contra a varíola somou-se à demolição de cortiços no centro do Rio de Janeiro durante o Bota-Abaixo, desencadeando barricadas populares por vários dias.",
+    prompt:
+      "Os levantes populares de 1904 refletiram não apenas desconhecimento sanitário, mas também",
+    options: [
+      "o apoio das camadas pobres à derrubada dos antigos cortiços do centro urbano.",
+      "a recusa popular ao autoritarismo estatal e à expulsão das moradias centrais.",
+      "a mobilização de cafeicultores paulistas contra a queda nas exportações.",
+      "o pedido dos sindicatos operários pelo retorno imediato da monarquia parlamentar.",
+      "a disputa entre médicos europeus pelo monopólio privado dos hospitais públicos.",
+    ],
+    answer: 1,
+    explanation: [
+      "A Revolta da Vacina uniu o temor diante da imposição policial da vacinação à revolta provocada pelo Bota-Abaixo de Pereira Passos.",
+      "As demolições expulsaram famílias trabalhadoras do centro sem alternativa habitacional.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-005",
+    title: "Fábricas têxteis e disciplina do tempo na Revolução Industrial",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Revolução Industrial",
+    day: 1,
+    passage:
+      "Enquanto o artesão pré-industrial alternava dias de trabalho intenso com pausas definidas pela própria oficina, a fábrica inglesa do século XIX impôs o apito da caldeira, relógios vigiados e multas por atraso de minutos.",
+    prompt: "Essa mudança na organização do trabalho industrial representou para os operários",
+    options: [
+      "a ampliação do controle individual sobre o ritmo diário e o produto final.",
+      "a perda da autonomia produtiva e a submissão ao ritmo contínuo das máquinas.",
+      "a extinção imediata do trabalho feminino e infantil nas manufaturas têxteis.",
+      "o fim das jornadas superiores a oito horas já nas primeiras décadas do século XIX.",
+      "a substituição completa do assalariamento pelo pagamento em mercadorias agrícolas.",
+    ],
+    answer: 1,
+    explanation: [
+      "Como analisou E. P. Thompson, a industrialização impôs a disciplina rígida do tempo do relógio e da máquina.",
+      "O trabalhador perdeu a posse das ferramentas e o domínio sobre o ritmo da produção.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-006",
+    title: "Censura cultural e resistência musical nos anos 1970",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Ditadura Civil-Militar",
+    day: 1,
+    passage:
+      "Após o Ato Institucional nº 5 (1968), compositores brasileiros recorreram a metáforas, duplos sentidos e referências cotidianas aparentemente banais para driblar os cortes da Divisão de Censura de Diversões Públicas.",
+    prompt: "O uso frequente de linguagem metafórica na música popular desse período indica",
+    options: [
+      "a adesão espontânea dos artistas aos valores oficiais promovidos pelo regime.",
+      "a eliminação completa da circulação de canções críticas em rádios e festivais.",
+      "a busca de táticas expressivas para contornar a vigilância sobre obras culturais.",
+      "a proibição legal do uso de instrumentos elétricos na produção fonográfica nacional.",
+      "o desinteresse do público jovem por temas políticos durante os anos de chumbo.",
+    ],
+    answer: 2,
+    explanation: [
+      "Sob censura prévia instituída após o AI-5, metáforas permitiram comunicar críticas políticas driblando vetos diretos.",
+      "Canções de Chico Buarque, Gilberto Gil e Belchior exemplificam essa estratégia estética e política.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-007",
+    title: "Constituição de 1988 e ampliação de direitos sociais",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Redemocratização no Brasil",
+    day: 1,
+    passage:
+      "Promulgada após intensa mobilização de sindicatos, movimentos negros, feministas e povos indígenas por meio de emendas populares, a Constituição de 1988 criou o SUS e reconheceu direitos territoriais originários.",
+    prompt:
+      "O processo constituinte de 1987–1988 ficou associado ao apelido de Constituição Cidadã por",
+    options: [
+      "manter o voto censitário baseado em renda anual para eleições legislativas federais.",
+      "restringir o atendimento público de saúde apenas aos trabalhadores com carteira assinada.",
+      "incorporar demandas sociais diversas e consagrar garantias democráticas e universais.",
+      "conceder ao Poder Executivo autoridade para fechar o Congresso em crises econômicas.",
+      "impedir a criação de novos partidos políticos além das duas legendas anteriores.",
+    ],
+    answer: 2,
+    explanation: [
+      "A Carta de 1988 universalizou a saúde (SUS), ampliou o voto inclusive para analfabetos e jovens de 16 anos e reconheceu direitos indígenas e quilombolas.",
+      "A participação de movimentos sociais via emendas populares marcou diretamente o texto constitucional.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-008",
+    title: "Descolonização afro-asiática e Conferência de Bandung",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Guerra Fria e descolonização",
+    day: 1,
+    passage:
+      "Reunidos na Indonésia em 1955, representantes de 29 países da Ásia e da África condenaram o colonialismo europeu, rejeitaram o alinhamento automático às duas superpotências e defenderam a autodeterminação dos povos.",
+    prompt: "No contexto da Guerra Fria, a Conferência de Bandung destacou-se historicamente ao",
+    options: [
+      "formalizar a entrada militar dos países africanos na Organização do Tratado do Atlântico Norte.",
+      "propor a unificação econômica imediata da Ásia sob comando direto da União Soviética.",
+      "reestabelecer protetorados europeus provisórios até o término do conflito bipolar.",
+      "articular o movimento dos países não alinhados em defesa da soberania pós-colonial.",
+      "extinguir a participação de nações recém-independentes na Assembleia Geral da ONU.",
+    ],
+    answer: 3,
+    explanation: [
+      "Bandung inaugurou o movimento dos países não alinhados, reivindicando autonomia frente aos blocos liderados por EUA e URSS.",
+      "O encontro fortaleceu diplomaticamente as lutas de independência na África e na Ásia.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-009",
+    title: "Crescimento urbano e autonomia das comunas medievais",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Baixa Idade Média",
+    day: 1,
+    passage:
+      "A partir do século XI, o renascimento das feiras comerciais europeias impulsionou o surgimento de burgos cujos mercadores negociavam cartas de franquia para cobrar impostos próprios e julgar disputas em tribunais locais.",
+    prompt: "A obtenção dessas cartas de franquia pelos habitantes dos burgos expressava",
+    options: [
+      "o fortalecimento irrestrito da servidão agrária dentro das cidades muradas.",
+      "a submissão voluntária das guildas mercantis às cobranças arbitrárias feudais.",
+      "a conquista de autonomia administrativa urbana frente aos senhores feudais.",
+      "a proibição do uso de moedas cunhadas nas transações comerciais regionais.",
+      "a imediata abolição das monarquias nacionais em toda a Europa Ocidental.",
+    ],
+    answer: 2,
+    explanation: [
+      "As cartas de franquia asseguravam liberdade jurídica e administrativa aos burgos diante das exigências dos senhores feudais.",
+      "Esse processo fortaleceu a burguesia mercantil e transformou gradualmente as relações econômicas medievais.",
+    ],
+  },
+  {
+    id: "estilo-enem-his-010",
+    title: "Abolição tardia e pós-abolição no Brasil",
+    area: "Ciências Humanas",
+    subject: "História",
+    topic: "Brasil Império",
+    day: 1,
+    passage:
+      "A Lei Áurea (1888) encerrou formalmente a escravidão no Brasil após intensa mobilização abolicionista e fugas coletivas, mas não previu indenização, acesso à terra nem programas de escolarização para os libertos.",
+    prompt: "A ausência de políticas públicas de integração no pós-abolição contribuiu para",
+    options: [
+      "a distribuição igualitária de lotes produtivos aos antigos escravizados no Sudeste.",
+      "o desaparecimento rápido do trabalho informal nas cidades portuárias brasileiras.",
+      "a permanência de desigualdades socioeconômicas estruturais marcadas por raça.",
+      "a interrupção imediata da imigração europeia subsidiada para as fazendas de café.",
+      "a inclusão automática da população negra na burocracia estatal republicana.",
+    ],
+    answer: 2,
+    explanation: [
+      "Sem reforma agrária, acesso a crédito ou políticas educacionais, a população liberta enfrentou marginalização no mercado de trabalho livre.",
+      "Essa omissão estatal consolidou desigualdades raciais e socioeconômicas de longa duração.",
+    ],
+  },
+
+  // ===================== GEOGRAFIA (10) =====================
+  {
+    id: "estilo-enem-geo-001",
+    title: "Gentrificação em áreas centrais revitalizadas",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Geografia urbana",
+    day: 1,
+    passage:
+      "Após obras de requalificação na zona portuária de uma metrópole, galpões antigos deram lugar a cafés gourmet, museus e torres residenciais. Em cinco anos, o valor médio dos aluguéis triplicou e antigas famílias moradoras mudaram-se para bairros periféricos.",
+    prompt: "O processo socioespacial descrito na reportagem caracteriza-se como",
+    options: [
+      "conurbação horizontal entre municípios vizinhos de pequeno porte.",
+      "gentrificação com substituição da população residente de baixa renda.",
+      "desmetropolização produtiva voltada ao esvaziamento do setor terciário.",
+      "reforma fundiária urbana voltada à permanência das famílias originais.",
+      "êxodo urbano motivado pela queda abrupta no preço do solo central.",
+    ],
+    answer: 1,
+    explanation: [
+      "Na gentrificação, investimentos públicos e privados valorizam bairros antigos ou degradados, elevando o custo de vida.",
+      "Sem proteção habitacional, antigos moradores são substituídos por grupos de maior renda.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-002",
+    title: "Ilhas de calor em centros metropolitanos",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Climatologia urbana",
+    day: 1,
+    passage:
+      "Medições simultâneas em uma tarde de verão registraram 35 °C em uma avenida central densamente edificada e 29 °C em um parque arborizado situado a apenas seis quilômetros de distância.",
+    prompt:
+      "A diferença térmica observada entre os dois pontos da cidade explica-se sobretudo pela",
+    options: [
+      "maior altitude topográfica média das avenidas comerciais em relação aos parques.",
+      "menor incidência de radiação solar direta sobre áreas pavimentadas com asfalto.",
+      "concentração de concreto, asfalto e poluentes somada à escassez de vegetação.",
+      "ação exclusiva de massas de ar polares estacionadas sobre os bairros arborizados.",
+      "ausência total de circulação atmosférica nas regiões próximas a áreas verdes.",
+    ],
+    answer: 2,
+    explanation: [
+      "Superfícies escuras e impermeáveis como asfalto e concreto absorvem e reemitem calor, enquanto a falta de árvores reduz a evapotranspiração.",
+      "Esse contraste térmico entre o centro adensado e áreas verdes caracteriza a ilha de calor urbana.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-003",
+    title: "Envelhecimento populacional e transição demográfica",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Demografia",
+    day: 1,
+    passage:
+      "Dados dos últimos censos brasileiros mostram estreitamento contínuo da base da pirâmide etária e alargamento do topo, acompanhados de taxa de fecundidade abaixo do nível de reposição de 2,1 filhos por mulher.",
+    prompt:
+      "Essa transformação na estrutura etária brasileira impõe ao planejamento estatal o desafio de",
+    options: [
+      "reverter a redução na expectativa de vida registrada nas últimas quatro décadas.",
+      "readequar previdência social e serviços de saúde para uma população mais idosa.",
+      "concentrar investimentos exclusivamente na construção de novas creches rurais.",
+      "conter uma explosão de natalidade que ameaça dobrar o número de crianças em dez anos.",
+      "substituir toda a força de trabalho jovem por migração interna de áreas rurais.",
+    ],
+    answer: 1,
+    explanation: [
+      "Com menos nascimentos e maior longevidade, cresce a proporção de idosos em relação à população economicamente ativa.",
+      "Isso exige adaptações nos sistemas previdenciário, de saúde pública e de cuidados de longa duração.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-004",
+    title: "Expansão da fronteira agrícola no Matopiba",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Geografia agrária",
+    day: 1,
+    passage:
+      "Na confluência entre Maranhão, Tocantins, Piauí e Bahia, o avanço de grandes lavouras mecanizadas de soja e milho elevou as exportações regionais, ao mesmo tempo em que acentuou o desmatamento do Cerrado e disputas com comunidades tradicionais.",
+    prompt: "A dinâmica territorial recente nessa região evidencia a combinação entre",
+    options: [
+      "pequena propriedade policultora e retração das exportações de commodities.",
+      "modernização técnica agroexportadora e pressões socioambientais sobre o bioma.",
+      "abandono do uso de insumos químicos e recuperação integral das nascentes.",
+      "industrialização pesada siderúrgica e redução da concentração fundiária local.",
+      "substituição da soja mecanizada por sistemas extrativistas comunitários.",
+    ],
+    answer: 1,
+    explanation: [
+      "O Matopiba consolidou-se como nova fronteira de agricultura de alta tecnologia voltada ao mercado externo.",
+      "Esse avanço pressiona vegetação nativa, recursos hídricos e territórios de populações tradicionais do Cerrado.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-005",
+    title: "Rios voadores e chuvas no Centro-Sul brasileiro",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Clima e biomas brasileiros",
+    day: 1,
+    passage:
+      "Grandes volumes de vapor d'água bombeados pela floresta amazônica por evapotranspiração são transportados pelos ventos alísios até encontrarem a barreira dos Andes, desviando-se para o Centro-Oeste, Sudeste e Sul do Brasil.",
+    prompt:
+      "O desmatamento em larga escala na Amazônia ameaça diretamente o regime de chuvas do Centro-Sul porque",
+    options: [
+      "impede a chegada das frentes frias originadas na Antártida ao litoral sul.",
+      "reduz a reciclagem de umidade atmosférica que alimenta esses corredores úmidos.",
+      "bloqueia a formação de nuvens oceânicas sobre o Atlântico Sul durante o inverno.",
+      "eleva a altitude da Cordilheira dos Andes alterando a pressão barométrica global.",
+      "elimina a influência da maritimidade sobre as capitais costeiras do Nordeste.",
+    ],
+    answer: 1,
+    explanation: [
+      "As árvores amazônicas devolvem enorme volume de vapor de água à atmosfera via evapotranspiração.",
+      "Reduzir a cobertura florestal enfraquece os chamados rios voadores, afetando reservatórios e safras no Centro-Sul.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-006",
+    title: "Cadeias globais de produção e divisão internacional do trabalho",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Globalização e indústria",
+    day: 1,
+    passage:
+      "Um smartphone vendido no Brasil tem design e patentes desenvolvidos na Califórnia, semicondutores fabricados em Taiwan, telas produzidas na Coreia do Sul e montagem final concentrada em polos industriais da China e do Vietnã.",
+    prompt: "Essa fragmentação geográfica da produção industrial ilustra",
+    options: [
+      "a autossuficiência industrial de cada país na fabricação de bens eletrônicos.",
+      "a distribuição igualitária do lucro tecnológico entre países montadores e centrais.",
+      "a nova divisão internacional do trabalho baseada em cadeias globais de valor.",
+      "o retorno ao modelo fordista clássico com todas as etapas sob o mesmo teto.",
+      "o fim das desigualdades entre pesquisa científica e manufatura padronizada.",
+    ],
+    answer: 2,
+    explanation: [
+      "Na globalização produtiva, corporações fragmentam etapas conforme custos salariais, infraestrutura e domínio tecnológico.",
+      "As etapas de maior valor agregado (patentes, design e chips avançados) continuam concentradas em poucos polos.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-007",
+    title: "Inversão térmica em manhãs secas de inverno",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Problemas ambientais urbanos",
+    day: 1,
+    passage:
+      "Em manhãs frias e sem vento de julho, uma camada de ar quente posiciona-se sobre o ar frio próximo ao solo em regiões metropolitanas, dificultando a subida das correntes convectivas e retendo fuligem e gases veiculares.",
+    prompt: "O agravamento de doenças respiratórias durante esse fenômeno meteorológico decorre da",
+    options: [
+      "dispersão acelerada dos gases poluentes para as camadas superiores da estratosfera.",
+      "estagnação temporária de poluentes na baixa troposfera junto à superfície urbana.",
+      "formação intensa de chuvas torrenciais que lavam o material particulado do ar.",
+      "queda brusca nas emissões industriais e veiculares durante os meses de inverno.",
+      "substituição do gás oxigênio urbano por vapor de água proveniente do oceano.",
+    ],
+    answer: 1,
+    explanation: [
+      "A inversão térmica é um fenômeno natural comum no inverno que bloqueia temporariamente a convecção vertical do ar.",
+      "Em áreas com intensa emissão de poluentes, isso aprisiona material particulado próximo ao nível de respiração.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-008",
+    title: "Curvas de nível e manejo agrícola em encostas",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Solos e geomorfologia",
+    day: 1,
+    passage:
+      "Em propriedades situadas em relevo ondulado, agricultores substituíram o plantio em fileiras retas no sentido morro abaixo pelo cultivo acompanhando as curvas de nível e mantiveram palhada sobre o terreno.",
+    prompt: "A principal vantagem ambiental dessa técnica conservacionista é",
+    options: [
+      "acelerar o escoamento superficial da água da chuva em direção aos vales.",
+      "diminuir a infiltração hídrica no solo para evitar o encharcamento das raízes.",
+      "reduzir a velocidade da enxurrada e conter a erosão laminar e o assoreamento.",
+      "eliminar a necessidade de nutrientes orgânicos nas áreas de maior declividade.",
+      "aumentar a compactação superficial para facilitar a formação de voçorocas.",
+    ],
+    answer: 2,
+    explanation: [
+      "Plantar em curvas de nível cria barreiras perpendiculares à declividade que desaceleram a água da chuva.",
+      "Com maior infiltração e menor arraste de partículas, preserva-se a camada fértil do solo e evitam-se voçorocas.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-009",
+    title: "Projeção de Mercator e distorções cartográficas",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Cartografia",
+    day: 1,
+    passage:
+      "Nos planisférios tradicionais em projeção cilíndrica conforme de Mercator, a Groenlândia aparece com dimensão visual semelhante à da África, embora o continente africano seja cerca de quatorze vezes maior em área real.",
+    prompt: "Essa diferença visual ocorre porque a projeção de Mercator foi concebida para",
+    options: [
+      "manter a equivalência exata das áreas continentais perto dos polos geográficos.",
+      "preservar os ângulos e as formas locais, ampliando progressivamente altas latitudes.",
+      "representar apenas o Hemisfério Sul sem distorcer distâncias meridianas.",
+      "eliminar qualquer deformação geométrica ao transferir a esfera para o plano.",
+      "reduzir deliberadamente o tamanho dos países europeus nas cartas náuticas.",
+    ],
+    answer: 1,
+    explanation: [
+      "Mercator construiu uma projeção conforme, útil às navegações por manter ângulos reais e rumos retos.",
+      "Como toda projeção plana impõe compromissos, manter ângulos provoca forte exagero de áreas nas latitudes elevadas.",
+    ],
+  },
+  {
+    id: "estilo-enem-geo-010",
+    title: "Expansão da energia eólica no Nordeste brasileiro",
+    area: "Ciências Humanas",
+    subject: "Geografia",
+    topic: "Fontes de energia",
+    day: 1,
+    passage:
+      "Parques eólicos instalados no litoral e no interior do Rio Grande do Norte, Bahia, Ceará e Piauí respondem hoje por parcela expressiva da geração elétrica nacional, especialmente durante o período seco nas bacias do Sudeste.",
+    prompt: "O destaque do Nordeste na geração eólica brasileira está diretamente ligado à",
+    options: [
+      "constância e direção regular dos ventos alísios combinadas à sazonalidade complementar.",
+      "presença de grandes reservas superficiais de carvão mineral nas serras litorâneas.",
+      "ausência total de linhas de transmissão conectadas ao Sistema Interligado Nacional.",
+      "concentração de chuvas intensas durante o inverno que movem as turbinas costeiras.",
+      "capacidade das torres eólicas de armazenar energia elétrica sem rede de apoio.",
+    ],
+    answer: 0,
+    explanation: [
+      "Os ventos alísios no Nordeste são fortes, constantes e unidirecionais, atingindo pico justamente nos meses mais secos.",
+      "Essa complementaridade ajuda a poupar água dos reservatórios hidrelétricos do Centro-Sul.",
+    ],
+  },
+
+  // ===================== FILOSOFIA (10) =====================
+  {
+    id: "estilo-enem-fil-001",
+    title: "Contrato social e limites do governante em John Locke",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Contratualismo",
+    day: 1,
+    passage:
+      "Para John Locke, os indivíduos unem-se em comunidade política não para entregar liberdade irrestrita a um déspota, mas para instituir leis conhecidas e juízes imparciais que protejam a vida, a liberdade e os bens.",
+    prompt:
+      "De acordo com essa concepção filosófica, quando o governante viola reiteradamente os direitos naturais dos cidadãos,",
+    options: [
+      "os súditos devem obediência absoluta para evitar o retorno imediato ao caos.",
+      "o pacto político perde legitimidade e o povo conserva o direito de resistência.",
+      "o poder legislativo deve ser dissolvido em favor da autoridade hereditária real.",
+      "a propriedade privada deixa de existir até que um novo monarca seja coroado.",
+      "a comunidade política renuncia definitivamente às leis escritas e tribunais.",
+    ],
+    answer: 1,
+    explanation: [
+      "No contratualismo liberal de Locke, a legitimidade do governo depende do consentimento e da proteção dos direitos naturais.",
+      "Se o poder se torna tirânico, rompe o contrato e os cidadãos têm direito legítimo de destituí-lo.",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-002",
+    title: "Imperativo categórico e dever moral em Kant",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Ética kantiana",
+    day: 1,
+    passage:
+      "Um comerciante decide não cobrar preço abusivo de clientes inexperientes apenas porque teme perder clientela caso a fraude seja descoberta por concorrentes do bairro.",
+    prompt:
+      "Segundo a ética deontológica de Immanuel Kant, a conduta desse comerciante é classificada como",
+    options: [
+      "moralmente autônoma, pois o resultado final beneficiou os compradores do bairro.",
+      "conforme ao dever, mas sem valor moral pleno por se apoiar em interesse próprio.",
+      "universalizável sem contradição apenas quando gera maior lucro líquido anual.",
+      "contrária à lei jurídica positiva por envolver cálculo comercial racional.",
+      "plenamente virtuosa por conciliar prudência econômica e sentimento empático.",
+    ],
+    answer: 1,
+    explanation: [
+      "Kant distingue agir 'conforme o dever' (por medo ou conveniência) de agir 'por dever' (por respeito à lei moral universal).",
+      "Como o motivo do comerciante é apenas evitar prejuízo de reputação, falta autonomia moral à ação.",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-003",
+    title: "Alegoria da Caverna e teoria do conhecimento em Platão",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Filosofia Antiga",
+    day: 1,
+    passage:
+      "No livro VII de A República, Platão descreve prisioneiros acorrentados que tomam sombras projetadas na parede como toda a realidade existente, resistindo com hostilidade quando alguém retorna do exterior para narrar a luz do sol.",
+    prompt: "Na filosofia platônica, a saída da caverna simboliza a passagem",
+    options: [
+      "da razão dialética abstrata para a aceitação imediata das aparências sensíveis.",
+      "do conhecimento técnico artesanal para a negação completa da vida na pólis.",
+      "da opinião ilusória baseada nos sentidos para o conhecimento racional verdadeiro.",
+      "da investigação científica experimental para as narrativas míticas tradicionais.",
+      "da autoridade filosófica coletiva para o relativismo individualista dos sofistas.",
+    ],
+    answer: 2,
+    explanation: [
+      "Na alegoria, as sombras correspondem à doxa (opinião sensível enganosa) e o mundo iluminado pelo sol representa o mundo inteligível.",
+      "O percurso ilustra o esforço educativo da filosofia para alcançar a episteme (conhecimento racional).",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-004",
+    title: "Virtude como justa medida na ética de Aristóteles",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Ética aristotélica",
+    day: 1,
+    passage:
+      "Em Ética a Nicômaco, Aristóteles afirma que não nos tornamos justos apenas estudando tratados teóricos sobre a justiça, mas praticando reiteradamente atos justos até que eles formem uma disposição estável de caráter.",
+    prompt: "Para Aristóteles, a virtude ética caracteriza-se por ser",
+    options: [
+      "uma qualidade inata que independe de educação, hábito ou escolha deliberada.",
+      "a negação total das emoções humanas em favor da obediência cega a regras fixas.",
+      "um hábito cultivado pela razão prática na busca do justo meio entre extremos.",
+      "um cálculo matemático de prazeres físicos medido exclusivamente pelo resultado.",
+      "uma convenção arbitrária que varia conforme a conveniência imediata do orador.",
+    ],
+    answer: 2,
+    explanation: [
+      "Para Aristóteles, a virtude moral (hexis) constrói-se pelo hábito e pela prudência (phronesis).",
+      "Ela consiste em escolher a justa medida racional entre o excesso e a falta, como a coragem entre a temeridade e a covardia.",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-005",
+    title: "Dúvida metódica e racionalismo em Descartes",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Teoria do conhecimento moderna",
+    day: 1,
+    passage:
+      "Nas Meditações Metafísicas, René Descartes decide suspender o assentimento diante de toda crença que admita a menor sombra de dúvida — inclusive os dados dos sentidos — até encontrar uma verdade absolutamente indubitável.",
+    prompt: "Diferentemente do ceticismo radical, a dúvida empregada por Descartes funciona como",
+    options: [
+      "prova definitiva de que a razão humana é incapaz de atingir qualquer certeza.",
+      "instrumento metódico provisório para alcançar fundamentos seguros do saber.",
+      "defesa da experiência sensorial direta como critério único da ciência moderna.",
+      "recusa total da matemática e da geometria por dependerem da imaginação.",
+      "justificativa para preservar dogmas herdados sem exame crítico individual.",
+    ],
+    answer: 1,
+    explanation: [
+      "A dúvida cartesiana é hiperbólica e metódica, não um fim em si mesma.",
+      "Ao submeter tudo à dúvida, Descartes descobre a primeira certeza indubitável no próprio ato de pensar (cogito).",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-006",
+    title: "Banalidade do mal no pensamento de Hannah Arendt",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Filosofia contemporânea",
+    day: 1,
+    passage:
+      "Ao cobrir o julgamento de Adolf Eichmann em Jerusalém, Hannah Arendt surpreendeu-se ao encontrar não um monstro demoníaco, mas um burocrata comum que justificava crimes atrozes alegando apenas cumprir ordens superiores com eficiência.",
+    prompt: "Com a expressão 'banalidade do mal', Arendt chama atenção para o perigo político da",
+    options: [
+      "minimização da gravidade histórica dos crimes cometidos por regimes totalitários.",
+      "recusa de pensar criticamente e julgar as próprias ações dentro de rotinas burocráticas.",
+      "origem puramente biológica e hereditária da crueldade humana em tempos de guerra.",
+      "impossibilidade de responsabilizar juridicamente funcionários subordinados ao Estado.",
+      "substituição das leis escritas pela empatia espontânea nos tribunais internacionais.",
+    ],
+    answer: 1,
+    explanation: [
+      "Arendt nunca disse que o mal era insignificante, mas que atrocidades em massa podem ser executadas por pessoas comuns que abdicam do pensamento crítico.",
+      "Cumprir ordens mecanicamente sem refletir sobre suas consequências éticas destrói a responsabilidade moral.",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-007",
+    title: "Realismo político e separação entre moral e poder em Maquiavel",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Filosofia política renascentista",
+    day: 1,
+    passage:
+      "Em O Príncipe, Nicolau Maquiavel observa que muitos autores imaginaram repúblicas perfeitas que jamais existiram, enquanto o governante que ignora como os homens realmente agem prepara a própria ruína e a instabilidade do Estado.",
+    prompt: "A inovação de Maquiavel na história da filosofia política consistiu em",
+    options: [
+      "subordinar as decisões estatais aos preceitos morais universais da teologia cristã.",
+      "analisar a política de modo autônomo a partir da realidade efetiva das disputas de poder.",
+      "defender que a sorte (fortuna) determina sozinha o destino dos governos sem ação humana.",
+      "propor a extinção de exércitos próprios em favor de tropas mercenárias contratadas.",
+      "rejeitar qualquer preocupação com a estabilidade institucional em benefício do luxo real.",
+    ],
+    answer: 1,
+    explanation: [
+      "Maquiavel inaugurou o realismo político moderno ao separar a análise do poder da moral idealizada.",
+      "Ele articula virtù (habilidade política do governante) e fortuna (circunstâncias mutáveis) visando a conservação do Estado.",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-008",
+    title: "Existência precede a essência em Jean-Paul Sartre",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Existencialismo",
+    day: 1,
+    passage:
+      "Para Sartre, um objeto fabricado como um corta-papel possui uma finalidade definida antes de existir, mas o ser humano surge primeiro no mundo sem natureza pronta e constrói quem é por meio de suas escolhas concretas.",
+    prompt:
+      "Nessa perspectiva existencialista, afirmar que o ser humano está 'condenado a ser livre' significa que",
+    options: [
+      "o indivíduo pode realizar qualquer desejo sem limites materiais ou históricos.",
+      "a ausência de determinismo fixo torna cada pessoa responsável pelas escolhas que faz.",
+      "a liberdade humana só se completa quando delegamos decisões a autoridades externas.",
+      "o destino pessoal já está traçado pelo temperamento herdado desde o nascimento.",
+      "escolher não agir elimina completamente a responsabilidade ética do sujeito.",
+    ],
+    answer: 1,
+    explanation: [
+      "Na visão de Sartre, não existe uma essência prévia nem desculpa determinista que isente o sujeito de suas decisões.",
+      "Mesmo recusar-se a escolher já constitui uma escolha pela qual o indivíduo responde (evitando a má-fé).",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-009",
+    title: "Falseabilidade científica segundo Karl Popper",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Epistemologia e Filosofia da Ciência",
+    day: 1,
+    passage:
+      "Segundo Karl Popper, acumular mil observações de cisnes brancos não prova definitivamente que todos os cisnes sejam brancos, mas o encontro de um único cisne negro basta para refutar a hipótese universal.",
+    prompt:
+      "Para Popper, o critério que distingue uma teoria científica de afirmações não científicas é a",
+    options: [
+      "capacidade de explicar qualquer evento possível sem jamais admitir contraexemplos.",
+      "possibilidade lógica e empírica de ser submetida a testes que possam refutá-la.",
+      "confirmação definitiva da hipótese por consenso unânime de autoridades antigas.",
+      "eliminação de toda formulação hipotética antes da coleta exaustiva de dados.",
+      "impossibilidade de revisão futura depois de publicada em revistas especializadas.",
+    ],
+    answer: 1,
+    explanation: [
+      "Popper propõe o critério da falseabilidade (refutabilidade): uma teoria é científica quando formula previsões testáveis que podem ser derrubadas por evidências.",
+      "Afirmações imunes a qualquer teste empírico escapam ao campo científico.",
+    ],
+  },
+  {
+    id: "estilo-enem-fil-010",
+    title: "Esclarecimento e maioridade racional em Kant",
+    area: "Ciências Humanas",
+    subject: "Filosofia",
+    topic: "Iluminismo",
+    day: 1,
+    passage:
+      "No ensaio Resposta à pergunta: o que é Esclarecimento? (1784), Kant afirma que preguiça e covardia explicam por que tantos adultos preferem seguir tutores — livros, dirigentes ou médicos — em vez de pensar por conta própria.",
+    prompt: "Para o filósofo iluminista, alcançar a 'maioridade' intelectual exige",
+    options: [
+      "rejeitar toda forma de debate público para preservar a estabilidade dos costumes.",
+      "substituir o uso da razão crítica pela obediência irrestrita às tradições herdadas.",
+      "ousar utilizar o próprio entendimento com autonomia e liberdade de crítica pública.",
+      "limitar o acesso ao conhecimento letrado a especialistas nomeados pelo soberano.",
+      "abandonar as leis civis sempre que contrariarem preferências individuais imediatas.",
+    ],
+    answer: 2,
+    explanation: [
+      "O lema kantiano do Iluminismo — Sapere aude ('ouse saber') — convoca o indivíduo a superar a menoridade autoimposta.",
+      "A liberdade de fazer uso público da razão é condição indispensável para o esclarecimento coletivo.",
+    ],
+  },
+
+  // ===================== SOCIOLOGIA (10) =====================
+  {
+    id: "estilo-enem-soc-001",
+    title: "Fato social e coerção externa em Émile Durkheim",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Sociologia Clássica (Durkheim)",
+    day: 1,
+    passage:
+      "Mesmo sem uma lei penal obrigando determinada vestimenta em uma entrevista de emprego ou cerimônia fúnebre, quem ignora essas convenções enfrenta olhares reprovadores, riso ou exclusão imediata.",
+    prompt:
+      "Na teoria sociológica de Émile Durkheim, essa pressão exercida sobre os indivíduos exemplifica a",
+    options: [
+      "escolha puramente biológica herdada independentemente da vida coletiva.",
+      "coercitividade dos fatos sociais, que se impõem externamente às consciências individuais.",
+      "ausência de normas compartilhadas típica de sociedades sem divisão do trabalho.",
+      "ação afetiva individual livre de qualquer sanção simbólica ou moral do grupo.",
+      "substituição definitiva dos costumes morais pelo contrato comercial escrito.",
+    ],
+    answer: 1,
+    explanation: [
+      "Para Durkheim, fatos sociais possuem três características: exterioridade, generalidade e coercitividade.",
+      "As sanções difusas (como ridicularização ou exclusão) comprovam a força coercitiva das normas sociais mesmo fora do código penal.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-002",
+    title: "Capital cultural e desigualdade escolar em Pierre Bourdieu",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Educação e estratificação social",
+    day: 1,
+    passage:
+      "Pesquisas sociológicas inspiradas em Pierre Bourdieu mostram que estudantes criados em famílias com amplo acesso a livros, museus e linguagem formal familiarizam-se precocemente com códigos valorizados nos exames escolares.",
+    prompt:
+      "Segundo essa análise sociológica, tratar o desempenho escolar apenas como 'talento natural' tende a",
+    options: [
+      "eliminar rapidamente as diferenças socioeconômicas herdadas no ambiente familiar.",
+      "mascarar desigualdades de origem social sob a aparência de mérito puramente individual.",
+      "comprovar que a escola pública neutraliza integralmente todas as diferenças culturais.",
+      "demonstrar que o repertório familiar não interfere na compreensão da norma culta.",
+      "garantir igualdade de ponto de partida sem necessidade de políticas de permanência.",
+    ],
+    answer: 1,
+    explanation: [
+      "Bourdieu demonstra que a escola frequentemente valida o capital cultural já transmitido nas famílias de estratos privilegiados.",
+      "Ao converter herança cultural em 'dom individual', o sistema pode reproduzir desigualdades sob o discurso da meritocracia neutra.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-003",
+    title: "Uberização e trabalho mediado por plataformas digitais",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Mundo do trabalho contemporâneo",
+    day: 1,
+    passage:
+      "Entregadores vinculados a aplicativos arcam com manutenção da motocicleta, combustível e celular, não possuem férias remuneradas nem salário fixo, mas têm horários, rotas, tarifas e bloqueios controlados por algoritmos da empresa.",
+    prompt: "Estudos contemporâneos sobre o trabalho por plataformas destacam nesse arranjo a",
+    options: [
+      "ampliação das garantias trabalhistas clássicas aliada à redução da jornada média.",
+      "transferência de riscos e custos ao trabalhador sob gerenciamento algorítmico.",
+      "autonomia empresarial plena com livre negociação de tarifas pelo entregador.",
+      "substituição integral do setor de serviços por empregos industriais formais.",
+      "extinção das formas de vigilância sobre produtividade e tempo de entrega.",
+    ],
+    answer: 1,
+    explanation: [
+      "A chamada uberização combina discurso de 'parceria autônoma' com controle rigoroso por métricas e algoritmos.",
+      "Custos operacionais e riscos de acidentes ou inatividade recaem sobre o trabalhador sem proteção previdenciária regular.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-004",
+    title: "Racismo estrutural e reprodução institucional",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Relações étnico-raciais",
+    day: 1,
+    passage:
+      "Mesmo sem normas escritas que proíbam pessoas negras de ocupar cargos de direção ou universidades, indicadores oficiais revelam disparidades persistentes em renda média, mortalidade juvenil e representação política.",
+    prompt:
+      "Na Sociologia brasileira contemporânea, o conceito de racismo estrutural explica essas disparidades por mostrar que o racismo",
+    options: [
+      "reduz-se a ofensas verbais isoladas praticadas por indivíduos moralmente desviantes.",
+      "desapareceu das instituições modernas após a abolição jurídica da escravidão.",
+      "integra a organização histórica, econômica e institucional da sociedade brasileira.",
+      "decorre exclusivamente de escolhas educacionais individuais no mercado de trabalho.",
+      "pode ser superado apenas evitando menções a cor ou raça nos censos demográficos.",
+    ],
+    answer: 2,
+    explanation: [
+      "Conforme formula Silvio Almeida e a sociologia crítica, o racismo não é apenas anomalia individual, mas processo histórico e estrutural.",
+      "Ele molda o funcionamento cotidiano de instituições econômicas, jurídicas e políticas, exigindo ações afirmativas e políticas públicas.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-005",
+    title: "Indústria cultural e entretenimento padronizado",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Cultura e mídia",
+    day: 1,
+    passage:
+      "Para Adorno e Horkheimer, filmes comerciais de fórmula idêntica e trilhas previsíveis oferecem ao público a sensação de variedade enquanto mantêm o espectador passivo e adaptado à rotina produtiva.",
+    prompt: "Nesse diagnóstico da Escola de Frankfurt, a indústria cultural atua principalmente ao",
+    options: [
+      "estimular a experimentação estética radical capaz de romper expectativas comerciais.",
+      "converter bens simbólicos em mercadorias padronizadas que inibem o senso crítico.",
+      "promover a cultura popular autônoma produzida diretamente pelas comunidades locais.",
+      "separar completamente a criação artística dos interesses de grandes grupos econômicos.",
+      "transformar o tempo de lazer em espaço livre de publicidade e consumo massificado.",
+    ],
+    answer: 1,
+    explanation: [
+      "A indústria cultural aplica a racionalidade fabril à produção cultural, padronizando conteúdos para maximizar lucro e aceitação imediata.",
+      "O entretenimento fácil tende a reforçar o conformismo em vez de provocar reflexão crítica.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-006",
+    title: "Relativismo cultural frente ao etnocentrismo",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Antropologia e cultura",
+    day: 1,
+    passage:
+      "Ao estudar técnicas de parentesco, culinária e medicina tradicional de povos indígenas amazônicos, a antropologia moderna recusa classificá-las como 'atrasadas' ou 'inferiores' em comparação aos hábitos urbanos europeus.",
+    prompt: "A postura metodológica adotada pela antropologia contemporânea nessa análise é o",
+    options: [
+      "evolucionismo linear, que ordena sociedades em degraus únicos rumo ao progresso.",
+      "etnocentrismo crítico, que mede toda prática humana pela régua cultural ocidental.",
+      "relativismo cultural, que compreende cada prática a partir de sua lógica interna.",
+      "determinismo geográfico, que reduz valores simbólicos apenas ao clima regional.",
+      "darwinismo social, que atribui diferenças culturais à seleção biológica entre grupos.",
+    ],
+    answer: 2,
+    explanation: [
+      "O relativismo cultural, consolidado por Franz Boas e Lévi-Strauss, rejeita hierarquias entre culturas 'superiores' e 'inferiores'.",
+      "Cada costume deve ser interpretado no interior do sistema simbólico e histórico que lhe dá sentido.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-007",
+    title: "Dominação racional-legal e burocracia em Max Weber",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Sociologia Clássica (Weber)",
+    day: 1,
+    passage:
+      "Em um concurso público moderno, a aprovação depende de edital publicado, critérios impessoais de avaliação e competências técnicas previstas em regulamento, e não de laços de parentesco ou favor pessoal.",
+    prompt:
+      "Na tipologia de poder legítimo elaborada por Max Weber, esse modelo administrativo fundamenta-se na",
+    options: [
+      "dominação carismática baseada na devoção pessoal a qualidades excepcionais do líder.",
+      "dominação tradicional sustentada na continuidade hereditária de costumes ancestrais.",
+      "dominação racional-legal apoiada em normas impessoais e burocracia especializada.",
+      "solidariedade mecânica fundada na ausência completa de especialização funcional.",
+      "coerção patrimonialista que mistura patrimônio público e interesses privados do gestor.",
+    ],
+    answer: 2,
+    explanation: [
+      "Para Max Weber, o Estado moderno apoia-se sobretudo na dominação racional-legal, cuja expressão administrativa típica é a burocracia.",
+      "Suas marcas são impessoalidade, regras escritas, hierarquia de competências e seleção técnica.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-008",
+    title: "Cidadania e direitos civis, políticos e sociais",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Cidadania e democracia",
+    day: 1,
+    passage:
+      "O sociólogo T. H. Marshall dividiu a cidadania em três dimensões complementares: direitos civis (liberdade individual e justiça), direitos políticos (participação eleitoral) e direitos sociais (educação, saúde e bem-estar mínimo).",
+    prompt:
+      "A partir dessa formulação, a cidadania plena exige a articulação das três esferas porque",
+    options: [
+      "o direito ao voto elimina automaticamente a pobreza e a desigualdade educacional.",
+      "garantias formais de liberdade tornam-se incompletas sem condições materiais dignas.",
+      "direitos sociais substituem a necessidade de liberdade de expressão e voto secreto.",
+      "a conquista de direitos civis ocorre sempre sem conflitos nem pressão de movimentos.",
+      "direitos políticos devem ser concedidos apenas a cidadãos com ensino superior.",
+    ],
+    answer: 1,
+    explanation: [
+      "Sem direitos sociais básicos (saúde, educação, moradia), o exercício efetivo dos direitos civis e políticos fica comprometido.",
+      "A cidadania moderna é um processo histórico de ampliação interdependente dessas três dimensões.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-009",
+    title: "Modernidade líquida e vínculos sociais em Zygmunt Bauman",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Sociedade contemporânea",
+    day: 1,
+    passage:
+      "Ao analisar relações afetivas, empregos temporários e tendências de consumo aceleradas pelas redes digitais, Zygmunt Bauman utiliza a metáfora da liquidez para descrever instituições e laços que mudam de forma antes de se solidificar.",
+    prompt: "Nesse diagnóstico sociológico, uma consequência recorrente da 'modernidade líquida' é",
+    options: [
+      "o retorno a carreiras vitalícias estáveis em uma única empresa ao longo da vida.",
+      "a fragilização de vínculos duradouros somada à sensação constante de insegurança.",
+      "a redução do apelo consumista diante da durabilidade prolongada das mercadorias.",
+      "o fortalecimento irrestrito de identidades comunitárias imutáveis e tradicionais.",
+      "o desaparecimento da ansiedade individual provocada pela competição econômica.",
+    ],
+    answer: 1,
+    explanation: [
+      "Bauman contrasta instituições 'sólidas' do século XX com a fluidez contemporânea de relações de trabalho, consumo e afeto.",
+      "Essa transitoriedade amplia a liberdade aparente, mas intensifica precarização, descartabilidade e insegurança.",
+    ],
+  },
+  {
+    id: "estilo-enem-soc-010",
+    title: "Divisão sexual do trabalho e economia do cuidado",
+    area: "Ciências Humanas",
+    subject: "Sociologia",
+    topic: "Gênero e trabalho",
+    day: 1,
+    passage:
+      "Levantamentos do IBGE mostram que mulheres brasileiras dedicam em média quase o dobro de horas semanais aos afazeres domésticos e cuidados com crianças e idosos em comparação aos homens, mesmo quando ambos trabalham fora em tempo integral.",
+    prompt:
+      "Na análise sociológica, essa sobrecarga desigual de trabalho reprodutivo não remunerado",
+    options: [
+      "resulta de aptidões biológicas inatas que independem da socialização de gênero.",
+      "não produz qualquer efeito sobre salários, progressão de carreira ou tempo livre.",
+      "restringe a inserção econômica feminina e sustenta invisivelmente o trabalho produtivo.",
+      "foi completamente eliminada pela entrada majoritária das mulheres nas universidades.",
+      "ocorre apenas em áreas rurais sem acesso a eletrodomésticos modernos.",
+    ],
+    answer: 2,
+    explanation: [
+      "O trabalho de cuidado não remunerado é indispensável à reprodução diária da força de trabalho, mas recai desproporcionalmente sobre mulheres.",
+      "Essa divisão sexual do trabalho limita oportunidades profissionais, renda e participação política feminina.",
+    ],
+  },
+];

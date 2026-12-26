@@ -13,6 +13,7 @@ import { PROMPTS_2024_PPL_D1 } from "./prompts-2024-ppl-d1";
 import { PROMPTS_2024_PPL_D2 } from "./prompts-2024-ppl-d2";
 import { PROMPTS_2024_REGULAR_EXTRA } from "./prompts-2024-regular-extra";
 import { classifyRegular2024 } from "./taxonomy-2024";
+import { buildStyleQuestions } from "./style";
 
 export const AREAS = [
   "Matemática",
@@ -22,7 +23,7 @@ export const AREAS = [
 ] as const;
 export type Area = (typeof AREAS)[number];
 
-export const APPLICATIONS = ["Regular", "Digital", "PPL", "2ª aplicação"] as const;
+export const APPLICATIONS = ["Regular", "Digital", "PPL", "2ª aplicação", "Estilo ENEM"] as const;
 export type Application = (typeof APPLICATIONS)[number];
 
 export const SUBJECTS: Record<Area, readonly string[]> = {
@@ -52,6 +53,7 @@ export interface Question {
   options: readonly [string, string, string, string, string];
   answer: 0 | 1 | 2 | 3 | 4;
   explanation: readonly string[];
+  hasExplanation?: boolean;
   exam: string;
   key: string;
 }
@@ -297,10 +299,15 @@ export const BASE_QUESTIONS: readonly Question[] = [
   ...officialBooklets.flatMap(fromBooklet).filter((question) => !commentedIds.has(question.id)),
 ];
 export const ARCHIVE_QUESTIONS = archiveBooklets.flatMap(fromBooklet);
-export const QUESTIONS = [...BASE_QUESTIONS, ...ARCHIVE_QUESTIONS];
+export const OFFICIAL_QUESTIONS: readonly Question[] = [...BASE_QUESTIONS, ...ARCHIVE_QUESTIONS];
+export const STYLE_QUESTIONS: readonly Question[] = buildStyleQuestions(true);
+export const QUESTIONS = [...OFFICIAL_QUESTIONS, ...STYLE_QUESTIONS];
 export const QUESTIONS_BY_ID = new Map(QUESTIONS.map((question) => [question.id, question]));
 
 export function origin(question: Question) {
+  if (question.applications.includes("Estilo ENEM")) {
+    return `Questão inédita estilo ENEM · ${question.day}º dia`;
+  }
   return `ENEM ${question.year} · ${question.applications.join(" / ")} · ${question.day}º dia · ${question.booklet} · Q${question.number}`;
 }
 
@@ -344,7 +351,11 @@ export function filterQuestions(filters: Filters, questions = QUESTIONS) {
     if (filters.commented && question.explanation.length === 0) return false;
     if (filters.area && question.area !== filters.area) return false;
     if (filters.subject && question.subject !== filters.subject) return false;
-    if (filters.year && String(question.year) !== filters.year) return false;
+    if (
+      filters.year &&
+      (question.applications.includes("Estilo ENEM") || String(question.year) !== filters.year)
+    )
+      return false;
     if (filters.application && !question.applications.some((app) => app === filters.application))
       return false;
     return !query || Boolean(searchIndex.get(question.id)?.includes(query));
