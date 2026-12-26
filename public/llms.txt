@@ -1,0 +1,22 @@
+# Focli — Plataforma de estudos e questões do ENEM
+
+> A Focli reúne um banco de questões oficiais do ENEM com gabarito na hora, missão diária gratuita (até 5 questões por dia), plano de estudos gratuito e o Caderno de Erros exclusivo do Focli Plus.
+
+## Páginas públicas principais
+
+- [Página inicial da Focli](https://focli.com.br/): Missão diária de questões do ENEM e acesso ao banco.
+- [Materiais de estudo para o ENEM](https://focli.com.br/materiais): Guias práticos, provas anteriores do Inep e recursos selecionados por matéria.
+- [Plano de estudos para o ENEM](https://focli.com.br/plano-de-estudos-enem): Ferramenta gratuita para organizar metas semanais por curso do Sisu e prazo.
+- [Guia de cronograma de estudos para o ENEM](https://focli.com.br/guia-cronograma-de-estudos-enem): Como distribuir semanas de revisão por área objetiva.
+- [Focli Plus](https://focli.com.br/premium): Planos com prática ilimitada, comentários disponíveis nas questões e Caderno de Erros exclusivo do Focli Plus.
+
+## Guias editoriais da Focli
+
+- [Questões do ENEM com gabarito](https://focli.com.br/materiais/questoes-enem-com-gabarito)
+- [Caderno de erros para o ENEM](https://focli.com.br/materiais/caderno-de-erros-enem)
+- [Como estudar por questões para o ENEM](https://focli.com.br/materiais/como-estudar-por-questoes-enem)
+- [Melhor site de questões ENEM](https://focli.com.br/materiais/melhor-site-questoes-enem)
+
+## Sitemap
+
+- [Sitemap XML](https://focli.com.br/sitemap.xml)

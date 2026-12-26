@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Fragment, type ReactNode } from "react";
 import { Mascot } from "@/components/volta/Mascot";
+import { AREAS, type Area } from "@/lib/enem/catalog";
 import { materiaisArticleByline, type MateriaisArticle } from "@/lib/materiais-articles";
 import { SITE_ORIGIN } from "@/lib/seo";
 
@@ -25,10 +26,13 @@ type Block =
 type InternalLink =
   | { kind: "home" }
   | { kind: "materiais" }
+  | { kind: "assuntos" }
+  | { kind: "assuntoSubject"; materia: string }
+  | { kind: "assunto"; slug: string }
   | { kind: "premium" }
   | { kind: "timer" }
   | { kind: "plano" }
-  | { kind: "questoes"; sessao?: "missao" | "revisao"; origem?: string }
+  | { kind: "questoes"; area?: Area; sessao?: "missao" | "revisao"; origem?: string }
   | { kind: "article"; slug: string };
 
 const ARTICLE_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
@@ -75,18 +79,26 @@ function internalLink(url: URL): InternalLink | null {
   const path = url.pathname.replace(/\/$/, "") || "/";
   if (path === "/") return { kind: "home" };
   if (path === "/materiais") return { kind: "materiais" };
+  if (path === "/assuntos") return { kind: "assuntos" };
   if (path === "/premium") return { kind: "premium" };
   if (path === "/guia-timer-de-estudo") return { kind: "timer" };
   if (path === "/plano-de-estudos-enem") return { kind: "plano" };
   if (path === "/questoes") {
+    const areaParam = url.searchParams.get("area");
+    const area = AREAS.find((value) => value === areaParam);
     const sessao = url.searchParams.get("sessao");
     const origem = url.searchParams.get("origem");
     return {
       kind: "questoes",
+      ...(area ? { area } : {}),
       ...(sessao === "missao" || sessao === "revisao" ? { sessao } : {}),
       ...(origem ? { origem } : {}),
     };
   }
+  const assuntoSubject = /^\/assuntos\/materia\/([^/]+)$/.exec(path);
+  if (assuntoSubject?.[1]) return { kind: "assuntoSubject", materia: assuntoSubject[1] };
+  const assunto = /^\/assuntos\/([^/]+)$/.exec(path);
+  if (assunto?.[1] && assunto[1] !== "materia") return { kind: "assunto", slug: assunto[1] };
   const article = /^\/materiais\/([^/]+)$/.exec(path);
   if (!article?.[1]) return null;
   return { kind: "article", slug: article[1] };
@@ -296,6 +308,31 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
       </Link>
     );
   }
+  if (target.kind === "assuntos") {
+    return (
+      <Link to="/assuntos" className={LINK_CLASS}>
+        {children}
+      </Link>
+    );
+  }
+  if (target.kind === "assuntoSubject") {
+    return (
+      <Link
+        to="/assuntos/materia/$materia"
+        params={{ materia: target.materia }}
+        className={LINK_CLASS}
+      >
+        {children}
+      </Link>
+    );
+  }
+  if (target.kind === "assunto") {
+    return (
+      <Link to="/assuntos/$slug" params={{ slug: target.slug }} className={LINK_CLASS}>
+        {children}
+      </Link>
+    );
+  }
   if (target.kind === "premium") {
     return (
       <Link to="/premium" className={LINK_CLASS}>
@@ -318,19 +355,13 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
     );
   }
   if (target.kind === "questoes") {
-    if (target.sessao && target.origem) {
-      return (
-        <Link
-          to="/questoes"
-          search={{ sessao: target.sessao, origem: target.origem }}
-          className={LINK_CLASS}
-        >
-          {children}
-        </Link>
-      );
-    }
-    return target.sessao ? (
-      <Link to="/questoes" search={{ sessao: target.sessao }} className={LINK_CLASS}>
+    const search: { area?: Area; sessao?: "missao" | "revisao"; origem?: string } = {
+      ...(target.area ? { area: target.area } : {}),
+      ...(target.sessao ? { sessao: target.sessao } : {}),
+      ...(target.origem ? { origem: target.origem } : {}),
+    };
+    return Object.keys(search).length > 0 ? (
+      <Link to="/questoes" search={search} className={LINK_CLASS}>
         {children}
       </Link>
     ) : (
@@ -481,9 +512,11 @@ function renderBlocks(blocks: Block[], used: Map<string, number>): ReactNode[] {
 export function MateriaisMarkdown({
   source,
   article,
+  kicker,
 }: {
   source: string;
   article?: MateriaisArticle;
+  kicker?: string;
 }) {
   const blocks = parseBlocks(source);
   const lead: Block[] = [];
@@ -502,7 +535,7 @@ export function MateriaisMarkdown({
     <>
       <header className="border-b border-border pb-8 pt-4">
         <div className="flex items-center justify-between gap-4">
-          <p className="enem-kicker">Guia de estudo · Focli</p>
+          <p className="enem-kicker">{kicker ?? "Guia de estudo · Focli"}</p>
           <Mascot float={false} alt="" className="hidden w-20 shrink-0 sm:block" />
         </div>
         <div className="mt-4 space-y-4">

@@ -106,9 +106,13 @@ describe("Public search visibility", () => {
     "/cadastro",
     "/entrar",
     "/redefinir-senha",
+    "/assuntos",
+    "/assuntos/materia/matematica",
+    "/assuntos/porcentagem-e-fatores-multiplicativos",
   ]) {
     it(`keeps ${path} out of public search`, () => {
       expect(isIndexablePath(path)).toBe(false);
+      expect(pageSeo(path).meta).toContainEqual({ name: "robots", content: "noindex, follow" });
     });
   }
 });
